@@ -208,24 +208,30 @@ Varje steg nedan kräver Peters separata go.
 Destruktiva tester använder dedikerade PROD-testkonton.
 Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-loggan (`b57fa17`) och taglinen "Play your way. Anytime. Anywhere." (`c03e069`) är klara och **verifierade i STAGING 2026-11-27** (Confirm signup-mallen var den gamla från 2026-10-20 och är ersatt; welcome-funktionen deployad, JWT OFF). Loggan är 404 tills master-mergen. PROD-ordning E-P1–E-P7 i readiness 13.6 (backup → jämför → klistra/deploya → testa före P8). Kända: Gmail dimmar upprepat innehåll i trådar, Outlook visar guldknappen som markerad text (valfri fix). Nya App Store-screenshots före review.
 
-### ▶ Nästa session — status 2026-11-27 (börja här)
+### ▶ Nästa session — status 2026-11-27 kväll (börja här)
 
-**Var vi står**: steg 1 pågår (R1–R11 på TF #41 ej körda), steg 2 KLART 2026-11-27 (alla obligatoriska kompatibilitetstester PASS). Inget i PROD är ändrat; master orörd (`0c5c667`); production-OTA:n (`release/build40-update-gate`) **opublicerad**.
+**Var vi står:** Build 42 är byggd och uppladdad, Phase A klar, Phase B steg 3 godkänt men ej utfört. Inget i PROD är ändrat. master är orörd (`0c5c667`), och production-OTA-kanalen står kvar på `e80008e0`.
 
-**Klart:**
-- 0070 på STAGING, `0070-staging-tests.sql` 19/19, `check-migrations.sql` alla ✅.
-- Build 40-kompatbygge (EAS `9e504e22`, ad-hoc, STAGING, runtime `build40-compat-1`, build 40) installerat.
-- Kompat PASS: C1–C7, C11; C10 UX PASS (DB-kontroll kvar).
-- Ghost-player-buggen (lämnad godkänd gäst syns på non-host:ens Final Leaderboard i legacy-rum): befintlig Build 40-bugg, ej 0068/0070. Fixad i 1.0.1 (`e909500`, `src/utils/nonHostRoster.ts` + 8 tester). Build 40 förblir ofixad med flit.
-- 0068-risk bedömd låg, accepterad i princip. Precheck, PITR-checkpoint, rollback-skript (`supabase/rollback/0068_revert.sql`) och smoke-tester är **obligatoriska** i PROD-cutovern.
-- **Gate-test-OTA publicerad** (2026-11-27) ENDAST till kanal/branch `build40-compat-test`, från `test/build40-compat-gate` @`6842839`, runtime `build40-compat-1`, env `preview` (STAGING). Update group **`fe4319dd-104c-441d-9cc1-2240eefa2f9d`**. Verifierat: production-kanalen fortfarande `e80008e0`, preview `9a4b0555`.
+**Klart 2026-11-27:**
+- Part A + Part B (kompat + gate-test) PASS; R3c + R2b PASS.
+- Email-branding verifierad i STAGING (confirm-mall, welcome-funktion, reset-tagline); PROD-stegen E-P1–E-P7 står i readiness 13.6.
+- Tagg **`v1.0.1`** → `9bcbd1b`. Production build **#42** = EAS `638dc7a6`, runtime `32682a4`, PROD Supabase, `EXPO_PUBLIC_YT_OWN_WRAPPER=1`, inga `UIBackgroundModes`.
+  - Uppladdad till ASC (submission `d3e8afaf`), INTE skickad till review.
+  - Peter testar #42 i TestFlight. Legacy-lägena PtP/IndDev visas, väntat innan 0062–0067 + v2-flaggan.
+- **Phase A (PROD, read-only) PASS**, resultat i readiness avsnitt 8:
+  - MISSING exakt 0013/0016/0017 + 0060, 0062–0070.
+  - 0059 och 0058 applicerade; 0061 ej applicerad.
+  - `app_config` har bara `free_premium_promo` (`until` 2026-12-31T22:59:59Z, enabled) och `paid_subscription` (`enabled:false`). Ingen `feature_gates`-rad (0062 skapar den) och ingen `min_supported_build`.
+  - 3 cron-jobb aktiva.
+- Peter: behåll kampanjslutet 31 dec 2026 orört. Utredningen för 2.0.0 står i readiness avsnitt 14: grants grandfathras, ingen OTA krävs för förlängning, `paid_subscription` är global, och `claim_free_month` saknar server-side fönsterkoll.
 
-**Kvar, i Peters ordning** (resultat rapporteras i ny session; detaljerade steg i [testing/build41-release-checklists.md](testing/build41-release-checklists.md) Part B):
-1. ✅ **KLART 2026-11-27 (round 5)**: C8, C9, C10 DB-kontroll (rum `SM50MN`, ingen Build 40-rad), C14 (tombstone `Lomaco`), G1–G4 PASS, STAGING-städning efter G4 verifierad (`feature_gates` = `{"allAtOnce":"everyone","multiplayerV2":true}`, ingen `min_supported_build`-rad).
-2. ✅ **G5 PASS 2026-11-27** (första start ej blockerad, 2:a kallstarten blockerad); slutlig STAGING-städning verifierad. **Part B är klar.**
-3. ✅ **Part A på TF #41 (2026-11-27)**: allt PASS utom R3c + R2b manuell (pending); R9c N/A. Hints-fixen (`ec13101`, kategori-komplett reveal) + ghost-player-fixen (`e909500`) publicerade som **STAGING-OTA `5b056fd2`** (branch/kanal `preview`, runtime `32682a4`) och verifierade på båda iPhones (Test A + B1/B2 PASS, multiplayerV2 återställd till true). Production-kanalen orörd (`e80008e0`).
-4. **NÄSTA:** R3c + R2b manuell (valfritt), sedan steg 3–13 i cutovern (push/PR/merge, production-bygge #42 med R6 + ghost-player-check) — varje steg kräver Peters go. **R6 skjuts upp** till production-TestFlight (#42). Ghost-player-regressionen (`e909500`) ligger kvar på checklistan för #42.
-5. Därefter steg 3–13 ovan — varje steg kräver Peters separata go (merge, production-bygge #42, PROD-migrationer, publicering av Build 40-OTA:n, submit).
+**NÄSTA, Phase B steg 3** (godkänt, read-only, readiness avsnitt 8.1):
+- 3a: PITR-status + recovery window + daily backups (skärmdumpar).
+- 3b: checkpoint-SQL (`now()`, WAL-LSN, antal users/profiles).
+- 3c: `pg_get_functiondef` för `email_exists`/`player_name_exists`/`handle_new_user` (CSV) + nuvarande `delete-account`-kod från Code-fliken.
+- 3d: Claude bygger `supabase/rollback/0060_revert.sql` av dessa → Peter granskar.
+
+Därefter steg 4 (0060 → `delete-account`-redeploy, smoke med dedikerat testkonto), men bara på Peters separata go. Sedan Phase B–D enligt readiness avsnitt 8.
 
 **Standing constraints**: ingen PROD-ändring, ingen production-OTA, ingen merge till master, inga orelaterade kodändringar, inga force-pushar/branch-raderingar, inget production-bygge eller submit utan uttryckligt go. Rör inte kompatbygget eller Build 40-OTA:n (förblir gate-only). Ingen ny STAGING TF-build enbart för ghost-fixen.
 
@@ -248,6 +254,8 @@ Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-lo
 - [ ] 6 döda klipp att ersätta (se "Klipp att ersätta").
 - [ ] `ota-on-clip-fix-merge.yml` → `production`.
 - [ ] **E-post-säkerhet, före kommersiella 2.0.0** (readiness 13.4): (1) `send-welcome-email` stoppar in `playerName` i HTML utan escaping — escapa (`&<>"'`); (2) webhook-hemligheten jämförs med `!==`, inte i konstant tid — byt till timing-safe jämförelse. Båda befintliga, låg risk (namnformatet begränsas vid signup, bara DB-triggern har hemligheten).
+- [ ] `claim_free_month` kontrollerar inte kampanjfönstret server-side (bara appen döljer Free-kortet) — lägg till fönsterkoll i RPC:n.
+- [ ] `paid_subscription.enabled` är global: 1.0.0/1.0.1 skulle också visa 79 kr-kortet. Ny konfig-nyckel som bara 2.0.0 läser, eller forced update före paid-aktivering (readiness avsnitt 14).
 - [ ] Reset password: samma lösenord som förut ger 422 och ett omförsök med samma (förbrukade) kod visar "Invalid code" — behåll verifierad session och be bara om ett annat lösenord.
 - [ ] Städ: 11 TS-fel (`parentControlled`-typ, StatusBar-prop, `Generation`-export, dubbla nycklar i `hintsData`), lint-baslinje, backend-tsconfig.
 - [ ] terms.md §7.1 bild-text.
@@ -289,7 +297,7 @@ Kör **[supabase/check-migrations.sql](supabase/check-migrations.sql)** (read-on
 - [ ] **Efter Apple-godkännande — Filter-sync (0069)**: kör `0069_lobby_settings_filters.sql` i PROD SQL Editor → `check-migrations.sql` (0069 ✅). Utan den visar non-host-enheter Filter-defaulten i stället för host:ens val (spelet påverkas inte — host bygger frågorna). Ingen OTA krävs. Staging klart + verifierat av Peter 2026-11-26.
 - [ ] **Ny tagline i "Confirm signup"-mailet (2026-11-04)**: repo-filen `supabase/email-templates/confirm-signup.html` har "Play your way. Anytime. Anywhere." men det LIVE mailet renderas från dashboard-templaten — klistra in filen i Auth → Emails → Templates → "Confirm signup" på BÅDE staging och PROD. (Landningssidan `docs/email-confirmed.html`, "Music. Film/TV. Memories.", går live först när branchen når master.)
 - [ ] **Lanseringsdagen**: sätt `app_config.free_premium_promo.until` i PROD = go-live + 1 månad (placeholder 2026-12-31 nu).
-- [ ] **Betald prenumeration efter kampanjen** (planera ~1 mån efter lansering). Kampanjslut styrs av `free_premium_promo.until` — förläng med SQL om 1.0.1 dröjer (tak: `OFFER_BACKSTOP_UNTIL` 2026-12-31, senare kräver OTA). Förslag: kampanjslut = lansering + 5–6 v, submit 1.0.1 vecka 3–4. Ordning:
+- [ ] **Betald prenumeration efter kampanjen** (planera ~1 mån efter lansering). Kampanjslut styrs av `free_premium_promo.until` — förläng med SQL om 2.0.0 dröjer — ingen OTA krävs: cachad `app_config` vinner över den bakade `OFFER_BACKSTOP_UNTIL`, som bara gäller enheter som aldrig nått Supabase (verifierat 2026-11-27, readiness avsnitt 14). Förslag: kampanjslut = lansering + 5–6 v, submit 1.0.1 vecka 3–4. Ordning:
   1. **Starta NU**: LoMaCo AB-konverteringen + Paid Applications Agreement + bank/skatt i ASC (långsammast, styrs ej av oss).
   2. Skapa `pkg_sub_monthly` (+ ev. rabatterad första månad via Offer Code) i ASC och koppla till RevenueCat-offeringen.
   3. Demo-konto i PROD med förbrukad gratismånad (`premium_grants`-insert, se `project_appstore_submit_subscription.md`) — annars ser granskaren inget köp → avslag.

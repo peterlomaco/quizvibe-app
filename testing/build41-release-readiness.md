@@ -146,13 +146,24 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 ### Phase A — read-only pre-checks
 | Step | Action | Verify |
 |---|---|---|
-| 1 | `check-migrations.sql` on PROD | 0001–0059 ✅ except 0013/0016/0017 (MISSING, correct); 0060–0070 MISSING |
-| 2 | `select key, value from public.app_config where key in ('feature_gates','free_premium_promo','min_supported_build');` | `feature_gates` = `{"allAtOnce":"everyone","multiplayerV2":false}`; `free_premium_promo.until` is the intended campaign end (Peter confirms the date; placeholder was 2026-12-31, backstop `OFFER_BACKSTOP_UNTIL` 2026-12-31); no `min_supported_build` row |
+| 1 | `check-migrations.sql` on PROD | 0001–0057 ✅ except 0013/0016/0017 (MISSING, correct); 0060 and 0062–0070 MISSING |
+| 1b | Untracked migrations: 0059 (`lookup_email_by_player_name` dropped, internal helpers not executable by anon/authenticated), 0061 (`profiles.images_enabled_categories` default), 0058 (grants, no-op on PROD) | 0059 applied (manually 2026-10-15); 0061 **not** applied (default still Music/Film/Sport) |
+| 2 | `select key, value, updated_at from public.app_config order by key;` | **No `feature_gates` row** (0062 inserts it with `{"multiplayerV2": false, "allAtOnce": "everyone"}` and `on conflict do nothing`; if a row already exists it must equal those values, otherwise stop); `free_premium_promo.until` is the intended campaign end (Peter confirms the date; kept at 2026-12-31 — see section 14); `paid_subscription` absent or `enabled: false`; no `min_supported_build` row |
+
+**Phase A result (2026-11-27, PROD `QuizVibe`, read-only): PASS.**
+- **Step 1:** MISSING were exactly 0013, 0016, 0017, 0060, 0062–0067, 0068 ×2, 0069 ×2 and 0070; every other row ✅.
+- **Step 1b:** 0059 applied; 0058 grants OK; 0061 not applied (default `['Music','Film','Sport']`).
+- **STAGING-only objects:** `game_sessions` and `user_friends` don't exist, and there is no `sketch_enabled` column.
+- **Step 2, `app_config`:** two rows only.
+  - `free_premium_promo` = `{"until":"2026-12-31T22:59:59Z","enabled":true}`.
+  - `paid_subscription` = `{"enabled":false}`.
+  - There is no `feature_gates` row and no `min_supported_build` row.
+- **Cron jobs:** `cleanup-expired-rooms`, `remote-1v1-deadline-sweep` and `remote-1v1-guest-cleanup` are active; `deleted-tombstone-purge` is absent.
 
 ### Phase B — migrations (multiplayerV2 stays OFF)
 | Step | Action | Verify |
 |---|---|---|
-| 3 | Fresh PROD backup / PITR checkpoint | timestamp recorded |
+| 3 | Fresh PROD backup / PITR checkpoint, per section 8.1 | PITR status + recovery window recorded, checkpoint timestamp recorded, pre-0060 function definitions + `delete-account` code captured, `supabase/rollback/0060_revert.sql` reviewed |
 | 4 | `0060` → redeploy `delete-account` (Verify JWT OFF, check the Code tab) | `check-migrations.sql` 0060 ✅; deleting a **dedicated test account** adds one row to `deleted_account_tombstones` |
 | 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass |
 | 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` |
@@ -190,6 +201,34 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 - The gate stays inactive until step 18 confirms 1.0.1 is publicly available.
 
 Not part of 1.0.1: `0046` server-premium cutover, `paid_subscription.enabled`, `pkg_sub_monthly`.
+
+### 8.1 Step 3 — backup, recovery checkpoint and 0060 rollback
+
+Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashboard.
+
+1. **PITR status:** Project Settings → Add-ons → Point in Time Recovery (on/off, retention 7/14/28 days); Database → Backups → *Point in time* tab (earliest and latest recovery point); *Scheduled backups* tab (daily backups and their dates).
+2. **Checkpoint:** in SQL Editor `select now() as checkpoint_utc, pg_current_wal_lsn() as wal_lsn, (select count(*) from auth.users) as users, (select count(*) from public.profiles) as profiles;` — record the output. Apply 0060 within minutes after it.
+3. **Rollback sources:**
+   - `pg_get_functiondef` for `email_exists`, `player_name_exists` and `handle_new_user` (exported as CSV).
+   - The currently deployed `delete-account` code (Code tab → copy into a local file, not committed).
+   - The cron job list from Phase A.
+4. **Rollback script:** `supabase/rollback/0060_revert.sql` is built from the captured definitions and reviewed before 0060 is applied. It must:
+   - unschedule `deleted-tombstone-purge`;
+   - restore the three functions exactly as captured;
+   - drop `_is_tombstoned`, `_tombstone_email_hash` and `deleted_account_tombstones`, exporting any tombstone rows first;
+   - leave the `pgcrypto`/`citext` extensions untouched.
+
+**Rollback procedure (step 4):**
+
+| Failure | Action |
+|---|---|
+| 0060 errors while running | The SQL Editor runs the script as one transaction, so nothing is applied; investigate, fix, re-run |
+| 0060 applied, registration or login broken (e.g. `handle_new_user` raises) | Run `0060_revert.sql`; verify with a new test registration |
+| `delete-account` deploy fails or test delete returns non-200 / `tombstone_failed` | Redeploy the captured previous code (Verify JWT OFF); deletion works again, without tombstones |
+| Both need reverting | Revert `delete-account` first, then 0060 (the new function writes to the table 0060 creates) |
+| Data loss or corruption (not expected: 0060 modifies no existing rows) | Last resort: PITR restore to the checkpoint, or the latest daily backup. Takes the project offline and discards every write after the restore point (new accounts, games, grants) |
+
+If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 
 ## 9. Production TestFlight acceptance (#42 against PROD)
 
@@ -384,3 +423,16 @@ Optional, separately approved: Outlook bulletproof button; branding the unused d
 - **Accepted limitations:** logo missing in emails until the master merge; old landing page until the merge; Gmail thread dimming; Outlook button rendering; reset-password reuse message (Build 42 backlog); dashboard-only templates unbranded; PROD templates and function still old until 13.6.
 - **Deferred production verification:** 13.6 E-P1–E-P7, E5a, and the NOT RUN items in 13.2 (resend link, old password rejected, Apple Mail), run in E-P6/E-P7.
 - **Recommended next step:** create the annotated `v1.0.1` tag on the release branch HEAD (the commit that adds this review), then Production Build 42 from a clean checkout of the tag with `--auto-submit` (upload only).
+
+## 14. 2.0.0 planning — free Premium campaign expiry (verified against the code 2026-11-27)
+
+Current PROD config (kept unchanged, Peter 2026-11-27): `free_premium_promo = {"enabled": true, "until": "2026-12-31T22:59:59Z"}` (= 23:59:59 Swedish time), `paid_subscription = {"enabled": false}`.
+
+| Question | Answer |
+|---|---|
+| Active free months at expiry | **Unaffected (grandfathered).** A free month is a server row in `premium_grants` with `premium_until = claim + 1 calendar month`; the app reads only that date (`hasActiveFreePremium`), never the campaign end. A month claimed at 23:59 on 31 Dec runs until 31 Jan 2027. Store shows "Your Premium is active until …". When the month ends, Premium disappears at the next screen focus (Max 12 → 4 players, rounds → 4, packages cleared); nothing runs on the server and the rows stay as history. |
+| New registrations after expiry | Registration itself is unaffected. Store shows **no Free card**; with `paid_subscription.enabled = false` and vouchers disabled (`VOUCHER_ENABLED = false`) it shows **no purchase option at all** — only the feature list and Restore Purchases. New users get the free tier (4 host games/day). |
+| Users staying on 1.0.1 (or 1.0.0) | Same behaviour as above: 1.0.0 and 1.0.1 read the same `app_config` rows with the same logic. **Risk for 2.0.0:** `paid_subscription.enabled = true` is global, so 1.0.0/1.0.1 would also show the 79 kr card and could start a purchase — builds without the RevenueCat account-switch protection. Decide in 2.0.0: a new config key that only 2.0.0 reads, or a forced update (`min_supported_build` = 2.0.0's build) before enabling paid. |
+| OTA needed if 2.0.0 is delayed? | **No.** Every device that has read `app_config` once (signing in requires network) uses the database `until` and ignores the baked `OFFER_BACKSTOP_UNTIL`. Extending is one approved SQL update of `free_premium_promo.until`; it takes effect at each device's next app start. The baked date only applies to a device that has never reached Supabase. (Earlier notes saying "later than 2026-12-31 requires an OTA" were wrong.) |
+
+Additional finding: `claim_free_month` does **not** check the campaign window on the server — only the app hides the Free card. A modified client could still claim one month per account after expiry (one per account forever; delete + re-register is blocked by 0060). Low risk; add a server-side window check in 2.0.0.
