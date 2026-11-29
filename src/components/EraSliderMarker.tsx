@@ -9,11 +9,21 @@ import { Colors } from '../theme';
 // så användaren ser feedback.
 // MultiSlider lyssnar på touch i en inre vy som är exakt lika hög som
 // markören vi returnerar (bredden sträcks till lib:ns 48 pt). En 24 pt-
-// cirkel gav alltså bara 48 × 24 pt att träffa. hitPad gör markören 64 pt
-// hög (transparent, cirkeln centrerad) → 48 × 64 pt touch-yta utan visuell
-// skillnad. Matchar markerContainerStyle { height: 64, marginTop: -8 } i
-// Lobby/Profile. Fast höjd = touch-ytan ändras inte när tummen växer vid drag.
-export const ERA_THUMB_HIT_HEIGHT = 64;
+// cirkel gav alltså bara 48 × 24 pt att träffa. hitPad gör markören
+// ERA_THUMB_HIT_HEIGHT hög (transparent, cirkeln centrerad) → 48 × 128 pt
+// touch-yta utan visuell skillnad: 64 pt ovanför linjen (täcker årtalsrutan)
+// och 64 pt under (täcker årtalsetiketterna). Peter 2026-11-29. Info-ikonen
+// ovanför börjar ~81 pt upp och varningarna under ~90 pt ned, så inga
+// tappbara kontroller täcks. Fast höjd = touch-ytan ändras inte när tummen
+// växer vid drag.
+export const ERA_THUMB_HIT_HEIGHT = 128;
+
+// MultiSliders egen marker-container är 48 × 48 och måste vara lika hög som
+// hitPad, centrerad på linjen. Skickas som markerContainerStyle i Lobby/Profile.
+export const ERA_THUMB_CONTAINER_STYLE = {
+  height: ERA_THUMB_HIT_HEIGHT,
+  marginTop: -(ERA_THUMB_HIT_HEIGHT - 48) / 2,
+} as const;
 
 const styles = StyleSheet.create({
   hitPad: {

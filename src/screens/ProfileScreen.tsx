@@ -26,7 +26,7 @@ import { YouTubeBrandIcon } from '../components/YouTubeBrandIcon';
 import { SpotifyBrandIcon } from '../components/SpotifyBrandIcon';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
-import { EraMarkerMinusCompact, EraMarkerPlusCompact } from '../components/EraSliderMarker';
+import { EraMarkerMinusCompact, EraMarkerPlusCompact, ERA_THUMB_CONTAINER_STYLE } from '../components/EraSliderMarker';
 import { HCPShieldCard } from '../components/HCPShield';
 import { HostTypeOptions, type HostLobbyType } from '../components/HostTypeOptions';
 import { PlayerHistorySection } from '../components/PlayerHistorySection';
@@ -2392,10 +2392,10 @@ export default function ProfileScreen() {
                 customMarkerLeft={EraMarkerMinusCompact}
                 customMarkerRight={EraMarkerPlusCompact}
                 markerOffsetY={3}
-                // Högre osynlig touch-yta (48 × 64 pt, centrerad på thumben) så ett drag
+                // Högre osynlig touch-yta (48 × 128 pt, centrerad på thumben) så ett drag
                 // kan startas strax ovanför/under linjen. Bredden är lib:ns 48. Visuellt
                 // oförändrat — markören ritas centrerad i containern.
-                markerContainerStyle={{ height: 64, marginTop: -8 }}
+                markerContainerStyle={ERA_THUMB_CONTAINER_STYLE}
                 selectedStyle={{
                   backgroundColor: Colors.warning,
                   borderRadius: 3,
