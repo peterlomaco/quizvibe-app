@@ -66,6 +66,7 @@ import { METALLIC_GOLD_EDGE, MetallicGoldFill } from '../components/MetallicGold
 import { SectionToggle } from '../components/SectionToggle';
 import { QuizVibeToggle, quizVibeToggleWidth } from '../components/QuizVibeToggle';
 import { FilterGroup } from '../components/FilterGroup';
+import { ChevronIcon } from '../components/ChevronIcon';
 import { QuizVibeWatermark } from '../components/QuizVibeWatermark';
 import { QuizVibeAlertHost } from '../components/QuizVibeAlertHost';
 import { LeaveScreenCover } from '../components/LeaveScreenCover';
@@ -2422,6 +2423,10 @@ export default function LobbyScreen() {
   const [eraSliderResetKey, setEraSliderResetKey] = useState(0);
   const carriedPkgEraRef = useRef<[number, number] | null>(null);
   const dragEraValuesRef = useRef<number[] | null>(null);
+  // Generic-knappens utfällda vy ("Generic Filter", 2026-11-29). Ren UI-
+  // state: att fälla ut/ihop ändrar ALDRIG valt innehåll (selectedExtraPackages)
+  // eller filtervärdena. Startar ihopfälld; sparas inte.
+  const [genericExpanded, setGenericExpanded] = useState(false);
   const [roundsCount, setRoundsCount] = useState(ROUNDS_DEFAULT);
   const [region, setRegion] = useState<Region>('Sweden');
   // Hur länge spelarna har på sig att svara på en fråga (sekunder). Ingen
@@ -9487,24 +9492,6 @@ export default function LobbyScreen() {
               </Text>
             )}
 
-            {/* Filter (Peter 2026-11-26) — delad grupp med Profile. Regel:
-                AV = exkluderat, PÅ = ingår. "Include mature content" är den
-                UI-inverterade Parent Control (parentControlEnabled). Host-
-                styrd; non-host read-only (host:ens värden via 0069); guest
-                host låst AV (en gratis registrering låser upp). */}
-            <FilterGroup
-              scope="lobby"
-              style={styles.filterGroup}
-              matureIncluded={!parentControlEnabled}
-              themeIncluded={includeThemeQuestions && !isGuestHost}
-              onToggleMature={() => handleToggleParentControlLobby(!parentControlEnabled)}
-              onToggleTheme={() => setIncludeThemeQuestions((v) => !v)}
-              onInfo={showInfo}
-              disabled={!hostMode}
-              locked={hostMode && isGuestHost}
-              onLockedPress={guestParentControlAlert}
-            />
-
             {/* Use Packages — sub-block sist i Game Connections för musikpaket-val.
                 Basic-utbudet är alltid implicit aktivt (ingen synlig chip);
                 hosten kan välja till köpta Extra packages ovanpå. För
@@ -9546,21 +9533,6 @@ export default function LobbyScreen() {
                 // istället för bara basic-utbudet).
                 const isGenericActive = selectedExtraPackages.length === 0;
                 const isPackagesActive = selectedExtraPackages.length > 0;
-                const handleGenericPress = () => {
-                  if (isGenericActive) return;
-                  // Minst ett paket valt → fråga innan vi rensar selection.
-                  quizVibeAlert(
-                    'Switch to Generic?',
-                    'This will deactivate all selected packages and use only the generic content for this lobby.',
-                    [
-                      { text: 'Cancel', style: 'cancel' },
-                      {
-                        text: 'Switch',
-                        onPress: () => setSelectedExtraPackages([]),
-                      },
-                    ],
-                  );
-                };
                 // Activate-knappens tap-beteende per roll:
                 //   • Guest host → register-popup (Yes raderar lobbyn +
                 //     öppnar Register-formuläret på Home). Inloggad guest
@@ -9628,17 +9600,25 @@ export default function LobbyScreen() {
                         styles.addPackageBtn,
                         isGenericActive && styles.genericBtnActive,
                       ]}
-                      onPress={handleGenericPress}
-                      activeOpacity={isGenericActive ? 1 : 0.7}
+                      // Tapp fäller ut/ihop Generic-vyn. Att BYTA till Generic
+                      // (avaktivera paket) sker via "Switch to Generic"-raden
+                      // i vyn — samma bekräftelse som förut.
+                      onPress={() => setGenericExpanded((v) => !v)}
+                      activeOpacity={0.7}
+                      accessibilityLabel="Generic"
+                      accessibilityState={{ expanded: genericExpanded }}
                     >
-                      <Text
-                        style={[
-                          styles.modeLabel,
-                          isGenericActive && styles.modeLabelActiveFree,
-                        ]}
-                      >
-                        Generic
-                      </Text>
+                      <View style={styles.genericBtnInner}>
+                        <Text
+                          style={[
+                            styles.modeLabel,
+                            isGenericActive && styles.modeLabelActiveFree,
+                          ]}
+                        >
+                          Generic
+                        </Text>
+                        <ChevronIcon size={14} direction={genericExpanded ? 'down' : 'right'} />
+                      </View>
                       <View
                         style={[
                           styles.freeBadge,
@@ -9693,6 +9673,98 @@ export default function LobbyScreen() {
                 );
               })()}
 
+              {/* Non-host: read-only Generic-knapp (samma look, halv bredd) som
+                  fäller ut host:ens Generic Filter-val. */}
+              {!hostMode && (
+                <View style={styles.packageActionsRow}>
+                  <TouchableOpacity
+                    style={[
+                      styles.addPackageBtn,
+                      selectedExtraPackages.length === 0 && styles.genericBtnActive,
+                    ]}
+                    onPress={() => setGenericExpanded((v) => !v)}
+                    activeOpacity={0.7}
+                    accessibilityLabel="Generic"
+                    accessibilityState={{ expanded: genericExpanded }}
+                  >
+                    <View style={styles.genericBtnInner}>
+                      <Text
+                        style={[
+                          styles.modeLabel,
+                          selectedExtraPackages.length === 0 && styles.modeLabelActiveFree,
+                        ]}
+                      >
+                        Generic
+                      </Text>
+                      <ChevronIcon size={14} direction={genericExpanded ? 'down' : 'right'} />
+                    </View>
+                    <View
+                      style={[
+                        styles.freeBadge,
+                        selectedExtraPackages.length > 0 && styles.freeBadgeDimmed,
+                      ]}
+                      pointerEvents="none"
+                    >
+                      <Text
+                        style={[
+                          styles.freeBadgeText,
+                          selectedExtraPackages.length > 0 && styles.freeBadgeTextDimmed,
+                        ]}
+                      >
+                        FREE
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                  <View style={styles.genericRowSpacer} />
+                </View>
+              )}
+
+              {/* Generic-vyn: "Generic Filter" = de två befintliga Filter-
+                  switcharna (flyttade från egen sektion 2026-11-29). Samma
+                  state, handlers, sync och guest-lås som förut. Filtren gäller
+                  oavsett om vyn är öppen. Med ett paket aktivt: "Switch to
+                  Generic" (gamla bekräftelsen) + not om filtrens räckvidd. */}
+              {genericExpanded && (
+                <View style={styles.genericPanel}>
+                  {hostMode && selectedExtraPackages.length > 0 && (
+                    <Pressable
+                      style={({ pressed }) => [styles.switchToGenericRow, pressed && { opacity: 0.7 }]}
+                      onPress={() =>
+                        quizVibeAlert(
+                          'Switch to Generic?',
+                          'This will deactivate all selected packages and use only the generic content for this lobby.',
+                          [
+                            { text: 'Cancel', style: 'cancel' },
+                            { text: 'Switch', onPress: () => setSelectedExtraPackages([]) },
+                          ],
+                        )
+                      }
+                      accessibilityRole="button"
+                    >
+                      <Text style={styles.switchToGenericText}>Switch to Generic</Text>
+                      <ChevronIcon size={14} />
+                    </Pressable>
+                  )}
+                  <FilterGroup
+                    variant="inline"
+                    title="Generic Filter"
+                    scope="lobby"
+                    matureIncluded={!parentControlEnabled}
+                    themeIncluded={includeThemeQuestions && !isGuestHost}
+                    onToggleMature={() => handleToggleParentControlLobby(!parentControlEnabled)}
+                    onToggleTheme={() => setIncludeThemeQuestions((v) => !v)}
+                    onInfo={showInfo}
+                    disabled={!hostMode}
+                    locked={hostMode && isGuestHost}
+                    onLockedPress={guestParentControlAlert}
+                    note={
+                      selectedExtraPackages.length > 0
+                        ? 'Mature content applies to every game, packages included. Theme-specific questions only change Generic games.'
+                        : undefined
+                    }
+                  />
+                </View>
+              )}
               {/* Guest host: paket-listan (wrappern nedan) ersätts av en not. */}
               {isGuestHost && (
                 <Text style={styles.guestHostNote}>
@@ -13125,6 +13197,28 @@ const styles = StyleSheet.create({
   genericBtnActive: {
     borderColor: CHOICE_SELECTED_BORDER,
     backgroundColor: CHOICE_SELECTED_BG,
+  },
+  // Generic-knappens etikett + chevron på en rad (2026-11-29).
+  genericBtnInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  // Non-host: tom högerhalva så Generic-knappen får samma bredd som hos host.
+  genericRowSpacer: { flex: 1 },
+  // Utfälld Generic-vy direkt under knapp-raden.
+  genericPanel: { gap: 4 },
+  switchToGenericRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 44,
+    paddingHorizontal: Spacing.md,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: BrandUi.border,
+    backgroundColor: BrandUi.surface,
+  },
+  switchToGenericText: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
   },
   // Aktiv-stil för "Activate Extra package"-knappen (2026-07-07): guld
   // kant när Premium-hostens paket är aktiva — Generic/Activate bildar

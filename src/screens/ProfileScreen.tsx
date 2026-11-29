@@ -672,6 +672,9 @@ export default function ProfileScreen() {
   const hostPreviewYRef = useRef<number | null>(null);
   const parentControlFieldYRef = useRef<number | null>(null);
   const pendingParentControlScrollRef = useRef(false);
+  // Generic-knappens utfällda vy ("Generic Filter", 2026-11-29) — samma
+  // mönster som i lobbyn. Ren UI-state, ändrar aldrig filtervärdena.
+  const [genericExpanded, setGenericExpanded] = useState(false);
   const tryScrollToParentControl = () => {
     if (!pendingParentControlScrollRef.current) return;
     const a = hostPreviewYRef.current;
@@ -2300,9 +2303,11 @@ export default function ProfileScreen() {
 
           </View>
 
-          {/* Filter (Peter 2026-11-26) — samma grupp som i lobbyn. AV =
-              exkluderat, PÅ = ingår. Placerad under Source Mixerboard, precis
-              ovanför Game era. onLayout = scroll-mål för "Go to Filter". */}
+          {/* Generic (2026-11-29) — samma knapp + utfällda "Generic Filter"-vy
+              som i lobbyn. Ersätter den fristående Filter-sektionen; samma
+              switchar, state och spara-flöde. Alltid aktiv (grön) eftersom en
+              ny lobby alltid startar på Generic. onLayout = scroll-mål för
+              "Go to Filter" (dialogen fäller också ut vyn). */}
           <View
             style={styles.field}
             onLayout={(e) => {
@@ -2310,14 +2315,41 @@ export default function ProfileScreen() {
               tryScrollToParentControl();
             }}
           >
-            <FilterGroup
-              scope="profile"
-              matureIncluded={!parentControlEnabled}
-              themeIncluded={includeThemeQuestions}
-              onToggleMature={() => handleToggleParentControl(!parentControlEnabled)}
-              onToggleTheme={() => setIncludeThemeQuestions((v) => !v)}
-              onInfo={showInfo}
-            />
+            <View style={styles.genericRow}>
+              <Pressable
+                style={({ pressed }) => [
+                  styles.genericBtn,
+                  styles.genericBtnActive,
+                  pressed && { opacity: 0.7 },
+                ]}
+                onPress={() => setGenericExpanded((v) => !v)}
+                accessibilityRole="button"
+                accessibilityLabel="Generic"
+                accessibilityState={{ expanded: genericExpanded }}
+              >
+                <View style={styles.genericBtnInner}>
+                  <Text style={styles.genericBtnLabel}>Generic</Text>
+                  <ChevronIcon size={14} direction={genericExpanded ? 'down' : 'right'} />
+                </View>
+                <View style={styles.genericFreeBadge} pointerEvents="none">
+                  <Text style={styles.genericFreeBadgeText}>FREE</Text>
+                </View>
+              </Pressable>
+              <View style={styles.genericRowSpacer} />
+            </View>
+            {genericExpanded && (
+              <FilterGroup
+                variant="inline"
+                title="Generic Filter"
+                style={styles.genericPanel}
+                scope="profile"
+                matureIncluded={!parentControlEnabled}
+                themeIncluded={includeThemeQuestions}
+                onToggleMature={() => handleToggleParentControl(!parentControlEnabled)}
+                onToggleTheme={() => setIncludeThemeQuestions((v) => !v)}
+                onInfo={showInfo}
+              />
+            )}
           </View>
 
           {/* Game era — adjustable år-spann för frågor. */}
@@ -3676,6 +3708,7 @@ export default function ProfileScreen() {
         onClose={() => setParentControlledDialogOpen(false)}
         onPrimary={() => {
           setParentControlledDialogOpen(false);
+          setGenericExpanded(true);
           pendingParentControlScrollRef.current = true;
           if (hostDefaultsExpanded) tryScrollToParentControl();
           else setHostDefaultsExpanded(true);
@@ -5171,6 +5204,52 @@ const styles = StyleSheet.create({
   // (samma som modeToggle), 1 px borderStrong + transparent bg, Radius.sm.
   // position:'relative' så PREMIUM-badge:n kan sticka upp över kantlinjen
   // utan att klippas (overflow:'hidden' undviks).
+  // Generic-knapp = lobbyns addPackageBtn + genericBtnActive (38 pt, halv
+  // bredd) så Lobby och Profile ser likadana ut (2026-11-29).
+  genericRow: { flexDirection: 'row', gap: 4, marginTop: Spacing.xs },
+  genericRowSpacer: { flex: 1 },
+  genericBtn: {
+    flex: 1,
+    height: 38,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: Radius.sm,
+    borderWidth: 1,
+    borderColor: BrandUi.border,
+    backgroundColor: '#111826',
+    position: 'relative',
+  },
+  genericBtnActive: {
+    borderColor: Colors.warning,
+    backgroundColor: BrandUi.selectedFill,
+  },
+  genericBtnInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  genericBtnLabel: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
+    color: Colors.textPrimary,
+  },
+  // Kant-skärande FREE-badge; bakgrund = sektionens Colors.card.
+  genericFreeBadge: {
+    position: 'absolute',
+    top: -8,
+    right: Spacing.sm,
+    backgroundColor: Colors.card,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: BrandUi.border,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    zIndex: 10,
+    elevation: 4,
+  },
+  genericFreeBadgeText: {
+    fontSize: 8,
+    fontWeight: '600',
+    color: BrandUi.textMuted,
+    letterSpacing: 0.6,
+  },
+  genericPanel: { marginTop: 4 },
   addPackageBtn: {
     alignSelf: 'stretch',
     height: 44,

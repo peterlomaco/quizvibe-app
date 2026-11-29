@@ -38,6 +38,13 @@ interface Props {
   locked?: boolean;
   onLockedPress?: () => void;
   style?: StyleProp<ViewStyle>;
+  /** 'tab' (default) = flik + popup. 'inline' = båda raderna direkt med
+   *  info-ikon + switch, ingen Modal (Generic-vyn i Lobby/Profile, 2026-11-29). */
+  variant?: 'tab' | 'inline';
+  /** Inline: underrubrik ovanför raderna ("Generic Filter"). */
+  title?: string;
+  /** Inline: kort förklaring under raderna (t.ex. scope när ett paket är aktivt). */
+  note?: string;
 }
 
 export function FilterGroup({
@@ -51,6 +58,9 @@ export function FilterGroup({
   locked = false,
   onLockedPress,
   style,
+  variant = 'tab',
+  title,
+  note,
 }: Props) {
   const [popupOpen, setPopupOpen] = useState(false);
   const rows: {
@@ -85,6 +95,46 @@ export function FilterGroup({
     }
     if (canEdit) setPopupOpen(true);
   };
+
+  if (variant === 'inline') {
+    // Non-host: bara de filter som är PÅ (som tab-varianten). Host/guest host:
+    // båda raderna med switch. Inga Modals → info-ikonerna och bekräftelse-
+    // dialogerna (root-QuizVibeAlertHost) fungerar utan modal-swap-fällan.
+    const shownRows = disabled ? activeRows : rows;
+    return (
+      <View style={[styles.wrapper, style]}>
+        {!!title && <Text style={styles.inlineTitle}>{title}</Text>}
+        {shownRows.map((r) => (
+          <View key={r.key} style={[styles.row, r.value && styles.rowOn]}>
+            <Text style={[styles.rowText, !r.value && styles.rowTextOff]} numberOfLines={2}>
+              {r.label}
+            </Text>
+            <Pressable
+              style={({ pressed }) => [styles.infoBtn, pressed && { opacity: 0.7 }]}
+              onPress={() => onInfo(r.info)}
+              hitSlop={12}
+              accessibilityLabel={`${r.label} info`}
+            >
+              <Text style={styles.infoText}>i</Text>
+            </Pressable>
+            {!disabled && (
+              <QuizVibeToggle
+                variant="mixer"
+                value={r.value}
+                locked={locked}
+                onValueChange={locked ? () => onLockedPress?.() : r.onToggle}
+                accessibilityLabel={r.label}
+              />
+            )}
+          </View>
+        ))}
+        {disabled && shownRows.length === 0 && (
+          <Text style={styles.inlineEmpty}>No filters on</Text>
+        )}
+        {!!note && <Text style={styles.inlineNote}>{note}</Text>}
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.wrapper, style]}>
@@ -211,6 +261,27 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
   },
   rowTextOff: { color: 'rgba(255,255,255,0.75)' },
+  inlineTitle: {
+    ...Typography.overline,
+    color: 'rgba(255,255,255,0.78)',
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.xs,
+    paddingBottom: 2,
+  },
+  inlineEmpty: {
+    fontSize: FontSize.sm,
+    color: Colors.textSecondary,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+  },
+  inlineNote: {
+    fontSize: FontSize.xs,
+    lineHeight: 16,
+    color: Colors.textSecondary,
+    paddingHorizontal: Spacing.md,
+    paddingTop: 2,
+    paddingBottom: Spacing.xs,
+  },
   infoBtn: {
     width: 18,
     height: 18,

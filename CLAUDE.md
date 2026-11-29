@@ -1066,6 +1066,8 @@ quiz-init-effektens `bailIfEnded` fångar `cancelled` + `forfeited` (Alert → H
 
 Parent Control ligger i en egen subgrupp **Filter** ([FilterGroup.tsx](src/components/FilterGroup.tsx)), delad av Lobby (ovanför Customized Host packages) och Profile → Host default settings (ovanför Game era). Regel för BÅDA switcharna: **AV = exkluderat, PÅ = ingår**.
 
+⚠ **Sedan 2026-11-29 ligger switcharna under Generic-knappen** (subgrupp "Generic Filter", `FilterGroup variant="inline"`) i både Lobby (Customized Host packages-raden, non-host får en read-only Generic-rad) och Profile → Host default settings (samma knapp där Filter-sektionen låg). Generic-knappen fäller ut/ihop vyn (`genericExpanded`, ren UI-state); att BYTA till Generic när ett paket är aktivt sker via raden "Switch to Generic" i vyn. Med paket aktivt visar vyn en not: mature content gäller alla spel, tema-switchen bara Generic-spel. Flik/popup-beskrivningen nedan gäller `variant="tab"`, som inte längre används.
+
 **Layout som tema-paketen**: "Filter"-rubriken är en flik ("N of 2" + chevron). Tapp öppnar en egen bottom-sheet-Modal med båda switcharna (+ `QuizVibeAlertHost`, inga info-ikoner i popupen — modal-swap-fällan). Under fliken visas BARA de filter som är PÅ (med info-ikon); inget PÅ → bara fliken. Non-host: fliken öppnar inget. Guest host: fliktapp → låst-popupen.
 
 | Switch | Internt fält | Default QuizVibe-user | Guest Host |
