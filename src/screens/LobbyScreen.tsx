@@ -414,7 +414,7 @@ function DecadeMarks() {
     { label: '2020', year: 2020 },
   ];
   return (
-    <View style={{ width: SLIDER_WIDTH, height: 75, marginTop: 6 }}>
+    <View style={{ width: SLIDER_WIDTH, height: 75, marginTop: 6 }} pointerEvents="none">
       {labelEntries.map(({ label, year }) => {
         const position = SLIDER_INSET + ((year - ERA_MIN) / (ERA_MAX - ERA_MIN)) * SLIDER_INNER_WIDTH;
         return (
@@ -10045,6 +10045,10 @@ export default function LobbyScreen() {
                     // thumben på track-centerlinjen. Utan offsetten lägger
                     // lib:n thumben med center vid fullTrack-top istället.
                     markerOffsetY={3}
+                    // Högre osynlig touch-yta (48 × 64 pt, centrerad på thumben) så ett drag
+                    // kan startas strax ovanför/under linjen. Bredden är lib:ns 48. Visuellt
+                    // oförändrat — markören ritas centrerad i containern.
+                    markerContainerStyle={{ height: 64, marginTop: -8 }}
                     selectedStyle={{
                       backgroundColor: Colors.warning,
                       borderRadius: 3,
