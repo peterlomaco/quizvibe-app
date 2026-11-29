@@ -2421,6 +2421,12 @@ export default function LobbyScreen() {
   const [eraSliderResetKey, setEraSliderResetKey] = useState(0);
   const carriedPkgEraRef = useRef<[number, number] | null>(null);
   const dragEraValuesRef = useRef<number[] | null>(null);
+  // Sant medan host drar i era-slidern → huvud-ScrollView:ns scroll stängs
+  // av så iOS native pan inte kan ta gesten från slidern (Build 42-fix
+  // 2026-11-29). Släpps av onValuesChangeFinish OCH av wrapperns
+  // onTouchEnd/onTouchCancel + när slidern avmonteras, så lobbyn aldrig
+  // fastnar utan scroll.
+  const [eraDragging, setEraDragging] = useState(false);
   const [roundsCount, setRoundsCount] = useState(ROUNDS_DEFAULT);
   const [region, setRegion] = useState<Region>('Sweden');
   // Hur länge spelarna har på sig att svara på en fråga (sekunder). Ingen
@@ -4721,13 +4727,25 @@ export default function LobbyScreen() {
     : packageEraLocked
       ? effectiveEraValues
       : (dragEraValues ?? eraValues);
-  const { warning: eraWarning } = checkEraAgainstPlayer(displayEra[1], players);
+  // Varningarna under slidern läser det COMMITTADE värdet, inte displayEra
+  // (Build 42-fix 2026-11-29): om de monteras/avmonteras per år-tick ändras
+  // sidans höjd under ett aktivt drag, ScrollView:n justerar sig och iOS
+  // tar gesten från slidern (thumben slutar följa fingret). Nu ändras de
+  // först vid släpp. Årtalsrutan ovan (displayEra) är fortsatt live.
+  const committedEra = hostPackageEra || packageEraLocked ? effectiveEraValues : eraValues;
+  const { warning: eraWarning } = checkEraAgainstPlayer(committedEra[1], players);
   // To-året kan inte gå under ERA_TO_MIN (1980) — visa gul varning vid golvet.
   // Gäller inte paket-läge: där är paketets egna år gränsen.
-  const eraAtToFloor = !anyPackageActive && displayEra[1] <= ERA_TO_MIN;
+  const eraAtToFloor = !anyPackageActive && committedEra[1] <= ERA_TO_MIN;
   // Minsta intervall: 15 år (Generic) / 25 år (paket) — gul varning.
   const eraMinInterval = anyPackageActive ? PACKAGE_ERA_MIN_INTERVAL : ERA_MIN_INTERVAL;
-  const eraAtMinInterval = displayEra[1] - displayEra[0] <= eraMinInterval;
+  const eraAtMinInterval = committedEra[1] - committedEra[0] <= eraMinInterval;
+  // Slidern avmonterad (paket låser eran, roll-byte) → släpp scroll-låset,
+  // eftersom varken Finish eller wrapperns touch-events fyrar då.
+  const eraSliderShown = hostMode && !packageEraLocked;
+  useEffect(() => {
+    if (!eraSliderShown) setEraDragging(false);
+  }, [eraSliderShown]);
 
   // Räkna aktiva spelare (exkl. hasLeft, vars plats är frigjord) — används
   // som capacity-check både vid + Add Player-knappen och vid Confirm i
@@ -8243,6 +8261,7 @@ export default function LobbyScreen() {
       />
       <ScrollView
         ref={mainScrollRef}
+        scrollEnabled={!eraDragging}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -9940,7 +9959,14 @@ export default function LobbyScreen() {
               {/* Slidern renderas för ALLA hosts (guest host inkluderad sedan
                   2026-09-02) utom när ett paket låser eran. */}
               {hostMode && !packageEraLocked && (
-                <View style={{ alignItems: 'center', position: 'relative', width: SLIDER_WIDTH, alignSelf: 'center' }}>
+                <View
+                  style={{ alignItems: 'center', position: 'relative', width: SLIDER_WIDTH, alignSelf: 'center' }}
+                  // Skyddsnät: touch-events bubblar oavsett responder, så ett
+                  // avbrutet drag (utan onValuesChangeFinish) släpper ändå
+                  // scroll-låset.
+                  onTouchEnd={() => setEraDragging(false)}
+                  onTouchCancel={() => setEraDragging(false)}
+                >
                   <MultiSlider
                     // Paket-läge: thumben får dras förbi paketets första/sista
                     // år, men vid släpp studsar den tillbaka till gränsen.
@@ -9963,6 +9989,7 @@ export default function LobbyScreen() {
                       const snapshot: [number, number] = [base[0], base[1]];
                       dragEraValuesRef.current = snapshot;
                       setDragEraValues(snapshot);
+                      setEraDragging(true);
                     }}
                     onValuesChange={(vals) => {
                       // Lib:n blockar redan inaktiv thumb mot
@@ -10013,6 +10040,7 @@ export default function LobbyScreen() {
                       }
                       dragEraValuesRef.current = null;
                       setDragEraValues(null);
+                      setEraDragging(false);
                     }}
                     minMarkerOverlapDistance={anyPackageActive ? PACKAGE_ERA_MIN_INTERVAL_PX : ERA_MIN_INTERVAL_PX}
                     minMarkerValueTwo={anyPackageActive ? undefined : ERA_TO_MIN}
