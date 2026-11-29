@@ -131,6 +131,7 @@ import { DEFAULT_VOICE_ID, isValidVoiceId, SILENT_VOICE_ID, VOICE_OPTIONS } from
 import { playVoiceClip } from '../utils/voicePlayback';
 import { loadOwnHcpBundle, refreshOwnHcpDecay } from '../utils/hcpProgress';
 import { useWaitingInviteSignal } from '../hooks/useWaitingInviteSignal';
+import { useDragScrollLock } from '../hooks/useDragScrollLock';
 import { getCachedFeatureGates } from '../utils/featureGates';
 import { modeLabels } from '../utils/gameFlow';
 import { useInfoDialog } from '../components/InfoDialog';
@@ -423,6 +424,14 @@ export default function ProfileScreen() {
   // detta puttar minMarkerOverlapDistance den passiva thumben framför sig.
   const draggingEraThumbRef = useRef<0 | 1 | null>(null);
   const eraDragStartValuesRef = useRef<[number, number]>([1981, ERA_MAX]);
+  // Scroll-lås medan era-slidern dras — samma skydd som Lobby (Build 42-fix
+  // 2026-11-29): iOS native scroll får inte ta gesten mitt i draget. Hooken
+  // släpper låset vid Finish, touch end/cancel, AppState och navigation.
+  const eraScrollLock = useDragScrollLock();
+  // Varningarna under slidern läser värdet från drag-starten medan draget
+  // pågår, så sidans höjd inte ändras under fingret. Uppdateras vid släpp.
+  const [eraDragSnapshot, setEraDragSnapshot] = useState<[number, number] | null>(null);
+  const eraForWarnings = eraScrollLock.scrollLocked && eraDragSnapshot ? eraDragSnapshot : eraValues;
   // Max antal spelare per spel — 4 = Basic (gratis), 12 = Premium.
   const [maxPlayers, setMaxPlayers] = useState<2 | 4 | 12>(4);
   // Default game mode (host-default) — 'pass-the-phone' (gratis) eller
@@ -1722,6 +1731,7 @@ export default function ProfileScreen() {
       />
       <ScrollView
         ref={scrollRef}
+        scrollEnabled={!eraScrollLock.scrollLocked}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -2327,7 +2337,7 @@ export default function ProfileScreen() {
                 <Text style={styles.eraGuestBoxText}>{eraValues[0]} – {eraValues[1]}</Text>
               </View>
             </View>
-            <View style={{ alignItems: 'center' }}>
+            <View style={{ alignItems: 'center' }} {...eraScrollLock.touchHandlers}>
               <MultiSlider
                 values={eraValues}
                 min={ERA_MIN}
@@ -2336,6 +2346,8 @@ export default function ProfileScreen() {
                 onValuesChangeStart={() => {
                   eraDragStartValuesRef.current = [eraValues[0], eraValues[1]];
                   draggingEraThumbRef.current = null;
+                  setEraDragSnapshot([eraValues[0], eraValues[1]]);
+                  eraScrollLock.beginDrag();
                 }}
                 onValuesChange={(vals) => {
                   const start = eraDragStartValuesRef.current;
@@ -2371,6 +2383,8 @@ export default function ProfileScreen() {
                 }}
                 onValuesChangeFinish={() => {
                   draggingEraThumbRef.current = null;
+                  setEraDragSnapshot(null);
+                  eraScrollLock.endDrag();
                 }}
                 minMarkerOverlapDistance={ERA_MIN_INTERVAL_PX}
                 minMarkerValueTwo={ERA_TO_MIN}
@@ -2395,12 +2409,12 @@ export default function ProfileScreen() {
               />
               <DecadeMarks />
             </View>
-            {eraValues[1] <= ERA_TO_MIN && (
+            {eraForWarnings[1] <= ERA_TO_MIN && (
               <View style={{ backgroundColor: Colors.warningMuted, borderRadius: Radius.sm, padding: Spacing.sm, borderWidth: 1, borderColor: Colors.warningBorder, marginTop: Spacing.sm }}>
                 <Text style={{ fontSize: FontSize.xs, color: Colors.warning, lineHeight: 17 }}>⚠️ To-year can not be earlier than 1980</Text>
               </View>
             )}
-            {eraValues[1] - eraValues[0] <= ERA_MIN_INTERVAL && (
+            {eraForWarnings[1] - eraForWarnings[0] <= ERA_MIN_INTERVAL && (
               <View style={{ backgroundColor: Colors.warningMuted, borderRadius: Radius.sm, padding: Spacing.sm, borderWidth: 1, borderColor: Colors.warningBorder, marginTop: Spacing.sm }}>
                 <Text style={{ fontSize: FontSize.xs, color: Colors.warning, lineHeight: 17 }}>⚠️ Min interval 15 years</Text>
               </View>

@@ -174,6 +174,7 @@ import { getCachedPremium, hasPremiumSubscription } from '../utils/subscriptionS
 import { ROOM_CODE_DIGITS, ROOM_CODE_LEADING_LETTERS, generateRoomCode } from '../utils/roomCode';
 import { checkSpotifyInstalled } from '../utils/spotifyDJ';
 import { addInvite, clearWaitingInvitesForRoom } from '../utils/waitingInvites';
+import { useDragScrollLock } from '../hooks/useDragScrollLock';
 
 export interface LobbyPlayer extends Player {
   type: 'registered' | 'guest' | 'manual';
@@ -2421,12 +2422,6 @@ export default function LobbyScreen() {
   const [eraSliderResetKey, setEraSliderResetKey] = useState(0);
   const carriedPkgEraRef = useRef<[number, number] | null>(null);
   const dragEraValuesRef = useRef<number[] | null>(null);
-  // Sant medan host drar i era-slidern → huvud-ScrollView:ns scroll stängs
-  // av så iOS native pan inte kan ta gesten från slidern (Build 42-fix
-  // 2026-11-29). Släpps av onValuesChangeFinish OCH av wrapperns
-  // onTouchEnd/onTouchCancel + när slidern avmonteras, så lobbyn aldrig
-  // fastnar utan scroll.
-  const [eraDragging, setEraDragging] = useState(false);
   const [roundsCount, setRoundsCount] = useState(ROUNDS_DEFAULT);
   const [region, setRegion] = useState<Region>('Sweden');
   // Hur länge spelarna har på sig att svara på en fråga (sekunder). Ingen
@@ -4740,12 +4735,12 @@ export default function LobbyScreen() {
   // Minsta intervall: 15 år (Generic) / 25 år (paket) — gul varning.
   const eraMinInterval = anyPackageActive ? PACKAGE_ERA_MIN_INTERVAL : ERA_MIN_INTERVAL;
   const eraAtMinInterval = committedEra[1] - committedEra[0] <= eraMinInterval;
-  // Slidern avmonterad (paket låser eran, roll-byte) → släpp scroll-låset,
-  // eftersom varken Finish eller wrapperns touch-events fyrar då.
+  // Huvud-ScrollView:ns scroll stängs av medan host drar i era-slidern så
+  // iOS native pan inte kan ta gesten (Build 42-fix 2026-11-29). Hooken
+  // släpper låset vid Finish, touch end/cancel, AppState, navigation och
+  // när slidern inte längre renderas (paket låser eran, roll-byte).
   const eraSliderShown = hostMode && !packageEraLocked;
-  useEffect(() => {
-    if (!eraSliderShown) setEraDragging(false);
-  }, [eraSliderShown]);
+  const eraScrollLock = useDragScrollLock(eraSliderShown);
 
   // Räkna aktiva spelare (exkl. hasLeft, vars plats är frigjord) — används
   // som capacity-check både vid + Add Player-knappen och vid Confirm i
@@ -8261,7 +8256,7 @@ export default function LobbyScreen() {
       />
       <ScrollView
         ref={mainScrollRef}
-        scrollEnabled={!eraDragging}
+        scrollEnabled={!eraScrollLock.scrollLocked}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -9964,8 +9959,7 @@ export default function LobbyScreen() {
                   // Skyddsnät: touch-events bubblar oavsett responder, så ett
                   // avbrutet drag (utan onValuesChangeFinish) släpper ändå
                   // scroll-låset.
-                  onTouchEnd={() => setEraDragging(false)}
-                  onTouchCancel={() => setEraDragging(false)}
+                  {...eraScrollLock.touchHandlers}
                 >
                   <MultiSlider
                     // Paket-läge: thumben får dras förbi paketets första/sista
@@ -9989,7 +9983,7 @@ export default function LobbyScreen() {
                       const snapshot: [number, number] = [base[0], base[1]];
                       dragEraValuesRef.current = snapshot;
                       setDragEraValues(snapshot);
-                      setEraDragging(true);
+                      eraScrollLock.beginDrag();
                     }}
                     onValuesChange={(vals) => {
                       // Lib:n blockar redan inaktiv thumb mot
@@ -10040,7 +10034,7 @@ export default function LobbyScreen() {
                       }
                       dragEraValuesRef.current = null;
                       setDragEraValues(null);
-                      setEraDragging(false);
+                      eraScrollLock.endDrag();
                     }}
                     minMarkerOverlapDistance={anyPackageActive ? PACKAGE_ERA_MIN_INTERVAL_PX : ERA_MIN_INTERVAL_PX}
                     minMarkerValueTwo={anyPackageActive ? undefined : ERA_TO_MIN}
