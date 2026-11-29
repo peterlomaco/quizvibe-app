@@ -7,7 +7,22 @@ import { Colors } from '../theme';
 // med − (vänster) / + (höger) som visuell signal: dra utåt för att
 // förlänga intervallet, inåt för att förkorta. Växer vid drag (pressed)
 // så användaren ser feedback.
+// MultiSlider lyssnar på touch i en inre vy som är exakt lika hög som
+// markören vi returnerar (bredden sträcks till lib:ns 48 pt). En 24 pt-
+// cirkel gav alltså bara 48 × 24 pt att träffa. hitPad gör markören 64 pt
+// hög (transparent, cirkeln centrerad) → 48 × 64 pt touch-yta utan visuell
+// skillnad. Matchar markerContainerStyle { height: 64, marginTop: -8 } i
+// Lobby/Profile. Fast höjd = touch-ytan ändras inte när tummen växer vid drag.
+export const ERA_THUMB_HIT_HEIGHT = 64;
+
 const styles = StyleSheet.create({
+  hitPad: {
+    height: ERA_THUMB_HIT_HEIGHT,
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'transparent',
+  },
   thumb: {
     width: 24,
     height: 24,
@@ -46,32 +61,40 @@ const styles = StyleSheet.create({
 
 export function EraMarkerMinus({ pressed }: MarkerProps) {
   return (
-    <View style={[styles.thumb, pressed && styles.thumbPressed]}>
-      <Text style={[styles.sign, pressed && styles.signPressed]}>−</Text>
+    <View style={styles.hitPad}>
+      <View style={[styles.thumb, pressed && styles.thumbPressed]}>
+        <Text style={[styles.sign, pressed && styles.signPressed]}>−</Text>
+      </View>
     </View>
   );
 }
 
 export function EraMarkerPlus({ pressed }: MarkerProps) {
   return (
-    <View style={[styles.thumb, pressed && styles.thumbPressed]}>
-      <Text style={[styles.sign, pressed && styles.signPressed]}>+</Text>
+    <View style={styles.hitPad}>
+      <View style={[styles.thumb, pressed && styles.thumbPressed]}>
+        <Text style={[styles.sign, pressed && styles.signPressed]}>+</Text>
+      </View>
     </View>
   );
 }
 
 export function EraMarkerMinusCompact({ pressed }: MarkerProps) {
   return (
-    <View style={[styles.thumb, styles.thumbCompact, pressed && styles.thumbCompactPressed]}>
-      <Text style={[styles.sign, styles.signCompact, pressed && styles.signCompactPressed]}>−</Text>
+    <View style={styles.hitPad}>
+      <View style={[styles.thumb, styles.thumbCompact, pressed && styles.thumbCompactPressed]}>
+        <Text style={[styles.sign, styles.signCompact, pressed && styles.signCompactPressed]}>−</Text>
+      </View>
     </View>
   );
 }
 
 export function EraMarkerPlusCompact({ pressed }: MarkerProps) {
   return (
-    <View style={[styles.thumb, styles.thumbCompact, pressed && styles.thumbCompactPressed]}>
-      <Text style={[styles.sign, styles.signCompact, pressed && styles.signCompactPressed]}>+</Text>
+    <View style={styles.hitPad}>
+      <View style={[styles.thumb, styles.thumbCompact, pressed && styles.thumbCompactPressed]}>
+        <Text style={[styles.sign, styles.signCompact, pressed && styles.signCompactPressed]}>+</Text>
+      </View>
     </View>
   );
 }
