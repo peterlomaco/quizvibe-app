@@ -164,7 +164,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | Step | Action | Verify |
 |---|---|---|
 | 3 | Fresh PROD backup / PITR checkpoint, per section 8.1 | PITR status + recovery window recorded, checkpoint timestamp recorded, pre-0060 function definitions + `delete-account` code captured, `supabase/rollback/0060_revert.sql` reviewed |
-| 4 | `0060` → redeploy `delete-account` (Verify JWT OFF, check the Code tab) | `check-migrations.sql` 0060 ✅; deleting a **dedicated test account** adds one row to `deleted_account_tombstones` |
+| 4 | `0060` → redeploy `delete-account` (Verify JWT OFF, check the Code tab) | `check-migrations.sql` 0060 ✅; deleting a **dedicated test account** adds one row to `deleted_account_tombstones` — **DONE 2026-11-30, all PASS**, see "Step 4 result" below |
 | 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass |
 | 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` |
 | 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match | works as before |
@@ -268,6 +268,29 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
   - No 1.0.1 version exists and nothing is submitted.
   - TestFlight builds 42 and 41 (1.0.1) are both "Ready to Submit". ⚠ 41 is STAGING: never select it.
   - A new app icon would need a new build: the icon ships inside the binary, so it cannot be changed in App Store Connect. Screenshots can be changed without a build (step 14a).
+
+**Step 4 result (2026-11-30, PROD): ALL PASS.**
+1. **Pre-checkpoint (18:00:13 UTC):**
+   - 56 users, 17 profiles, 2 666 answers, 3 cron jobs, no tombstone table.
+   - The md5 of all three functions was unchanged since the capture, so the rollback still matched PROD.
+2. **0060 applied:** no error; `cron.schedule` returned job **5**.
+3. **Database checks (13 rows), all as expected:**
+   - cron: jobs 2/3/4 unchanged, plus `deleted-tombstone-purge` `45 3 * * *` active;
+   - helpers executable only by postgres + service_role;
+   - all three main functions contain the tombstone check, with their ACL unchanged;
+   - unknown email/name → `false / false`;
+   - table RLS on, 0 rows;
+   - triggers `on_auth_user_created` + `on_auth_user_confirmed` enabled.
+4. **`delete-account` redeployed** from `supabase/functions/delete-account/index.ts`:
+   - after a reload, the Code tab contains the `deleted_account_tombstones` insert (line 103);
+   - Verify JWT is **OFF**.
+5. **Smoke test (build 42 / TestFlight):**
+   - Test account `Proflow`: registered, then deleted (tombstone at 18:10:35 UTC).
+   - Test account `Pappa`: registered (57/18, profile created by `handle_new_user` after 0060), confirmed on the phone, logged in, then deleted (tombstone at 18:14:11 UTC, hash length 64; back to 56/17).
+   - Re-registration: the name `Pappa` shows "already taken"; Pappa's email shows "already registered"; the count stays at 56 users / 17 profiles / 2 tombstones.
+   - An existing account logs in and works normally.
+   - Both test accounts are blocked for 365 days; release them with the SUPPORT snippet in 0060 if needed.
+6. **Not a regression:** build 42 shows the pre-"Focused Input View" form design, because `feat/focused-input` is not merged and not in `v1.0.1`.
 
 **Rollback procedure (step 4):**
 

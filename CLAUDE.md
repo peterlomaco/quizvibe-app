@@ -208,9 +208,25 @@ Varje steg nedan kräver Peters separata go.
 Destruktiva tester använder dedikerade PROD-testkonton.
 Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-loggan (`b57fa17`) och taglinen "Play your way. Anytime. Anywhere." (`c03e069`) är klara och **verifierade i STAGING 2026-11-27** (Confirm signup-mallen var den gamla från 2026-10-20 och är ersatt; welcome-funktionen deployad, JWT OFF). Loggan är 404 tills master-mergen. PROD-ordning E-P1–E-P7 i readiness 13.6 (backup → jämför → klistra/deploya → testa före P8). Kända: Gmail dimmar upprepat innehåll i trådar, Outlook visar guldknappen som markerad text (valfri fix). Nya App Store-screenshots före review.
 
-### ▶ Nästa session — status 2026-11-27 kväll (börja här)
+### ▶ Nästa session — status 2026-11-30 kväll (börja här)
 
-**Var vi står:** Build 42 är byggd och uppladdad, Phase A klar, Phase B steg 3 godkänt men ej utfört. Inget i PROD är ändrat. master är orörd (`0c5c667`), och production-OTA-kanalen står kvar på `e80008e0`.
+**Var vi står:** Phase B steg 3 + 4 är KLARA i PROD (2026-11-30). Resultat i readiness 8 + 8.1.
+- **0060 är applicerad** (cron-jobb 5 `deleted-tombstone-purge`).
+- **Nya `delete-account` är deployad** (Verify JWT OFF).
+- Smoke-testet passerade med testkontona `Proflow` + `Pappa`. Båda är nu tombstonade och blockerade i 365 dagar; släpp dem med SUPPORT-snippeten i 0060 om de behövs.
+- PROD-databaslösenordet återställdes 2026-11-30 och finns bara i Peters lösenordshanterare.
+- PITR saknas (FREE). Backup: `C:\Users\46725\QuizVibe-Backups\2026-11-30-pre-0060{,-final}\`, provåterställd lokalt. Restore-proceduren står i 8.1; dumpen kan INTE återställas rakt av.
+- Rollback: `supabase/rollback/0060_revert.sql`. Den gamla `delete-account`-koden deployas först, sedan Section A. Tombstone-tabellen behålls utan Peters ok.
+
+**NÄSTA = readiness steg 4a:** fast-forward master till exakt `v1.0.1` och pusha (GitHub Pages), sedan 0061 osv. Varje steg kräver Peters separata go. master är fortfarande orörd (`0c5c667`), och production-OTA står kvar på `e80008e0`.
+
+**Öppna beslut före steg 14a:**
+- Ny app-ikon kräver nytt bygge (#43), eftersom ikonen ligger i binären.
+- Nya screenshots kräver inget bygge.
+- Focused Input View (`feat/focused-input`) finns inte i build 42.
+
+---
+*Historik (status 2026-11-27 kväll):* Build 42 är byggd och uppladdad, Phase A klar, Phase B steg 3 godkänt men ej utfört. Inget i PROD är ändrat. master är orörd (`0c5c667`), och production-OTA-kanalen står kvar på `e80008e0`.
 
 **Klart 2026-11-27:**
 - Part A + Part B (kompat + gate-test) PASS; R3c + R2b PASS.
@@ -225,7 +241,7 @@ Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-lo
   - 3 cron-jobb aktiva.
 - Peter: behåll kampanjslutet 31 dec 2026 orört. Utredningen för 2.0.0 står i readiness avsnitt 14: grants grandfathras, ingen OTA krävs för förlängning, `paid_subscription` är global, och `claim_free_month` saknar server-side fönsterkoll.
 
-**NÄSTA, Phase B steg 3** (godkänt, read-only, readiness avsnitt 8.1):
+**(UTFÖRT 2026-11-30) Phase B steg 3** (godkänt, read-only, readiness avsnitt 8.1):
 - 3a: PITR-status + recovery window + daily backups (skärmdumpar).
 - 3b: checkpoint-SQL (`now()`, WAL-LSN, antal users/profiles).
 - 3c: `pg_get_functiondef` för `email_exists`/`player_name_exists`/`handle_new_user` (CSV) + nuvarande `delete-account`-kod från Code-fliken.
@@ -281,7 +297,7 @@ Kör **[supabase/check-migrations.sql](supabase/check-migrations.sql)** (read-on
 - [x] Serie-klippen: BESLUTAT lämnas som de är (Peter 2026-09-24) — skådespelarnamn i intro-eftertexter är en godtagbar ledtråd, del av spelet; justera INTE `startSec` för det. Squid Game får INTE `parentControlled` (mer musik än vuxeninnehåll).
 - [ ] App Store Connect, version 1.0: 6.9"-screenshots, välj build **#36**, App Review Information (kontakt + `Apple-1`/`Apple-1` + noter), **inga IAP bifogade** (`pkg_sub_monthly` utanför v1.0), bekräfta Pricing (Free, alla territorier).
 - [x] Add for Review → Submit — SUBMITTED 2026-09-24 23:41, build **#38** (ersatte #36/#37 pga Expo-template-ikon), submission `709a5a00-769d-441a-b3e5-9cf5bbd005c9`. **Bytt till MANUELL release 2026-09-26** (under Waiting for Review) — efter godkännande står den i "Pending Developer Release" tills Peter trycker Release. JS-/innehållsfixar före release går via `npx eas update --branch production --platform ios`; nytt binärbygge för 1.0 kräver Developer Reject (= ny review).
-- [ ] **Efter Apple-godkännande — återregistrerings-block (0060)**: kör `0060_deleted_account_tombstones.sql` i PROD SQL Editor → redeploya `delete-account` på PROD (Verify JWT OFF, verifiera Code-fliken) → läs + pusha privacy-raden till master → `npx eas update --branch production --platform ios` för Register-texten. Verifiera: radera ett testkonto i PROD → `select * from public.deleted_account_tombstones` ger en rad. Staging klart + verifierat 2026-10-19. ⚠ Ordningen: migrationen FÖRE funktionen (funktionen skriver till tabellen; utan den failar delete med `tombstone_failed`).
+- [x] **KLART 2026-11-30 (före Apple-godkännande, Peters go): återregistrerings-block (0060)** — se readiness 8.1 Step 4 result. Ursprunglig plan:: kör `0060_deleted_account_tombstones.sql` i PROD SQL Editor → redeploya `delete-account` på PROD (Verify JWT OFF, verifiera Code-fliken) → läs + pusha privacy-raden till master → `npx eas update --branch production --platform ios` för Register-texten. Verifiera: radera ett testkonto i PROD → `select * from public.deleted_account_tombstones` ger en rad. Staging klart + verifierat 2026-10-19. ⚠ Ordningen: migrationen FÖRE funktionen (funktionen skriver till tabellen; utan den failar delete med `tombstone_failed`).
 - [ ] **Efter Apple-godkännande — Hints av för nya konton (0061)**: kör `0061_profiles_hints_default_off.sql` i PROD SQL Editor (en rad, ingen OTA). Staging klart 2026-11-04.
 - [ ] **Efter Apple-godkännande — Multiplayer v2-migrationer (0062–0067)**: kör i PROD SQL Editor, i ordning:
   - `0062_multiplayer_v2_gates.sql`: bara huvud-SQL:en, ALDRIG de kommenterade snippetarna längst ned.
@@ -802,7 +818,7 @@ Five top-level collapsible sections — all use the same tappable-header pattern
   3. `supabase.auth.signOut()` rensar session-token.
   4. Returnerar `{ ok: true }` eller `{ ok: false, reason }`.
 - **Order matters**: lokal storage rensas BARA om server-deletion lyckades — annars hamnar vi i inconsistent state där lokala data är borta men user:n fortfarande finns i Supabase. Felflödet visar Alert "Could not delete account ({reason})" och låter user försöka igen (deletion är idempotent server-side eftersom CASCADE bara körs om user faktiskt fanns).
-- **Återregistrerings-block 365 dagar** (migration `0060_deleted_account_tombstones`): delete-account skriver en tombstone (sha256 av email + PlayerName) INNAN raderingen; failar skrivningen raderas inget (500 `tombstone_failed`). `email_exists`/`player_name_exists` räknar tombstones som "taken" och `handle_new_user` RAISE:ar som backstop (klienten mappar GoTrues "Database error saving new user" till en vänlig Alert med info@quizvibe.se). pg_cron `deleted-tombstone-purge` rensar efter 365 dagar. Support släpper ett block med SQL-snippet:en sist i 0060. Status: staging ✅ 2026-10-19, PROD väntar på App Store-godkännandet (se launch-checklistan). Det fanns INGEN email-spärr före detta — farming av credits/gratismånad via delete+re-register var öppen.
+- **Återregistrerings-block 365 dagar** (migration `0060_deleted_account_tombstones`): delete-account skriver en tombstone (sha256 av email + PlayerName) INNAN raderingen; failar skrivningen raderas inget (500 `tombstone_failed`). `email_exists`/`player_name_exists` räknar tombstones som "taken" och `handle_new_user` RAISE:ar som backstop (klienten mappar GoTrues "Database error saving new user" till en vänlig Alert med info@quizvibe.se). pg_cron `deleted-tombstone-purge` rensar efter 365 dagar. Support släpper ett block med SQL-snippet:en sist i 0060. Status: staging ✅ 2026-10-19, PROD ✅ 2026-11-30 (smoke-testad; rollback `supabase/rollback/0060_revert.sql`). Det fanns INGEN email-spärr före detta — farming av credits/gratismånad via delete+re-register var öppen.
 - **Analytics**: `track('user_account_deleted')` + `resetIdentity()` efter success, före `router.replace('/')`.
 - **Privacy Policy + ToS** (docs/legal/{privacy,terms}.md) uppdaterade 2026-05-23 för att hänvisa till in-app deletion istället för email-only — email-only räcker inte enligt Apple-review.
 
