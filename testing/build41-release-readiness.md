@@ -106,6 +106,14 @@ git push origin master
 - Traceability: `v1.0.1` = Build #42's EAS git commit = the commit master first fast-forwards to.
 - Do not merge or push `test/*` or `release/build40-update-gate`. No force-push, no branch deletion.
 
+**Approved website-only deviation (Peter 2026-11-30):** master is no longer exactly `v1.0.1`.
+- `master` = **`e4525a1`**, which is a cherry-pick (`-x`) of the branch commit `e8d0f4c` on top of `9bcbd1b` (= `v1.0.1`).
+- It changes only `docs/about.md`, `docs/contact.md` and `docs/support.md`: root-relative links, 11 lines. No app code, no other commits.
+- The tag `v1.0.1` is unchanged (tag object `1f1f6ad`, commit `9bcbd1b`, the same locally and on origin). It remains the build #42 source.
+- Pages: `built e4525a1`, 18:40:57 UTC.
+- Crawl of `/`, `/about/`, `/contact/`, `/support/`, `/legal/`, `/legal/privacy/`, `/legal/terms/` and `/email-confirmed.html`: 61 links, 0 broken. Every "Back to QuizVibe homepage" link goes to `/`.
+- Traceability rule from here on: build source = `v1.0.1^{commit}`; master = `v1.0.1` + website-only commits. `git diff --stat v1.0.1 master -- . ':!docs'` must stay empty until a new release tag.
+
 ## 7. Production build configuration
 
 | Setting | Value |

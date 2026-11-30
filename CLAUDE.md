@@ -221,7 +221,10 @@ Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-lo
 **Steg 4a KLART 2026-11-30:**
 - `origin/master` = `9bcbd1b` = `v1.0.1`, en fast-forward från `0c5c667`.
 - Pages-bygget är `built 9bcbd1b`, och den nya quizvibe.se med Privacy Policy är live.
-- Kvar att kontrollera manuellt: iPhone Safari, och att en ny signup från Build 40 respektive Build 42 landar på nya `email-confirmed.html`.
+- Manuellt kontrollerat av Peter: sajten och nya `email-confirmed.html` fungerar.
+- **Godkänd webbavvikelse:** `master` = **`e4525a1`** = `v1.0.1` + cherry-pick av länkfixen `e8d0f4c`, som bara rör `docs/about|contact|support.md`.
+  - Taggen `v1.0.1` (`9bcbd1b`) är orörd och är fortfarande källan för build 42.
+  - Regel: `git diff --stat v1.0.1 master -- . ':!docs'` ska vara tomt fram till nästa release-tagg. Se readiness 6.3.
 
 **NÄSTA = readiness steg 5 (`0061`) → steg 6 (Build 40-smoke).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
