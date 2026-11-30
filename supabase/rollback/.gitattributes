@@ -1,0 +1,2 @@
+# PROD function bodies are stored with CRLF; 0060_revert.sql compares md5 byte-for-byte.
+0060_revert.sql text eol=crlf

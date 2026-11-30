@@ -215,8 +215,40 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
 4. **Rollback script:** `supabase/rollback/0060_revert.sql` is built from the captured definitions and reviewed before 0060 is applied. It must:
    - unschedule `deleted-tombstone-purge`;
    - restore the three functions exactly as captured;
-   - drop `_is_tombstoned`, `_tombstone_email_hash` and `deleted_account_tombstones`, exporting any tombstone rows first;
+   - drop `_is_tombstoned` and `_tombstone_email_hash` (Section A); dropping `deleted_account_tombstones` is a separate, optional decision (Section B, export the rows first);
    - leave the `pgcrypto`/`citext` extensions untouched.
+
+**Status 2026-11-30 (Phase B step 3): PASS except the 3b checkpoint, which is taken immediately before 0060.** Nothing in PROD was changed apart from the database password (see below).
+
+- **PITR: not available.** The PROD project is on the Supabase FREE plan. Peter approved a full logical dump as the secondary safety net; the targeted `0060_revert.sql` is the primary rollback.
+- **Database password reset** 2026-11-30 by Peter (needed for the dump; the old one was unknown). Nothing in the app, Edge Functions or GitHub workflows uses it. New password is in Peter's password manager only.
+- **Backup folder:** `C:\Users\46725\QuizVibe-Backups\2026-11-30-pre-0060\` — outside the repo and OneDrive, ACL = Peter's user only (`icacls /inheritance:r`). Taken 2026-11-30 15:34–15:35 (local time) via the session pooler `aws-0-eu-west-1.pooler.supabase.com:5432`, Supabase CLI 3.4.0 (pg_dump in `supabase/postgres:17.12.0.002`):
+
+  | File | Size | Content |
+  |---|---|---|
+  | `roles.sql` | 297 B | role settings (statement timeouts) |
+  | `schema.sql` | 117 111 B | 19 tables, 36 functions, 33 policies, 8 triggers |
+  | `data.sql` | 421 619 B | 54 tables incl. `auth` (56 users) and `public` (17 profiles), 3 060 rows |
+  | `3c-functions.csv.csv`, `3c-2-details.csv.csv` | 1 832 / 1 167 B | pre-0060 definitions, owner, ACL, config, md5 |
+  | `3c-cron.csv.csv` | 538 B | jobs 2, 3, 4 |
+  | `delete-account-PROD-before-0060.ts.zip` | 1 059 B | deployed `delete-account` (also in `supabase/rollback/delete-account-pre-0060.index.ts`) |
+
+  `supabase_migrations` does not exist in PROD (migrations are applied by hand), so there is no migration history to dump.
+- **Test restore: PASS** into a fresh LOCAL Supabase (same Postgres 17.12, no link to PROD), one transaction, all 52 restorable tables match the dump's row counts exactly. The local stack and its data volume were deleted afterwards (`supabase stop --no-backup`).
+- **Restore procedure — the dump does NOT restore as-is.** Learned from the test:
+  1. Load `schema.sql` **without** its four `NOT VALID` constraints (`lobby_players_name_format`, `profiles_birth_year_range`, `profiles_email_format`, `profiles_player_name_format`); existing PROD rows violate them. Add them back **after** the data.
+  2. Leave out the empty `storage.buckets_vectors` / `storage.vector_indexes` COPY blocks (the `postgres` role may not write them).
+  3. Order: `roles.sql` → schema (minus NOT VALID) → `SET session_replication_role = replica` → `data.sql` → `SET session_replication_role = origin` → the NOT VALID constraints, all with `--single-transaction -v ON_ERROR_STOP=1`.
+  4. **Not in the dump, recreate by hand:**
+     - the `auth.users` triggers `on_auth_user_created` (0048) and `on_auth_user_confirmed` (0049);
+     - the three cron jobs (`3c-cron.csv.csv`);
+     - Vault secrets `welcome_email_url` / `welcome_email_secret`, Edge Functions and their secrets, auth/SMTP settings.
+  5. A local GoTrue older than PROD's may lack the columns `client_auth_method` and `client_assertion_audience` on `auth.custom_oauth_providers` (0 rows in PROD). A Supabase-hosted project has the current version.
+- **Rollback `supabase/rollback/0060_revert.sql`: reviewed + PASS on the local restore.** Applying 0060 and then Section A returned all three functions to PROD's exact `md5(pg_get_functiondef)` (`6b4d0219…`, `8865a778…`, `09154d5b…`), ACL in the same order, owner `postgres`, SECURITY DEFINER. Both helpers and the purge job were removed; the table was kept.
+  - The script is self-checking: a pre-flight (A0) refuses to run while anything else references the helpers, and a post-check (A6) rolls the whole section back on any mismatch. During the test A6 caught an ACL-order difference and a missing trigger, and both were then fixed.
+  - The file **must keep CRLF** (PROD stores the bodies with CRLF), which `supabase/rollback/.gitattributes` enforces.
+  - Order: old `delete-account` first, then Section A.
+- **3b checkpoint: PENDING.** Run the step-2 query (plus `to_regclass('public.deleted_account_tombstones')` and the purge-job count) **within minutes before 0060** and record the output here. `users`/`profiles` should be ≥ 56 / 17.
 
 **Rollback procedure (step 4):**
 
@@ -226,7 +258,7 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
 | 0060 applied, registration or login broken (e.g. `handle_new_user` raises) | Run `0060_revert.sql`; verify with a new test registration |
 | `delete-account` deploy fails or test delete returns non-200 / `tombstone_failed` | Redeploy the captured previous code (Verify JWT OFF); deletion works again, without tombstones |
 | Both need reverting | Revert `delete-account` first, then 0060 (the new function writes to the table 0060 creates) |
-| Data loss or corruption (not expected: 0060 modifies no existing rows) | Last resort: PITR restore to the checkpoint, or the latest daily backup. Takes the project offline and discards every write after the restore point (new accounts, games, grants) |
+| Data loss or corruption (not expected: 0060 modifies no existing rows) | Last resort: restore the 2026-11-30 dump (PITR is unavailable on FREE) using the restore procedure above. It discards every write after the dump (new accounts, games, grants) |
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 
