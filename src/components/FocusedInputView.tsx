@@ -22,7 +22,6 @@ import {
   getPlayerNameLetters,
   normalizePlayerName,
   PLAYER_NAME_MAX_DIGITS,
-  PLAYER_NAME_MAX_LETTERS,
 } from '../utils/playerName';
 
 /**
@@ -84,8 +83,12 @@ type Props = PlayerNameProps | TextProps;
 
 const SCREEN_H = Dimensions.get('window').height;
 const COMPACT = SCREEN_H < 700;
+const VERY_COMPACT = SCREEN_H < 600;
+// Text-fältets höjd. Namnfälten ligger staplade (två rader) och är därför
+// något lägre så tangentbord + Confirm ryms utan scroll även på iPhone SE.
 const FIELD_H = COMPACT ? 60 : 72;
-const FIELD_FONT = COMPACT ? 26 : 30;
+const NAME_FIELD_H = VERY_COMPACT ? 48 : COMPACT ? 54 : 64;
+const FIELD_FONT = VERY_COMPACT ? 22 : COMPACT ? 24 : 28;
 const TEXT_FONT = COMPACT ? 20 : 22;
 
 function Caret() {
@@ -153,6 +156,7 @@ export function FocusedInputView(props: Props) {
       <Pressable
         style={[
           styles.box,
+          styles.nameBox,
           field === 'letter' ? styles.boxLetters : styles.boxDigits,
           active && styles.boxActive,
           locked && styles.boxLocked,
@@ -178,9 +182,9 @@ export function FocusedInputView(props: Props) {
     );
   };
 
-  const helper = isText
-    ? props.helperText ?? ''
-    : `1–${PLAYER_NAME_MAX_LETTERS} letters, then up to ${PLAYER_NAME_MAX_DIGITS} digits`;
+  // Namn: sifferregeln står under sifferfältet, så hjälpraden används bara
+  // för fel.
+  const helper = isText ? props.helperText ?? '' : '';
 
   // Med systemtangentbordet uppe ligger vyns underkant på tangentbordet.
   const bottomPad = isText && kbHeight > 0 ? kbHeight + Spacing.sm : Math.max(insets.bottom, Spacing.md);
@@ -225,10 +229,14 @@ export function FocusedInputView(props: Props) {
             )}
           </View>
         ) : (
-          <View style={styles.fieldRow}>
+          // Bokstäver och siffror på var sin rad (Peter 2026-11-30), med
+          // sifferregeln direkt under sifferfältet.
+          <View style={styles.fieldStack}>
             {renderNameBox('letter')}
-            <Text style={styles.separator}>–</Text>
-            {renderNameBox('digit')}
+            <View style={styles.digitsGroup}>
+              {renderNameBox('digit')}
+              <Text style={styles.fieldHint}>Between 0–{PLAYER_NAME_MAX_DIGITS} digits</Text>
+            </View>
           </View>
         )}
         <Text style={[styles.helper, !!error && styles.helperError]} numberOfLines={2}>
@@ -295,7 +303,6 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.bold,
     color: Colors.textPrimary,
   },
-  fieldRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   box: {
     height: FIELD_H,
     borderRadius: Radius.md,
@@ -305,8 +312,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: Spacing.md,
   },
-  boxLetters: { flexGrow: 3, flexShrink: 1, flexBasis: 0, minWidth: 0 },
-  boxDigits: { flexGrow: 2, flexShrink: 1, flexBasis: 0, minWidth: 96 },
+  nameBox: { height: NAME_FIELD_H },
+  // Staplade rader (2026-11-30): båda fälten i full bredd.
+  boxLetters: { alignSelf: 'stretch' },
+  boxDigits: { alignSelf: 'stretch' },
+  fieldStack: { gap: COMPACT ? Spacing.sm : Spacing.md },
+  digitsGroup: { gap: Spacing.xs },
+  fieldHint: {
+    fontSize: FontSize.sm,
+    color: Colors.textSecondary,
+    paddingHorizontal: Spacing.xs,
+  },
   boxActive: { borderColor: Colors.warning, backgroundColor: BrandUi.selectedFill },
   boxLocked: { opacity: 0.45 },
   boxInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
@@ -323,11 +339,6 @@ const styles = StyleSheet.create({
     marginLeft: 2,
     backgroundColor: Colors.warning,
     borderRadius: 1,
-  },
-  separator: {
-    fontSize: FontSize.xl,
-    fontWeight: '600',
-    color: 'rgba(255,255,255,0.35)',
   },
   textBox: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   textInput: {
