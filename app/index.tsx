@@ -2694,18 +2694,20 @@ export default function HomeScreen() {
   const [forgotNewPassword, setForgotNewPassword] = useState('');
   const [forgotSending, setForgotSending] = useState(false);
 
-  // Login-formens custom CodeKeyboard för PlayerName-fältet (samma mönster
-  // som Register + guest-form). Letter-fältet är fokuserat default; digit
-  // låses upp när minst 1 letter typats.
-  const loginPlayerNameLettersRef = useRef<TextInput>(null);
-  const loginPlayerNameDigitsRef = useRef<TextInput>(null);
-  const [loginPlayerNameKbMode, setLoginPlayerNameKbMode] = useState<'letter' | 'digit'>('letter');
-  const [loginPlayerNameFocused, setLoginPlayerNameFocused] = useState(false);
+  // Login-formen (Focused Input View, 2026-11-30): formuläret visar bara
+  // värden; tapp på Player name / Email / Password öppnar en fokuserad vy
+  // (overlay i samma Modal). null = stängd; `key` byts per öppning så
+  // utkastet alltid seedas färskt.
+  const [loginEditor, setLoginEditor] = useState<
+    { key: number; field: 'playerName' | 'email' | 'password' } | null
+  >(null);
+  const openLoginEditor = (field: 'playerName' | 'email' | 'password') => {
+    Keyboard.dismiss();
+    setLoginEditor({ key: Date.now(), field });
+  };
   const loginScrollRef = useRef<ScrollView>(null);
-  // UI-only (Home v2-login, 2026-10-16): fokus-state för blå ram, visa/dölj
-  // lösenord, och inline-fel ovanför CTA:n i stället för en Alert.
-  const [loginEmailFocused, setLoginEmailFocused] = useState(false);
-  const [loginPasswordFocused, setLoginPasswordFocused] = useState(false);
+  // Visa/dölj lösenord (delas av formuläret och den fokuserade vyn) och
+  // inline-fel ovanför CTA:n i stället för en Alert.
   const [loginShowPassword, setLoginShowPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   useEffect(() => {
@@ -2766,8 +2768,7 @@ export default function HomeScreen() {
         setLoginPlayerName('');
         setLoginEmail('');
         setLoginMode('playerName');
-        setLoginPlayerNameFocused(false);
-        setLoginPlayerNameKbMode('letter');
+        setLoginEditor(null);
         setLoginPassword('');
         setLoginShowPassword(false);
         setForgotEmail('');
@@ -2842,8 +2843,7 @@ export default function HomeScreen() {
       setLoginPlayerName('');
       setLoginEmail('');
       setLoginMode('playerName');
-      setLoginPlayerNameFocused(false);
-      setLoginPlayerNameKbMode('letter');
+      setLoginEditor(null);
       setLoginPassword('');
       setForgotEmail('');
       setForgotStep('email');
@@ -3227,33 +3227,6 @@ export default function HomeScreen() {
   // TODO (auth): byt till riktigt auth-API som validerar Player Name/
   // email + password mot backend, returnerar session-token och hämtar
   // hela profilen (inkl. det riktiga Player Name som hör till email:en).
-  // CodeKeyboard-handlers för Login:s PlayerName-split-field. Speglar
-  // Register-formens handlers exakt — bara state-varianten skiljer.
-  const handleLoginPlayerNameKeyPress = (char: string) => {
-    setLoginPlayerName((prev) =>
-      loginPlayerNameKbMode === 'letter'
-        ? appendPlayerNameLetter(prev, char)
-        : appendPlayerNameDigit(prev, char),
-    );
-  };
-  const handleLoginPlayerNameBackspace = () => {
-    setLoginPlayerName((prev) =>
-      loginPlayerNameKbMode === 'letter'
-        ? backspacePlayerNameLetters(prev)
-        : backspacePlayerNameDigits(prev),
-    );
-  };
-  const toggleLoginPlayerNameKbMode = () => {
-    if (loginPlayerName.length === 0 && loginPlayerNameKbMode === 'letter') return;
-    if (loginPlayerNameKbMode === 'letter') {
-      setLoginPlayerNameKbMode('digit');
-      loginPlayerNameDigitsRef.current?.focus();
-    } else {
-      setLoginPlayerNameKbMode('letter');
-      loginPlayerNameLettersRef.current?.focus();
-    }
-  };
-
   const handleLogin = async () => {
     // Identifier depends on aktuell mode. PlayerName-läget normaliseras
     // (strippar trailing dash) så "Anna-" och "Anna" lookup:as identiskt.
@@ -4371,24 +4344,14 @@ export default function HomeScreen() {
                   <Text style={profileMenu.backText}>← Back</Text>
                 </TouchableOpacity>
 
-                {/* Rullande yta ovanför tangentbordet (samma mönster som
-                    gästformuläret): flexShrink låter den krympa när custom-
-                    tangentbordet tar plats nedanför, så tangentbordet aldrig
-                    kapas. maxHeight bara medan tangentbordet är uppe. */}
+                {/* Formuläret visar bara värden — inget tangentbord här. Tapp på
+                    ett fält öppnar Focused Input View (overlay nedan). */}
                 <ScrollView
                   ref={loginScrollRef}
                   keyboardShouldPersistTaps="handled"
-                  style={{
-                    flexShrink: 1,
-                    maxHeight: loginPlayerNameFocused ? (SCREEN_HEIGHT < 700 ? 240 : 420) : undefined,
-                  }}
+                  style={{ flexShrink: 1 }}
                   contentContainerStyle={{ gap: SCREEN_HEIGHT < 700 ? Spacing.sm : Spacing.md }}
                 >
-                {/* Medan custom-tangentbordet är uppe döljs rubrik, undertext,
-                    lägesväljare och glömt-länk — annars får tangentbordet inte
-                    plats inom sheet:ens maxHeight (90 %) och kapas i botten. */}
-                {!loginPlayerNameFocused && (
-                <>
                 <Text style={profileMenu.title}>Log in</Text>
                 <Text style={profileMenu.subtitle}>Choose login method</Text>
 
@@ -4401,10 +4364,7 @@ export default function HomeScreen() {
                       profileMenu.loginModeBtn,
                       loginMode === 'playerName' && profileMenu.loginModeBtnActive,
                     ]}
-                    onPress={() => {
-                      setLoginMode('playerName');
-                      setLoginPlayerNameFocused(false);
-                    }}
+                    onPress={() => setLoginMode('playerName')}
                   >
                     <Text
                       style={[
@@ -4420,10 +4380,7 @@ export default function HomeScreen() {
                       profileMenu.loginModeBtn,
                       loginMode === 'email' && profileMenu.loginModeBtnActive,
                     ]}
-                    onPress={() => {
-                      setLoginMode('email');
-                      setLoginPlayerNameFocused(false);
-                    }}
+                    onPress={() => setLoginMode('email')}
                   >
                     <Text
                       style={[
@@ -4435,8 +4392,6 @@ export default function HomeScreen() {
                     </Text>
                   </TouchableOpacity>
                 </View>
-                </>
-                )}
 
                 {(() => {
                   // Lokal giltighet (bara format — INTE autentisering). Driver
@@ -4454,86 +4409,76 @@ export default function HomeScreen() {
                     {/* EN visuell ruta som i gästformuläret: bokstäver + fast
                         "–" + siffror. Under huven två TextInputs (oförändrad
                         input-logik). Blå = redigeras, guld + ✓ = komplett. */}
-                    <PlayerNameInput
-                      letters={getPlayerNameLetters(loginPlayerName)}
-                      digits={getPlayerNameDigits(loginPlayerName)}
-                      lettersRef={loginPlayerNameLettersRef}
-                      digitsRef={loginPlayerNameDigitsRef}
-                      focusedField={loginPlayerNameFocused ? loginPlayerNameKbMode : null}
-                      done={!loginPlayerNameFocused && loginNameValid}
-                      digitsEditable={getPlayerNameLetters(loginPlayerName).length > 0}
-                      digitsDimmed={getPlayerNameLetters(loginPlayerName).length === 0}
-                      onLettersFocus={() => {
-                        setLoginPlayerNameKbMode('letter');
-                        setLoginPlayerNameFocused(true);
-                        // Namnfältet är överst när rubriken döljs — rulla dit.
-                        requestAnimationFrame(() => {
-                          loginScrollRef.current?.scrollTo({ y: 0, animated: true });
-                        });
-                      }}
-                      onDigitsFocus={() => {
-                        if (getPlayerNameLetters(loginPlayerName).length === 0) {
-                          loginPlayerNameLettersRef.current?.focus();
-                          return;
-                        }
-                        setLoginPlayerNameKbMode('digit');
-                        setLoginPlayerNameFocused(true);
-                        requestAnimationFrame(() => {
-                          loginScrollRef.current?.scrollTo({ y: 0, animated: true });
-                        });
-                      }}
-                      onBlur={() => setLoginPlayerNameFocused(false)}
-                    />
+                    {/* Visar bara värdet; tapp öppnar Focused Input View.
+                        pointerEvents="none" så fälten aldrig tar fokus. */}
+                    <Pressable
+                      onPress={() => openLoginEditor('playerName')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit player name"
+                    >
+                      <View pointerEvents="none">
+                        <PlayerNameInput
+                          letters={getPlayerNameLetters(loginPlayerName)}
+                          digits={getPlayerNameDigits(loginPlayerName)}
+                          focusedField={null}
+                          done={loginNameValid}
+                          lettersEditable={false}
+                          digitsEditable={false}
+                          digitsDimmed={getPlayerNameLetters(loginPlayerName).length === 0}
+                          onLettersFocus={() => {}}
+                          onDigitsFocus={() => {}}
+                          onBlur={() => {}}
+                        />
+                      </View>
+                    </Pressable>
                   </View>
                 ) : (
                   <View style={modal.fieldGroup}>
                     <Text style={modal.formLabel}>Email</Text>
-                    <TextInput
-                      style={[
-                        profileMenu.input,
-                        loginEmailFocused && profileMenu.inputActive,
-                        !loginEmailFocused && loginEmailValid && modal.fieldDone,
-                      ]}
-                      placeholder="Email address"
-                      placeholderTextColor={Colors.textDisabled}
-                      value={loginEmail}
-                      onChangeText={setLoginEmail}
-                      onFocus={() => setLoginEmailFocused(true)}
-                      onBlur={() => setLoginEmailFocused(false)}
-                      keyboardType="email-address"
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      returnKeyType="next"
-                    />
+                    <Pressable
+                      onPress={() => openLoginEditor('email')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit email"
+                    >
+                      <View pointerEvents="none">
+                        <TextInput
+                          style={[profileMenu.input, loginEmailValid && modal.fieldDone]}
+                          placeholder="Email address"
+                          placeholderTextColor={Colors.textDisabled}
+                          value={loginEmail}
+                          editable={false}
+                        />
+                      </View>
+                    </Pressable>
                   </View>
                 )}
 
-                {/* Lösenord: blå vid fokus, aldrig guld (ifylld ≠ verifierad). */}
+                {/* Lösenord: aldrig guld (ifylld ≠ verifierad). Rutan visar
+                    maskerat värde; tapp öppnar Focused Input View. Ögat
+                    fungerar även här (samma läge som i den fokuserade vyn). */}
                 <View
                   style={[modal.fieldGroup, !pwUnlocked && { opacity: 0.4 }]}
                   pointerEvents={pwUnlocked ? 'auto' : 'none'}
                 >
                   <Text style={modal.formLabel}>Password</Text>
-                  <View
-                    style={[
-                      profileMenu.passwordBox,
-                      loginPasswordFocused && profileMenu.inputActive,
-                    ]}
-                  >
-                    <TextInput
-                      style={profileMenu.passwordInput}
-                      placeholder="Password"
-                      placeholderTextColor={Colors.textDisabled}
-                      value={loginPassword}
-                      onChangeText={setLoginPassword}
-                      onFocus={() => setLoginPasswordFocused(true)}
-                      onBlur={() => setLoginPasswordFocused(false)}
-                      secureTextEntry={!loginShowPassword}
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      returnKeyType="done"
-                      onSubmitEditing={() => { if (canSubmit) handleLogin(); }}
-                    />
+                  <View style={profileMenu.passwordBox}>
+                    <Pressable
+                      style={profileMenu.passwordTap}
+                      onPress={() => openLoginEditor('password')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit password"
+                    >
+                      <View pointerEvents="none" style={profileMenu.passwordTapInner}>
+                        <TextInput
+                          style={profileMenu.passwordInput}
+                          placeholder="Password"
+                          placeholderTextColor={Colors.textDisabled}
+                          value={loginPassword}
+                          editable={false}
+                          secureTextEntry={!loginShowPassword}
+                        />
+                      </View>
+                    </Pressable>
                     <TouchableOpacity
                       onPress={() => setLoginShowPassword((v) => !v)}
                       hitSlop={10}
@@ -4544,8 +4489,7 @@ export default function HomeScreen() {
                   </View>
                   {/* Forgot-länk — diskret, direkt under lösenordet. Leder
                       till samma email-baserade recovery-flöde som förut.
-                      Dold medan custom-tangentbordet är uppe (platsbrist). */}
-                  {!loginPlayerNameFocused && (
+                      */}
                   <TouchableOpacity
                     onPress={() => setProfileMenuStep('forgot')}
                     style={profileMenu.forgotLinkWrap}
@@ -4555,7 +4499,6 @@ export default function HomeScreen() {
                       {loginMode === 'playerName' ? 'Forgot player name or password?' : 'Forgot password?'}
                     </Text>
                   </TouchableOpacity>
-                  )}
                 </View>
 
                 {loginError && <Text style={profileMenu.loginErrorText}>{loginError}</Text>}
@@ -4578,17 +4521,6 @@ export default function HomeScreen() {
                   );
                 })()}
                 </ScrollView>
-
-                {loginPlayerNameFocused && loginMode === 'playerName' && (
-                  <CodeKeyboard
-                    mode={loginPlayerNameKbMode}
-                    letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                    onPress={handleLoginPlayerNameKeyPress}
-                    onBackspace={handleLoginPlayerNameBackspace}
-                    onModeToggle={toggleLoginPlayerNameKbMode}
-                    modeToggleDisabled={loginPlayerNameKbMode === 'letter' && loginPlayerName.length === 0}
-                  />
-                )}
               </>
             )}
 
@@ -5126,6 +5058,57 @@ export default function HomeScreen() {
           )}
 
         </KeyboardAvoidingView>
+        {/* ── Focused Input View för Login (2026-11-30) ─────────────
+            Utanför KeyboardAvoidingView: vyn hanterar systemtangentbordets
+            höjd själv. Inuti samma Modal (ingen nästlad Modal). */}
+        {loginEditor && !isLoggedIn && profileMenuStep === 'login' && (
+          loginEditor.field === 'playerName' ? (
+            <FocusedInputView
+              key={loginEditor.key}
+              label="Player name"
+              initialValue={loginPlayerName}
+              onConfirm={(v) => {
+                setLoginEditor(null);
+                setLoginPlayerName(v);
+              }}
+              onCancel={() => setLoginEditor(null)}
+            />
+          ) : loginEditor.field === 'email' ? (
+            <FocusedInputView
+              key={loginEditor.key}
+              kind="text"
+              label="Email"
+              initialValue={loginEmail}
+              placeholder="Email address"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              onConfirm={(v) => {
+                setLoginEditor(null);
+                setLoginEmail(v);
+              }}
+              onCancel={() => setLoginEditor(null)}
+            />
+          ) : (
+            <FocusedInputView
+              key={loginEditor.key}
+              kind="text"
+              label="Password"
+              initialValue={loginPassword}
+              placeholder="Password"
+              autoCapitalize="none"
+              autoCorrect={false}
+              secure
+              showSecure={loginShowPassword}
+              onToggleShowSecure={() => setLoginShowPassword((v) => !v)}
+              onConfirm={(v) => {
+                setLoginEditor(null);
+                setLoginPassword(v);
+              }}
+              onCancel={() => setLoginEditor(null)}
+            />
+          )
+        )}
         {/* Logout-bekräftelse inuti samma Modal (två samtidiga RN-Modals /
             Alert över Modal kan sväljas på iOS). */}
         {logoutConfirmVisible && (
@@ -6464,6 +6447,9 @@ const profileMenu = StyleSheet.create({
     fontSize: 16,
     color: Colors.textPrimary,
   },
+  // Focused Input View: lösenordsrutans tappyta (allt utom ögat).
+  passwordTap: { flex: 1, alignSelf: 'stretch' },
+  passwordTapInner: { flex: 1, justifyContent: 'center' },
   // Inline-fel ovanför Log in-CTA:n — lugnt, ingen Alert.
   loginErrorText: {
     fontSize: 13,

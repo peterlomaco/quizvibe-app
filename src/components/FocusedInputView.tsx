@@ -1,8 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Animated, Dimensions, StyleSheet, Text, View } from 'react-native';
+import {
+  Animated,
+  Dimensions,
+  Keyboard,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type KeyboardTypeOptions,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Pressable, TouchableOpacity } from '@/src/components/haptic';
 import { CodeKeyboard } from './CodeKeyboard';
+import { EyeIcon } from './EyeIcon';
 import { GoldCtaButton } from './GoldCtaButton';
 import { BrandUi, Colors, FontSize, FontWeight, Radius, Spacing } from '../theme';
 import { usePlayerNameDraft } from '../hooks/usePlayerNameDraft';
@@ -15,40 +26,67 @@ import {
 } from '../utils/playerName';
 
 /**
- * Focused Input View (Peter 2026-11-30, Phase 1: PlayerName).
+ * Focused Input View (Peter 2026-11-30).
  *
  * Ett formulär visar bara värden; tapp på ett fält öppnar den här vyn med
  * ETT stort fält, dess etikett, rätt tangentbord och Confirm. Confirm
- * skickar det normaliserade värdet till anroparen; Back/Cancel kastar
- * utkastet och formulärets bekräftade värde är orört.
+ * skickar värdet till anroparen; Back/Cancel kastar utkastet och
+ * formulärets bekräftade värde är orört.
  *
- * Renderas som en ogenomskinlig absolut View INUTI anroparens befintliga
- * <Modal> (samma mönster som year-pickern) — aldrig en egen Modal, eftersom
- * iOS sväljer en andra presenterad Modal. Monteras/avmonteras synkront och
- * utan animation så formuläret aldrig blinkar fram under övergången.
+ * Två sorter:
+ *   • 'playerName' — [Bokstäver] – [Siffror] som rena Text-rutor drivna av
+ *     QuizVibe:s CodeKeyboard (inga TextInputs, systemtangentbordet kan
+ *     aldrig dyka upp). Värdet normaliseras (normalizePlayerName).
+ *   • 'text' — en vanlig TextInput med systemtangentbordet (e-post,
+ *     lösenord). Props skickas igenom oförändrade; `secure` ger maskering +
+ *     samma öga-växel som formuläret (styrd av anroparen så båda vyerna
+ *     visar samma läge). Värdet returneras orört — trimmas aldrig.
+ *
+ * Renderas som en ogenomskinlig absolut View inuti anroparens befintliga
+ * <Modal> — aldrig en egen Modal (iOS sväljer en andra presenterad Modal).
+ * Monteras/avmonteras synkront utan animation så formuläret aldrig blinkar
+ * fram. Systemtangentbordets höjd hanteras här (Keyboard-events) i stället
+ * för av anroparens KeyboardAvoidingView, så Confirm alltid sitter ovanför
+ * tangentbordet utan scroll.
  *
  * Montera med en ny `key` varje gång vyn öppnas: utkast, fel och
  * tangentbordsläge seedas då alltid färskt.
- *
- * Fältet är rena Text-rutor (inga TextInputs) som drivs av CodeKeyboard —
- * systemtangentbordet kan alltså aldrig dyka upp och inget fokus behöver
- * flyttas mellan dolda inputs.
  */
-interface Props {
+interface BaseProps {
   label: string;
   initialValue: string;
-  /** Lokal validering av det normaliserade värdet. Returnera ett felmeddelande
-   *  för att stanna kvar i vyn, eller null för att släppa igenom. */
+  /** Lokal validering. Returnera ett felmeddelande för att stanna kvar i
+   *  vyn, eller null för att släppa igenom. */
   validate?: (value: string) => string | null;
   onConfirm: (value: string) => void;
   onCancel: () => void;
   confirmLabel?: string;
 }
 
+interface PlayerNameProps extends BaseProps {
+  kind?: 'playerName';
+}
+
+interface TextProps extends BaseProps {
+  kind: 'text';
+  placeholder?: string;
+  helperText?: string;
+  keyboardType?: KeyboardTypeOptions;
+  autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  autoCorrect?: boolean;
+  /** Lösenord: maskering + öga-växel. */
+  secure?: boolean;
+  showSecure?: boolean;
+  onToggleShowSecure?: () => void;
+}
+
+type Props = PlayerNameProps | TextProps;
+
 const SCREEN_H = Dimensions.get('window').height;
 const COMPACT = SCREEN_H < 700;
 const FIELD_H = COMPACT ? 60 : 72;
 const FIELD_FONT = COMPACT ? 26 : 30;
+const TEXT_FONT = COMPACT ? 20 : 22;
 
 function Caret() {
   const [opacity] = useState(() => new Animated.Value(1));
@@ -65,46 +103,52 @@ function Caret() {
   return <Animated.View style={[styles.caret, { opacity }]} />;
 }
 
-export function FocusedInputView({
-  label,
-  initialValue,
-  validate,
-  onConfirm,
-  onCancel,
-  confirmLabel = 'Confirm',
-}: Props) {
+/** Systemtangentbordets höjd (0 när det är nere). */
+function useSystemKeyboardHeight(active: boolean) {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const showEvt = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvt = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const show = Keyboard.addListener(showEvt, (e) => setHeight(e.endCoordinates.height));
+    const hide = Keyboard.addListener(hideEvt, () => setHeight(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, [active]);
+  return height;
+}
+
+export function FocusedInputView(props: Props) {
+  const { label, initialValue, validate, onConfirm, onCancel, confirmLabel = 'Confirm' } = props;
+  const isText = props.kind === 'text';
   const insets = useSafeAreaInsets();
-  const { draft, mode, hasLetters, pressKey, backspace, selectMode, toggleMode } =
-    usePlayerNameDraft(initialValue);
+  const kbHeight = useSystemKeyboardHeight(isText);
+
+  // Båda utkasten hålls alltid (hooks får inte vara villkorade); bara det
+  // som hör till `kind` används.
+  const name = usePlayerNameDraft(isText ? '' : initialValue);
+  const [textDraft, setTextDraft] = useState(isText ? initialValue : '');
   const [error, setError] = useState<string | null>(null);
 
-  const letters = getPlayerNameLetters(draft);
-  const digits = getPlayerNameDigits(draft);
-  const normalized = normalizePlayerName(draft.trim());
-
-  const handleKey = (char: string) => {
-    setError(null);
-    pressKey(char);
-  };
-  const handleBackspace = () => {
-    setError(null);
-    backspace();
-  };
+  const value = isText ? textDraft : normalizePlayerName(name.draft.trim());
+  const canConfirm = isText ? textDraft.trim().length > 0 : name.hasLetters;
 
   const handleConfirm = () => {
-    if (!hasLetters) return;
-    const message = validate?.(normalized) ?? null;
+    if (!canConfirm) return;
+    const message = validate?.(value) ?? null;
     if (message) {
       setError(message);
       return;
     }
-    onConfirm(normalized);
+    onConfirm(value);
   };
 
-  const renderBox = (field: 'letter' | 'digit') => {
-    const value = field === 'letter' ? letters : digits;
-    const active = mode === field;
-    const locked = field === 'digit' && !hasLetters;
+  const renderNameBox = (field: 'letter' | 'digit') => {
+    const shown = field === 'letter' ? getPlayerNameLetters(name.draft) : getPlayerNameDigits(name.draft);
+    const active = name.mode === field;
+    const locked = field === 'digit' && !name.hasLetters;
     return (
       <Pressable
         style={[
@@ -113,7 +157,7 @@ export function FocusedInputView({
           active && styles.boxActive,
           locked && styles.boxLocked,
         ]}
-        onPress={() => selectMode(field)}
+        onPress={() => name.selectMode(field)}
         disabled={locked}
         accessibilityRole="button"
         accessibilityLabel={field === 'letter' ? 'Name letters' : 'Name digits'}
@@ -121,12 +165,12 @@ export function FocusedInputView({
       >
         <View style={styles.boxInner}>
           <Text
-            style={[styles.boxText, !value && styles.boxPlaceholder]}
+            style={[styles.boxText, !shown && styles.boxPlaceholder]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.6}
           >
-            {value || (field === 'letter' ? 'Name' : '1234')}
+            {shown || (field === 'letter' ? 'Name' : '1234')}
           </Text>
           {active && <Caret />}
         </View>
@@ -134,50 +178,100 @@ export function FocusedInputView({
     );
   };
 
+  const helper = isText
+    ? props.helperText ?? ''
+    : `1–${PLAYER_NAME_MAX_LETTERS} letters, then up to ${PLAYER_NAME_MAX_DIGITS} digits`;
+
+  // Med systemtangentbordet uppe ligger vyns underkant på tangentbordet.
+  const bottomPad = isText && kbHeight > 0 ? kbHeight + Spacing.sm : Math.max(insets.bottom, Spacing.md);
+
   return (
-    <View
-      style={[
-        styles.root,
-        { paddingTop: insets.top + Spacing.sm, paddingBottom: Math.max(insets.bottom, Spacing.md) },
-      ]}
-    >
+    <View style={[styles.root, { paddingTop: insets.top + Spacing.sm, paddingBottom: bottomPad }]}>
       <TouchableOpacity onPress={onCancel} style={styles.backBtn} hitSlop={10}>
         <Text style={styles.backText}>← Back</Text>
       </TouchableOpacity>
 
       <View style={styles.top}>
         <Text style={styles.label}>{label}</Text>
-        <View style={styles.fieldRow}>
-          {renderBox('letter')}
-          <Text style={styles.separator}>–</Text>
-          {renderBox('digit')}
-        </View>
+        {props.kind === 'text' ? (
+          <View style={[styles.box, styles.boxActive, styles.textBox]}>
+            <TextInput
+              style={styles.textInput}
+              value={textDraft}
+              onChangeText={(t) => {
+                setError(null);
+                setTextDraft(t);
+              }}
+              placeholder={props.placeholder}
+              placeholderTextColor="rgba(255,255,255,0.3)"
+              keyboardType={props.keyboardType}
+              autoCapitalize={props.autoCapitalize}
+              autoCorrect={props.autoCorrect}
+              secureTextEntry={!!props.secure && !props.showSecure}
+              autoFocus
+              returnKeyType="done"
+              submitBehavior="submit"
+              onSubmitEditing={handleConfirm}
+              selectionColor={Colors.warning}
+            />
+            {props.secure && props.onToggleShowSecure && (
+              <TouchableOpacity
+                onPress={props.onToggleShowSecure}
+                hitSlop={10}
+                accessibilityLabel={props.showSecure ? 'Hide password' : 'Show password'}
+              >
+                <EyeIcon off={!!props.showSecure} />
+              </TouchableOpacity>
+            )}
+          </View>
+        ) : (
+          <View style={styles.fieldRow}>
+            {renderNameBox('letter')}
+            <Text style={styles.separator}>–</Text>
+            {renderNameBox('digit')}
+          </View>
+        )}
         <Text style={[styles.helper, !!error && styles.helperError]} numberOfLines={2}>
-          {error
-            ? `✗ ${error}`
-            : `1–${PLAYER_NAME_MAX_LETTERS} letters, then up to ${PLAYER_NAME_MAX_DIGITS} digits`}
+          {error ? `✗ ${error}` : helper}
         </Text>
       </View>
 
-      {/* Tomrum tar upp skillnaden mellan skärmhöjder, så tangentbord och
-          Confirm alltid sitter längst ned och inget behöver scrollas. */}
-      <View style={styles.spacer} />
-
-      <CodeKeyboard
-        mode={mode}
-        letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        onPress={handleKey}
-        onBackspace={handleBackspace}
-        onModeToggle={toggleMode}
-        modeToggleDisabled={mode === 'letter' && !hasLetters}
-      />
-
-      <View style={styles.actions}>
-        <GoldCtaButton label={confirmLabel} onPress={handleConfirm} locked={!hasLetters} />
-        <TouchableOpacity onPress={onCancel} style={styles.cancelBtn}>
-          <Text style={styles.cancelText}>Cancel</Text>
-        </TouchableOpacity>
-      </View>
+      {isText ? (
+        // Systemtangentbordet: Confirm direkt under fältet så det alltid
+        // syns ovanför tangentbordet, även på en iPhone SE.
+        <>
+          <View style={styles.actions}>
+            <GoldCtaButton label={confirmLabel} onPress={handleConfirm} locked={!canConfirm} />
+          </View>
+          <View style={styles.spacer} />
+        </>
+      ) : (
+        <>
+          {/* Tomrummet tar upp skillnaden mellan skärmhöjder, så tangentbord
+              och Confirm alltid sitter längst ned och inget behöver scrollas. */}
+          <View style={styles.spacer} />
+          <CodeKeyboard
+            mode={name.mode}
+            letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            onPress={(c) => {
+              setError(null);
+              name.pressKey(c);
+            }}
+            onBackspace={() => {
+              setError(null);
+              name.backspace();
+            }}
+            onModeToggle={name.toggleMode}
+            modeToggleDisabled={name.mode === 'letter' && !name.hasLetters}
+          />
+          <View style={styles.actions}>
+            <GoldCtaButton label={confirmLabel} onPress={handleConfirm} locked={!canConfirm} />
+            <TouchableOpacity onPress={onCancel} style={styles.cancelBtn}>
+              <Text style={styles.cancelText}>Cancel</Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      )}
     </View>
   );
 }
@@ -235,10 +329,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: 'rgba(255,255,255,0.35)',
   },
+  textBox: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  textInput: {
+    flex: 1,
+    height: '100%',
+    fontSize: TEXT_FONT,
+    fontWeight: FontWeight.medium,
+    color: Colors.textPrimary,
+  },
   helper: {
     fontSize: FontSize.sm,
     color: Colors.textSecondary,
-    minHeight: 36,
+    minHeight: 20,
   },
   helperError: { color: Colors.error },
   spacer: { flex: 1, minHeight: Spacing.sm },
