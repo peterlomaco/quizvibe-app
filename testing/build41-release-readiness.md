@@ -381,9 +381,11 @@ Pages: `built 9bcbd1b`, 18:22:50 UTC, no error, 36 s.
 | In-app URLs (`/legal/privacy/`, `/legal/terms/`, `/email-confirmed.html`) | 200 |
 | `/legal/privacy` without a trailing slash (App Store Privacy URL form) | 301 to `/legal/privacy/` |
 
-**Still to be checked by Peter (manual):**
-- On iPhone Safari: the pages render with the new layout.
-- One new signup from Build 40 and one from Build 42 each land on the new `email-confirmed.html` and can log in. The earlier test accounts confirmed before the push, so they landed on the old page.
+**Manual checks by Peter (2026-11-30):**
+- ✅ quizvibe.se renders with the new layout.
+  - Found: broken relative links on About, Contact and Support (pre-existing, not from this push). Fixed on the branch in `e8d0f4c`; it publishes only when cherry-picked onto master, on Peter's go.
+- ✅ A new signup lands on the new `email-confirmed.html`.
+  - To record: which build or builds were used (40 and/or 42).
 
 ## 12. Mandatory release preparation (added 2026-11-27)
 
