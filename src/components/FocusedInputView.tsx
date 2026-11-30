@@ -22,6 +22,7 @@ import {
   getPlayerNameLetters,
   normalizePlayerName,
   PLAYER_NAME_MAX_DIGITS,
+  PLAYER_NAME_MAX_LETTERS,
 } from '../utils/playerName';
 
 /**
@@ -232,7 +233,10 @@ export function FocusedInputView(props: Props) {
           // Bokstäver och siffror på var sin rad (Peter 2026-11-30), med
           // sifferregeln direkt under sifferfältet.
           <View style={styles.fieldStack}>
-            {renderNameBox('letter')}
+            <View style={styles.digitsGroup}>
+              {renderNameBox('letter')}
+              <Text style={styles.fieldHint}>1–{PLAYER_NAME_MAX_LETTERS} letters</Text>
+            </View>
             <View style={styles.digitsGroup}>
               {renderNameBox('digit')}
               <Text style={styles.fieldHint}>Between 0–{PLAYER_NAME_MAX_DIGITS} digits</Text>
