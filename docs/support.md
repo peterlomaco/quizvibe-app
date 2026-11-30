@@ -97,7 +97,7 @@ This restores any active subscription and credit packs previously bought with th
 
 ## Legal
 
-- [Privacy Policy](legal/privacy/)
-- [Terms of Service](legal/terms/)
+- [Privacy Policy](/legal/privacy/)
+- [Terms of Service](/legal/terms/)
 
-[← Back to QuizVibe homepage](./)
+[← Back to QuizVibe homepage](/)
