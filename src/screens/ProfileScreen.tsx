@@ -15,7 +15,6 @@ import {
     ScrollView,
     StyleSheet,
     Text,
-    TextInput,
     View,
 } from 'react-native';
 import { Pressable, Switch, TouchableOpacity } from '@/src/components/haptic';
@@ -33,7 +32,7 @@ import { PlayerHistorySection } from '../components/PlayerHistorySection';
 import { QuizVibeFriendsLogo } from '../components/QuizVibeFriendsLogo';
 import { QuizVibeQAvatar } from '../components/QuizVibeQAvatar';
 import { ShoppingCartIcon } from '../components/ShoppingCartIcon';
-import { CodeKeyboard } from '../components/CodeKeyboard';
+import { FocusedInputView } from '../components/FocusedInputView';
 import {
     ROUNDS_DEFAULT,
     ROUNDS_MAX_INDIV,
@@ -99,10 +98,6 @@ import {
     type Region,
 } from '../utils/profileStorage';
 import {
-    appendPlayerNameDigit,
-    appendPlayerNameLetter,
-    backspacePlayerNameDigits,
-    backspacePlayerNameLetters,
     getPlayerNameDigits,
     getPlayerNameLetters,
     normalizePlayerName,
@@ -405,10 +400,10 @@ export default function ProfileScreen() {
   // modal 1:1 (se LobbyScreen.tsx) så de två "Add QuizVibe friend"-formulären
   // beter sig identiskt.
   const [newFriendPlayerName, setNewFriendPlayerName] = useState('');
-  const [addFriendKbMode, setAddFriendKbMode] = useState<'letter' | 'digit'>('letter');
-  const [addFriendFocused, setAddFriendFocused] = useState(false);
-  const addFriendLettersRef = useRef<TextInput>(null);
-  const addFriendDigitsRef = useRef<TextInput>(null);
+  // Focused Input View (2026-11-30): fältet är ett tappbart värde; tapp
+  // öppnar en fokuserad vy (overlay i Friends-modalen). `key` byts per
+  // öppning. Confirm lägger till namnet direkt (samma kontroll som + Add).
+  const [addFriendEditor, setAddFriendEditor] = useState<{ key: number; initial: string } | null>(null);
   // Async existence-check (playerNameExists) — bara riktiga registrerade
   // QuizVibe-users kan sparas som friend. `addFriendChecking` disable:ar
   // Add-knappen under roundtrip:en, `addFriendError` visas inline vid miss.
@@ -1211,8 +1206,10 @@ export default function ProfileScreen() {
 
   // Speglar Lobby:s handleAddFriendFromShare — `playerNameExists` verifierar
   // FÖRST att namnet tillhör en registrerad QuizVibe-user innan det sparas.
-  const handleAddFriend = async () => {
-    const trimmed = normalizePlayerName(newFriendPlayerName.trim());
+  // `value` = nyss bekräftat namn från Focused Input View (state hinner inte
+  // uppdateras i den här closuren). Anropa aldrig som onPress={…} direkt.
+  const handleAddFriend = async (value?: string) => {
+    const trimmed = normalizePlayerName((value ?? newFriendPlayerName).trim());
     if (!trimmed || addFriendChecking) return;
     setAddFriendError(null);
     setAddFriendChecking(true);
@@ -1232,50 +1229,18 @@ export default function ProfileScreen() {
       const updated = await addFriend(trimmed);
       setFriends(updated);
       setNewFriendPlayerName('');
-      setAddFriendKbMode('letter');
     } finally {
       setAddFriendChecking(false);
     }
   };
 
-  // CodeKeyboard-handlers för Add-by-Player-Name-fältet — identiska med
-  // Lobby:s handleAddFriendKeyPress/Backspace/toggleAddFriendKbMode.
-  const handleAddFriendKeyPress = (char: string) => {
-    setNewFriendPlayerName((prev) =>
-      addFriendKbMode === 'letter' ? appendPlayerNameLetter(prev, char) : appendPlayerNameDigit(prev, char),
-    );
-    if (addFriendError) setAddFriendError(null);
-  };
-
-  const handleAddFriendBackspace = () => {
-    setNewFriendPlayerName((prev) =>
-      addFriendKbMode === 'letter' ? backspacePlayerNameLetters(prev) : backspacePlayerNameDigits(prev),
-    );
-    if (addFriendError) setAddFriendError(null);
-  };
-
-  const toggleAddFriendKbMode = () => {
-    if (newFriendPlayerName.length === 0 && addFriendKbMode === 'letter') return;
-    if (addFriendKbMode === 'letter') {
-      setAddFriendKbMode('digit');
-      addFriendDigitsRef.current?.focus();
-    } else {
-      setAddFriendKbMode('letter');
-      addFriendLettersRef.current?.focus();
-    }
-  };
-
-  // "Cancel" på CodeKeyboard:et (2026-08-27) — speglar Lobby:s
-  // handleAddFriendCancel. "Done" längst ner i modalen stänger HELA Friends-
-  // vyn (mer än vad man vill vid en avbruten inmatning); Cancel tömmer bara
-  // det pågående namnet och stänger tangentbordet, modalen är kvar öppen.
-  const handleAddFriendCancel = () => {
-    setNewFriendPlayerName('');
-    setAddFriendKbMode('letter');
+  // Confirm i Focused Input View: skriv namnet och lägg till det direkt med
+  // samma kontroll som + Add. Vid fel ligger namnet kvar med felet under.
+  const handleAddFriendEditorConfirm = (value: string) => {
+    setAddFriendEditor(null);
     setAddFriendError(null);
-    addFriendLettersRef.current?.blur();
-    addFriendDigitsRef.current?.blur();
-    setAddFriendFocused(false);
+    setNewFriendPlayerName(value);
+    void handleAddFriend(value);
   };
 
   const handleRemoveFriend = async (id: string) => {
@@ -2860,8 +2825,7 @@ export default function ProfileScreen() {
               // Fräscha fält varje gång modalen öppnas — speglar Lobby:s
               // handleOpenShareModal.
               setNewFriendPlayerName('');
-              setAddFriendKbMode('letter');
-              setAddFriendFocused(false);
+              setAddFriendEditor(null);
               setAddFriendError(null);
               setSelectedFriendIds(new Set());
               setFriendsModalOpen(true);
@@ -3067,78 +3031,61 @@ export default function ProfileScreen() {
                 `playerNameExists` verifierar att namnet tillhör en
                 registrerad QuizVibe-user innan det sparas. */}
             <Text style={friendsModal.addFieldLabel}>Player Name</Text>
-            <PlayerNameInput
-              letters={getPlayerNameLetters(newFriendPlayerName)}
-              digits={getPlayerNameDigits(newFriendPlayerName)}
-              lettersRef={addFriendLettersRef}
-              digitsRef={addFriendDigitsRef}
-              focusedField={addFriendFocused ? addFriendKbMode : null}
-              lettersEditable={!addFriendChecking}
-              digitsEditable={!addFriendChecking && getPlayerNameLetters(newFriendPlayerName).length > 0}
-              digitsDimmed={getPlayerNameLetters(newFriendPlayerName).length === 0}
-              onLettersFocus={() => {
-                setAddFriendKbMode('letter');
-                setAddFriendFocused(true);
-              }}
-              onDigitsFocus={() => {
-                if (getPlayerNameLetters(newFriendPlayerName).length === 0) {
-                  addFriendLettersRef.current?.focus();
-                  return;
-                }
-                setAddFriendKbMode('digit');
-                setAddFriendFocused(true);
-              }}
-              onBlur={() => setAddFriendFocused(false)}
-              trailing={
-                <Pressable
-                  onPress={handleAddFriend}
-                  disabled={!newFriendPlayerName.trim() || addFriendChecking}
-                  style={({ pressed }) => [
-                    friendsModal.addBtn,
-                    (!newFriendPlayerName.trim() || addFriendChecking) && friendsModal.addBtnDisabled,
-                    pressed && { opacity: 0.85 },
+            <View style={friendsModal.addNameRow}>
+              <Pressable
+                style={friendsModal.addNameTap}
+                onPress={() => {
+                  setAddFriendError(null);
+                  setAddFriendEditor({ key: Date.now(), initial: newFriendPlayerName });
+                }}
+                disabled={addFriendChecking}
+                accessibilityRole="button"
+                accessibilityLabel="Enter player name to add"
+              >
+                <View pointerEvents="none">
+                  <PlayerNameInput
+                    letters={getPlayerNameLetters(newFriendPlayerName)}
+                    digits={getPlayerNameDigits(newFriendPlayerName)}
+                    focusedField={null}
+                    lettersEditable={false}
+                    digitsEditable={false}
+                    digitsDimmed={getPlayerNameLetters(newFriendPlayerName).length === 0}
+                    onLettersFocus={() => {}}
+                    onDigitsFocus={() => {}}
+                    onBlur={() => {}}
+                  />
+                </View>
+              </Pressable>
+              <Pressable
+                onPress={() => handleAddFriend()}
+                disabled={!newFriendPlayerName.trim() || addFriendChecking}
+                style={({ pressed }) => [
+                  friendsModal.addBtn,
+                  (!newFriendPlayerName.trim() || addFriendChecking) && friendsModal.addBtnDisabled,
+                  pressed && { opacity: 0.85 },
+                ]}
+              >
+                <Text
+                  style={[
+                    friendsModal.addBtnText,
+                    (!newFriendPlayerName.trim() || addFriendChecking) && friendsModal.addBtnTextDisabled,
                   ]}
                 >
-                  <Text
-                    style={[
-                      friendsModal.addBtnText,
-                      (!newFriendPlayerName.trim() || addFriendChecking) && friendsModal.addBtnTextDisabled,
-                    ]}
-                  >
-                    {addFriendChecking ? '…' : (
-                      <>
-                        <Text style={newFriendPlayerName.trim() ? friendsModal.addBtnPlus : undefined}>+ </Text>Add
-                      </>
-                    )}
-                  </Text>
-                </Pressable>
-              }
-            />
+                  {addFriendChecking ? '…' : (
+                    <>
+                      <Text style={newFriendPlayerName.trim() ? friendsModal.addBtnPlus : undefined}>+ </Text>Add
+                    </>
+                  )}
+                </Text>
+              </Pressable>
+            </View>
             {addFriendError && (
               <Text style={friendsModal.addErrorText}>{addFriendError}</Text>
             )}
-            {addFriendFocused && (
-              <CodeKeyboard
-                mode={addFriendKbMode}
-                letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                onPress={handleAddFriendKeyPress}
-                onBackspace={handleAddFriendBackspace}
-                onModeToggle={toggleAddFriendKbMode}
-                // Digit-mode kräver minst 1 letter — toggle dimmas i letter-
-                // mode tills letter-sektionen har innehåll.
-                modeToggleDisabled={addFriendKbMode === 'letter' && newFriendPlayerName.length === 0}
-                // Cancel avbryter bara den pågående namn-inmatningen och
-                // stänger tangentbordet — "Done" längst ner stänger hela
-                // Friends-modalen, ett större steg än man vill ta mitt i en
-                // felskrivning. Mode-toggle flyttar in i grid:en (efter Z).
-                onCancel={handleAddFriendCancel}
-              />
-            )}
-
             {/* List — maxHeight krymps medan CodeKeyboard:et är uppe (Add
                 by Player Name fokuserad) så hela sheet:en ryms inom
                 sheet:s 90%-tak på kortare skärmar. */}
-            <ScrollView style={{ maxHeight: addFriendFocused ? 160 : 320 }}>
+            <ScrollView style={{ maxHeight: 320 }}>
               {friends.length === 0 ? (
                 <View style={friendsModal.emptyState}>
                   <Text style={friendsModal.emptyIcon}>🫥</Text>
@@ -3215,6 +3162,17 @@ export default function ProfileScreen() {
             </View>
           </View>
         </KeyboardAvoidingView>
+        {/* Focused Input View för Player Name — overlay i samma Modal. */}
+        {addFriendEditor && (
+          <FocusedInputView
+            key={addFriendEditor.key}
+            label="Add Friend"
+            initialValue={addFriendEditor.initial}
+            confirmLabel="Add friend"
+            onConfirm={handleAddFriendEditorConfirm}
+            onCancel={() => setAddFriendEditor(null)}
+          />
+        )}
         <QuizVibeAlertHost active={friendsModalOpen} />
       </Modal>
 
@@ -6070,6 +6028,9 @@ const styles = StyleSheet.create({
 });
 
 const friendsModal = StyleSheet.create({
+  // Focused Input View: tappbart namnfält + "+ Add" på samma rad.
+  addNameRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  addNameTap: { flex: 1, minWidth: 0 },
   overlay: { flex: 1, justifyContent: 'flex-end' },
   backdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)' },
   // Profile v2 (2026-10-19): mörk navy/gunmetal i stället för blå panel.
