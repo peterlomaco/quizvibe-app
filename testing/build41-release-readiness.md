@@ -248,16 +248,35 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
   - The script is self-checking: a pre-flight (A0) refuses to run while anything else references the helpers, and a post-check (A6) rolls the whole section back on any mismatch. During the test A6 caught an ACL-order difference and a missing trigger, and both were then fixed.
   - The file **must keep CRLF** (PROD stores the bodies with CRLF), which `supabase/rollback/.gitattributes` enforces.
   - Order: old `delete-account` first, then Section A.
-- **3b checkpoint: PENDING.** Run the step-2 query (plus `to_regclass('public.deleted_account_tombstones')` and the purge-job count) **within minutes before 0060** and record the output here. `users`/`profiles` should be ≥ 56 / 17.
+- **Fresh dump before 0060 (Peter 2026-11-30):** immediately before 0060, a new `roles`/`schema`/`data` dump goes into a separate folder `…\QuizVibe-Backups\<date>-pre-0060-final\`. The verified 15:34 dump is kept untouched. The new dump is verified:
+  - roles and schema are byte-identical to the verified ones, or every difference is explained;
+  - the `data.sql` table set and COPY column lists are identical;
+  - row counts match the 3b checkpoint.
+- **3b checkpoint: DONE 2026-11-30 17:27:41 UTC.**
+  - Counts: `users` 56, `profiles` 17, `question_answers` 2 666.
+  - `deleted_account_tombstones` does not exist; purge job 0; WAL LSN `55/42000…` (truncated in the UI).
+  - `app_config` holds only `free_premium_promo` and `paid_subscription`, with unchanged `updated_at`.
+  - All cron runs since 15:00 UTC are `succeeded`, so pg_cron is unaffected by the password reset.
+  - Re-run the counts query just before 0060 if step 4 does not start on 2026-11-30.
+- **Fresh dump: DONE + VERIFIED.** `…\QuizVibe-Backups\2026-11-30-pre-0060-final\` holds `roles.sql` 297 B, `schema.sql` 117 111 B and `data.sql` 422 854 B, taken 17:55–17:56 UTC.
+  - `roles.sql` and `schema.sql` are byte-identical to the verified 15:34 dump.
+  - `data.sql` has the same 54 tables and column lists. Its row counts equal the checkpoint (+4 answers, +1 room/lobby, +1 refresh token since 15:34).
+  - Test-restored locally with the procedure above: 52 tables, 3 068 rows, 0 mismatches. The local copy was deleted.
+  - The 15:34 dump is kept unchanged.
+- **App Store Connect (2026-11-30):**
+  - 1.0.0 (build 40) is "Ready for Distribution".
+  - No 1.0.1 version exists and nothing is submitted.
+  - TestFlight builds 42 and 41 (1.0.1) are both "Ready to Submit". ⚠ 41 is STAGING: never select it.
+  - A new app icon would need a new build: the icon ships inside the binary, so it cannot be changed in App Store Connect. Screenshots can be changed without a build (step 14a).
 
 **Rollback procedure (step 4):**
 
 | Failure | Action |
 |---|---|
 | 0060 errors while running | The SQL Editor runs the script as one transaction, so nothing is applied; investigate, fix, re-run |
-| 0060 applied, registration or login broken (e.g. `handle_new_user` raises) | Run `0060_revert.sql`; verify with a new test registration |
-| `delete-account` deploy fails or test delete returns non-200 / `tombstone_failed` | Redeploy the captured previous code (Verify JWT OFF); deletion works again, without tombstones |
-| Both need reverting | Revert `delete-account` first, then 0060 (the new function writes to the table 0060 creates) |
+| 0060 applied, registration or login broken (e.g. `handle_new_user` raises) | If the new `delete-account` is already deployed: redeploy the OLD one first (`supabase/rollback/delete-account-pre-0060.index.ts`, Verify JWT OFF). Then run `0060_revert.sql` **Section A only**; verify with a new test registration |
+| `delete-account` deploy fails or test delete returns non-200 / `tombstone_failed` | Redeploy the OLD code (Verify JWT OFF); deletion works again, without tombstones. 0060 may stay |
+| 0060 must be reverted after the new `delete-account` is live | **1.** Redeploy the OLD `delete-account` (Code tab shows no `deleted_account_tombstones`). **2.** Run `0060_revert.sql` Section A. **3.** The tombstone table is **kept**; Section B (drop) runs only on Peter's explicit approval |
 | Data loss or corruption (not expected: 0060 modifies no existing rows) | Last resort: restore the 2026-11-30 dump (PITR is unavailable on FREE) using the restore procedure above. It discards every write after the dump (new accounts, games, grants) |
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
