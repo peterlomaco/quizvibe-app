@@ -218,7 +218,19 @@ Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-lo
 - PITR saknas (FREE). Backup: `C:\Users\46725\QuizVibe-Backups\2026-11-30-pre-0060{,-final}\`, provåterställd lokalt. Restore-proceduren står i 8.1; dumpen kan INTE återställas rakt av.
 - Rollback: `supabase/rollback/0060_revert.sql`. Den gamla `delete-account`-koden deployas först, sedan Section A. Tombstone-tabellen behålls utan Peters ok.
 
-**NÄSTA = readiness steg 4a:** fast-forward master till exakt `v1.0.1` och pusha (GitHub Pages), sedan 0061 osv. Varje steg kräver Peters separata go. master är fortfarande orörd (`0c5c667`), och production-OTA står kvar på `e80008e0`.
+**Steg 4a KLART 2026-11-30:**
+- `origin/master` = `9bcbd1b` = `v1.0.1`, en fast-forward från `0c5c667`.
+- Pages-bygget är `built 9bcbd1b`, och den nya quizvibe.se med Privacy Policy är live.
+- Kvar att kontrollera manuellt: iPhone Safari, och att en ny signup från Build 40 respektive Build 42 landar på nya `email-confirmed.html`.
+
+**NÄSTA = readiness steg 5 (`0061`) → steg 6 (Build 40-smoke).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+
+**Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
+- iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
+- Den kräver alltså **inget nytt native-bygge** och kan nå build 42 via OTA.
+- Att få den **in i den inskickade binären** kräver däremot ett nytt bygge (#43), eftersom JS-bundlen bakas in vid byggtid.
+- ⚠ Branchen innehåller även 7 kodcommits efter taggen: era-slider-touch och Generic Filter. Varken build 42 eller den granskade RC:n har dem.
+- App-ikonen (`assets/images/icon.png`) ingår i fingerprinten. En ny ikon kräver därför nytt bygge och kan aldrig levereras via OTA.
 
 **Öppna beslut före steg 14a:**
 - Ny app-ikon kräver nytt bygge (#43), eftersom ikonen ligger i binären.

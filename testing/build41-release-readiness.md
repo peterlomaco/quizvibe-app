@@ -165,7 +165,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 |---|---|---|
 | 3 | Fresh PROD backup / PITR checkpoint, per section 8.1 | PITR status + recovery window recorded, checkpoint timestamp recorded, pre-0060 function definitions + `delete-account` code captured, `supabase/rollback/0060_revert.sql` reviewed |
 | 4 | `0060` → redeploy `delete-account` (Verify JWT OFF, check the Code tab) | `check-migrations.sql` 0060 ✅; deleting a **dedicated test account** adds one row to `deleted_account_tombstones` — **DONE 2026-11-30, all PASS**, see "Step 4 result" below |
-| 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass |
+| 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass — **DONE 2026-11-30**: `origin/master` `0c5c667..9bcbd1b` (fast-forward, exactly `v1.0.1^{commit}`), Pages `built 9bcbd1b` 18:22:50 UTC; section 11 results below (iPhone Safari + new-signup landing still to be checked by Peter) |
 | 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` |
 | 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match | works as before |
 | 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` |
@@ -359,6 +359,31 @@ No GitHub Actions workflow runs on a push to master.
 - Pages build status `built`, no errors.
 - On iPhone Safari and desktop: `/`, `/legal/privacy` (shows the 12-month row), `/legal/terms`, `/legal/` index, `/email-confirmed.html`, `/assets/brand/quizvibe-logo-email.png` (200), `/assets/css/quizvibe.css` (200); CNAME still `quizvibe.se`, HTTPS valid; no broken links in the footer/legal navigation.
 - The App Store "Privacy Policy URL" and the app's in-app legal links still resolve.
+
+**Step 4a result (2026-11-30).**
+
+The push was `git push origin 9bcbd1b…:refs/heads/master`, a fast-forward only. Before it, `origin/master` was `0c5c667` and the last Pages build was `built 0c5c667`; the new CSS and logo returned 404. Exactly the 8 expected `docs/` files were published. No workflow runs on a master push. Local master was fast-forwarded to `9bcbd1b` without a checkout switch.
+
+Pages: `built 9bcbd1b`, 18:22:50 UTC, no error, 36 s.
+
+| Check (desktop, curl) | Result |
+|---|---|
+| `/` | 200 (references the new CSS + mark) |
+| `/legal/` | 200 |
+| `/legal/privacy/` | 200, shows the 12-month deleted-account row |
+| `/legal/terms/` | 200 |
+| `/email-confirmed.html` | 200 |
+| `/assets/brand/quizvibe-logo-email.png` | 200, `image/png` |
+| `/assets/css/quizvibe.css` | 200, `text/css` |
+| `/CNAME` | 200 |
+| HTTPS | certificate valid (`ssl_verify=0`); `http://` redirects 301 to `https://` |
+| Footer and legal links (`/about/`, `/contact/`, `/support/`, relative legal links) | all 200 |
+| In-app URLs (`/legal/privacy/`, `/legal/terms/`, `/email-confirmed.html`) | 200 |
+| `/legal/privacy` without a trailing slash (App Store Privacy URL form) | 301 to `/legal/privacy/` |
+
+**Still to be checked by Peter (manual):**
+- On iPhone Safari: the pages render with the new layout.
+- One new signup from Build 40 and one from Build 42 each land on the new `email-confirmed.html` and can log in. The earlier test accounts confirmed before the push, so they landed on the old page.
 
 ## 12. Mandatory release preparation (added 2026-11-27)
 
