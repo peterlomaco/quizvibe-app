@@ -17,6 +17,13 @@ import { EyeIcon } from './EyeIcon';
 import { GoldCtaButton } from './GoldCtaButton';
 import { BrandUi, Colors, FontSize, FontWeight, Radius, Spacing } from '../theme';
 import { usePlayerNameDraft } from '../hooks/usePlayerNameDraft';
+import { useRoomCodeDraft } from '../hooks/useRoomCodeDraft';
+import { PasteCodeButton } from './PasteCodeButton';
+import {
+  ROOM_CODE_DIGITS,
+  ROOM_CODE_LEADING_LETTERS,
+  ROOM_CODE_LENGTH,
+} from '../utils/roomCode';
 import {
   getPlayerNameDigits,
   getPlayerNameLetters,
@@ -74,13 +81,18 @@ interface TextProps extends BaseProps {
   keyboardType?: KeyboardTypeOptions;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
   autoCorrect?: boolean;
+  maxLength?: number;
   /** Lösenord: maskering + öga-växel. */
   secure?: boolean;
   showSecure?: boolean;
   onToggleShowSecure?: () => void;
 }
 
-type Props = PlayerNameProps | TextProps;
+interface RoomCodeProps extends BaseProps {
+  kind: 'roomCode';
+}
+
+type Props = PlayerNameProps | TextProps | RoomCodeProps;
 
 const SCREEN_H = Dimensions.get('window').height;
 const COMPACT = SCREEN_H < 700;
@@ -127,17 +139,56 @@ function useSystemKeyboardHeight(active: boolean) {
 export function FocusedInputView(props: Props) {
   const { label, initialValue, validate, onConfirm, onCancel, confirmLabel = 'Confirm' } = props;
   const isText = props.kind === 'text';
+  const isCode = props.kind === 'roomCode';
+  const isName = !isText && !isCode;
   const insets = useSafeAreaInsets();
   const kbHeight = useSystemKeyboardHeight(isText);
 
-  // Båda utkasten hålls alltid (hooks får inte vara villkorade); bara det
+  // Alla utkast hålls alltid (hooks får inte vara villkorade); bara det
   // som hör till `kind` används.
-  const name = usePlayerNameDraft(isText ? '' : initialValue);
+  const name = usePlayerNameDraft(isName ? initialValue : '');
+  const code = useRoomCodeDraft(isCode ? initialValue : '');
   const [textDraft, setTextDraft] = useState(isText ? initialValue : '');
   const [error, setError] = useState<string | null>(null);
 
-  const value = isText ? textDraft : normalizePlayerName(name.draft.trim());
-  const canConfirm = isText ? textDraft.trim().length > 0 : name.hasLetters;
+  const value = isText ? textDraft : isCode ? code.draft : normalizePlayerName(name.draft.trim());
+  const canConfirm = isText ? textDraft.trim().length > 0 : isCode ? code.complete : name.hasLetters;
+
+  const handleCodeKey = (char: string) => {
+    setError(null);
+    if (code.pressKey(char) === 'blocked') {
+      setError('Combination not compliant — please re-enter');
+    }
+  };
+
+  const renderCodeCells = () => (
+    <View style={styles.codeRow}>
+      {Array.from({ length: ROOM_CODE_LENGTH }, (_, i) => {
+        const ch = code.draft[i] ?? '';
+        const active = !code.complete && i === code.activeIndex;
+        return (
+          <React.Fragment key={i}>
+            <View
+              style={[
+                styles.codeCell,
+                !!ch && styles.codeCellFilled,
+                active && styles.boxActive,
+              ]}
+            >
+              <View style={styles.boxInner}>
+                <Text style={styles.codeCellText}>{ch}</Text>
+                {active && <Caret />}
+              </View>
+            </View>
+            {(i === ROOM_CODE_LEADING_LETTERS - 1 ||
+              i === ROOM_CODE_LEADING_LETTERS + ROOM_CODE_DIGITS - 1) && (
+              <Text style={styles.codeDash}>–</Text>
+            )}
+          </React.Fragment>
+        );
+      })}
+    </View>
+  );
 
   const handleConfirm = () => {
     if (!canConfirm) return;
@@ -212,6 +263,7 @@ export function FocusedInputView(props: Props) {
               keyboardType={props.keyboardType}
               autoCapitalize={props.autoCapitalize}
               autoCorrect={props.autoCorrect}
+              maxLength={props.maxLength}
               secureTextEntry={!!props.secure && !props.showSecure}
               autoFocus
               returnKeyType="done"
@@ -228,6 +280,18 @@ export function FocusedInputView(props: Props) {
                 <EyeIcon off={!!props.showSecure} />
               </TouchableOpacity>
             )}
+          </View>
+        ) : isCode ? (
+          <View style={styles.codeGroup}>
+            {renderCodeCells()}
+            <View style={styles.pasteRow}>
+              <PasteCodeButton
+                onText={(t) => {
+                  setError(null);
+                  if (!code.paste(t)) setError('The clipboard doesn’t contain a valid room code');
+                }}
+              />
+            </View>
           </View>
         ) : (
           // Bokstäver och siffror på var sin rad (Peter 2026-11-30), med
@@ -262,20 +326,33 @@ export function FocusedInputView(props: Props) {
           {/* Tomrummet tar upp skillnaden mellan skärmhöjder, så tangentbord
               och Confirm alltid sitter längst ned och inget behöver scrollas. */}
           <View style={styles.spacer} />
-          <CodeKeyboard
-            mode={name.mode}
-            letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-            onPress={(c) => {
-              setError(null);
-              name.pressKey(c);
-            }}
-            onBackspace={() => {
-              setError(null);
-              name.backspace();
-            }}
-            onModeToggle={name.toggleMode}
-            modeToggleDisabled={name.mode === 'letter' && !name.hasLetters}
-          />
+          {isCode ? (
+            // Rumskod: tangentbordsläget följer cellen (bokstav/siffra) och
+            // bokstäverna är rumskodens 24 (utan O och I), som förut.
+            <CodeKeyboard
+              mode={code.mode}
+              onPress={handleCodeKey}
+              onBackspace={() => {
+                setError(null);
+                code.backspace();
+              }}
+            />
+          ) : (
+            <CodeKeyboard
+              mode={name.mode}
+              letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+              onPress={(c) => {
+                setError(null);
+                name.pressKey(c);
+              }}
+              onBackspace={() => {
+                setError(null);
+                name.backspace();
+              }}
+              onModeToggle={name.toggleMode}
+              modeToggleDisabled={name.mode === 'letter' && !name.hasLetters}
+            />
+          )}
           <View style={styles.actions}>
             <GoldCtaButton label={confirmLabel} onPress={handleConfirm} locked={!canConfirm} />
             <TouchableOpacity onPress={onCancel} style={styles.cancelBtn}>
@@ -317,6 +394,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
   },
   nameBox: { height: NAME_FIELD_H },
+  // Rumskod: sex stora celler [A][B] – [2][3] – [X][Y].
+  codeGroup: { gap: Spacing.md },
+  codeRow: { flexDirection: 'row', alignItems: 'center', gap: COMPACT ? 4 : 6 },
+  codeCell: {
+    flex: 1,
+    height: NAME_FIELD_H,
+    borderRadius: Radius.md,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.14)',
+    backgroundColor: '#141C2B',
+    justifyContent: 'center',
+  },
+  codeCellFilled: { borderColor: 'rgba(245,166,35,0.45)' },
+  codeCellText: {
+    fontSize: FIELD_FONT,
+    fontWeight: FontWeight.bold,
+    color: Colors.textPrimary,
+  },
+  codeDash: { fontSize: FontSize.lg, color: 'rgba(255,255,255,0.35)' },
+  pasteRow: { alignItems: 'flex-start' },
   // Staplade rader (2026-11-30): båda fälten i full bredd.
   boxLetters: { alignSelf: 'stretch' },
   boxDigits: { alignSelf: 'stretch' },
