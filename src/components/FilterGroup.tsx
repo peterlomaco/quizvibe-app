@@ -45,6 +45,9 @@ interface Props {
   title?: string;
   /** Inline: kort förklaring under raderna (t.ex. scope när ett paket är aktivt). */
   note?: string;
+  /** Inline: tema-switchen gäller inte (ett paket är aktivt). Raden visas
+   *  låst med en förklaring; värdet rörs inte och gäller igen i Generic. */
+  themeNotApplicable?: boolean;
 }
 
 export function FilterGroup({
@@ -61,6 +64,7 @@ export function FilterGroup({
   variant = 'tab',
   title,
   note,
+  themeNotApplicable = false,
 }: Props) {
   const [popupOpen, setPopupOpen] = useState(false);
   const rows: {
@@ -100,15 +104,35 @@ export function FilterGroup({
     // Non-host: bara de filter som är PÅ (som tab-varianten). Host/guest host:
     // båda raderna med switch. Inga Modals → info-ikonerna och bekräftelse-
     // dialogerna (root-QuizVibeAlertHost) fungerar utan modal-swap-fällan.
-    const shownRows = disabled ? activeRows : rows;
+    // Non-host ser inte en ej tillämplig tema-rad (den påverkar inte spelet).
+    const shownRows = disabled
+      ? activeRows.filter((r) => !(themeNotApplicable && r.key === 'theme'))
+      : rows;
     return (
       <View style={[styles.wrapper, style]}>
         {!!title && <Text style={styles.inlineTitle}>{title}</Text>}
         {shownRows.map((r) => (
-          <View key={r.key} style={[styles.row, r.value && styles.rowOn]}>
-            <Text style={[styles.rowText, !r.value && styles.rowTextOff]} numberOfLines={2}>
-              {r.label}
-            </Text>
+          <View
+            key={r.key}
+            style={[
+              styles.row,
+              r.value && !(themeNotApplicable && r.key === 'theme') && styles.rowOn,
+            ]}
+          >
+            <View style={styles.rowLabelCol}>
+              <Text
+                style={[
+                  styles.rowText,
+                  (!r.value || (themeNotApplicable && r.key === 'theme')) && styles.rowTextOff,
+                ]}
+                numberOfLines={2}
+              >
+                {r.label}
+              </Text>
+              {themeNotApplicable && r.key === 'theme' && (
+                <Text style={styles.rowNotApplicable}>Not used with a package</Text>
+              )}
+            </View>
             <Pressable
               style={({ pressed }) => [styles.infoBtn, pressed && { opacity: 0.7 }]}
               onPress={() => onInfo(r.info)}
@@ -121,6 +145,7 @@ export function FilterGroup({
               <QuizVibeToggle
                 variant="mixer"
                 value={r.value}
+                disabled={themeNotApplicable && r.key === 'theme'}
                 locked={locked}
                 onValueChange={locked ? () => onLockedPress?.() : r.onToggle}
                 accessibilityLabel={r.label}
@@ -261,6 +286,12 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
   },
   rowTextOff: { color: 'rgba(255,255,255,0.75)' },
+  rowLabelCol: { flex: 1, minWidth: 0 },
+  rowNotApplicable: {
+    fontSize: FontSize.xs,
+    color: Colors.textSecondary,
+    marginTop: 2,
+  },
   inlineTitle: {
     ...Typography.overline,
     color: 'rgba(255,255,255,0.78)',

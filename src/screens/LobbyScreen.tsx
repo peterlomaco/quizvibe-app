@@ -9747,7 +9747,11 @@ export default function LobbyScreen() {
                   )}
                   <FilterGroup
                     variant="inline"
-                    title="Generic Filter"
+                    // Med ett paket aktivt gäller mature content även paketspelet,
+                    // så rubriken heter då bara "Filter" och tema-switchen låses
+                    // som ej tillämplig (Peter 2026-11-30).
+                    title={selectedExtraPackages.length > 0 ? 'Filter' : 'Generic Filter'}
+                    themeNotApplicable={selectedExtraPackages.length > 0}
                     scope="lobby"
                     matureIncluded={!parentControlEnabled}
                     themeIncluded={includeThemeQuestions && !isGuestHost}
@@ -9759,7 +9763,7 @@ export default function LobbyScreen() {
                     onLockedPress={guestParentControlAlert}
                     note={
                       selectedExtraPackages.length > 0
-                        ? 'Mature content applies to every game, packages included. Theme-specific questions only change Generic games.'
+                        ? 'Mature content also applies to package games.'
                         : undefined
                     }
                   />
