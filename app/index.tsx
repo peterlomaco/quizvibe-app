@@ -1,5 +1,6 @@
 import { CodeKeyboard } from '@/src/components/CodeKeyboard';
 import { PlayerNameInput } from '@/src/components/PlayerNameInput';
+import { FocusedInputView } from '@/src/components/FocusedInputView';
 import { RotatingTagline } from '@/src/components/RotatingTagline';
 import { MARK_HEIGHT_FROM_V1, QuizVibeMarkSvg, QuizVibeWordmarkSvg, WORDMARK_LOGO_SCALE } from '@/src/components/brand/QuizVibeBrandSvg';
 import * as WebBrowser from 'expo-web-browser';
@@ -739,6 +740,10 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
   // som styr code-keyboardet automatiskt).
   const [playerNameKbMode, setPlayerNameKbMode] = useState<'letter' | 'digit'>('letter');
   const [playerNameFocused, setPlayerNameFocused] = useState(false);
+  // Focused Input View för namnet (Guest Host-steget, 2026-11-30). null =
+  // stängd. `key` byts vid varje öppning så utkast + tangentbordsläge alltid
+  // seedas färskt; `initial` = värdet utkastet startar från.
+  const [nameEditor, setNameEditor] = useState<{ key: number; initial: string } | null>(null);
   // Spåra om föregående step var 'guest' så Player Name-autofill bara
   // triggar vid transition INTO guest-steget (inte refill om användaren
   // rensat fältet efter en autofill).
@@ -871,6 +876,7 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
       setPlayerNameStatus('idle');
       setStep(initialStep);
       setFocusedCodeIdx(null);
+      setNameEditor(null);
       prevGuestStepRef.current = !!initialGuestDraft;
       setDeviceCtx(null);
       setDeviceChecking(false);
@@ -1227,14 +1233,19 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
   // handleRegCheckPlayerName: lokal validering först, sedan riktig
   // uniqueness-check mot Supabase (player_name_exists) så en guest inte kan
   // ta ett registrerat PlayerName.
-  const handleCheckPlayerName = async () => {
-    const trimmed = guestName.trim();
+  // `value` = ett nyss bekräftat namn från Focused Input View. Det skickas in
+  // direkt i stället för att läsas ur guestName-state, som inte hunnit
+  // uppdateras i den här closuren (annars kontrolleras det GAMLA namnet).
+  // OBS: anropa aldrig som `onPress={handleCheckPlayerName}` — då blir
+  // Pressable-eventet `value`.
+  const handleCheckPlayerName = async (value?: string) => {
+    const trimmed = (value ?? guestName).trim();
     if (!trimmed) return;
     // Auto-inserta dash om användaren bara typat letters innan Check —
     // dashen är "fixed" i format-spec:en så användaren ska inte behöva
     // tänka på den manuellt.
     const normalized = normalizePlayerName(trimmed);
-    if (normalized !== guestName) setGuestName(normalized);
+    if (normalized !== guestNameRef.current) setGuestName(normalized);
     guestNameRef.current = normalized;
     Keyboard.dismiss();
     setPlayerNameStatus('checking');
@@ -1264,6 +1275,33 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
     setPlayerNameStatus('idle');
     setPlayerNameKbMode('letter');
     playerNameLettersRef.current?.focus();
+  };
+
+  // Focused Input View (Guest Host): tapp på namnet öppnar vyn med nuvarande
+  // namn, "Change name" öppnar den tom. Cancel lämnar namnet orört.
+  const openNameEditor = (initial: string) => {
+    Keyboard.dismiss();
+    setNameEditor({ key: Date.now(), initial });
+  };
+
+  // Lokal validering inne i vyn — samma regler som Check (validatePlayerName),
+  // så ett ogiltigt namn stoppas innan vyn stängs.
+  const validateNameEditor = (value: string): string | null => {
+    const result = validatePlayerName(value);
+    if (result === 'invalid') return 'That name can’t be used — try another';
+    if (result === 'taken') return 'That name is taken — try another';
+    return null;
+  };
+
+  // Confirm: stäng vyn, skriv namnet och kör den vanliga kontrollen (lokal +
+  // player_name_exists) på DET bekräftade värdet. Oförändrat redan godkänt
+  // namn → ingen ny kontroll.
+  const handleNameEditorConfirm = (value: string) => {
+    setNameEditor(null);
+    if (value === guestNameRef.current && playerNameStatus === 'available') return;
+    setGuestName(value);
+    setPlayerNameKbMode('letter');
+    void handleCheckPlayerName(value);
   };
 
   // Auto-generera-helper: skickar nya namnet till state + status='available'
@@ -1589,6 +1627,32 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
       },
     });
   };
+
+  // Check / ✓ till höger om namnfältet — delas av guest- och guest-host-
+  // formen. Arrow-wrap: handleCheckPlayerName tar ett valfritt värde.
+  const playerNameCheckButton = (
+    <TouchableOpacity
+      onPress={() => handleCheckPlayerName()}
+      disabled={!guestName.trim() || playerNameStatus === 'checking' || playerNameStatus === 'available'}
+      style={[
+        modal.checkBtn,
+        modal.checkBtnPlayerName,
+        (!guestName.trim() || playerNameStatus === 'checking') && modal.checkBtnDisabled,
+        playerNameStatus === 'available' && modal.checkBtnDone,
+      ]}
+    >
+      <Text
+        style={[
+          modal.checkBtnText,
+          playerNameStatus === 'available' && modal.checkBtnTextDone,
+        ]}
+      >
+        {playerNameStatus === 'checking' ? '…'
+          : playerNameStatus === 'available' ? '✓'
+          : 'Check'}
+      </Text>
+    </TouchableOpacity>
+  );
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -1922,6 +1986,37 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       Under huven är det fortfarande två TextInputs (bokstäver
                       resp. siffror) — samma input-logik och validering som
                       förut. Blå kant = fokus, guld kant + guld ✓ = giltigt. */}
+                  {step === 'guest-host' ? (
+                    // Guest Host: fältet visar bara det bekräftade namnet. Tapp
+                    // öppnar Focused Input View (overlay nedan) — inget
+                    // tangentbord i formuläret. pointerEvents="none" så de
+                    // underliggande TextInputs aldrig tar fokus.
+                    <View style={modal.focusedNameRow}>
+                      <Pressable
+                        style={modal.focusedNameTap}
+                        onPress={() => openNameEditor(guestName)}
+                        disabled={playerNameStatus === 'checking'}
+                        accessibilityRole="button"
+                        accessibilityLabel="Edit your name"
+                      >
+                        <View pointerEvents="none">
+                          <PlayerNameInput
+                            letters={getPlayerNameLetters(guestName)}
+                            digits={getPlayerNameDigits(guestName)}
+                            focusedField={null}
+                            done={playerNameStatus === 'available'}
+                            lettersEditable={false}
+                            digitsEditable={false}
+                            digitsDimmed={getPlayerNameLetters(guestName).length === 0}
+                            onLettersFocus={() => {}}
+                            onDigitsFocus={() => {}}
+                            onBlur={() => {}}
+                          />
+                        </View>
+                      </Pressable>
+                      {playerNameCheckButton}
+                    </View>
+                  ) : (
                   <PlayerNameInput
                     letters={getPlayerNameLetters(guestName)}
                     digits={getPlayerNameDigits(guestName)}
@@ -1958,30 +2053,9 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       });
                     }}
                     onBlur={() => setPlayerNameFocused(false)}
-                    trailing={
-                      <TouchableOpacity
-                        onPress={handleCheckPlayerName}
-                        disabled={!guestName.trim() || playerNameStatus === 'checking' || playerNameStatus === 'available'}
-                        style={[
-                          modal.checkBtn,
-                          modal.checkBtnPlayerName,
-                          (!guestName.trim() || playerNameStatus === 'checking') && modal.checkBtnDisabled,
-                          playerNameStatus === 'available' && modal.checkBtnDone,
-                        ]}
-                      >
-                        <Text
-                          style={[
-                            modal.checkBtnText,
-                            playerNameStatus === 'available' && modal.checkBtnTextDone,
-                          ]}
-                        >
-                          {playerNameStatus === 'checking' ? '…'
-                            : playerNameStatus === 'available' ? '✓'
-                            : 'Check'}
-                        </Text>
-                      </TouchableOpacity>
-                    }
+                    trailing={playerNameCheckButton}
                   />
+                  )}
                   {/* Sekundära åtgärder under namnfältet — Remove (töm och skriv
                       eget namn) är aktiv så fort fältet har innehåll. "Generate
                       another" (f.d. Auto-generate) är ALLTID aktiv
@@ -1990,7 +2064,9 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       innan namnet genereras. */}
                   <View style={modal.playerNameActionRow}>
                     <TouchableOpacity
-                      onPress={handleGuestRemoveName}
+                      // Guest Host: "Change name" öppnar Focused Input View
+                      // tom; Cancel där behåller nuvarande namn.
+                      onPress={step === 'guest-host' ? () => openNameEditor('') : handleGuestRemoveName}
                       disabled={guestName.length === 0 || playerNameStatus === 'checking'}
                       style={[
                         modal.nameActionBtn,
@@ -2032,6 +2108,10 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                     <Text style={[modal.statusHint, modal.statusHintError]}>
                       ✗ That name can’t be used — try another
                     </Text>
+                  )}
+                  {step === 'guest-host' &&
+                    (playerNameStatus === 'taken' || playerNameStatus === 'invalid') && (
+                    <Text style={modal.statusHint}>Tap your name to edit it</Text>
                   )}
                 </View>
 
@@ -2216,6 +2296,20 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
             <Text style={modal.cancelText}>Cancel</Text>
           </TouchableOpacity>
         </View>
+
+        {/* ── Focused Input View (Guest Host-namnet) ─────────────
+            Ogenomskinlig overlay inuti samma Modal (ingen nästlad Modal).
+            Ny key per öppning → färskt utkast. */}
+        {nameEditor && step === 'guest-host' && (
+          <FocusedInputView
+            key={nameEditor.key}
+            label="Your name"
+            initialValue={nameEditor.initial}
+            validate={validateNameEditor}
+            onConfirm={handleNameEditorConfirm}
+            onCancel={() => setNameEditor(null)}
+          />
+        )}
 
         {/* ── Year-picker overlay ─────────────────────────────────
             Renderas inuti samma Modal som conditional overlay för att
@@ -5562,6 +5656,9 @@ const modal = StyleSheet.create({
   joinBtnGold: { overflow: 'hidden', borderWidth: 1, borderColor: METALLIC_GOLD_EDGE },
   joinBtnGoldText: { color: '#000000', fontWeight: '700' },
   joinBtnTextDisabled: { color: 'rgba(255,255,255,0.35)' },
+  // Guest Host-namnet (Focused Input View): tappbart fält + Check/✓.
+  focusedNameRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  focusedNameTap: { flex: 1, minWidth: 0 },
   // Gästformulärets etiketter (Home v2): title case, ingen versal-overline.
   formLabel: {
     fontSize: 14,
