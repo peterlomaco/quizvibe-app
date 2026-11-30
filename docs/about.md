@@ -32,18 +32,18 @@ QuizVibe is developed and operated by **LoMaCo AB**, a limited company (aktiebol
 | **Email** | [info@quizvibe.se](mailto:info@quizvibe.se) |
 | **Telephone** | [+46 73 531 55 59](tel:+46735315559) |
 
-LoMaCo AB is the data controller for personal data processed through the QuizVibe app, as described in our [Privacy Policy](legal/privacy/).
+LoMaCo AB is the data controller for personal data processed through the QuizVibe app, as described in our [Privacy Policy](/legal/privacy/).
 
 ## Our approach to your data
 
 We built QuizVibe to work without harvesting personal information. We collect the minimum needed to run a game — player name, avatar, birth year, region preference and scores. We do not sell data, we do not show ads, and we do not track users across other apps or websites. Accounts can be deleted in full from inside the app at any time.
 
-The details are in our [Privacy Policy](legal/privacy/).
+The details are in our [Privacy Policy](/legal/privacy/).
 
 ## Get in touch
 
-For support, press enquiries, or anything else, email [info@quizvibe.se](mailto:info@quizvibe.se). Full contact details are on our [Contact page](contact/).
+For support, press enquiries, or anything else, email [info@quizvibe.se](mailto:info@quizvibe.se). Full contact details are on our [Contact page](/contact/).
 
 ---
 
-[← Back to QuizVibe homepage](./)
+[← Back to QuizVibe homepage](/)

@@ -24,20 +24,20 @@ QuizVibe is developed and operated by **LoMaCo AB**, a limited company (aktiebol
 
 We aim to respond within 2 business days.
 
-For help with the app specifically — account deletion, subscriptions, refunds, troubleshooting — see our [Support page](support/) first; most questions are answered there.
+For help with the app specifically — account deletion, subscriptions, refunds, troubleshooting — see our [Support page](/support/) first; most questions are answered there.
 
 ## Data protection
 
 For GDPR requests (access, correction, erasure, portability, objection), email [info@quizvibe.se](mailto:info@quizvibe.se) with the subject "GDPR Request". We respond within 30 days, as required by GDPR Article 12.
 
-LoMaCo AB is the data controller for personal data processed through QuizVibe. See our [Privacy Policy](legal/privacy/) for the full detail.
+LoMaCo AB is the data controller for personal data processed through QuizVibe. See our [Privacy Policy](/legal/privacy/) for the full detail.
 
 If you are not satisfied with how we handle your data, you have the right to lodge a complaint with the Swedish Authority for Privacy Protection (Integritetsskyddsmyndigheten, IMY), [imy.se](https://www.imy.se).
 
 ## Copyright and content
 
-If you believe content in the app infringes your copyright, email [info@quizvibe.se](mailto:info@quizvibe.se) with the subject "Copyright:" — see [Terms of Service](legal/terms/) for what to include.
+If you believe content in the app infringes your copyright, email [info@quizvibe.se](mailto:info@quizvibe.se) with the subject "Copyright:" — see [Terms of Service](/legal/terms/) for what to include.
 
 ---
 
-[← Back to QuizVibe homepage](./)
+[← Back to QuizVibe homepage](/)
