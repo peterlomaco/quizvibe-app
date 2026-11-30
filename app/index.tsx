@@ -4487,19 +4487,21 @@ export default function HomeScreen() {
                       <EyeIcon off={loginShowPassword} />
                     </TouchableOpacity>
                   </View>
-                  {/* Forgot-länk — diskret, direkt under lösenordet. Leder
-                      till samma email-baserade recovery-flöde som förut.
-                      */}
-                  <TouchableOpacity
-                    onPress={() => setProfileMenuStep('forgot')}
-                    style={profileMenu.forgotLinkWrap}
-                    hitSlop={6}
-                  >
-                    <Text style={profileMenu.forgotLinkText}>
-                      {loginMode === 'playerName' ? 'Forgot player name or password?' : 'Forgot password?'}
-                    </Text>
-                  </TouchableOpacity>
                 </View>
+
+                {/* Forgot-länk — direkt under lösenordet men UTANFÖR dess låsta
+                    grupp, så den är tappbar och odimmad direkt när formuläret
+                    öppnas (Peter 2026-11-30), oavsett om namn/e-post fyllts i.
+                    Leder till samma email-baserade recovery-flöde som förut. */}
+                <TouchableOpacity
+                  onPress={() => setProfileMenuStep('forgot')}
+                  style={[profileMenu.forgotLinkWrap, profileMenu.forgotLinkAfterGroup]}
+                  hitSlop={6}
+                >
+                  <Text style={profileMenu.forgotLinkText}>
+                    {loginMode === 'playerName' ? 'Forgot player name or password?' : 'Forgot password?'}
+                  </Text>
+                </TouchableOpacity>
 
                 {loginError && <Text style={profileMenu.loginErrorText}>{loginError}</Text>}
 
@@ -6423,6 +6425,11 @@ const profileMenu = StyleSheet.create({
   forgotLinkWrap: {
     alignSelf: 'flex-end',
     paddingVertical: 2,
+  },
+  // Login: länken ligger nu som eget element i ScrollView:n — dra upp den
+  // mot lösenordet så avståndet blir som när den låg inne i gruppen.
+  forgotLinkAfterGroup: {
+    marginTop: -(SCREEN_HEIGHT < 700 ? Spacing.sm : Spacing.md) + Spacing.xs,
   },
   forgotLinkText: {
     fontSize: 13,
