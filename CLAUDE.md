@@ -302,7 +302,19 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - Resend kördes inte (ingen ledig adress), men den täcks av A.
 - P8 räknas som klar genom E-P6.
 
-**NÄSTA = Phase C steg 12: P1–P5 och P7 med `multiplayerV2` AV.** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 12 KLART 2026-12-01 (Phase C, `multiplayerV2` AV):**
+- **PASS:** P2, P3, P4, P5 och P7.
+  - P3 har en avvikelse: Apple-2:s gratismånad är redan förbrukad, och Store visar "Used". Det blockerar inte, eftersom 1.0.1 inte har någon IAP.
+- **P8** räknas som klar via steg 10.
+- **P1** gick igenom med 2 avvikelser:
+  1. Parent Control följde inte med från Build 40 (mature content PÅ). Peter godtar det.
+  2. "Already in a game" direkt efter uppgraderingen.
+     - Orsak: övergången raderar `@quizvibe/ownLobbyLedger/v1`.
+     - Workaround: logga ut och in igen.
+     - Mitigering: cleanup-SQL på release-dagen, readiness steg 16a, kräver Peters go.
+     - Riktig fix: kräver nytt bygge och ligger i backlog.
+
+**NÄSTA = steg 13: `feature_gates.multiplayerV2 = true`.** Kräver Peters separata, uttryckliga go. Därefter steg 14 (P6 och slut-smoke). Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
@@ -368,6 +380,10 @@ Därefter steg 4 (0060 → `delete-account`-redeploy, smoke med dedikerat testko
 - [ ] terms.md §7.1 bild-text.
 - [ ] Ingång till `/leaderboards`.
 - [ ] `QuizVibeAlertHost` (Modal) kan ritas ovanpå UpdateRequiredScreen — låt gaten stänga öppna dialoger.
+- [ ] **"Already in a game" efter uppgradering 1.0.0 → 1.0.1** (PROD P1, 2026-12-01).
+  - Orsak: `storageTransition` raderar Build 40:s `@quizvibe/ownLobbyLedger/v1` utan att flytta den. Kontots egna kvarlämnade rader (`has_left = false`, < 24 h) räknas då som en annan enhet och ger hård spärr.
+  - Fix: migrera ledgerns poster till `envKey('ownLobbyLedger')` i övergången. Det kräver nytt bygge, eftersom övergången körs vid första starten och en OTA inte hinner dit.
+  - Mitigering på release-dagen: readiness steg 16a.
 - [ ] **Rejoin visar join-popupen igen** (hittat i PROD-steg 9, 2026-12-01). En friend som lämnar och joinar samma lobby igen ska auto-approvas tyst, men host (Build 42) fick popupen "Approve + Add to Friend list" igen.
   - **Trolig orsak** (`LobbyScreen` join-watcher):
     - `passesSilentApproveGuards` nekar medan `lobbyPeerHealth` ännu är `unstable` direkt efter leave;

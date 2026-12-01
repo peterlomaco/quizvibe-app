@@ -185,7 +185,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | Step | Action | Verify |
 |---|---|---|
 | 11 | Build #42 (section 7) — **DONE 2026-11-27**, see 6.2 | build log env = production, build 42 |
-| 12 | Run **P1–P5, P7, P8** with `multiplayerV2` **OFF** | all pass |
+| 12 | Run **P1–P5, P7, P8** with `multiplayerV2` **OFF** | all pass — **DONE 2026-12-01**: P2/P3/P4/P5/P7 PASS, P8 via step 10, P1 PASS with two deviations (Parent Control not carried over — accepted; "Already in a game" after the upgrade — known issue + release-day cleanup), see "Step 12 result" below |
 | 13 | `feature_gates.multiplayerV2 = true` | `select value from public.app_config where key='feature_gates';` → `{"allAtOnce":"everyone","multiplayerV2":true}` (**allAtOnce must be `everyone`**) |
 | 14 | Run **P6** and the final smoke (P3 again) with this release configuration | all pass |
 
@@ -195,6 +195,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 14a | New 1.0.1 screenshots uploaded to App Store Connect (section 12.2), after separate approval | screenshots verified against #42 |
 | 15 | Submit 1.0.1 build #42 for App Review in App Store Connect (section 10) | status "Waiting for Review" |
 | 16 | After approval: manual release (Phased Release OFF) | status "Ready for Distribution" |
+| 16a | Right after the release (separate go): the "Already in a game" cleanup from the step 12 result (preview → update); repeat once 1–2 days later | the preview count drops to 0; no live game affected |
 | 17 | Publish the Build 40 **gate-only** OTA from `release/build40-update-gate` (`a75b457`) — see "Gate OTA" below | runtime `4b73aa7…`; gate stays **inactive** (no `min_supported_build` row) |
 | 18 | **Physical iPhone check:** on an iPhone with App Store 1.0.0 (Build 40), signed in to the **Swedish** App Store, open the App Store page / Updates → 1.0.1 is offered and installs | confirmed with screenshot/date |
 | 19 | Activate Forced Update with the actual public build number, expected `{"ios": 42}`: `insert into public.app_config (key, value) values ('min_supported_build','{"ios": 42}'::jsonb) on conflict (key) do update set value = excluded.value, updated_at = now();` | Build 40 phone: "Update required" after the gate OTA is applied (2nd cold start); 1.0.1 phone: not blocked |
@@ -464,13 +465,66 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
    |---|---|---|
    | A | Build 42 signup → confirmation mail (v2 logo, tagline, gold button) → link on the phone → new `email-confirmed.html` → login → welcome mail with the Player Name. Profile: Hints OFF, mature content ON | PASS |
    | B | Build 42 forgot password → reset mail with an 8-digit code → new password → login. The old password is rejected | PASS |
-   | C | Resend confirmation (email + Player Name) | **NOT RUN** — no spare address. Covered by A: resend uses the same Confirm signup template, and the resend logic is unchanged |
+   | C | Resend confirmation (email + Player Name) | **NOT RUN** — no spare address. Accepted by Peter (2026-12-01) as a non-blocking test deviation. A uses the same Confirm signup template, and the resend logic is unchanged |
    | D | Build 40 (App Store 1.0.0) forgot password + new password + login | PASS — Build 40 is compatible with the new templates |
 
    - During A Peter noticed Pass-the-Phone / Individual device labels and the old register form. Both are expected: v2 is OFF, and Focused Input View is not in build 42 (open decision before 14a).
    - **Test accounts:** the A account (plus the B password change) and `Prolow` (D password change) stay in PROD.
 5. **E-P7 rendering:** PASS. The logo is sharp, the tagline is readable and the layout is correct.
 6. **Rollback:** paste the three `PROD-before` files back (function: paste + Deploy, Verify JWT OFF).
+
+**Step 12 result (Phase C, 2026-12-01). multiplayerV2 stayed OFF.**
+
+Setup:
+- Phone A: App Store 1.0.0 (Build 40) until P1.
+- Phone B: TestFlight **1.0.1 (42)** (checked; not #41 STAGING, not the dev build).
+
+| # | Result | Notes |
+|---|---|---|
+| P2 | **PASS** | Ghost check with A (Build 40) as host and B (Build 42) as non-host / follower. B first joined as a guest, was approved, then left; B then rejoined with its own account. **Individual device:** B's live view and Final Leaderboard showed no ghost row. **Pass-the-Phone + follower:** same. Observation: a 1–2 s "network problem, reconnecting" message in the Individual device game, which cleared itself; the game continued normally |
+| P3 | **PASS** (deviation) | `Apple-2` on B: lobby, join + approve, 2 rounds, Final Leaderboard, Re-match, "Lobby deleted" — all PASS. **Deviation:** Store shows "Single Month · Free month used — you continue on the free Basic plan" with a greyed-out **Used** button, not an available free month. Apple-2's free month was consumed when the account was prepared. Not blocking: 1.0.1 has no IAP attached and Store shows no dead button and no error |
+| P4 | **PASS** | Hints on B: categories complete before the next starts, new clues added at the bottom, list auto-scrolls, flag reveal, 5 options with the correct one included, reveal colours |
+| P5 | **PASS** | YouTube clip played; the QuizVibe end logo replaced the player after the clip; the reveal showed the correct year (Rich Girl — Gwen Stefani, 2004) |
+| P7 | **PASS** | Deleted the step 10 test account. Before 2 tombstones / 63 users / 20 profiles; after 3 / 62 / 19. Re-registering with the same email + Player Name was blocked and the counts stayed the same |
+| P8 | **PASS** via step 10 | New PROD account: branded mails, link → `email-confirmed.html`, welcome mail, Hints OFF, mature content ON (verified in step 10 part A) |
+| P1 | **PASS with 2 deviations** | Prolow on A (1.0.0, with Marathon `P1 Test` 2 games, 7 tables in total) → TestFlight 42 installed over the App Store app. See the step table below |
+
+P1 step by step:
+- Step 7, session: PASS. Still logged in as Prolow, with no login prompt.
+- Step 9, server settings: PASS. The Profile screen is unchanged.
+- Step 10, Marathon: PASS. `P1 Test` still shows 2 games, and there are 7 tables before and after.
+- Step 11, no other account's data: PASS.
+- Step 12, a Single Game after the upgrade: PASS, after the workaround below.
+- Step 13, profile row before/after: **not compared** (the before capture was not recorded). The row after the upgrade looks correct.
+
+**P1 deviation 1 — Parent Control not carried over (accepted by Peter, no action).**
+- **What happened:** after the upgrade, "Include mature content" was ON although Parent Control had been ON in Build 40.
+- **Likely cause:** Build 40 shows Parent Control ON by default without storing it, and only Save stores it. Only a stored choice is carried over, so the account got the new default.
+- **Decision:** Peter (2026-12-01) accepts mature content ON as the outcome given how few App Store users there are, and wants no further work on it.
+
+**P1 deviation 2 — "Already in a game" right after the upgrade (known issue, release mitigation).**
+- **Cause (confirmed in code and data):**
+  - The one-time storage transition deletes Build 40's own-lobby list (`@quizvibe/ownLobbyLedger/v1` is in `LEGACY_EXACT`) without carrying it over.
+  - The account's leftover row on the same phone is therefore treated as another device's. For Prolow this was `QK30LL`: host, game started, `has_left = false`, expiring 2026-12-02 10:03 UTC.
+  - The result is a hard block.
+- **Impact:** a 1.0.0 user who upgrades while such a row exists (less than 24 h old, e.g. the app was closed on the Final Leaderboard) cannot start or join a game for up to 24 h.
+- **Workaround:** log out and back in. That clears the rows, and P1 step 12 passed after it.
+- **Fix:** keeping the list in the transition needs a new build — it can't go via OTA, because the transition runs on 1.0.1's first launch. It is in the backlog.
+- **Release-day mitigation (proposed by Peter, needs his go at the time):** right after the manual release, and once more 1–2 days later, mark the leftover rows of finished games as left.
+  ```sql
+  -- preview (read-only)
+  select count(*) from public.lobby_players lp
+  join public.rooms r on r.code = lp.room_code
+  where not lp.has_left and lp.user_id is not null
+    and r.game_started and r.created_at < now() - interval '1 hour';
+  -- cleanup (after the preview + Peter's go)
+  update public.lobby_players lp set has_left = true
+  from public.rooms r
+  where r.code = lp.room_code and not lp.has_left and lp.user_id is not null
+    and r.game_started and r.created_at < now() - interval '1 hour';
+  ```
+  - Only target rooms that started more than 1 h ago, so live Build 40 games are not shown as "left".
+  - Users who play on Build 40 after the cleanup and upgrade later can still be blocked for up to 24 h. A recurring cron would close that gap, but it is a separate decision.
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 
