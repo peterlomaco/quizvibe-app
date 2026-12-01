@@ -237,7 +237,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | Step | Action | Gate |
 |---|---|---|
 | D1 | Approve this plan + scope (incl. `5f329a0`) | **G1 ✅ 2026-12-01** |
-| D1b | Icon preview from Brand Master v2 → Peter approves the look | **G1b** |
+| D1b | Icon preview from Brand Master v2 → Peter approves the look | **G1b ✅ 2026-12-01 — icon A approved** (mark v2 metallic, height 600/1024, centred, flat navy `#0B1220`, no alpha) |
 | D2 | Merge Focused Input into the branch (no push yet) | **G2** |
 | D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3** |
 | D4 | Automated checks + review of the full diff; push the branch | **G4** |
