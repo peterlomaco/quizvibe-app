@@ -83,6 +83,8 @@ applied (the app depends on it) but not individually re-verified · `—` env no
 | 0065_multiplayer_v2_removals | ✅ 2026-12-01 | ✅ 2026-11-06 | |
 | 0066_hybrid_turn_results | ✅ 2026-12-01 | ✅ 2026-11-06 | |
 | 0067_multiplayer_v2_join_device | ✅ 2026-12-01 | ✅ 2026-11-06 | rollback for 0062–0067: `rollback/0062_0067_revert.sql` |
+| 0069_lobby_settings_filters | ✅ 2026-12-01 (host → lobby_settings Filter sync verified on Build 42) | ✅ 2026-11-26 | rollback `rollback/0069_0070_revert.sql` |
+| 0070_v2_join_requires_device_client | ✅ 2026-12-01 (Build 40 as host and as joiner in legacy rooms verified) | ✅ 2026-11-26 (`0070-staging-tests.sql` 19/19) | never run `0070-staging-tests.sql` in PROD |
 | 0061_profiles_hints_default_off | ✅ 2026-11-30 (default `'{}'::text[]`, existing rows unchanged; rollback `rollback/0061_revert.sql`) | ✅ 2026-11-04 | default only; new profiles start with Hints off |
 | 0060_deleted_account_tombstones | ✅ 2026-11-30 (+ delete-account redeployed, smoke-tested; rollback `rollback/0060_revert.sql`) | ✅ 2026-10-19 (+ delete-account redeployed, verified end-to-end) | + redeploy `functions/delete-account` on the same project |
 

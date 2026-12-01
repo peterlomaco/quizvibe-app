@@ -279,7 +279,14 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - Kort Build 40-kontroll gick igenom: lobby, join/approve, leave + rejoin, spel.
 - Rollback: `supabase/rollback/0062_0067_revert.sql`. Level 1 tar bara bort triggern; Level 2 är full revert.
 
-**NÄSTA = readiness steg 8 (0069, sedan 0070).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 8 KLART 2026-12-01 (PASS):** 0069 och 0070 är i PROD.
+- Filter-synk är verifierad på Build 42: `true/true` → `false/false`.
+- Build 40 fungerar i legacy-rum, både som host och som joiner: join, approve, leave/rejoin, spel och Re-match.
+- `multiplayerV2` = false, 0 v2-rum, profiles-checksumman är oförändrad.
+- 0068 hoppades över med flit, enligt planen (steg 20).
+- Rollback: `supabase/rollback/0069_0070_revert.sql`.
+
+**NÄSTA = readiness steg 9 (full Build 40-smoke: PtP, Individual device, gäst-join).** Därefter steg 10 (e-post i PROD, 13.6). Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
@@ -378,7 +385,7 @@ Kör **[supabase/check-migrations.sql](supabase/check-migrations.sql)** (read-on
   Verifiera med `check-migrations.sql` (alla sex ✅) och `select value from public.app_config where key = 'feature_gates';`, som ska ge `"multiplayerV2": false`. Flaggen förblir **false i PROD** tills Step 8 (hela hybrid-flödet klart och testat). Migrationerna är no-op för rum med `multiplayer_v2 = false`, så de ändrar inget beteende i PROD. Ingen OTA krävs. Staging klart + verifierat 2026-11-06 (commits `40fadcb`, `dcb3799`, `054bdf2`).
   - OBS: klientkoden på `logo-gold-home` fungerar mot PROD även INNAN migrationerna körts (fallbacks för saknade kolumner). Två ändringar gäller dock ALLA rum så fort koden når PROD via OTA/build, oberoende av flaggen: credit dras först efter lyckad start (C1) och "Game already started" vid sen join (C5).
 - [ ] **Efter Apple-godkännande — Security Batch 1 (0068) + check-clips**: kör `supabase/batch1-precheck.sql` (read-only) i PROD → visa resultatet för Peter → kör `0068_security_guards.sql` → `check-migrations.sql` (0068 ✅) → smoke-test (lobby, join, approve, spel, Final Leaderboard-re-match, Marathon-re-match, radera testkonto) → deploya `check-clips` (Verify JWT OFF, verifiera Code-fliken). Kör ALDRIG `batch1-staging-tests.sql` i PROD (den skapar testanvändare, även om allt rullas tillbaka). Se "Security remediation (2026-11-13)".
-- [ ] **Efter Apple-godkännande — Filter-sync (0069)**: kör `0069_lobby_settings_filters.sql` i PROD SQL Editor → `check-migrations.sql` (0069 ✅). Utan den visar non-host-enheter Filter-defaulten i stället för host:ens val (spelet påverkas inte — host bygger frågorna). Ingen OTA krävs. Staging klart + verifierat av Peter 2026-11-26.
+- [x] **KLART 2026-12-01 (PROD, Peters go; 0070 samma dag) — Filter-sync (0069)**: kör `0069_lobby_settings_filters.sql` i PROD SQL Editor → `check-migrations.sql` (0069 ✅). Utan den visar non-host-enheter Filter-defaulten i stället för host:ens val (spelet påverkas inte — host bygger frågorna). Ingen OTA krävs. Staging klart + verifierat av Peter 2026-11-26.
 - [ ] **Ny tagline i "Confirm signup"-mailet (2026-11-04)**: repo-filen `supabase/email-templates/confirm-signup.html` har "Play your way. Anytime. Anywhere." men det LIVE mailet renderas från dashboard-templaten — klistra in filen i Auth → Emails → Templates → "Confirm signup" på BÅDE staging och PROD. (Landningssidan `docs/email-confirmed.html`, "Music. Film/TV. Memories.", går live först när branchen når master.)
 - [ ] **Lanseringsdagen**: sätt `app_config.free_premium_promo.until` i PROD = go-live + 1 månad (placeholder 2026-12-31 nu).
 - [ ] **Betald prenumeration efter kampanjen** (planera ~1 mån efter lansering). Kampanjslut styrs av `free_premium_promo.until` — förläng med SQL om 2.0.0 dröjer — ingen OTA krävs: cachad `app_config` vinner över den bakade `OFFER_BACKSTOP_UNTIL`, som bara gäller enheter som aldrig nått Supabase (verifierat 2026-11-27, readiness avsnitt 14). Förslag: kampanjslut = lansering + 5–6 v, submit 1.0.1 vecka 3–4. Ordning:

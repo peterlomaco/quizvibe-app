@@ -177,7 +177,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` — **DONE 2026-11-30/12-01, all PASS**, see "Step 5 result" below |
 | 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match; plus a Build 40 registration (lands on the new `email-confirmed.html`, new profile has `images_enabled_categories = {}`) | works as before — **DONE 2026-12-01, PASS**, see "Step 6 result" below |
 | 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` — **DONE 2026-12-01, all PASS**, see "Step 7 result" below |
-| 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD |
+| 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD — **DONE 2026-12-01, all PASS**, see "Step 8 result" below |
 | 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) |
 | 10 | PROD email update, sections 13.6 steps E-P1 → E-P7 (separate approval); requires step 4a (hosted logo) | per 13.6; done before P8 |
 
@@ -378,6 +378,37 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
    - Level 2 is a full revert in one transaction.
    - Its pre-check must show no v2 usage first.
 9. **Ledger fix:** `check-migrations.sql` shows 0046 applied in PROD (2026-09-23, inert). `MIGRATIONS.md` said "held" and is now corrected.
+
+**Step 8 result (0069 + 0070, PROD, 2026-12-01): ALL PASS. multiplayerV2 stays OFF.**
+1. **Review.**
+   - 0069 adds two nullable columns to `lobby_settings`, with no default. Clients write them in a separate targeted UPDATE, and a `null` value falls back to "mature content on, theme questions off". Build 40 never touches the columns.
+   - 0070 adds a trigger that only rejects a join in `multiplayer_v2` rooms, and only when the joiner's own row has no `device_mode`.
+   - 0068 is skipped on purpose: it belongs to step 20 (after the release and `min_supported_build`), and 0070 does not depend on it.
+   - No new dump was taken. Neither migration modifies existing rows, the pre-0062 dump is verified and about 1 h old, and both rollbacks are lossless apart from per-lobby Filter values.
+2. **Capture (07:59:32 UTC).**
+   - `multiplayerV2` false, 1 room, 0 v2 rooms, 1 `lobby_settings` row.
+   - 59 users, 19 profiles, profiles checksum `cf24880c649b8c4a1c6407db04835537`.
+   - No Filter columns, no `enforce_v2_join_client`.
+3. **0069.**
+   - Both columns exist as boolean, nullable, with no default. Older lobbies stay `NULL`.
+   - **Sync test (TestFlight Build 42 host, lobby `XT50AX`):**
+     - "Include mature content" OFF + theme ON → `true / true`;
+     - both switched back → `false / false`.
+4. **0070.**
+   - Triggers: `enforce_lobby_join_eligibility`, `enforce_v2_join_client` and `lobby_players_updated_at` are all enabled.
+   - The function is SECURITY DEFINER, and its body blocks only in v2 rooms when `device_mode` is null.
+   - Its ACL is the default, which is harmless: a function returning `trigger` cannot be called directly.
+   - The v2-only logic is the same function that passed 19/19 in `0070-staging-tests.sql` on STAGING. That script is never run in PROD.
+5. **Build 40 checks after 0070, two runs, all 6 steps PASS:** lobby, join + approve, leave + rejoin, Individual device game to the Final Leaderboard, Re-match, delete.
+   - Run 1: Build 40 host, Build 42 joiner.
+   - Run 2: Build 42 host, **Build 40 joiner** (the case 0070 checks).
+6. **Final state.**
+   - `feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": false}`.
+   - 0 v2 rooms, 0 frozen configs, 0 `device_mode` rows.
+   - 59 users, 19 profiles, **profiles checksum unchanged**.
+   - `app_config` = `feature_gates,free_premium_promo,paid_subscription`.
+   - `check-migrations.sql`: 0069 and 0070 ✅; only 0013, 0016, 0017 and 0068 remain MISSING.
+7. **Rollback:** `supabase/rollback/0069_0070_revert.sql`. Revert 0070 first.
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 

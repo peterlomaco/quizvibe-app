@@ -1,0 +1,30 @@
+-- ROLLBACK for 0069 + 0070 — written 2026-12-01 for the PROD cutover (Phase B step 8).
+--
+-- DO NOT RUN unless Peter explicitly decides to roll back. The two parts are
+-- independent; revert 0070 first if both are reverted.
+--
+-- Both builds tolerate the rollback:
+--   • Build 40 never uses these objects.
+--   • Build 42 writes the Filter columns in a separate targeted UPDATE that only
+--     console.warns when the columns are missing, and reads them with `?? false`.
+--     Without 0070, a Build 40 device could join a multiplayer_v2 room — which
+--     cannot exist while feature_gates.multiplayerV2 = false.
+
+-- ════════════════════════════════════════════════════════════════════════
+-- 0070 — remove the v2 client check (no data involved)
+-- ════════════════════════════════════════════════════════════════════════
+-- drop trigger if exists enforce_v2_join_client on public.lobby_players;
+-- drop function if exists public.enforce_v2_join_client();
+-- Verify:
+--   select count(*) from pg_trigger
+--   where tgrelid = 'public.lobby_players'::regclass and tgname = 'enforce_v2_join_client';  -- → 0
+
+-- ════════════════════════════════════════════════════════════════════════
+-- 0069 — remove the Filter columns
+-- ════════════════════════════════════════════════════════════════════════
+-- Loses only the hosts' per-lobby Filter values (lobby_settings rows live for
+-- 24 h with their room). Profiles keep their own Parent Control choice; this
+-- does not touch profiles.
+-- alter table public.lobby_settings drop column if exists include_theme_questions;
+-- alter table public.lobby_settings drop column if exists parent_control_enabled;
+-- Verify: supabase/check-migrations.sql shows both 0069 rows as MISSING again.
