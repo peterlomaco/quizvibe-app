@@ -21,8 +21,10 @@
 //   2. Within LEGACY_TRUST_WINDOW_MS of the migration (rooms live 24 h, so
 //      afterwards every room the ledger can name has expired) and not before
 //      it (a device clock moved backwards → unverifiable).
-//   3. The room existed before the migration (rooms.expires_at is creation +
-//      24 h and never extended).
+//   3. The room existed before the migration. rooms.expires_at is set once by
+//      the creating device (registerActiveRoom: its clock + 24 h) and never
+//      extended, so for a Build 40 host row this compares two readings of
+//      the same phone's clock.
 //   4. Nothing wrote the row after the migration (lobby_players.updated_at,
 //      bumped by the touch_updated_at trigger on every write).
 //

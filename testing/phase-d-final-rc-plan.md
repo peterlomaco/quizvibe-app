@@ -72,7 +72,7 @@ The entries go into a **separate, bounded** key, not into the normal ledger, bec
 0. **it is a HOST row** (`is_host = true`). Non-host legacy rows always stay foreign — see 3.3a;
 1. its key is in `legacyOwnLobbyLedger.keys`;
 2. now < `migratedAt` + 24 h (rooms expire after 24 h; afterwards the set is dead, and it is deleted on first read after expiry);
-3. the room existed before the migration: `rooms.expires_at − 24 h ≤ migratedAt` (expires_at is never extended);
+3. the room existed before the migration: `rooms.expires_at − 24 h ≤ migratedAt`. `expires_at` is set once by the creating device in `registerActiveRoom` (its clock + 24 h, same in Build 40) and never extended, so for a Build 40 host row both sides come from the same phone's clock;
 4. nothing wrote the row after the migration: `lobby_players.updated_at ≤ migratedAt` (add `updated_at` to the finder's select; the 0003 `touch_updated_at` trigger bumps it on every write).
 
 If one condition fails → the membership stays **foreign** and the hard block applies exactly as today. Matching own rows go through the existing silent reclaim (`leaveOtherActiveMemberships`), identical to today's own-row path.
@@ -304,6 +304,56 @@ Normal lobby create/join/leave/Re-match/logout paths are untouched: the trusted 
 - Real-device proof is still pending: U1–U7 + U1c on STAGING #43, P1/P1b on PROD #44.
 
 **Backlog (not fixed in this release):** the 56 typecheck errors, and separating the app typecheck from the Deno Edge Functions / rollback files. See CLAUDE.md "Build 42 backlog".
+
+### G4 result (2026-12-01) — full-diff review vs `v1.0.1`, then push
+
+**Scope:** 36 files differ from `v1.0.1`, and every one belongs to an approved item:
+- **App code:**
+  - the 7 slider/Generic Filter commits: `EraSliderMarker.tsx`, `FilterGroup.tsx`, `useDragScrollLock.ts`, part of `LobbyScreen.tsx`/`ProfileScreen.tsx`;
+  - Focused Input incl. `5f329a0`: `app/index.tsx`, `FocusedInputView.tsx`, `usePlayerNameDraft.ts`, `useRoomCodeDraft.ts`, part of `LobbyScreen.tsx`/`ProfileScreen.tsx`;
+  - the ledger fix: `storageTransition.ts`, `legacyOwnLobbyLedger.ts`, `ownLobbyLedger.ts`, `activeLobbyGuard.ts`, `mockLobbyPlayers.ts`, plus 3 test files.
+- **Icon:** `assets/images/icon.png`, `design/app-icon/*`.
+- **Docs and records:** `CLAUDE.md`, `docs/about|contact|support.md` (identical to master), `supabase/MIGRATIONS.md`, `supabase/rollback/*`, `testing/*`.
+
+No changes to `package.json`, lockfiles, `app.json`, `app.config.js`, `eas.json` or `patches/`; no other asset changed.
+
+**Hygiene:**
+- No debug code: the only added `console.log` is the icon script's command-line output.
+- No `.only`/`.skip`, no test-only configuration, no temporary files.
+- No credentials, dumps or user data. The only secret-like matches are SQL grant statements, environment-variable reads (no values) and backup **paths** in release records. The only email added is the public `info@quizvibe.se`.
+
+**Ledger safety review:**
+
+| Question | Finding |
+|---|---|
+| Can another device take over or modify a host row? | No client path writes another device's host row (`player_id '1'`):<br>• `setLobbyPlayers` (bulk) only runs in host mode on the creating device.<br>• `upsertOwnLobbyPlayer`, `markOwnPlayerLeft` and the `publishOwn*` updates target the caller's own non-host `player_id`.<br>• `resolveJoinerId` skips host rows.<br>• Joining your own hosted lobby by code is refused (`isOwnLobby`).<br>• `claim_carry_over_row` only claims rows without a `user_id`.<br>• Re-match/Play Again lobbies are new rooms.<br>• Server RPCs (`start_lobby_game`, Spotify removals) update `rooms` or delete rows; they don't hand over host rows. |
+| Any write after the upgrade | Bumps `updated_at` (trigger `lobby_players_updated_at`) → the row stays foreign |
+| 24 h room lifetime | `expires_at` is set once in `registerActiveRoom` (creating phone's clock + 24 h, same in Build 40) and never updated. Corrected in 3.2 |
+| Timestamp comparisons and phone clock | Condition 3 compares two readings of the same phone's clock. Condition 4 compares server `updated_at` with the phone's `migratedAt`: a phone clock that runs ahead only matters for writes to that host row after the upgrade, and only the dead Build 40 app wrote it. Clock moved back, or missing/unparseable timestamps → foreign |
+| Ambiguous ownership | Non-host rows always stay foreign (takeover regression test). A trusted host-row reclaim deletes that room, exactly like today's own-room reclaim. Its host app ended at the upgrade, so no running game can depend on it. A saved "Play later" 1vs1 lobby among these rooms was already unreachable for the host, because the transition resets saved lobbies |
+| Account switching / logout | Only rows with `user_id = auth.uid()` are compared; logout clears both ledgers; another account's room with the same code would be created after the upgrade → foreign |
+| Idempotency | Marker unchanged; crash retry keeps the first `migratedAt`; Build 42 → new build skips |
+| STAGING/PROD isolation | The record is written under the running project's env key only; `user_id`s differ between projects |
+| Other-device protection | Unchanged for every row that isn't a trusted legacy host row |
+| Database changes | **None needed.** `updated_at` and `expires_at` exist on both projects (0002, 0003) and are readable for own rows/rooms under current policies |
+
+**Result: no material safety issue.** One comment in `legacyOwnLobbyLedger.ts` and the plan wording were corrected (the `expires_at` source); no behaviour change.
+
+**Docs:**
+- `CLAUDE.md` now states Expo SDK 57 / RN 0.86 / React 19.2, and the iOS 27 planning starts from SDK 57. No active release document referenced SDK 54.
+- The Build 40 legacy-ledger rule and the non-host limitation with its logout/login workaround are in `CLAUDE.md` (one-game-per-account section).
+- The TypeScript backlog entry is kept.
+
+**Automated checks (on the G4 commit's content):**
+- Tests: 37 files, **733 passed, 3 skipped**.
+- Typecheck: 56 errors, **identical to G3**.
+- iOS fingerprint: **`1b3477aa8f00bf904ad307e63307f4189eb2f894`** (unchanged).
+
+**Push safety:** no workflow runs on a branch push:
+- `ota-on-clip-fix-merge.yml` only runs on a merged `bot/clip-fix` PR into master, or a manual dispatch;
+- `youtube-validate-nightly.yml` only runs on its schedule or a manual dispatch.
+
+GitHub Pages builds only from master, and EAS builds/updates only start from the CLI.
 
 ## Known limitation (accepted by Peter 2026-12-01)
 

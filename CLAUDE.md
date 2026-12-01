@@ -1,6 +1,6 @@
 # QuizVibe
 
-Expo Router quiz app (React Native 0.81, React 19, Expo SDK 54). Dark-themed, mobile-first. Mock data on the client; en `backend/`-folder är påbörjad för content-katalog + bild-pipeline (ingen live-API ännu — se "Backend" nedan).
+Expo Router quiz app (React Native 0.86, React 19.2, Expo SDK 57 — uppgraderat från SDK 54 2026-09-08, `c8f44de`; Build 40, 42 och 1.0.1-RC är alla SDK 57). Dark-themed, mobile-first. Mock data on the client; en `backend/`-folder är påbörjad för content-katalog + bild-pipeline (ingen live-API ännu — se "Backend" nedan).
 
 ## Aktiv roadmap (uppdaterad 2026-06-03)
 
@@ -219,7 +219,7 @@ Varningen blockerar inte 1.0.1 eller den kommersiella lanseringen.
 ⚠ **Uppgradera INGENTING nu.** Inga beroenden, SDK-versioner eller byggkonfigurationer ändras under PROD-cutovern eller lanseringen (Peter 2026-12-01). Det här är enbart planering.
 
 **Teknisk uppgraderingsaktivitet, Q1 2027 — mål klar senast slutet av februari 2027** (så att det finns marginal före april). Utredningen ska täcka:
-1. **Expo SDK:** vilken version som stöder Xcode 27 / iOS 27 SDK, och migreringsstegen från SDK 54.
+1. **Expo SDK:** vilken version som stöder Xcode 27 / iOS 27 SDK, och migreringsstegen från nuvarande SDK 57 (RN 0.86).
 2. **React Native:** versionen som följer med det Expo-SDK:t, och ändringar i New Architecture/Fabric.
 3. **EAS build-image:** vilken image som har Xcode 27 och hur den väljs i `eas.json`.
 4. **Xcode 27:** nya varningar och fel, deployment target, Swift-version.
@@ -410,7 +410,6 @@ Därefter steg 4 (0060 → `delete-account`-redeploy, smoke med dedikerat testko
 - [ ] Reset password: samma lösenord som förut ger 422 och ett omförsök med samma (förbrukade) kod visar "Invalid code" — behåll verifierad session och be bara om ett annat lösenord.
 - [ ] Städ: 11 TS-fel (`parentControlled`-typ, StatusBar-prop, `Generation`-export, dubbla nycklar i `hintsData`), lint-baslinje, backend-tsconfig.
 - [ ] **TypeScript-baslinjen (Phase D, 2026-12-01): `npx tsc --noEmit` ger 56 fel** — 10 i appen (`parentControlled` ×3 i quiz.tsx, StatusBar-prop i `_layout.tsx`, dubbla nycklar ×6 i `hintsData.ts`), 1 i `backend/content/distractors.ts`, resten i Deno-filer (`supabase/functions/*`, `supabase/rollback/delete-account-pre-0060.index.ts`). **Separera app- och Deno-typecheck** (egen tsconfig/exclude för `supabase/`) så appens baslinje blir meningsfull. Fixas INTE i 1.0.1 — inga nya fel får tillkomma (jämför rad för rad mot baslinjen).
-- [ ] Dokumentation: CLAUDE.md:s inledning säger "Expo SDK 54 / RN 0.81", men projektet uppgraderades till **SDK 57 / RN 0.86** 2026-09-08 (`c8f44de`). Rätta beskrivningen och iOS 27-planeringen (som utgår från SDK 54).
 - [ ] terms.md §7.1 bild-text.
 - [ ] Ingång till `/leaderboards`.
 - [ ] `QuizVibeAlertHost` (Modal) kan ritas ovanpå UpdateRequiredScreen — låt gaten stänga öppna dialoger.
@@ -584,6 +583,10 @@ All client-side via AsyncStorage. No server. Screens reload data on focus (`useF
 - **Ett startat Remote 1vs1-rum spärrar inte** (asynkron duell, 48h; rummet ligger kvar med flit). En 1vs1-lobby som inte startat spärrar.
 - **Max 24 h låsning**: spärren räknar bara rum med `expires_at > now()`, och `expires_at` = skapandet + 24h (förlängs inte). Låses upp tidigare av Home/Leave/Quit eller logout på den andra enheten (logout kör `leaveAllActiveMembershipsForUser`). Peter har accepterat priset: en enhet som stängs mitt i spelet utan Leave låser kontot på andra enheter tills dess.
 - Spärren är klient-sidig (rena gäster har en egen anon-uid per enhet och påverkas inte). Tester: `backend/content/test/activeLobbyGuard.test.ts`.
+- **Build 40 → 1.0.1-uppgraderingen (Phase D, Peter 2026-12-01, commit `8f1ff6e`):** övergången (`storageTransition.ts`) bevarar Build 40:s `@quizvibe/ownLobbyLedger/v1` som en separat post `envKey('legacyOwnLobbyLedger')` = `{keys, migratedAt}` i stället för att bara radera den. `isTrustedLegacyHostRow` ([legacyOwnLobbyLedger.ts](src/utils/legacyOwnLobbyLedger.ts)) godtar en post som "egen" ENBART för en **host-rad**, inom 24 h efter uppgraderingen, i ett rum skapat före den (`rooms.expires_at` − 24 h, satt av den skapande telefonens klocka) och på en rad som inte skrivits sedan (`lobby_players.updated_at`). Allt annat — saknat, trasigt, utgånget, overifierbart — behåller spärren.
+  - ⚠ **Känd begränsning, medvetet kvar:** kvarlämnade **non-host**-rader från Build 40 ger fortfarande "Already in a game". En annan enhet med samma konto kan ta över en non-host-rad (kodjoin återanvänder en befintlig non-host-rad med samma spelarnamn, `resolveJoinerId`), och inget i raden skiljer det från en övergiven rad. Workaround: **logga ut och in igen** (logout lämnar alla kontots lobbyer och rensar båda ledgrarna). Lös INTE detta genom att lita på non-host-rader — konto-/enhetsskyddet går före.
+  - Host-rader kan inte tas över: `resolveJoinerId` hoppar över host-rader, kodjoin till egen lobby nekas (`isOwnLobby`), och bara den skapande enheten skriver host-raden (`setLobbyPlayers` körs bara i hostMode; `claim_carry_over_row` rör bara rader utan `user_id`).
+  - Step 16a-städ-SQL:en körs ALDRIG. Tester: `storageTransition.test.ts`, `legacyOwnLobbyLedger.test.ts`, `activeLobbyGuard.test.ts` (inkl. takeover-regressionen).
 
 **Synkron profil-spegel — login-state får ALDRIG seedas från `null`** (fix 2026-08-12): `getCachedProfile()` i [profileStorage.ts](src/utils/profileStorage.ts) returnerar senast kända profil **synkront** — `undefined` = ohydrerad (vi VET inte), `null` = utloggad, objekt = inloggad. Spegeln uppdateras av `loadProfile`/`saveProfile`/`clearProfile` och värms från AsyncStorage vid modul-load.
 
