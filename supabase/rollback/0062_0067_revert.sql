@@ -1,0 +1,57 @@
+-- ROLLBACK for 0062–0067 (Multiplayer v2 server side) — written 2026-12-01 for
+-- the PROD cutover (Phase B step 7).
+--
+-- DO NOT RUN unless Peter explicitly decides to roll back. Run ONE level only.
+--
+-- While app_config.feature_gates.multiplayerV2 = false, every room is created
+-- with rooms.multiplayer_v2 = false and all of 0062–0067 is inert, EXCEPT the
+-- trigger enforce_lobby_join_eligibility, which runs on every lobby_players
+-- insert / update of device_mode or has_left (it returns at once for legacy
+-- rooms). Level 1 removes only that active part; Level 2 removes everything.
+--
+-- Both builds tolerate the rollback: Build 40 never uses these objects; Build 42
+-- retries room creation without multiplayer_v2 and the join write without
+-- device_mode, and keeps its cached feature gates (multiplayerV2 false) when the
+-- feature_gates row is missing.
+
+-- ── Pre-check (read-only; run first, must show no v2 usage) ─────────────
+-- select
+--   (select count(*) from public.rooms where multiplayer_v2)                   as v2_rooms,
+--   (select count(*) from public.rooms where game_config is not null)          as frozen_configs,
+--   (select count(*) from public.lobby_players where device_mode is not null)  as device_rows,
+--   (select count(*) from public.lobby_turn_results)                           as turn_results,
+--   (select count(*) from public.lobby_removed_players)                        as removed_rows,
+--   (select value from public.app_config where key = 'feature_gates')          as feature_gates;
+-- Expected: 0 / 0 / 0 / 0 / 0 / {"allAtOnce": "everyone", "multiplayerV2": false}.
+-- If anything is non-zero, STOP: v2 has been used and Level 2 would delete data.
+
+-- ════════════════════════════════════════════════════════════════════════
+-- LEVEL 1 — remove the only active part (keeps all objects, no data loss)
+-- ════════════════════════════════════════════════════════════════════════
+-- drop trigger if exists enforce_lobby_join_eligibility on public.lobby_players;
+-- Verify:
+--   select count(*) from pg_trigger
+--   where tgrelid = 'public.lobby_players'::regclass
+--     and tgname = 'enforce_lobby_join_eligibility';   -- → 0
+
+-- ════════════════════════════════════════════════════════════════════════
+-- LEVEL 2 — full revert to the pre-0062 schema (one transaction)
+-- ════════════════════════════════════════════════════════════════════════
+-- begin;
+--   drop trigger if exists enforce_lobby_join_eligibility on public.lobby_players;
+--   drop function if exists public.enforce_lobby_join_eligibility();
+--   drop function if exists public.record_turn_result(text, int, text, int, boolean, double precision, text, boolean);
+--   drop function if exists public.get_turn_results(text);
+--   drop function if exists public.start_lobby_game(text, text, text[], boolean, boolean);
+--   drop function if exists public.set_lobby_spotify(text, boolean);
+--   drop function if exists public.qv_effective_device(boolean, text, text, uuid);
+--   drop function if exists public.qv_is_registered_user(uuid);
+--   drop table if exists public.lobby_turn_results;
+--   drop table if exists public.lobby_removed_players;
+--   alter table public.lobby_players drop constraint if exists lobby_players_device_mode_check;
+--   alter table public.lobby_players drop column if exists device_mode;
+--   alter table public.rooms drop column if exists game_config;
+--   alter table public.rooms drop column if exists multiplayer_v2;
+--   delete from public.app_config where key = 'feature_gates';
+-- commit;
+-- Verify: supabase/check-migrations.sql shows 0062–0067 as MISSING again.

@@ -176,7 +176,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass — **DONE 2026-11-30**: `origin/master` `0c5c667..9bcbd1b` (fast-forward, exactly `v1.0.1^{commit}`), Pages `built 9bcbd1b` 18:22:50 UTC; section 11 results below (iPhone Safari + new-signup landing still to be checked by Peter) |
 | 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` — **DONE 2026-11-30/12-01, all PASS**, see "Step 5 result" below |
 | 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match; plus a Build 40 registration (lands on the new `email-confirmed.html`, new profile has `images_enabled_categories = {}`) | works as before — **DONE 2026-12-01, PASS**, see "Step 6 result" below |
-| 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` |
+| 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` — **DONE 2026-12-01, all PASS**, see "Step 7 result" below |
 | 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD |
 | 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) |
 | 10 | PROD email update, sections 13.6 steps E-P1 → E-P7 (separate approval); requires step 4a (hosted logo) | per 13.6; done before P8 |
@@ -340,6 +340,44 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
 - **Database check.** The Build 40 account `Prolow` (2026-12-01 07:09:46 UTC) has `images_enabled_categories = {}`, so 0061 also applies to Build 40 signups.
 - **`Proflow-1`** (the step 5d account, build 42) was deleted on purpose by Peter with Delete Account. It is tombstoned, which is expected.
 - **For P1:** keep one phone on 1.0.0. P1 needs it to test installing TestFlight 42 over Build 40.
+
+**Step 7 result (0062–0067, PROD, 2026-12-01): ALL PASS. multiplayerV2 stays OFF.**
+1. **Review before running.** Every migration is a no-op for rooms with `multiplayer_v2 = false`, which covers all existing rooms and every room Build 40 creates.
+   - Build 40 has no v2 code.
+   - Build 42 reads `multiplayerV2: false`, the same as its built-in default. It writes `multiplayer_v2 = false` and only writes `device_mode` in v2 rooms.
+   - The only part that is active at runtime is the trigger `enforce_lobby_join_eligibility`. For legacy rooms it returns immediately.
+2. **Fresh backup** `…\QuizVibe-Backups\2026-12-01-pre-0062\`, taken 08:21–08:22 local time:
+   - `roles.sql` 297 B, byte-identical to before;
+   - `schema.sql` 119 651 B;
+   - `data.sql` 431 712 B, 55 tables. That is one more than before, the 0060 tombstone table, and the dump includes 0060 + 0061.
+3. **Capture at 07:23:09 UTC:**
+   - 59 users, 19 profiles;
+   - 1 active legacy room with a game in progress and 1 lobby player;
+   - `app_config` = `free_premium_promo,paid_subscription`; `is_lobby_member` exists;
+   - no v2 columns, functions or tables; `lobby_players` triggers = `lobby_players_updated_at`.
+4. **Applied one at a time, each verified straight afterwards:**
+   - **0062:** `feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": false}`. `rooms.multiplayer_v2` is boolean, not null, default false, with 0 v2 rooms.
+   - **0063:** `lobby_players.device_mode` is a nullable text column with no default. The check constraint allows only null, `host` or `own`. 0 rows have a value.
+   - **0064:** `rooms.game_config` is jsonb with 0 frozen configs; the trigger is enabled.
+     - `enforce_lobby_join_eligibility` and `qv_is_registered_user` are security definer, callable by postgres + service_role only.
+     - `set_lobby_spotify` and `start_lobby_game` are security definer, callable by `authenticated` and not by anon.
+     - `qv_effective_device` keeps the default grants: it is a pure helper with no data access, same as STAGING.
+   - **0065:** `lobby_removed_players` has RLS on, no client grants and 0 rows. The trigger function and `set_lobby_spotify` are updated, with the ACL unchanged.
+   - **0066:** `lobby_turn_results` has RLS on, no client grants and 0 rows. `record_turn_result` and `get_turn_results` are security definer, callable by `authenticated` and not by anon.
+   - **0067:** the trigger function has the Step 6 body (`has_step6` = true), is security definer and is callable by postgres + service_role only.
+5. **`check-migrations.sql`:** 0062–0067 ✅. Still missing, as expected: 0013, 0016 and 0017 (intentionally), 0068 (after Apple), 0069 and 0070 (step 8).
+6. **Final state:** `feature_gates` is unchanged (`multiplayerV2: false`). 0 v2 rooms, 0 frozen configs, 0 `device_mode` rows. 59 users and 19 profiles, unchanged.
+7. **Short Build 40 check (App Store 1.0.0, two phones):** all PASS.
+   - The lobby shows Pass-the-Phone / Individual device.
+   - Join and approve work.
+   - Leaving and rejoining with the same code works.
+   - A game plays to the end, then Home.
+   - The full smoke test (including Pass-the-Phone and a guest join) is step 9.
+8. **Rollback:** `supabase/rollback/0062_0067_revert.sql`.
+   - Level 1 drops only the trigger (no data loss).
+   - Level 2 is a full revert in one transaction.
+   - Its pre-check must show no v2 usage first.
+9. **Ledger fix:** `check-migrations.sql` shows 0046 applied in PROD (2026-09-23, inert). `MIGRATIONS.md` said "held" and is now corrected.
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 

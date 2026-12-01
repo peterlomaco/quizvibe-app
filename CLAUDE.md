@@ -273,7 +273,13 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - Första försöket gjordes på fel bygge: TestFlight 42 + dev-bygget, som visade "1 by 1" från STAGING. Det räknades inte, och testet gjordes om på 1.0.0.
 - Behåll en telefon på 1.0.0, eftersom P1 behöver den.
 
-**NÄSTA = readiness steg 7 (0062–0067, multiplayerV2 förblir false).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 7 KLART 2026-12-01 (PASS): 0062–0067 i PROD, multiplayerV2 = false.**
+- Färsk backup finns i `…\QuizVibe-Backups\2026-12-01-pre-0062\`.
+- Varje migration verifierades direkt efter körning.
+- Kort Build 40-kontroll gick igenom: lobby, join/approve, leave + rejoin, spel.
+- Rollback: `supabase/rollback/0062_0067_revert.sql`. Level 1 tar bara bort triggern; Level 2 är full revert.
+
+**NÄSTA = readiness steg 8 (0069, sedan 0070).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
@@ -361,7 +367,7 @@ Kör **[supabase/check-migrations.sql](supabase/check-migrations.sql)** (read-on
 - [x] Add for Review → Submit — SUBMITTED 2026-09-24 23:41, build **#38** (ersatte #36/#37 pga Expo-template-ikon), submission `709a5a00-769d-441a-b3e5-9cf5bbd005c9`. **Bytt till MANUELL release 2026-09-26** (under Waiting for Review) — efter godkännande står den i "Pending Developer Release" tills Peter trycker Release. JS-/innehållsfixar före release går via `npx eas update --branch production --platform ios`; nytt binärbygge för 1.0 kräver Developer Reject (= ny review).
 - [x] **KLART 2026-11-30 (före Apple-godkännande, Peters go): återregistrerings-block (0060)** — se readiness 8.1 Step 4 result. Ursprunglig plan:: kör `0060_deleted_account_tombstones.sql` i PROD SQL Editor → redeploya `delete-account` på PROD (Verify JWT OFF, verifiera Code-fliken) → läs + pusha privacy-raden till master → `npx eas update --branch production --platform ios` för Register-texten. Verifiera: radera ett testkonto i PROD → `select * from public.deleted_account_tombstones` ger en rad. Staging klart + verifierat 2026-10-19. ⚠ Ordningen: migrationen FÖRE funktionen (funktionen skriver till tabellen; utan den failar delete med `tombstone_failed`).
 - [x] **KLART 2026-11-30 (PROD, Peters go före Apple-godkännande), verifierat 2026-12-01 — Hints av för nya konton (0061)**: kör `0061_profiles_hints_default_off.sql` i PROD SQL Editor (en rad, ingen OTA). Staging klart 2026-11-04.
-- [ ] **Efter Apple-godkännande — Multiplayer v2-migrationer (0062–0067)**: kör i PROD SQL Editor, i ordning:
+- [x] **KLART 2026-12-01 (PROD, Peters go, multiplayerV2 = false) — Multiplayer v2-migrationer (0062–0067)**: kör i PROD SQL Editor, i ordning:
   - `0062_multiplayer_v2_gates.sql`: bara huvud-SQL:en, ALDRIG de kommenterade snippetarna längst ned.
   - `0063_lobby_players_device_mode.sql`
   - `0064_multiplayer_v2_server_rules.sql`

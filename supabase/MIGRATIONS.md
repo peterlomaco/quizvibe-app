@@ -76,7 +76,13 @@ applied (the app depends on it) but not individually re-verified · `—` env no
 | 0044b_check_constraints | ✅ 2026-08-30 | ✅ 2026-08-30 | |
 | 0044c_policy_hardening | ✅ 2026-08-30 | ✅ 2026-08-30 | |
 | 0045_lobby_players_insert_hardening | ✅ 2026-08-30 | ✅ 2026-08-30 | all 4 join flows verified on staging first |
-| 0046_subscription_entitlements | ⬜ (held — E1 foundation) | — | + deploy `functions/revenuecat-webhook` |
+| 0046_subscription_entitlements | ✅ 2026-09-23 (inert until the RevenueCat webhook + server-premium cutover; confirmed by `check-migrations.sql` 2026-12-01) | ✅ 2026-09-23 | + deploy `functions/revenuecat-webhook` (post-launch) |
+| 0062_multiplayer_v2_gates | ✅ 2026-12-01 (`feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": false}`) | ✅ 2026-11-06 (multiplayerV2 true) | **never** run the commented STAGING snippet in PROD |
+| 0063_lobby_players_device_mode | ✅ 2026-12-01 | ✅ 2026-11-06 | |
+| 0064_multiplayer_v2_server_rules | ✅ 2026-12-01 | ✅ 2026-11-06 | join trigger; no-op for legacy rooms |
+| 0065_multiplayer_v2_removals | ✅ 2026-12-01 | ✅ 2026-11-06 | |
+| 0066_hybrid_turn_results | ✅ 2026-12-01 | ✅ 2026-11-06 | |
+| 0067_multiplayer_v2_join_device | ✅ 2026-12-01 | ✅ 2026-11-06 | rollback for 0062–0067: `rollback/0062_0067_revert.sql` |
 | 0061_profiles_hints_default_off | ✅ 2026-11-30 (default `'{}'::text[]`, existing rows unchanged; rollback `rollback/0061_revert.sql`) | ✅ 2026-11-04 | default only; new profiles start with Hints off |
 | 0060_deleted_account_tombstones | ✅ 2026-11-30 (+ delete-account redeployed, smoke-tested; rollback `rollback/0060_revert.sql`) | ✅ 2026-10-19 (+ delete-account redeployed, verified end-to-end) | + redeploy `functions/delete-account` on the same project |
 
