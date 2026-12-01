@@ -1,16 +1,16 @@
-# G6 — STAGING TestFlight Build 43 device checklist (1.0.1 final RC)
+﻿# G6 — STAGING TestFlight Build 44 device checklist (1.0.1 final RC)
 
-Build under test: **1.0.1 (43)**, profile `staging-testflight`, STAGING Supabase (`tottbiuikbdarsjlpxwn`), channel `preview`, runtime `1b3477aa8f00bf904ad307e63307f4189eb2f894`, source tag `rc/1.0.1-build43-staging` = `8fb0ef3`. Build details: see "G5 result" in `phase-d-final-rc-plan.md`.
+Build under test: **1.0.1 (44)**, profile `staging-testflight`, STAGING Supabase (`tottbiuikbdarsjlpxwn`), channel `preview`, runtime recorded at G3b/G5b, source tag `rc/1.0.1-build44-staging` (commit recorded at G5b). Build details: see "G5b result" in `phase-d-final-rc-plan.md`.
 
-⚠ **STAGING ONLY. Never select build 43 in App Store Connect.**
+⚠ **STAGING ONLY. Never select build 44 (or the superseded 43) in App Store Connect.**
 
-Results from Build 41/42 do **not** carry over; every row below is run on 43.
+Results from Build 41/42/43 do **not** carry over; every row below is run on 44.
 
 ## 0. Before you start
 
 **Freeze for the whole round:**
 - Don't merge `bot/clip-fix` PRs.
-- Don't publish any update to `preview`, because #43 would pick it up and change what's under test.
+- Don't publish any update to `preview`, because #44 would pick it up and change what's under test.
 
 **STAGING config (read-only check, SQL Editor on `quizvibe-staging`):**
 ```sql
@@ -32,7 +32,7 @@ Expected: `feature_gates` = `{"allAtOnce":"everyone","multiplayerV2":true}`, and
 - S2 = second account;
 - plus Guest flows (no account).
 
-⚠ **Keep the phone reserved for the PROD upgrade test (G8, P1) away from #43.** #43 deletes the old Build 40 ledger in the shared app container. Before P1 that phone gets a clean App Store 1.0.0 install anyway.
+⚠ **Keep the phone reserved for the PROD upgrade test (G8, P1) away from #44.** #44 deletes the old Build 40 ledger in the shared app container. Before P1 that phone gets a clean App Store 1.0.0 install anyway.
 
 **Useful read-only SQL** (STAGING) to see an account's lobby rows:
 ```sql
@@ -45,12 +45,12 @@ order by lp.updated_at desc;
 ## 1. Recommended order
 
 1. **Upgrade scenarios U1–U7 + U1c first.** Each consumes the Build 40-compat install on that phone.
-2. **Install + identity check (I1–I4)**, on the phone that ends up on #43.
+2. **Install + identity check (I1–I4)**, on the phone that ends up on #44.
 3. **New in this build:** era slider (S), Generic Filter (F), Focused Input (FI).
 4. **Regression R1–R11** (STAGING versions).
 5. **Auth/session, Guest Host, multiplayer v2, legacy compatibility.**
 
-## 2. Upgrade scenarios (Build 40-compat → #43)
+## 2. Upgrade scenarios (Build 40-compat → #44)
 
 How each run starts:
 1. Delete QuizVibe from Phone A.
@@ -58,19 +58,19 @@ How each run starts:
 3. Log in with the account named in the row.
 4. Do the "Before" step.
 5. **Force-quit** (swipe away; no Leave/Home).
-6. Install TestFlight #43 over it **without deleting the app**.
+6. Install TestFlight #44 over it **without deleting the app**.
 
-| # | Before (on compat build) | After installing #43 | Expected |
+| # | Before (on compat build) | After installing #44 | Expected |
 |---|---|---|---|
-| U1 | S1 hosts a multiplayer lobby (leave it in the lobby or mid-game), force-quit | Open #43 → still logged in as S1 → Start New Game (Multiplayer) | **No "Already in a game"**; new lobby opens; the old room is gone (SQL: old host row/room deleted) |
+| U1 | S1 hosts a multiplayer lobby (leave it in the lobby or mid-game), force-quit | Open #44 → still logged in as S1 → Start New Game (Multiplayer) | **No "Already in a game"**; new lobby opens; the old room is gone (SQL: old host row/room deleted) |
 | U1b | Phone B (S2, any build) hosts; Phone A (S1) joins as non-host, force-quit A | A: Start New Game | **"Already in a game"** (expected, known limitation). Then Profile → Log out → log in as S1 → Start New Game works |
 | U1c | Phone B (S2) hosts; Phone A (S1) joins as non-host, force-quit A. Phone C logs in as **S1** and joins the **same lobby by code** (reuses A's row) | A: Start New Game | A gets **"Already in a game"**; on Phone C the game/lobby continues **untouched** (no removal, no "lobby deleted") |
-| U2 | S1 plays a game normally and taps Home (no leftovers) | Open #43, Start New Game | No popup; normal |
-| U3 | (no compat needed) Phone B on #43 as S1 creates a lobby **after** A's upgrade | A (#43, S1): Start New Game | A gets **"Already in a game"**; B's lobby untouched |
+| U2 | S1 plays a game normally and taps Home (no leftovers) | Open #44, Start New Game | No popup; normal |
+| U3 | (no compat needed) Phone B on #44 as S1 creates a lobby **after** A's upgrade | A (#44, S1): Start New Game | A gets **"Already in a game"**; B's lobby untouched |
 | U4 | After U1 | Log out → log in as S2 → host → log out → log in as S1 → host | No popup at any step; no S1 data visible to S2 |
-| U5 | Delete app, install #43 fresh (no compat) | Register/log in, host | No popup; normal |
-| U6 | Phone that already ran STAGING #41 (or any 1.0.1 STAGING build) → install #43 over it | Host + join | Behaviour as before; no popup |
-| U7 | After U1 | Kill and relaunch #43 three times, host each time | Same result every time; nothing re-runs |
+| U5 | Delete app, install #44 fresh (no compat) | Register/log in, host | No popup; normal |
+| U6 | Phone that already ran STAGING #41 (or any 1.0.1 STAGING build) → install #44 over it | Host + join | Behaviour as before; no popup |
+| U7 | After U1 | Kill and relaunch #44 three times, host each time | Same result every time; nothing re-runs |
 
 Also check after U1: logged in, Parent Control as accepted (mature content ON if no saved choice), history/HCP reset (accepted).
 
@@ -79,7 +79,8 @@ Also check after U1: logged in, Parent Control as accepted (mature content ON if
 | # | Check | Expected |
 |---|---|---|
 | I1 | Home screen icon, Spotlight, Settings → QuizVibe, App Switcher | **Icon A** (gold v2 mark on navy), sharp at all sizes, no white corners/edges |
-| I2 | Settings → General → iPhone Storage → QuizVibe (or TestFlight) | Version **1.0.1 (43)** |
+| I2 | TestFlight → QuizVibe | Shows **OPEN** for 1.0.1 (44); no UPDATE offered. (iOS Settings shows only "1.0.1", not the build number.) |
+| I5 | Launch sequence: cold-start 3× in **light mode** and 3× in **dark mode** (Control Centre → Appearance) | New gold v2 mark on navy during launch (no old blue mark); **navy all the way into Home**, no white/black flash; Home shows the v2 logo |
 | I3 | Log in to a STAGING account | Works (STAGING data, not PROD) |
 | I4 | Background music + audio | Nothing plays in the background (no background mode) |
 
@@ -119,11 +120,11 @@ Also check after U1: logged in, Parent Control as accepted (mature content ON if
 ## 5. Regression R1–R11 (STAGING)
 
 Run as written in `build41-release-checklists.md` Part A, with these changes:
-- **R6:** not on STAGING. The upgrade is covered by U1–U7 here and by P1 on PROD #44.
+- **R6:** not on STAGING. The upgrade is covered by U1–U7 here and by P1 on PROD #45.
 - **R11b–R11e** use the new build number:
-  - R11b: set `min_supported_build = {"ios": 44}` → #43 shows "Update required";
+  - R11b: set `min_supported_build = {"ios": 46}` → #44 shows "Update required";
   - R11d: delete the row while blocked → unblocks;
-  - R11e: set `{"ios": 43}` → #43 **not** blocked;
+  - R11e: set `{"ios": 44}` → #44 **not** blocked;
   - then delete the row again.
   
   Each STAGING SQL change is done by Peter, and the row must be gone at the end.
@@ -143,7 +144,7 @@ Run as written in `build41-release-checklists.md` Part A, with these changes:
 | V3 | Re-match after V1/V2 | Same line-up; Marathon table updates once |
 | V4 | Join device step: "On the host's device" with Spotify on / with 4+ players | Rejected with the right message |
 | L1 | Build 40-compat joins a v2 room | Can't join (stays in own lobby view, host never sees it) |
-| L2 | Build 40-compat hosts (legacy room), #43 joins | Works end-to-end |
+| L2 | Build 40-compat hosts (legacy room), #44 joins | Works end-to-end |
 
 ## 7. Recording
 

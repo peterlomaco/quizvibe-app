@@ -1,4 +1,13 @@
-# QuizVibe 1.0.1 — Final Release Candidate plan (Phase D, rev 2, 2026-12-01)
+# QuizVibe 1.0.1 — Final Release Candidate plan (Phase D, rev 3, 2026-12-01)
+
+> **Rev 3 (Peter 2026-12-01): splash screen added to scope; build numbers shifted.**
+> - At G6 Step 2, Build 43 showed the **old blue mark on the launch screen** (`assets/images/splash-icon.png` was never part of the icon work). Peter approved an updated splash from Brand Master v2, matching Icon A: mark 600 px high, centred on a transparent 1024 × 1024 PNG, shown 200 pt wide on the existing navy `#0B1220`. Only the image file changes — no code, no config.
+> - **Build 43** (`rc/1.0.1-build43-staging` → `8fb0ef3`, EAS `331bb83f`, runtime `1b3477aa…`) = **superseded STAGING candidate**. It stays on TestFlight but is never selected; its tag stays as history.
+> - **Build 44** = new **STAGING** release candidate, tag `rc/1.0.1-build44-staging`. The runtime fingerprint changes again (the splash image is part of it) and is recorded at implementation.
+> - **Build 45** = intended **PRODUCTION** release candidate, tag `v1.0.1-build45` (same commit as Build 44).
+> - **G6 restarts on Build 44.** Results recorded on 43 (setup check, U6) are history only.
+> - **Forced update:** `min_supported_build = {"ios": 45}`, i.e. the actual public build number (step 19). STAGING gate tests R11b/R11e use 46 (blocks 44) and 44 (not blocked).
+> - Sections G2–G5 below are kept as written (history for Build 43).
 
 **Status: G1 APPROVED (Peter 2026-12-01).** Nothing else has been executed. Every later step marked **GATE** needs Peter's explicit go.
 
@@ -41,10 +50,10 @@ Build 42 (`v1.0.1` = `9bcbd1b`, EAS `638dc7a6`, runtime `32682a4`) stays the ver
 3. Icon as its own commit (only `assets/images/icon.png`; plus `splash-icon.png` only if Peter extends the scope).
 4. Push the branch (backup), as before.
 5. Tags (annotated, never moved, never deleted):
-   - `rc/1.0.1-build43-staging` → source of the STAGING TestFlight build;
-   - `v1.0.1-build44` → source of the PRODUCTION build. **The same commit as the staging tag** if no code changes after the STAGING round. If a fix is needed, a new staging build + a new staging tag come first; the production tag always points at a commit that passed STAGING.
-6. `v1.0.1` stays at `9bcbd1b` = Build 42. A short note goes into the readiness doc: "`v1.0.1` = build 42 (fallback); `v1.0.1-build44` = submitted build".
-7. **master after release** (separate gate, step 23 in section 6): master is not an ancestor of the branch (it holds the cherry-pick), so fast-forward is impossible. `git merge --no-ff v1.0.1-build44` into master. The docs content is identical, so the merge is conflict-free and adds no website change. Verify `git diff v1.0.1-build44 master` is empty. New traceability rule: `git diff --stat v1.0.1-build44 master -- . ':!docs'` stays empty until the next release tag. Pages rebuilds but publishes nothing new.
+   - `rc/1.0.1-build44-staging` → source of the STAGING TestFlight build;
+   - `v1.0.1-build45` → source of the PRODUCTION build. **The same commit as the staging tag** if no code changes after the STAGING round. If a fix is needed, a new staging build + a new staging tag come first; the production tag always points at a commit that passed STAGING.
+6. `v1.0.1` stays at `9bcbd1b` = Build 42. A short note goes into the readiness doc: "`v1.0.1` = build 42 (fallback); `v1.0.1-build45` = submitted build".
+7. **master after release** (separate gate, step 23 in section 6): master is not an ancestor of the branch (it holds the cherry-pick), so fast-forward is impossible. `git merge --no-ff v1.0.1-build45` into master. The docs content is identical, so the merge is conflict-free and adds no website change. Verify `git diff v1.0.1-build45 master` is empty. New traceability rule: `git diff --stat v1.0.1-build45 master -- . ':!docs'` stays empty until the next release tag. Pages rebuilds but publishes nothing new.
 
 Alternative (not recommended): a new branch `release/1.0.1-final` from the release branch HEAD. It adds a branch name without adding safety; the release branch already is the 1.0.1 line.
 
@@ -144,9 +153,9 @@ A server-side cleanup can't tell those rows apart from live games either, so it 
 |---|---|---|
 | Profile | `staging-testflight` (extends production, EAS env `preview`, channel `preview`) | `production` (EAS env `production`, channel `production`) |
 | Supabase | STAGING `tottbiuikbdarsjlpxwn` | PROD `pyndqehlebtxochwpwex` |
-| Build number | **#43** (remote counter is 42; verify with `npx eas build:version:get -p ios`) | **#44** (if no rebuild was needed) |
+| Build number | **#44** (remote counter is 43 after the superseded #43; verify with `npx eas build:version:get -p ios`) | **#45** (if no rebuild was needed) |
 | Version | 1.0.1 | 1.0.1 |
-| Source | `rc/1.0.1-build43-staging` | `v1.0.1-build44` = the same commit |
+| Source | `rc/1.0.1-build44-staging` | `v1.0.1-build45` = the same commit |
 | Command | `npx eas build --profile staging-testflight --platform ios --auto-submit-with-profile production` | `npx eas build --profile production --platform ios --auto-submit` |
 | ASC | upload only, **never select for review** (talks to STAGING) | upload only; selected at submission |
 
@@ -160,13 +169,13 @@ Each STAGING rebuild consumes a number, so the production build may become #45 o
 ### 4.3 Runtime fingerprint
 
 - `assets/images/icon.png` is part of the iOS fingerprint → the new runtime **will differ** from `32682a4`. Focused Input, the sliders, Generic Filter and the ledger fix are JS-only.
-- Compute it before building: `npx expo-updates fingerprint:generate --platform ios` on the tagged commit, record it, then confirm both #43 and #44 report exactly that value.
+- Compute it before building: `npx expo-updates fingerprint:generate --platform ios` on the tagged commit, record it, then confirm both #44 and #45 report exactly that value.
 - Consequences:
   - Build 42 (`32682a4`) and the new builds can never receive each other's OTAs;
   - Build 40 (`4b73aa7`) and its production OTA `e80008e0` are unaffected: nothing is published to the `production` branch in this plan until step 17 (the Build 40 gate OTA, which targets `4b73aa7` only);
-  - the STAGING `preview` channel has OTAs for `32682a4` (e.g. `5b056fd2`); they don't match the new runtime, so #43 runs its embedded bundle.
+  - the STAGING `preview` channel has OTAs for `32682a4` (e.g. `5b056fd2`); they don't match the new runtime, so #44 runs its embedded bundle.
 - Before testing each build: `npx eas update:list --branch preview` / `--branch production` → no update exists for the new runtime. **No OTA for the new runtime is published before release** without a separate gate.
-- Note: `ota-on-clip-fix-merge.yml` publishes to `preview` on clip-fix merges. A merge during the STAGING round would push an OTA onto #43 and change what's under test. Don't merge `bot/clip-fix` PRs during the test window (or disable the workflow dispatch for that period).
+- Note: `ota-on-clip-fix-merge.yml` publishes to `preview` on clip-fix merges. A merge during the STAGING round would push an OTA onto #44 and change what's under test. Don't merge `bot/clip-fix` PRs during the test window (or disable the workflow dispatch for that period).
 
 ### 4.4 App icon (investigated 2026-12-01)
 
@@ -179,14 +188,14 @@ Each STAGING rebuild consumes a number, so the production build may become #45 o
 
 **Proposal:** generate the icon from the approved Brand Master SVG, `design/brand/quizvibe-mark.svg` (v2, metallic gold, unchanged paths), centred full-bleed on navy `#0B1220`, 1024×1024 PNG, sRGB, no alpha, mark height 600 px (~59 %). Rendered with `sharp` (already a backend dependency) by a small script committed next to the asset (`design/app-icon/`), so the icon can be rebuilt from the master. Preview shown to Peter before replacing `assets/images/icon.png` (Peter's condition). The v1 mark is rendered only as a comparison.
 
-Final check on #43: home screen, Spotlight, Settings, and `npx expo config --type introspect`.
+Final check on #44: home screen, Spotlight, Settings, and `npx expo config --type introspect`.
 
 ## 5. Verification plan
 
 ### 5.1 Automated (before the STAGING build, GATE G4 = code review)
 vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` introspect, fingerprint recorded. Code review of the merge + ledger fix diff.
 
-### 5.2 STAGING TestFlight #43 (two iPhones; one small screen or Display Zoom)
+### 5.2 STAGING TestFlight #44 (two iPhones; one small screen or Display Zoom)
 
 | Area | Tests |
 |---|---|
@@ -201,36 +210,36 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | **Upgrade fix** | U1–U7 below |
 | Icon | new icon on home screen, Spotlight, Settings; Peter approves |
 
-**Upgrade tests on STAGING** use the existing Build 40-compat ad-hoc build (Build 40 code against STAGING), installed over by #43:
+**Upgrade tests on STAGING** use the existing Build 40-compat ad-hoc build (Build 40 code against STAGING), installed over by #44:
 
 | # | Scenario | Expected |
 |---|---|---|
-| U1 | Compat build: host a lobby, force-quit (leftover host row) → install #43 over it → host/join a new game | no "Already in a game"; old room removed |
-| U1b | Compat build: join someone else's lobby as non-host, force-quit → install #43 → host a new game | "Already in a game" (kept on purpose, 3.3a); log out/in clears it |
-| U1c | Phone A (compat build) joins as non-host and force-quits → phone B, same account, joins the same lobby by code (takes over A's row) → A upgrades to #43 and tries to host | A gets "Already in a game"; **B's row and game untouched** |
+| U1 | Compat build: host a lobby, force-quit (leftover host row) → install #44 over it → host/join a new game | no "Already in a game"; old room removed |
+| U1b | Compat build: join someone else's lobby as non-host, force-quit → install #44 → host a new game | "Already in a game" (kept on purpose, 3.3a); log out/in clears it |
+| U1c | Phone A (compat build) joins as non-host and force-quits → phone B, same account, joins the same lobby by code (takes over A's row) → A upgrades to #44 and tries to host | A gets "Already in a game"; **B's row and game untouched** |
 | U2 | Same without leftover rows | normal start, no popup |
 | U3 | Same account active in a lobby on phone B (created after the upgrade, or written since) → phone A tries to create/join | popup, B untouched |
 | U4 | After upgrade: logout → login with another account → logout → login back | no cross-account effects, no popup |
-| U5 | Fresh install of #43 | no popup, no legacy key |
-| U6 | Phone already on #42 (STAGING) → #43 | transition skipped; behaviour as #42 |
+| U5 | Fresh install of #44 | no popup, no legacy key |
+| U6 | Phone on an earlier 1.0.1 build (STAGING #41/#43, or PROD #42) → #44 | starts normally; STAGING login works; a PROD login is not visible to a STAGING build |
 | U7 | Kill and relaunch several times after U1 | idempotent, nothing re-run |
 
-⚠ A phone that runs a staging ≥41 build loses its legacy ledger for PROD (shared container). Keep the phone reserved for the PROD upgrade test (P1) away from #43.
+⚠ A phone that runs a staging ≥41 build loses its legacy ledger for PROD (shared container). Keep the phone reserved for the PROD upgrade test (P1) away from #44.
 
-### 5.3 PRODUCTION #44 (TestFlight, against PROD; multiplayerV2 stays ON)
+### 5.3 PRODUCTION #45 (TestFlight, against PROD; multiplayerV2 stays ON)
 
 | # | Test |
 |---|---|
-| P1 | **Real upgrade:** phone with **App Store 1.0.0 (Build 40)** (reinstall from the App Store if needed), dedicated PROD test account, host a lobby/game and force-quit (leftover host row) → install #44 over it → still logged in; create/join a game → **no "Already in a game"** |
+| P1 | **Real upgrade:** phone with **App Store 1.0.0 (Build 40)** (reinstall from the App Store if needed), dedicated PROD test account, host a lobby/game and force-quit (leftover host row) → install #45 over it → still logged in; create/join a game → **no "Already in a game"** |
 | P1b | Other-device protection: same account in an active lobby on phone B → phone A blocked; B's game untouched |
 | P2 | Ghost-player regression in a legacy-mode-compatible flow (spot check only: same code as #42) |
 | P3 | Smoke as **Apple-1** (host) + Apple-2 (join): create → join → approve → play → re-match. Store shows Apple-1's free month **unclaimed — do not claim it** |
 | P4/P5 | Hints reveal; YouTube own wrapper plays and ends with the logo |
 | P6 | Two-device 1 by 1 and All at Once; a Build 40 phone can't join a v2 room |
-| P7/P8 | **Not repeated** (account deletion and signup emails are server-side and unchanged); one quick signup on #44 only if Focused Input's Create Account form wasn't covered on STAGING |
+| P7/P8 | **Not repeated** (account deletion and signup emails are server-side and unchanged); one quick signup on #45 only if Focused Input's Create Account form wasn't covered on STAGING |
 | P9 | New icon visible; Focused Input forms spot check on PROD (Login, Join with Room Code) |
 
-**Not repeated (server-side, unchanged):** Phase A–B checks, migrations 0060–0067/0069/0070, emails (step 10), `delete-account`, `feature_gates`, Build 40 legacy-room smoke tests (steps 6/9). Device results from #42 are **not** carried over to #44.
+**Not repeated (server-side, unchanged):** Phase A–B checks, migrations 0060–0067/0069/0070, emails (step 10), `delete-account`, `feature_gates`, Build 40 legacy-room smoke tests (steps 6/9). Device results from #42 are **not** carried over to #45.
 
 ## 6. Updated Phase D sequence
 
@@ -241,20 +250,23 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D2 | Merge Focused Input into the branch (no push yet) | **G2 ✅ 2026-12-01** — merge `66f8ab5` (parents `c53d782` + `ab58c4e`), see "G2 result" below |
 | D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3 ✅ 2026-12-01** — ledger `8f1ff6e`, icon `96dbd85`, see "G3 result" below |
 | D4 | Automated checks + review of the full diff; push the branch | **G4** |
-| D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5 ✅ 2026-12-01** — EAS `331bb83f`, see "G5 result" below |
-| D6 | STAGING round (5.2); icon approval on device | **G6** = accept STAGING results |
-| D7 | Tag `v1.0.1-build44` (same commit), build PROD #44 | **G7** |
-| D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 44 replaces 42 as candidate |
-| 14a | Screenshots taken from #44 (new icon not visible in screenshots, but the UI is #44's) | **G9** |
-| 15 | Submit 1.0.1 build #44: What's New, review notes, privacy, age rating, no IAP | **G10** |
+| D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5 ✅ 2026-12-01** — EAS `331bb83f`, see "G5 result" below. **Superseded** (rev 3) |
+| D5a | Splash preview from Brand Master v2 → Peter approves the look | **✅ 2026-12-01 — splash approved** |
+| D5b | Implement splash (`splash-icon.png` + render script), tests, typecheck, new fingerprint; push | **G3b** |
+| D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b** |
+| D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6** = accept STAGING results |
+| D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7** |
+| D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 45 replaces 42 as candidate |
+| 14a | Screenshots taken from #45 (new icon not visible in screenshots, but the UI is #45's) | **G9** |
+| 15 | Submit 1.0.1 build #45: What's New, review notes, privacy, age rating, no IAP | **G10** |
 | 16 | After approval: manual release, Phased Release OFF | **G11** |
 | ~~16a~~ | Removed if P1 passes (section 3.5) | — |
 | 17 | Build 40 gate OTA (runtime `4b73aa7`, preserve `e80008e0` content — still unverified, see readiness 8 "Gate OTA") | **G12** |
 | 18 | Physical iPhone: Swedish App Store offers 1.0.1 | — |
-| 19 | `min_supported_build = {"ios": 44}` (the **actual** public build number) | **G13** |
+| 19 | `min_supported_build = {"ios": 45}` (the **actual** public build number) | **G13** |
 | 20–21 | `0068` + `check-clips`, unchanged procedure | **G14** |
 | 22 | 48 h monitoring | — |
-| 23 | master ← `v1.0.1-build44` (merge, section 2.2 step 7) | **G15** |
+| 23 | master ← `v1.0.1-build45` (merge, section 2.2 step 7) | **G15** |
 
 ### G2 result (2026-12-01)
 
@@ -395,7 +407,7 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 - **Not affected:** leftover **host** rows are fixed by the host-only legacy rule. Another device's ongoing game is never touched.
 - G3 includes the explicit takeover regression test (section 3.4) and device test U1c.
 
-**Fallback:** if #44 fails P1/P8 and can't be fixed quickly, Peter can submit Build 42 as planned before (step 16a then needs its own safe design again).
+**Fallback:** if #45 fails P1/P8 and can't be fixed quickly, Peter can submit Build 42 as planned before (step 16a then needs its own safe design again).
 
 ## 7. App Store preparation
 
@@ -403,7 +415,7 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 - **Review notes (draft):** two accounts Apple-1 / Apple-2 (credentials in ASC only). Host with **Apple-1** (Apple-2 uses its 4 daily host credits fast). Two-device test: Apple-1 hosts → Multiplayer Game → Apple-2 joins with the room code on a second device → host approves → Start. 1 by 1 = players share the host's phone in turns (max 4); All at Once = everyone answers on their own phone. Apple-1's free month is unclaimed, Apple-2's is used. No in-app purchase in this version.
 - **Privacy:** review against readiness section 10 (incl. the deleted-account hash kept 12 months). No new data types in this release.
 - **Age rating:** review per readiness section 10; unchanged content types.
-- **No IAP attached**; build **#44** selected, never #41 or #43.
+- **No IAP attached**; build **#45** selected, never #41 or #44.
 - **Manual release**, Phased Release OFF.
 - **Forced Update:** `min_supported_build` = the actual production build number, only after step 18.
 - **Post-release:** 0068 + `check-clips` (steps 20–21) at their existing position.
@@ -419,7 +431,7 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 | Clip-fix workflow pushes a `preview` OTA during testing | hold `bot/clip-fix` merges during the window |
 | Test phone already ran a ≥41 build | reinstall App Store 1.0.0 first; keep one phone reserved |
 | Extra STAGING rebuilds change the production number | always use the actual number |
-| Apple rejects | Build 42 / 44 resubmission path unchanged; no server dependency on the binary |
+| Apple rejects | Build 42 / 45 resubmission path unchanged; no server dependency on the binary |
 | Gate OTA vs `e80008e0` comparison still unverified | stays open; step 17 not marked passed until diffed |
 
 ## 9. Standing restrictions (unchanged)
