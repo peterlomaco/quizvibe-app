@@ -242,7 +242,11 @@ Varningen blockerar inte 1.0.1 eller den kommersiella lanseringen.
 
 Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg kräver Peters go.
 
-### ▶ Nästa session — status 2026-11-30 kväll (börja här)
+### ▶ Nästa session — status 2026-12-01 (börja här: [testing/phase-d-handoff.md](testing/phase-d-handoff.md))
+
+Phase A–C är KLARA i PROD, och `multiplayerV2` = true. Nästa steg är Phase D: beslutet om build #43, screenshots, review-noter och submit. Handoff-filen sammanfattar läget, avvikelserna och öppna punkter. Detaljerna nedan är historik per steg.
+
+### Status 2026-11-30 kväll (historik)
 
 **Var vi står:** Phase B steg 3 + 4 är KLARA i PROD (2026-11-30). Resultat i readiness 8 + 8.1.
 - **0060 är applicerad** (cron-jobb 5 `deleted-tombstone-purge`).
