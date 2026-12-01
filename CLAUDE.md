@@ -246,6 +246,8 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 
 Phase A–C är KLARA i PROD, och `multiplayerV2` = true. Nästa steg är Phase D: beslutet om build #43, screenshots, review-noter och submit. Handoff-filen sammanfattar läget, avvikelserna och öppna punkter. Detaljerna nedan är historik per steg.
 
+⚠ Release-branchen pushades som backup 2026-12-01. Den har 7 app-kodcommits efter `v1.0.1` (era-slider och Generic Filter) som INTE finns i build 42. Ett bygge #43 från branchen tar med dem.
+
 ### Status 2026-11-30 kväll (historik)
 
 **Var vi står:** Phase B steg 3 + 4 är KLARA i PROD (2026-11-30). Resultat i readiness 8 + 8.1.

@@ -29,7 +29,8 @@ Phases A, B and C are **done and accepted by Peter** (2026-11-30 → 2026-12-01)
 | Promo config | `free_premium_promo` and `paid_subscription` unchanged |
 | OTA | Production OTA is still `e80008e0` |
 | Builds | Build 42 (EAS `638dc7a6`, runtime `32682a4`) is in App Store Connect, **not submitted**. 1.0.0 (Build 40) is live |
-| Git | Release branch `fix/auth-session-integrity`, all committed, **not pushed** (25+ commits ahead of origin). Tag `v1.0.1` = `9bcbd1b`. master = `e4525a1` (rule: `git diff --stat v1.0.1 master -- . ':!docs'` stays empty) |
+| Git | Release branch `fix/auth-session-integrity`, all committed and **pushed 2026-12-01** as a backup. Tag `v1.0.1` = `9bcbd1b`. master = `e4525a1` (rule: `git diff --stat v1.0.1 master -- . ':!docs'` stays empty). Every other local branch matches origin (including `feat/focused-input` `ab58c4e`) |
+| ⚠ Branch HEAD ≠ build 42 | The branch has **7 app-code commits after the `v1.0.1` tag**, not in build 42: era-slider touch/scroll lock (`7e8d95f`…`ef271f6`) and Generic Filter (`03d714f`, `a4d6ab9`). A build #43 made from this branch includes them, so they must be part of the #43 decision and its tests |
 | Rollbacks | `supabase/rollback/0060_revert.sql`, `0061_revert.sql`, `0062_0067_revert.sql`, `0069_0070_revert.sql` |
 | Backups (outside the repo) | `C:\Users\46725\QuizVibe-Backups\2026-11-30-pre-0060{,-final}`, `2026-12-01-pre-0062`, `2026-12-01-pre-emails` |
 
