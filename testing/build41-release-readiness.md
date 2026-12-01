@@ -338,7 +338,7 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
   - Re-match;
   - registration and email confirmation, landing on the new `email-confirmed.html`.
 - **Database check.** The Build 40 account `Prolow` (2026-12-01 07:09:46 UTC) has `images_enabled_categories = {}`, so 0061 also applies to Build 40 signups.
-- **Still to check:** `Proflow-1` (the step 5d account, build 42) no longer appears among the newest profiles. Peter to confirm whether it was deleted on purpose with Delete Account; if so it is tombstoned, which is expected.
+- **`Proflow-1`** (the step 5d account, build 42) was deleted on purpose by Peter with Delete Account. It is tombstoned, which is expected.
 - **For P1:** keep one phone on 1.0.0. P1 needs it to test installing TestFlight 42 over Build 40.
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
