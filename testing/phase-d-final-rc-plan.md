@@ -241,7 +241,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D2 | Merge Focused Input into the branch (no push yet) | **G2 ✅ 2026-12-01** — merge `66f8ab5` (parents `c53d782` + `ab58c4e`), see "G2 result" below |
 | D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3 ✅ 2026-12-01** — ledger `8f1ff6e`, icon `96dbd85`, see "G3 result" below |
 | D4 | Automated checks + review of the full diff; push the branch | **G4** |
-| D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5** |
+| D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5 ✅ 2026-12-01** — EAS `331bb83f`, see "G5 result" below |
 | D6 | STAGING round (5.2); icon approval on device | **G6** = accept STAGING results |
 | D7 | Tag `v1.0.1-build44` (same commit), build PROD #44 | **G7** |
 | D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 44 replaces 42 as candidate |
@@ -354,6 +354,38 @@ No changes to `package.json`, lockfiles, `app.json`, `app.config.js`, `eas.json`
 - `youtube-validate-nightly.yml` only runs on its schedule or a manual dispatch.
 
 GitHub Pages builds only from master, and EAS builds/updates only start from the CLI.
+
+### G5 result (2026-12-01) — STAGING TestFlight Build 43
+
+**Pre-build:**
+- Branch local = remote = `8fb0ef3`; master `e4525a1`; `v1.0.1` → `9bcbd1b`.
+- EAS iOS build number was **42**.
+- `preview` environment: `EXPO_PUBLIC_SUPABASE_URL` = STAGING `tottbiuikbdarsjlpxwn`, `EXPO_PUBLIC_YT_OWN_WRAPPER=1`.
+- Fingerprint `1b3477aa…`.
+- No update on any channel targeted `1b3477aa`. Latest updates: `preview` = `5b056fd2` (rt `32682a4`), `production` = `e80008e0` (rt `4b73aa7`).
+- The `production` submit profile has App Store Connect IDs and an API key only (no TestFlight groups), so it uploads, nothing more.
+
+**Tag:** `rc/1.0.1-build43-staging` (annotated, tag object `3354765`) → `8fb0ef3`, pushed. The build ran from a detached checkout of that tag:
+`npx eas build --profile staging-testflight --platform ios --auto-submit-with-profile production --non-interactive`
+
+**Build:** EAS build **`331bb83f-3f16-49f7-bb2b-164c0512c361`**, FINISHED 2026-12-01 12:05 UTC.
+
+| Check | Result |
+|---|---|
+| Version / build number | **1.0.1 (43)** (EAS incremented 42 → 43; `CFBundleVersion 43`) |
+| Profile / channel | `staging-testflight` / **`preview`** (`Expo.plist` `expo-channel-name: preview`) |
+| Source commit | **`8fb0ef3`** |
+| Runtime | **`1b3477aa8f00bf904ad307e63307f4189eb2f894`** |
+| Env | loaded from EAS **`preview`** (+ profile `EXPO_PUBLIC_SPOTIFY_CLIENT_ID`) |
+| Supabase in the JS bundle | URL = **STAGING `tottbiuikbdarsjlpxwn.supabase.co`** (1×), no PROD URL. The PROD ref appears once as the `PROTECTED_SESSION_REFS` constant (by design, also in #42) |
+| `UIBackgroundModes` | **absent** (IPA `Info.plist`) |
+| Icon | `CFBundlePrimaryIcon` = `AppIcon`; decoded `AppIcon60x60@2x.png` from the IPA shows **Icon A** |
+| Upload | EAS submission **`9b7a8253-822b-4204-a5e4-c08c5dc40e16`**: "Your binary has been successfully uploaded to App Store Connect". **No App Review submission, no external TestFlight group** |
+| OTA / PROD after the build | `production` still `e80008e0`, `preview` still `5b056fd2` (neither targets `1b3477aa`); no PROD change |
+
+⚠ **Build 43 is STAGING only — never select it in App Store Connect.** During G6, don't merge `bot/clip-fix` PRs and don't publish any update to `preview`.
+
+G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checklist.md).
 
 ## Known limitation (accepted by Peter 2026-12-01)
 
