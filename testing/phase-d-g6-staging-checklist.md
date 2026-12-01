@@ -110,7 +110,7 @@ Also check after U1: logged in, Parent Control as accepted (mature content ON if
 |---|---|---|
 | FI1 | Start Game as Guest — name | Auto-generate, Remove, Check, letters/digits rows, "1–10 letters" hint |
 | FI2 | Login (registered) | Name or email; **Forgot password reachable before entering a name/email** (`5f329a0`) |
-| FI3 | Join with Room Code — guest player | Name + birth year flow |
+| FI3 | Join with Room Code — guest player | Name + birth year flow (no assistance selector: guests always play on Full, Peter 2026-10-16) |
 | FI4 | Room Code entry | Letter/digit cells, blocked pairs, paste-free entry |
 | FI5 | Create Account | All fields, Check name, password rules |
 | FI6 | Lobby → + Add Guest | Name entry, Check, duplicate name in lobby rejected |

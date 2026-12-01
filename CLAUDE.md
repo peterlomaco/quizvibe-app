@@ -409,6 +409,7 @@ Därefter steg 4 (0060 → `delete-account`-redeploy, smoke med dedikerat testko
 - [ ] `paid_subscription.enabled` är global: 1.0.0/1.0.1 skulle också visa 79 kr-kortet. Ny konfig-nyckel som bara 2.0.0 läser, eller forced update före paid-aktivering (readiness avsnitt 14).
 - [ ] Reset password: samma lösenord som förut ger 422 och ett omförsök med samma (förbrukade) kod visar "Invalid code" — behåll verifierad session och be bara om ett annat lösenord.
 - [ ] Städ: 11 TS-fel (`parentControlled`-typ, StatusBar-prop, `Generation`-export, dubbla nycklar i `hintsData`), lint-baslinje, backend-tsconfig.
+- [ ] **Vänteläge för joinande gäst före godkännande** (Peter 2026-12-01, G6): en gäst som INTE är QuizVibe-user och INTE redan är hostens friend hamnar i dag direkt i lobbyn som "To be Approved by Host" (befintligt beteende sedan före Build 40). Önskat: ett separat steg/popup "Waiting for host to approve" tills host godkänt. Ny UX — inte i 1.0.1.
 - [ ] **TypeScript-baslinjen (Phase D, 2026-12-01): `npx tsc --noEmit` ger 56 fel** — 10 i appen (`parentControlled` ×3 i quiz.tsx, StatusBar-prop i `_layout.tsx`, dubbla nycklar ×6 i `hintsData.ts`), 1 i `backend/content/distractors.ts`, resten i Deno-filer (`supabase/functions/*`, `supabase/rollback/delete-account-pre-0060.index.ts`). **Separera app- och Deno-typecheck** (egen tsconfig/exclude för `supabase/`) så appens baslinje blir meningsfull. Fixas INTE i 1.0.1 — inga nya fel får tillkomma (jämför rad för rad mot baslinjen).
 - [ ] terms.md §7.1 bild-text.
 - [ ] Ingång till `/leaderboards`.

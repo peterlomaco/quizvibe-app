@@ -254,7 +254,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D5a | Splash preview from Brand Master v2 → Peter approves the look | **✅ 2026-12-01 — splash approved** |
 | D5b | Implement splash (`splash-icon.png` + render script), tests, typecheck, new fingerprint; push | **G3b ✅ 2026-12-01** — splash `ab68ca4`, runtime `ed3a9cbe…`, see "G3b result" below |
 | D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b ✅ 2026-12-01** — EAS `c7cc700a`, see "G5b result" below |
-| D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6** = accept STAGING results |
+| D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6 ✅ 2026-12-01 PASS** — see "G6 closed" below |
 | D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7** |
 | D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 45 replaces 42 as candidate |
 | 14a | Screenshots taken from #45 (new icon not visible in screenshots, but the UI is #45's) | **G9** |
@@ -461,6 +461,64 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 | L2 Build 40-compat hosts legacy lobby, #44 joins (Individual devices) | **PASS** | Phone B compat (Peter-1) host, Phone A #44 (Lomaco-1) joined without device step, approved, 2 rounds to Final Leaderboard on both |
 | L1 Build 40-compat tries to join a #44 v2 lobby | **PASS** | Phone A #44 hosted v2 lobby **JA94XG**; Phone B compat joined by code → stayed in its own lobby view, never shown to the host, left normally; SQL: only Lomaco-1's host row (0070 by design) |
 | U2 upgrade without leftovers, Build 40-compat → #44 (Phone A) | **PASS** | Compat: hosted and properly deleted a lobby (no active rows) → installed #44 over it → still Lomaco-1 → Start New Game, no popup |
+
+| U3 same account active on two #44 phones | **PASS** | Phone B fresh-installed #44 (gold splash only), logged in as Lomaco-1, hosted a lobby; Phone A (Lomaco-1) Start New Game → "Already in a game" (OK only); B's lobby untouched; after B deleted its lobby, A could host. B back to Peter-1 |
+| I2 build shown in TestFlight | **PASS** | both phones on 1.0.1 (44) (OPEN) |
+| I3 STAGING login | **PASS** | Lomaco-1 and Peter-1 (STAGING accounts) log in on #44; PROD-only Peter-100 does not exist in STAGING |
+
+| S1–S4 Game Era slider (Lobby host, non-host sync, Profile save) | **PASS** | drag without page scroll, enlarged touch area, release paths, 10-year minimum; values sync to Phone B; Profile values kept after restart |
+
+| F1–F4 Generic Filter (Lobby host, package active, non-host read-only, Profile save) | **PASS** | |
+
+| FI6 Add Guest, FI7 Share invite (add by name + invite received on B), FI8 Add Friend | **PASS** | |
+
+| FI1 Guest Host name, FI2 Login (incl. Forgot password before input, `5f329a0`), FI3 guest join (no assistance selector — guests always Full, by design since 2026-10-16), FI4 room code, FI5 Create Account validation | **PASS** | Observation (not a regression, existing behaviour): a joining guest lands in the lobby as "To be Approved by Host" without a waiting step → backlog ("Vänteläge för joinande gäst", CLAUDE.md) |
+
+| R1a saved Parent Control choice survives the upgrade | **NOT RUN** (Peter's decision) | Peter 2026-12-01: the carry-over is not important (very few users, none believed to have saved Parent Control); what matters is mature content ON by default. Build 44 kept as is: mature ON for new accounts and upgraders without a saved choice; an explicitly saved 1.0.0 choice would be kept (decision 2026-11-26, unchanged). R1b covered by automated tests |
+
+| R1c default mature ON / theme OFF, R1d choice sticks after restart, R1e Guest Host shows no Filter | **PASS** | |
+
+| R2a mature OFF blocks Hip Hop & RnB ("Parent controlled" dialog) | **PASS** | |
+| R2b theme-specific questions ON in a Generic game | **PASS** (manual: 1 game × 4 rounds) | statistical part covered by `filterThemeQuestions.test.ts` (12/12, in the passing suite) |
+| R2c filter sync to non-host | **PASS** (covered by F3) | |
+
+| V2 All at Once (2 own-device players, 2 rounds) + R4 Re-match fly-in + V3 Re-match lobby + Marathon updates once per game | **PASS** | |
+| R3a host leaves Final LB (no popup, "The Host has left the game", Start New Game + Home, no Accept/Re-match), R3c no forced exit after 2+ min, R3b Start New Game works | **PASS** | |
+
+| V4 / R7e join device step enforced (4 players on host device → "Own Device Required" / own device "Lobby is full"; Spotify on → "Own Device Required") | **PASS** | |
+| V1 / R7a 1 by 1 hybrid (host + host-device guest + own-device Phone B), R5 countdown next-player box | **PASS** | |
+
+| G1 Guest Host not logged in (Single: stripped-down lobby, 4 rounds by default as intended, 30 s, YouTube only, Home only at the end) | **PASS** | |
+| R7c Guest Host Multiplayer with Phone B (v2 rules, no re-match, "No re-match possible for Guest Host") | **PASS** | |
+| G2 logged-in user hosting as Guest ("QuizVibe: Lomaco-1" alias, Start New Game at the end, not in Player history) | **PASS** | |
+
+| R9a YouTube clips (Single game, autoplay with sound, no "Video unavailable", end logo) | **PASS** | only YouTube clips, 4 rounds max as expected without Premium |
+
+| R10c / I4 music stops when the app goes to the background | **PASS** | |
+| R10b another app's audio keeps playing, QuizVibe music silent | **PASS** | |
+| I5 dark-mode launch | **PASS** | |
+| R11 forced update (reduced): STAGING `min_supported_build = {"ios": 46}` → #44 "Update required"; row deleted → unblocked | **PASS** | temporary STAGING change run by Peter; final check: only `feature_gates` = `{"allAtOnce":"everyone","multiplayerV2":true}`, no `min_supported_build` row |
+
+**Reduced remaining sequence (Peter 2026-12-01):** after the main tests, Peter approved finishing G6 with only the release-critical items above. Not repeated on Build 44, because the functionality is unchanged since its last verification (Build 41 STAGING / Build 42 PROD; audio, YouTube, gate, session and server code untouched in Build 44): R9b muted non-host, R10a music per phase, A2 offline start, A3/P7 account deletion, R8 legacy room across a flag flip, R11c/R11e, R9c (no dead clip). Covered by other Build 44 tests: A1 (FI2 + U4), R7b (V2), R7d (V3), R2c (F3).
+
+### G6 closed — PASS (Peter 2026-12-01)
+
+| Area | Result on Build 44 |
+|---|---|
+| Ledger upgrade fix | U1, U2, U5, U6, U7 PASS; U1b PASS with the accepted non-host limitation; U1c NOT RUN as a device test (3 devices needed), automated regression PASS |
+| Account isolation / session | U3, U4 PASS; FI2 login paths PASS; `authSessionIntegrity` automated (36) PASS |
+| Other-device protection | U3, U1b, L1 PASS |
+| Build 40 compatibility | L1, L2 PASS (plus all U tests via Build 40-compat) |
+| Icon + splash | I1, I5 (fresh install, dark mode) PASS; cached old launch image after an in-place update = accepted cosmetic limitation |
+| New features | S1–S4, F1–F4, FI1–FI8 PASS |
+| Multiplayer / regression | V1–V4, R1c–e, R2a–c, R3a–c, R4, R5, R7a–e, G1, G2, Marathon PASS |
+| YouTube / audio | R9a, R10b, R10c, I4 PASS |
+| Forced update | R11 (reduced) PASS |
+| Accepted / NOT RUN | non-host upgrade limitation; cached launch image; R1a (Peter's decision); U1c device test |
+
+STAGING left clean (no `min_supported_build`, `multiplayerV2 = true`, `allAtOnce = everyone`). Freeze on `bot/clip-fix` merges and `preview` updates can end when the production build is out of the test window (G8).
+
+**Ready for G7:** production tag `v1.0.1-build45` on **`d12318a`** (the commit verified as STAGING #44), production Build 45 with the `production` profile, expected runtime `ed3a9cbe…`.
 
 Accounts: S1 = **Lomaco-1** (Phone A; Peter-100 turned out to be a PROD-only account), S2 = **Peter-1** (Phone B).
 
