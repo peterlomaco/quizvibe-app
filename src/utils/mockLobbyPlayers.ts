@@ -530,6 +530,8 @@ export interface OtherActiveMembership {
   roomCode: string;
   playerId: string;
   isHost: boolean;
+  /** lobby_players.updated_at — used only by the Build 40 legacy-ledger check. */
+  updatedAt?: string;
 }
 
 /**
@@ -559,7 +561,7 @@ export async function findOtherActiveMembershipsForUser(
   if (!uid) return [];
   const { data, error } = await supabase
     .from('lobby_players')
-    .select('room_code, player_id, is_host')
+    .select('room_code, player_id, is_host, updated_at')
     .eq('user_id', uid)
     .eq('has_left', false);
   if (error) {
@@ -568,7 +570,7 @@ export async function findOtherActiveMembershipsForUser(
   }
   const exclude = excludeCode ? normalizeCode(excludeCode) : null;
   const rows = (
-    (data as { room_code: string; player_id: string; is_host: boolean }[]) ?? []
+    (data as { room_code: string; player_id: string; is_host: boolean; updated_at?: string }[]) ?? []
   ).filter((r) => normalizeCode(r.room_code) !== exclude);
   const live: OtherActiveMembership[] = [];
   for (const r of rows) {
@@ -577,6 +579,7 @@ export async function findOtherActiveMembershipsForUser(
         roomCode: normalizeCode(r.room_code),
         playerId: r.player_id,
         isHost: r.is_host,
+        updatedAt: r.updated_at,
       });
     }
   }

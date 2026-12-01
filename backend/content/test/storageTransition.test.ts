@@ -6,9 +6,14 @@ import {
   projectRefFromUrl,
 } from '../../../src/utils/sessionIdentity';
 import {
+  LEGACY_LEDGER_MAX_ENTRIES,
+  LEGACY_LEDGER_STORE,
   MIGRATED_PREFERENCE_FIELDS,
   PROTECTED_SESSION_REFS,
   deviceKeyFor,
+  envKeyFor,
+  parseLegacyLedgerRecord,
+  sanitizeLegacyLedger,
   isForeignSessionKey,
   isLegacyKey,
   planTransition,
@@ -241,6 +246,12 @@ describe('runTransition', () => {
     expect([...io.store.keys()]).toEqual([transitionMarkerKey(REF)]);
   });
 
+  it('nyinstallation lämnar ingen Build 40-ledgerpost', async () => {
+    const io = memIO({});
+    await runTransition(io, REF, () => new Date('2026-12-02T10:00:00Z'));
+    expect(io.store.has(envKeyFor(REF, LEGACY_LEDGER_STORE))).toBe(false);
+  });
+
   it('ett staging-bygge i samma app-container raderar aldrig PROD-sessionen', async () => {
     const PROD = PROTECTED_SESSION_REFS[0];
     const io = memIO({
@@ -253,5 +264,83 @@ describe('runTransition', () => {
     // Varje projekt har sin egen markör.
     expect(io.store.has(transitionMarkerKey(STAGING))).toBe(true);
     expect(io.store.has(transitionMarkerKey(REF))).toBe(false);
+  });
+});
+
+/**
+ * Phase D (2026-12-01): Build 40:s own-lobby-ledger bevaras i en separat,
+ * tidsbegränsad post i stället för att raderas.
+ */
+describe('Build 40 own-lobby-ledger i övergången', () => {
+  const LEDGER = '@quizvibe/ownLobbyLedger/v1';
+  const T1 = new Date('2026-12-02T10:00:00.000Z');
+  const T2 = new Date('2026-12-02T18:00:00.000Z');
+  const rec = (io: ReturnType<typeof memIO>, ref = REF) =>
+    parseLegacyLedgerRecord(io.store.get(envKeyFor(ref, LEGACY_LEDGER_STORE)));
+
+  it('bevarar giltiga poster med migratedAt, och tar ändå bort legacy-nyckeln', async () => {
+    const io = memIO({ [LEDGER]: JSON.stringify(['OL12DA:1', 'TK34OV:joiner-17-abc']) });
+    expect(await runTransition(io, REF, () => T1)).toBe('completed');
+    expect(rec(io)).toEqual({ keys: ['OL12DA:1', 'TK34OV:joiner-17-abc'], migratedAt: T1.toISOString() });
+    expect(io.store.has(LEDGER)).toBe(false);
+  });
+
+  it('saknad, tom, trasig eller felformaterad ledger → ingen post, övergången slutförs', async () => {
+    for (const raw of ['', 'not json', '{"a":1}', '[]', '[42, null]', '["abc:1", "AB23XY", "AB23XY:has space", "ab23xy:1"]']) {
+      const io = memIO(raw === '' ? {} : { [LEDGER]: raw });
+      expect(await runTransition(io, REF, () => T1)).toBe('completed');
+      expect(io.store.has(envKeyFor(REF, LEGACY_LEDGER_STORE))).toBe(false);
+      expect(io.store.has(LEDGER)).toBe(false);
+    }
+  });
+
+  it('filtrerar bort ogiltiga poster, dubbletter och begränsar antalet', () => {
+    expect(sanitizeLegacyLedger(JSON.stringify(['OL12DA:1', 'OL12DA:1', 'bad', 'AB23XY:2']))).toEqual([
+      'OL12DA:1',
+      'AB23XY:2',
+    ]);
+    const many = Array.from({ length: 500 }, (_, i) => `AB23XY:p${i}`);
+    expect(sanitizeLegacyLedger(JSON.stringify(many))).toHaveLength(LEGACY_LEDGER_MAX_ENTRIES);
+  });
+
+  it('idempotent: markören finns → andra körningen rör varken posten eller ny data', async () => {
+    const io = memIO({ [LEDGER]: JSON.stringify(['OL12DA:1']) });
+    await runTransition(io, REF, () => T1);
+    const first = io.store.get(envKeyFor(REF, LEGACY_LEDGER_STORE));
+    io.store.set(LEDGER, JSON.stringify(['NW56RM:1'])); // en gammal app skulle aldrig skriva igen, men ändå
+    expect(await runTransition(io, REF, () => T2)).toBe('skipped');
+    expect(io.store.get(envKeyFor(REF, LEGACY_LEDGER_STORE))).toBe(first);
+  });
+
+  it('krasch före markören: omkörning behåller FÖRSTA migratedAt (fönstret vidgas aldrig)', async () => {
+    const io = memIO({ [LEDGER]: JSON.stringify(['OL12DA:1']) }, 'multiRemove');
+    expect(await runTransition(io, REF, () => T1)).toBe('failed');
+    io.heal();
+    expect(await runTransition(io, REF, () => T2)).toBe('completed');
+    expect(rec(io)?.migratedAt).toBe(T1.toISOString());
+  });
+
+  it('Build 42 → nytt bygge: markören finns redan, inget återskapas', async () => {
+    const io = memIO({ [transitionMarkerKey(REF)]: '{"state":"done"}' });
+    expect(await runTransition(io, REF, () => T1)).toBe('skipped');
+    expect(io.store.has(envKeyFor(REF, LEGACY_LEDGER_STORE))).toBe(false);
+  });
+
+  it('miljöseparation: posten skrivs bara under det körande projektets env-nyckel', async () => {
+    const io = memIO({ [LEDGER]: JSON.stringify(['OL12DA:1']) });
+    await runTransition(io, STAGING, () => T1);
+    expect(rec(io, STAGING)?.keys).toEqual(['OL12DA:1']);
+    expect(io.store.has(envKeyFor(REF, LEGACY_LEDGER_STORE))).toBe(false);
+  });
+
+  it('posten innehåller ingen identitet (inga konto-, e-post- eller sessionsdata)', async () => {
+    const io = memIO({
+      [LEDGER]: JSON.stringify(['OL12DA:1']),
+      [`sb-${REF}-auth-token`]: session({ id: 'u1', email: 'anna@x.se' }),
+    });
+    await runTransition(io, REF, () => T1);
+    const raw = io.store.get(envKeyFor(REF, LEGACY_LEDGER_STORE))!;
+    expect(Object.keys(JSON.parse(raw)).sort()).toEqual(['keys', 'migratedAt']);
+    expect(raw).not.toMatch(/u1|anna|token/);
   });
 });

@@ -1,4 +1,10 @@
+import { isLegacyRecordExpired } from './legacyOwnLobbyLedger';
 import { envKey, scopedStorage } from './storageScope';
+import {
+  LEGACY_LEDGER_STORE,
+  parseLegacyLedgerRecord,
+  type LegacyLedgerRecord,
+} from './storageTransition';
 
 /**
  * "Own lobby ledger" — DENNA ENHETS lokala minne av vilka lobby_players-
@@ -93,11 +99,44 @@ export async function getOwnMembershipKeys(): Promise<Set<string>> {
   return new Set(await readKeys());
 }
 
-/** Nollställ hela ledgern (logout). */
+/** Nollställ hela ledgern (logout) — även den bevarade Build 40-posten. */
 export async function clearOwnMemberships(): Promise<void> {
   try {
     await scopedStorage.removeItem(LEDGER_KEY);
   } catch (e) {
     console.warn('[ownLobbyLedger] clear failed:', e);
   }
+  try {
+    await scopedStorage.removeItem(LEGACY_LEDGER_KEY);
+  } catch (e) {
+    console.warn('[ownLobbyLedger] legacy clear failed:', e);
+  }
+}
+
+// ── Bevarad Build 40-ledger (Phase D 2026-12-01) ────────────────────────
+// Skrivs EN gång av storageTransition. Läses bara av activeLobbyGuard, och
+// räknas bara som "egen" via isTrustedLegacyHostRow (host-rader, 24 h,
+// rum + rad oförändrade sedan uppgraderingen). Trasig eller utgången post
+// raderas och ger null → befintligt skydd gäller.
+const LEGACY_LEDGER_KEY = envKey(LEGACY_LEDGER_STORE);
+
+export async function getLegacyOwnLedger(nowMs: number): Promise<LegacyLedgerRecord | null> {
+  let raw: string | null;
+  try {
+    raw = await scopedStorage.getItem(LEGACY_LEDGER_KEY);
+  } catch (e) {
+    console.warn('[ownLobbyLedger] legacy read failed:', e);
+    return null;
+  }
+  if (!raw) return null;
+  const record = parseLegacyLedgerRecord(raw);
+  if (!record || isLegacyRecordExpired(record, nowMs)) {
+    try {
+      await scopedStorage.removeItem(LEGACY_LEDGER_KEY);
+    } catch {
+      // fail-safe: en kvarliggande post ignoreras ändå (utgången/trasig)
+    }
+    return null;
+  }
+  return record;
 }

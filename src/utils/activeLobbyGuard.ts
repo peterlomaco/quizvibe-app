@@ -3,7 +3,8 @@ import {
   findOtherActiveMembershipsForUser,
   leaveOtherActiveMemberships,
 } from './mockLobbyPlayers';
-import { getOwnMembershipKeys } from './ownLobbyLedger';
+import { isTrustedLegacyHostRow } from './legacyOwnLobbyLedger';
+import { getLegacyOwnLedger, getOwnMembershipKeys } from './ownLobbyLedger';
 import { quizVibeAlert } from './quizVibeAlert';
 
 /**
@@ -52,8 +53,30 @@ export async function checkActiveElsewhere(excludeCode?: string): Promise<boolea
   // (en annan enhet med samma konto). Nyckelformatet matchar ledgern exakt —
   // `m.roomCode` är redan normaliserad (toUpperCase) av finder:n.
   const ledger = await getOwnMembershipKeys();
-  const own = memberships.filter((m) => ledger.has(`${m.roomCode}:${m.playerId}`));
-  const foreign = memberships.filter((m) => !ledger.has(`${m.roomCode}:${m.playerId}`));
+  const own: typeof memberships = [];
+  const foreign: typeof memberships = [];
+  // Build 40 → 1.0.1 (Phase D 2026-12-01): a leftover HOST row this phone
+  // created on Build 40 is in the preserved legacy record, not in the ledger.
+  // It counts as own only when isTrustedLegacyHostRow says so; non-host and
+  // unverifiable rows stay foreign (known limitation: log out/in clears them).
+  const needsLegacy = memberships.some((m) => m.isHost && !ledger.has(`${m.roomCode}:${m.playerId}`));
+  const nowMs = Date.now();
+  const legacy = needsLegacy ? await getLegacyOwnLedger(nowMs) : null;
+  for (const m of memberships) {
+    const key = `${m.roomCode}:${m.playerId}`;
+    if (ledger.has(key)) {
+      own.push(m);
+      continue;
+    }
+    if (legacy && m.isHost && legacy.keys.includes(key)) {
+      const meta = await getRoomMeta(m.roomCode).catch(() => undefined);
+      if (isTrustedLegacyHostRow(m, legacy, meta?.expiresAt, nowMs)) {
+        own.push(m);
+        continue;
+      }
+    }
+    foreign.push(m);
+  }
 
   if (own.length > 0) {
     // Tyst reclaim av egna övergivna deltaganden — river host-rum

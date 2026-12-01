@@ -72,6 +72,60 @@ export const MIGRATED_PREFERENCE_FIELDS = [
 
 const LEGACY_PROFILE_KEY = '@quizvibe/profile/v1';
 const LEGACY_GUEST_BTN_KEY = '@quizvibe/home/guestStartBtnY/v1';
+
+// ── Build 40 own-lobby ledger (Phase D, 2026-12-01) ─────────────────────
+// Build 40 kept "rooms this device created" in LEGACY_LEDGER_KEY. Deleting it
+// made the phone's own leftover lobby rows look like another device's game
+// ("Already in a game" right after upgrading). The entries are preserved —
+// NOT merged into the trusted ledger, but into a separate, time-limited
+// record that activeLobbyGuard only trusts for HOST rows under extra checks
+// (see legacyOwnLobbyLedger.ts). They carry no project or account
+// information, because a TestFlight build and the App Store build share
+// one app container.
+const LEGACY_LEDGER_KEY = '@quizvibe/ownLobbyLedger/v1';
+/** Store name of the preserved record (env-scoped: @quizvibe/env/<ref>/<store>). */
+export const LEGACY_LEDGER_STORE = 'legacyOwnLobbyLedger';
+/** Room codes are AB23XY; Build 40 keys were `${ROOMCODE}:${playerId}`. */
+const LEGACY_LEDGER_ENTRY_RE = /^[A-Z]{2}[0-9]{2}[A-Z]{2}:[^\s:]{1,64}$/;
+export const LEGACY_LEDGER_MAX_ENTRIES = 200;
+
+export interface LegacyLedgerRecord {
+  keys: string[];
+  /** ISO time of the first transition that preserved the entries. */
+  migratedAt: string;
+}
+
+/** Valid, de-duplicated Build 40 ledger entries; anything malformed is dropped. */
+export function sanitizeLegacyLedger(raw: string | null | undefined): string[] {
+  if (typeof raw !== 'string' || !raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const out: string[] = [];
+  for (const k of parsed) {
+    if (typeof k !== 'string' || !LEGACY_LEDGER_ENTRY_RE.test(k) || out.includes(k)) continue;
+    out.push(k);
+    if (out.length >= LEGACY_LEDGER_MAX_ENTRIES) break;
+  }
+  return out;
+}
+
+/** Parses a preserved record; null when missing or malformed. */
+export function parseLegacyLedgerRecord(raw: string | null | undefined): LegacyLedgerRecord | null {
+  if (typeof raw !== 'string' || !raw) return null;
+  try {
+    const rec = JSON.parse(raw) as Partial<LegacyLedgerRecord>;
+    if (!rec || typeof rec.migratedAt !== 'string' || Number.isNaN(Date.parse(rec.migratedAt))) return null;
+    const keys = sanitizeLegacyLedger(JSON.stringify(rec.keys ?? null));
+    return keys.length > 0 ? { keys, migratedAt: rec.migratedAt } : null;
+  } catch {
+    return null;
+  }
+}
 const SB_KEY_RE = /^sb-([a-z0-9]+)-auth-token(?:-code-verifier|-user)?$/;
 
 /**
@@ -102,6 +156,8 @@ export interface TransitionInput {
   keys: readonly string[];
   /** Raw values for the keys the plan may copy from. */
   values: Readonly<Record<string, string | null>>;
+  /** ISO time of this run (injected so the plan stays pure). */
+  now?: string;
 }
 
 export interface TransitionPlan {
@@ -143,6 +199,18 @@ export function planTransition(input: TransitionInput): TransitionPlan {
     }
   }
 
+  // Build 40 own-lobby ledger → separate, time-limited record (see above).
+  // A retry after a crash keeps the FIRST run's migratedAt, so a later run
+  // can never widen the window.
+  const legacyKeys = sanitizeLegacyLedger(values[LEGACY_LEDGER_KEY]);
+  if (legacyKeys.length > 0 && input.now && !Number.isNaN(Date.parse(input.now))) {
+    const previous = parseLegacyLedgerRecord(values[envKeyFor(ref, LEGACY_LEDGER_STORE)]);
+    const migratedAt =
+      previous && Date.parse(previous.migratedAt) <= Date.parse(input.now) ? previous.migratedAt : input.now;
+    const record: LegacyLedgerRecord = { keys: legacyKeys, migratedAt };
+    writes.push({ key: envKeyFor(ref, LEGACY_LEDGER_STORE), value: JSON.stringify(record) });
+  }
+
   const deletes = keys.filter((k) => isLegacyKey(k) || isForeignSessionKey(k, ref));
   return { writes, deletes };
 }
@@ -162,15 +230,25 @@ export type TransitionOutcome = 'skipped' | 'completed' | 'failed';
  * marker unwritten and returns 'failed' (the caller blocks user writes and
  * the next start retries).
  */
-export async function runTransition(io: TransitionIO, ref: string): Promise<TransitionOutcome> {
+export async function runTransition(
+  io: TransitionIO,
+  ref: string,
+  now: () => Date = () => new Date(),
+): Promise<TransitionOutcome> {
   try {
     const marker = await io.getItem(transitionMarkerKey(ref));
     if (marker) return 'skipped';
     const keys = await io.getAllKeys();
-    const sourceKeys = [LEGACY_PROFILE_KEY, LEGACY_GUEST_BTN_KEY, `sb-${ref}-auth-token`];
+    const sourceKeys = [
+      LEGACY_PROFILE_KEY,
+      LEGACY_GUEST_BTN_KEY,
+      `sb-${ref}-auth-token`,
+      LEGACY_LEDGER_KEY,
+      envKeyFor(ref, LEGACY_LEDGER_STORE),
+    ];
     const values: Record<string, string | null> = {};
     for (const k of sourceKeys) values[k] = keys.includes(k) ? await io.getItem(k) : null;
-    const plan = planTransition({ ref, keys, values });
+    const plan = planTransition({ ref, keys, values, now: now().toISOString() });
     if (plan.writes.length > 0) await io.multiSet(plan.writes.map((w) => [w.key, w.value]));
     if (plan.deletes.length > 0) await io.multiRemove(plan.deletes);
     await io.setItem(
