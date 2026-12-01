@@ -253,7 +253,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5 ✅ 2026-12-01** — EAS `331bb83f`, see "G5 result" below. **Superseded** (rev 3) |
 | D5a | Splash preview from Brand Master v2 → Peter approves the look | **✅ 2026-12-01 — splash approved** |
 | D5b | Implement splash (`splash-icon.png` + render script), tests, typecheck, new fingerprint; push | **G3b ✅ 2026-12-01** — splash `ab68ca4`, runtime `ed3a9cbe…`, see "G3b result" below |
-| D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b** |
+| D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b ✅ 2026-12-01** — EAS `c7cc700a`, see "G5b result" below |
 | D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6** = accept STAGING results |
 | D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7** |
 | D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 45 replaces 42 as candidate |
@@ -410,6 +410,36 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 - **Typecheck:** **56 errors, identical to the G4 baseline**.
 - **Runtime fingerprint:** **`ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`**. With the old splash put back temporarily it is exactly Build 43's `1b3477aa…`, so the splash image is the **only** runtime-affecting change since Build 43.
 - **Consequences:** Build 44 and Build 45 must both report `ed3a9cbe…`. Nothing published for `1b3477aa` (Build 43), `32682a4` (Build 42/41) or `4b73aa7` (Build 40, `e80008e0`) can reach them, and vice versa.
+
+### G5b result (2026-12-01) — STAGING TestFlight Build 44 (current release candidate)
+
+**Pre-build:**
+- Branch local = remote = `d12318a`, tree clean.
+- EAS iOS build number was 43.
+- `preview` environment: STAGING Supabase `tottbiuikbdarsjlpxwn`, `EXPO_PUBLIC_YT_OWN_WRAPPER=1`.
+- Fingerprint `ed3a9cbe…`.
+- 0 updates on `production` or `preview` target `ed3a9cbe`.
+
+**Tag:** `rc/1.0.1-build44-staging` (annotated, tag object `6f0ad4d`) → **`d12318a`**, pushed. The build ran from a detached checkout of that tag with the same command as #43.
+
+**Build:** EAS **`c7cc700a-e7dc-42d9-a883-50e0142f4951`**, FINISHED 2026-12-01 12:54 UTC.
+
+| Check | Result |
+|---|---|
+| Version / build number | **1.0.1 (44)** (EAS 43 → 44; IPA `CFBundleVersion 44`) |
+| Source commit | **`d12318a`** |
+| Runtime | **`ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`** |
+| Profile / channel / env | `staging-testflight` / **`preview`** (`Expo.plist` `expo-channel-name: preview`) / env from EAS **`preview`** |
+| Supabase in the JS bundle | **STAGING URL only** (`tottbiuikbdarsjlpxwn.supabase.co` ×1, PROD URL ×0). The PROD ref appears only as the `PROTECTED_SESSION_REFS` constant |
+| `UIBackgroundModes` | **absent** |
+| Icon A | `AppIcon60x60@2x.png` / `AppIcon76x76@2x~ipad.png` byte-identical to Build 43 (Icon A, decoded and viewed at G5) |
+| New splash | `SplashScreenLogo` present in `Assets.car`. `Assets.car` changed vs #43 (111 288 → 142 872 bytes, consistent with the larger new splash PNG); asset names unchanged. Splash storyboard (layout, navy background) byte-identical to #43. The compiled image is LZFSE-compressed and was not decoded locally. Source `splash-icon.png` at `d12318a` = approved preview (G3b). **Visual confirmation on device = G6 check I5** |
+| Upload | EAS submission **`f0e3e167-00e3-4130-ad73-340a6b6d725a`**: "successfully uploaded to App Store Connect". **No App Review submission, no external TestFlight group** |
+| Preserved | Production `e80008e0`, preview `5b056fd2` (latest updates, unchanged); master `e4525a1`; `v1.0.1` → `9bcbd1b`; `rc/1.0.1-build43-staging` → `8fb0ef3`; no PROD change |
+
+⚠ **Build 44 is STAGING only — never select it in App Store Connect.** The freeze stays during G6 (no `bot/clip-fix` merges, no `preview` updates).
+
+**G6 on Build 44:** not started. Previous results on Build 43 (setup check, U6) are history only.
 
 ## Known limitation (accepted by Peter 2026-12-01)
 
