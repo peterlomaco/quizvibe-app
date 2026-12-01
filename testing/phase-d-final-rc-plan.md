@@ -1,0 +1,288 @@
+# QuizVibe 1.0.1 — Final Release Candidate plan (Phase D, rev 2, 2026-12-01)
+
+**Status: G1 APPROVED (Peter 2026-12-01).** Nothing else has been executed. Every later step marked **GATE** needs Peter's explicit go.
+
+**G1 decisions:** STAGING TestFlight = Build **43**, PRODUCTION final RC = Build **44**. In scope: the 7 slider + Generic Filter commits, Focused Input View, `5f329a0` (Forgot password reachable without first entering a name or email), the ledger fix (rev 2 rule, section 3.2), and the new app icon (confirmed; Peter approves its final look from a preview before `assets/images/icon.png` is replaced). Safeguards unchanged: Build 42 + `v1.0.1` kept as fallback, production OTA `e80008e0` untouched, no migrations, step 16a SQL never run, `multiplayerV2 = true`, `allAtOnce = everyone`.
+
+Build 42 (`v1.0.1` = `9bcbd1b`, EAS `638dc7a6`, runtime `32682a4`) stays the verified PROD baseline and the fallback candidate until the new production build passes its acceptance tests.
+
+## 1. Exact scope
+
+| Included | Source |
+|---|---|
+| Everything in Build 42 | tag `v1.0.1` (`9bcbd1b`) |
+| Era slider touch + scroll lock (5 commits) | `7e8d95f`, `40cc363`, `14dcbc6`, `c8384f8`, `ef271f6` — already on `fix/auth-session-integrity` |
+| Generic Filter in Lobby + Profile (2 commits) | `03d714f`, `a4d6ab9` — already on the branch |
+| Focused Input View, phases 1–4 (7 commits) | `feat/focused-input`: `273b3b3`, `defbb8e`, `5f329a0`, `2895c1d`, `acd985c`, `eade73e`, `ab58c4e` |
+| Permanent "Already in a game" upgrade fix | new commit(s), section 3 |
+| New app icon (confirmed in scope 2026-12-01) | new commit, `assets/images/icon.png` |
+
+`5f329a0` ("Login: Forgot link tappable before a name/email is entered") sits inside the Focused Input branch. **Confirmed in scope at G1.**
+
+**Excluded:** Parent Control carry-over (accepted deviation), the rejoin join-popup bug, anything payment-related, new features or unrelated UX work, the iOS 27 SDK upgrade, splash screen changes (unless Peter adds them at G1).
+
+**Database changes: none.** The ledger fix is client-only. It reads columns the client can already read (`lobby_players.updated_at` on its own rows, `rooms.expires_at`). No migration, no Edge Function, no email change, no `app_config` change before step 19 (`min_supported_build`).
+
+## 2. Git and release consolidation
+
+### 2.1 Current state (verified 2026-12-01)
+
+- Every local branch equals its `origin` branch (no ahead/behind). Tags `v1.0.1` (tag object `1f1f6ad` → `9bcbd1b`) and `rc/1.0.1-build41-staging` (→ `4b113e7`) exist on origin.
+- `feat/focused-input` is branched from `a4d6ab9` (Generic Filter), so it already contains the 7 post-tag commits.
+- After `a4d6ab9`, the release branch has 19 commits that touch only documentation and rollback files: `CLAUDE.md`, `docs/about|contact|support.md` (the website fix), `supabase/MIGRATIONS.md`, `supabase/rollback/*`, `testing/*`. **No app code.**
+- After `a4d6ab9`, the Focused Input branch touches only app code: `app/index.tsx`, `src/components/FocusedInputView.tsx`, `src/hooks/usePlayerNameDraft.ts`, `src/hooks/useRoomCodeDraft.ts`, `src/screens/LobbyScreen.tsx`, `src/screens/ProfileScreen.tsx`.
+- The two sides change disjoint files. `git merge-tree --write-tree fix/auth-session-integrity feat/focused-input` → **clean, no conflicts** (tree `2185065`).
+- master = `e4525a1` = `v1.0.1` + the website cherry-pick. Its `docs/about|contact|support.md` are identical to the release branch's (0-line diff).
+
+### 2.2 Proposed strategy (GATE G2)
+
+1. On `fix/auth-session-integrity` (it already carries all docs and rollback history): `git merge --no-ff feat/focused-input` with message "Merge Focused Input View into 1.0.1 final RC". One merge commit, no cherry-picks, no duplicate commits, no rebase, history of both branches preserved.
+2. Ledger fix as its own commit(s) with tests (section 3).
+3. Icon as its own commit (only `assets/images/icon.png`; plus `splash-icon.png` only if Peter extends the scope).
+4. Push the branch (backup), as before.
+5. Tags (annotated, never moved, never deleted):
+   - `rc/1.0.1-build43-staging` → source of the STAGING TestFlight build;
+   - `v1.0.1-build44` → source of the PRODUCTION build. **The same commit as the staging tag** if no code changes after the STAGING round. If a fix is needed, a new staging build + a new staging tag come first; the production tag always points at a commit that passed STAGING.
+6. `v1.0.1` stays at `9bcbd1b` = Build 42. A short note goes into the readiness doc: "`v1.0.1` = build 42 (fallback); `v1.0.1-build44` = submitted build".
+7. **master after release** (separate gate, step 23 in section 6): master is not an ancestor of the branch (it holds the cherry-pick), so fast-forward is impossible. `git merge --no-ff v1.0.1-build44` into master. The docs content is identical, so the merge is conflict-free and adds no website change. Verify `git diff v1.0.1-build44 master` is empty. New traceability rule: `git diff --stat v1.0.1-build44 master -- . ':!docs'` stays empty until the next release tag. Pages rebuilds but publishes nothing new.
+
+Alternative (not recommended): a new branch `release/1.0.1-final` from the release branch HEAD. It adds a branch name without adding safety; the release branch already is the 1.0.1 line.
+
+Never: force-push, branch deletion, moving `v1.0.1`, merging `test/*` or `release/build40-update-gate`.
+
+## 3. Permanent "Already in a game" upgrade fix
+
+### 3.1 Root cause (verified in code)
+
+- Build 40 wrote the device ledger to `@quizvibe/ownLobbyLedger/v1`, a JSON array of `"<ROOMCODE>:<playerId>"`. Same format as today (`eb819c0`, in Build 40).
+- `storageTransition.ts` lists that key in `LEGACY_EXACT`, so the first 1.0.1 start deletes it.
+- `checkActiveElsewhere` (activeLobbyGuard.ts) treats every active own-account row that isn't in the ledger as "another device" → hard block. The phone's own leftover Build 40 rows (has_left = false, room < 24 h old) therefore block the account until logout or room expiry.
+
+### 3.2 Proposed fix (GATE G3)
+
+**A. Transition: preserve, don't migrate into the trusted ledger.** In `planTransition`:
+- read `@quizvibe/ownLobbyLedger/v1` (add it to the transition's source keys);
+- parse defensively: array of strings, each matching `^[A-Z0-9]{6}:[^:]{1,64}$`, max 200 entries; anything else → nothing preserved;
+- write `envKeyFor(ref, 'legacyOwnLobbyLedger')` = `{ "keys": [...], "migratedAt": "<ISO>" }`;
+- the legacy key is still deleted afterwards (writes before deletes, marker last — unchanged order).
+
+The entries go into a **separate, bounded** key, not into the normal ledger, because they come without project or account information (the TestFlight and App Store builds share one app container).
+
+**B. Guard: legacy entries count as own only under strict conditions (rev 2).** In `checkActiveElsewhere`, a membership not in the normal ledger counts as own if ALL of these hold:
+0. **it is a HOST row** (`is_host = true`). Non-host legacy rows always stay foreign — see 3.3a;
+1. its key is in `legacyOwnLobbyLedger.keys`;
+2. now < `migratedAt` + 24 h (rooms expire after 24 h; afterwards the set is dead, and it is deleted on first read after expiry);
+3. the room existed before the migration: `rooms.expires_at − 24 h ≤ migratedAt` (expires_at is never extended);
+4. nothing wrote the row after the migration: `lobby_players.updated_at ≤ migratedAt` (add `updated_at` to the finder's select; the 0003 `touch_updated_at` trigger bumps it on every write).
+
+If one condition fails → the membership stays **foreign** and the hard block applies exactly as today. Matching own rows go through the existing silent reclaim (`leaveOtherActiveMemberships`), identical to today's own-row path.
+
+**C. Lifecycle.** `clearOwnMemberships()` (logout) also removes `legacyOwnLobbyLedger`. No other code reads it.
+
+### 3.3 Why this meets the requirements
+
+| Requirement | How |
+|---|---|
+| Account isolation | The guard only ever sees rows where `user_id = auth.uid()`. A legacy entry from account A can never match account B's rows. Logout clears the set |
+| Session integrity | No session, auth or profile code changes. The transition still never touches `sb-*` keys of the current/PROD project |
+| STAGING/PROD separation | Stored under the env key of the running project. A legacy entry that came from the other project can only match if the same account owns an active row with the same 6-character code and player id in this project, created before the upgrade and untouched since — practically impossible, and limited to 24 h |
+| Never treat another device's lobby as own | Conditions 3 + 4: a room created after the upgrade, or any row written since the upgrade (another device joining, rejoining or playing it), stays foreign |
+| Never interfere with another device's ongoing game | Same conditions; reclaim only touches rows the phone itself created on Build 40 that nobody has written to since. The Build 40 process ended at the upgrade, so those games can't continue on this phone |
+| No reintroduced auth/storage bugs | The trusted ledger, the transition order, the protected-session rule and the degraded mode are unchanged; existing `storageTransition`, `authSessionIntegrity` and `activeLobbyGuard` tests must stay green |
+
+### 3.3a Takeover before the upgrade (investigated 2026-12-01)
+
+**Finding (Build 40 `LobbyScreen.tsx` `resolveJoinerId`, same logic on the current branch):** a code-only join looks up the room roster and **reuses the id of any existing non-host row with the same player name** (`!p.isHost && name matches`, `has_left` not checked). So another device of the same account can take over a non-host row that this phone created on Build 40. Nothing in the row (no device id; `updated_at` is also bumped by the room host's bulk writes) lets the upgraded phone tell its own abandoned row from one another device is now playing in. **Ownership of a legacy non-host row cannot be established safely.**
+
+**Host rows can't be taken over:**
+- `resolveJoinerId` skips host rows;
+- joining your own hosted lobby by code is refused ("User already exists in the lobby", `isOwnLobby`);
+- the host row is written only by the device that created the room (re-match lobbies create a new room with a new host row on the hosting device).
+
+**Rule (per Peter's instruction):** legacy entries are trusted only for host rows (condition 0). Non-host legacy rows keep the existing protection: they stay foreign and give "Already in a game" as today. The guard never writes to them.
+
+**What remains unfixed:** a phone that force-quit as a **non-host** on Build 40 within 24 h of upgrading still gets the popup (workaround: log out and back in, or wait for the room to expire / its host to end it). Leftover **host** rows (the phone's own lobbies and games, the main source of the P1 symptom) are fixed.
+
+**Residual risk:** none known for host rows. A legacy host row matches only if the same account owns the host row of that exact room code, created before the upgrade and not written since; another device can't hold that row.
+
+### 3.4 Automated tests (new, `backend/content/test/`)
+
+| Case | Expected |
+|---|---|
+| `planTransition` with a valid legacy ledger | writes `legacyOwnLobbyLedger` {keys, migratedAt}; legacy key still in deletes |
+| No legacy ledger / empty / malformed / oversize / bad entries | no legacy write (or only valid entries), no crash, transition completes |
+| Marker present (Build 42 → final, repeated launches) | `skipped`; nothing written or deleted; idempotent |
+| Crash between write and marker → next start | completes, same result, no duplicate effects |
+| Guard: legacy match, HOST row, room before + row untouched | own → silent reclaim, no popup |
+| **Guard: legacy match, NON-HOST row, all other conditions met (another device took it over before the upgrade)** | **foreign → popup; `leaveOtherActiveMemberships` / `markOwnPlayerLeft` never called for it** (explicit regression test) |
+| Guard: mixed set (legacy host row + legacy non-host row) | host row reclaimed, popup still shown for the non-host row |
+| Guard: legacy match but room created after migration | foreign → popup |
+| Guard: legacy match but row updated after migration | foreign → popup |
+| Guard: legacy match after 24 h | foreign; legacy set removed |
+| Guard: genuinely active on another device (no ledger match) | popup, exactly as today |
+| Account switch: entries from A, B logged in | B's rows never match; logout clears the set |
+| Fresh install | no legacy key → nothing preserved, guard as today |
+| STAGING vs PROD ref | the set is written under the running project's env key only |
+
+Plus: full vitest suite (baseline 700 passed / 3 skipped), app typecheck against the known baseline (50 errors at #41, no new ones), fingerprint check (section 4.3).
+
+### 3.5 Step 16a
+
+If the fix passes P1 on the production build: **remove step 16a entirely.** App Store users go straight from Build 40 to the new build, so the transition runs with the fix. Build 42 was never public. **The proposed cleanup SQL is never run.**
+
+What stays covered only by the workaround ("log out and back in", or the room ending/expiring within 24 h):
+- leftover **non-host** Build 40 rows (by design, 3.3a);
+- internal testers who already ran Build 42 (their legacy ledger is gone).
+
+A server-side cleanup can't tell those rows apart from live games either, so it would not be safer. 16a stays removed.
+
+## 4. Build and runtime strategy
+
+### 4.1 Builds (GATE G5 staging build, GATE G7 production build)
+
+| | STAGING TestFlight | PRODUCTION |
+|---|---|---|
+| Profile | `staging-testflight` (extends production, EAS env `preview`, channel `preview`) | `production` (EAS env `production`, channel `production`) |
+| Supabase | STAGING `tottbiuikbdarsjlpxwn` | PROD `pyndqehlebtxochwpwex` |
+| Build number | **#43** (remote counter is 42; verify with `npx eas build:version:get -p ios`) | **#44** (if no rebuild was needed) |
+| Version | 1.0.1 | 1.0.1 |
+| Source | `rc/1.0.1-build43-staging` | `v1.0.1-build44` = the same commit |
+| Command | `npx eas build --profile staging-testflight --platform ios --auto-submit-with-profile production` | `npx eas build --profile production --platform ios --auto-submit` |
+| ASC | upload only, **never select for review** (talks to STAGING) | upload only; selected at submission |
+
+Each STAGING rebuild consumes a number, so the production build may become #45 or later. Every later step (min_supported_build, review notes, ASC selection) uses the **actual** production number.
+
+**Same code in both environments:** build both from a clean checkout of the same commit (`git switch --detach <tag>`). Afterwards check that both EAS builds record the same git commit and the same runtime version. The only differences are the EAS environment variables (Supabase URL/key, RevenueCat key) and the channel.
+
+### 4.2 Pre-build checks (read-only)
+`npx eas env:list --environment production` (and `preview`), `npx expo config --type introspect` (no `UIBackgroundModes`, icon path), `npx eas build:version:get -p ios`, check the Expo GitHub integration has no build-on-push.
+
+### 4.3 Runtime fingerprint
+
+- `assets/images/icon.png` is part of the iOS fingerprint → the new runtime **will differ** from `32682a4`. Focused Input, the sliders, Generic Filter and the ledger fix are JS-only.
+- Compute it before building: `npx expo-updates fingerprint:generate --platform ios` on the tagged commit, record it, then confirm both #43 and #44 report exactly that value.
+- Consequences:
+  - Build 42 (`32682a4`) and the new builds can never receive each other's OTAs;
+  - Build 40 (`4b73aa7`) and its production OTA `e80008e0` are unaffected: nothing is published to the `production` branch in this plan until step 17 (the Build 40 gate OTA, which targets `4b73aa7` only);
+  - the STAGING `preview` channel has OTAs for `32682a4` (e.g. `5b056fd2`); they don't match the new runtime, so #43 runs its embedded bundle.
+- Before testing each build: `npx eas update:list --branch preview` / `--branch production` → no update exists for the new runtime. **No OTA for the new runtime is published before release** without a separate gate.
+- Note: `ota-on-clip-fix-merge.yml` publishes to `preview` on clip-fix merges. A merge during the STAGING round would push an OTA onto #43 and change what's under test. Don't merge `bot/clip-fix` PRs during the test window (or disable the workflow dispatch for that period).
+
+### 4.4 App icon (investigated 2026-12-01)
+
+**What exists:**
+- `assets/images/icon.png` is still the Build 40/42 icon (`7dbf5d9`, 2026-09-24).
+- Brand Master commit `49df979` (2026-10-16, on `logo-gold-home` and the release branch) contains only the mark/wordmark/logo SVGs, their variants and validation PNGs. **No app-icon PNG or SVG.** `design/brand/README.md` says: "The app icon, splash and App Store assets are a separate design track and have not been changed."
+- No app-icon file anywhere in git history (all branches) or in `design/`.
+- Outside the repo, `OneDrive\…\AI\Quizvibe\App store\` holds the 2026-10-15 AI concept rasters (`Q enbart HD.png`, `Q logo HD.png`, `Quizvibe HD.png`). They show the **v1** mark shape (ring with a slot, separate connector), are 877×887 with transparency, and are not geometry-exact. Not usable as the icon.
+- The Brand Master mark was redrawn on 2026-11-02 (v2: thin closed ring, handle outside, arcs inside; `design/brand/build-mark.py`).
+
+**Proposal:** generate the icon from the approved Brand Master SVG, `design/brand/quizvibe-mark.svg` (v2, metallic gold, unchanged paths), centred full-bleed on navy `#0B1220`, 1024×1024 PNG, sRGB, no alpha, mark height 600 px (~59 %). Rendered with `sharp` (already a backend dependency) by a small script committed next to the asset (`design/app-icon/`), so the icon can be rebuilt from the master. Preview shown to Peter before replacing `assets/images/icon.png` (Peter's condition). The v1 mark is rendered only as a comparison.
+
+Final check on #43: home screen, Spotlight, Settings, and `npx expo config --type introspect`.
+
+## 5. Verification plan
+
+### 5.1 Automated (before the STAGING build, GATE G4 = code review)
+vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` introspect, fingerprint recorded. Code review of the merge + ledger fix diff.
+
+### 5.2 STAGING TestFlight #43 (two iPhones; one small screen or Display Zoom)
+
+| Area | Tests |
+|---|---|
+| Regression | R1–R11 from `testing/build41-release-checklists.md` (repeated on the new binary, not inherited from #41/#42) |
+| Era slider | Lobby + Profile: drag both thumbs without the page scrolling, touch area, release paths, 10-year minimum |
+| Generic Filter | Lobby (host + read-only non-host) and Profile: expand/collapse, switch to Generic with a package active, theme switch locked with a package, mature content switch |
+| Focused Input View | Every form: Guest Host name, registered Login (+ Forgot link), Guest Player, Room Code, Create Account, Add Guest, Share invite, Add Friend — keyboard, validation, cancel/back, short screen |
+| Auth + session | login by name/email, logout/login, account switch on one phone, offline start, delete account (dedicated test account) |
+| Guest Host + registered flows | Guest Host single + multiplayer, registered host, join by code + invite |
+| Multiplayer v2 | 1 by 1 (incl. hybrid own-device player) and All at Once, re-match |
+| Legacy compat | Build 40-compat build (`test/build40-compat`) can't join a v2 room; legacy room still works (spot check, C2/C5) |
+| **Upgrade fix** | U1–U7 below |
+| Icon | new icon on home screen, Spotlight, Settings; Peter approves |
+
+**Upgrade tests on STAGING** use the existing Build 40-compat ad-hoc build (Build 40 code against STAGING), installed over by #43:
+
+| # | Scenario | Expected |
+|---|---|---|
+| U1 | Compat build: host a lobby, force-quit (leftover host row) → install #43 over it → host/join a new game | no "Already in a game"; old room removed |
+| U1b | Compat build: join someone else's lobby as non-host, force-quit → install #43 → host a new game | "Already in a game" (kept on purpose, 3.3a); log out/in clears it |
+| U1c | Phone A (compat build) joins as non-host and force-quits → phone B, same account, joins the same lobby by code (takes over A's row) → A upgrades to #43 and tries to host | A gets "Already in a game"; **B's row and game untouched** |
+| U2 | Same without leftover rows | normal start, no popup |
+| U3 | Same account active in a lobby on phone B (created after the upgrade, or written since) → phone A tries to create/join | popup, B untouched |
+| U4 | After upgrade: logout → login with another account → logout → login back | no cross-account effects, no popup |
+| U5 | Fresh install of #43 | no popup, no legacy key |
+| U6 | Phone already on #42 (STAGING) → #43 | transition skipped; behaviour as #42 |
+| U7 | Kill and relaunch several times after U1 | idempotent, nothing re-run |
+
+⚠ A phone that runs a staging ≥41 build loses its legacy ledger for PROD (shared container). Keep the phone reserved for the PROD upgrade test (P1) away from #43.
+
+### 5.3 PRODUCTION #44 (TestFlight, against PROD; multiplayerV2 stays ON)
+
+| # | Test |
+|---|---|
+| P1 | **Real upgrade:** phone with **App Store 1.0.0 (Build 40)** (reinstall from the App Store if needed), dedicated PROD test account, host a lobby/game and force-quit (leftover host row) → install #44 over it → still logged in; create/join a game → **no "Already in a game"** |
+| P1b | Other-device protection: same account in an active lobby on phone B → phone A blocked; B's game untouched |
+| P2 | Ghost-player regression in a legacy-mode-compatible flow (spot check only: same code as #42) |
+| P3 | Smoke as **Apple-1** (host) + Apple-2 (join): create → join → approve → play → re-match. Store shows Apple-1's free month **unclaimed — do not claim it** |
+| P4/P5 | Hints reveal; YouTube own wrapper plays and ends with the logo |
+| P6 | Two-device 1 by 1 and All at Once; a Build 40 phone can't join a v2 room |
+| P7/P8 | **Not repeated** (account deletion and signup emails are server-side and unchanged); one quick signup on #44 only if Focused Input's Create Account form wasn't covered on STAGING |
+| P9 | New icon visible; Focused Input forms spot check on PROD (Login, Join with Room Code) |
+
+**Not repeated (server-side, unchanged):** Phase A–B checks, migrations 0060–0067/0069/0070, emails (step 10), `delete-account`, `feature_gates`, Build 40 legacy-room smoke tests (steps 6/9). Device results from #42 are **not** carried over to #44.
+
+## 6. Updated Phase D sequence
+
+| Step | Action | Gate |
+|---|---|---|
+| D1 | Approve this plan + scope (incl. `5f329a0`) | **G1 ✅ 2026-12-01** |
+| D1b | Icon preview from Brand Master v2 → Peter approves the look | **G1b** |
+| D2 | Merge Focused Input into the branch (no push yet) | **G2** |
+| D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3** |
+| D4 | Automated checks + review of the full diff; push the branch | **G4** |
+| D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5** |
+| D6 | STAGING round (5.2); icon approval on device | **G6** = accept STAGING results |
+| D7 | Tag `v1.0.1-build44` (same commit), build PROD #44 | **G7** |
+| D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 44 replaces 42 as candidate |
+| 14a | Screenshots taken from #44 (new icon not visible in screenshots, but the UI is #44's) | **G9** |
+| 15 | Submit 1.0.1 build #44: What's New, review notes, privacy, age rating, no IAP | **G10** |
+| 16 | After approval: manual release, Phased Release OFF | **G11** |
+| ~~16a~~ | Removed if P1 passes (section 3.5) | — |
+| 17 | Build 40 gate OTA (runtime `4b73aa7`, preserve `e80008e0` content — still unverified, see readiness 8 "Gate OTA") | **G12** |
+| 18 | Physical iPhone: Swedish App Store offers 1.0.1 | — |
+| 19 | `min_supported_build = {"ios": 44}` (the **actual** public build number) | **G13** |
+| 20–21 | `0068` + `check-clips`, unchanged procedure | **G14** |
+| 22 | 48 h monitoring | — |
+| 23 | master ← `v1.0.1-build44` (merge, section 2.2 step 7) | **G15** |
+
+**Fallback:** if #44 fails P1/P8 and can't be fixed quickly, Peter can submit Build 42 as planned before (step 16a then needs its own safe design again).
+
+## 7. App Store preparation
+
+- **What's New (draft):** "New multiplayer: play 1 by 1 on one phone or All at Once on everyone's own phone. Redesigned screens, easier text entry, smoother Game Era slider, new Generic Filter, new app icon, and many fixes."
+- **Review notes (draft):** two accounts Apple-1 / Apple-2 (credentials in ASC only). Host with **Apple-1** (Apple-2 uses its 4 daily host credits fast). Two-device test: Apple-1 hosts → Multiplayer Game → Apple-2 joins with the room code on a second device → host approves → Start. 1 by 1 = players share the host's phone in turns (max 4); All at Once = everyone answers on their own phone. Apple-1's free month is unclaimed, Apple-2's is used. No in-app purchase in this version.
+- **Privacy:** review against readiness section 10 (incl. the deleted-account hash kept 12 months). No new data types in this release.
+- **Age rating:** review per readiness section 10; unchanged content types.
+- **No IAP attached**; build **#44** selected, never #41 or #43.
+- **Manual release**, Phased Release OFF.
+- **Forced Update:** `min_supported_build` = the actual production build number, only after step 18.
+- **Post-release:** 0068 + `check-clips` (steps 20–21) at their existing position.
+- **48 h monitoring:** Supabase logs (auth errors, `qv_*_rejected` rates, `lobby_players` join/leave anomalies), Edge Function logs (`delete-account`, `login-by-name`, `send-welcome-email`, `check-clips`), "Already in a game" reports, credit/promo grants, App Store Connect crashes, TestFlight/App Store reviews.
+
+## 8. Dependencies and risks
+
+| Risk | Mitigation |
+|---|---|
+| Ledger fix wrong → false blocks or reclaiming someone else's row | strict 4-condition rule, unit tests U-cases, STAGING U1–U7, PROD P1/P1b; failure → popup (today's behaviour), never silent loss |
+| Icon change shifts the runtime | expected; recorded; no OTA crosses runtimes |
+| Focused Input touches `app/index.tsx` heavily (1280 lines changed) | full form coverage on STAGING + PROD spot check |
+| Clip-fix workflow pushes a `preview` OTA during testing | hold `bot/clip-fix` merges during the window |
+| Test phone already ran a ≥41 build | reinstall App Store 1.0.0 first; keep one phone reserved |
+| Extra STAGING rebuilds change the production number | always use the actual number |
+| Apple rejects | Build 42 / 44 resubmission path unchanged; no server dependency on the binary |
+| Gate OTA vs `e80008e0` comparison still unverified | stays open; step 17 not marked passed until diffed |
+
+## 9. Standing restrictions (unchanged)
+
+No migrations, PROD data change, production OTA, build, tag, merge, push, icon change or App Store action without Peter's go per gate. `multiplayerV2` stays `true`, `allAtOnce` stays `everyone`. Never run `batch1-staging-tests.sql` / `0070-staging-tests.sql` in PROD. The step 16a cleanup SQL is never run. Credentials never in chat or repo files.
