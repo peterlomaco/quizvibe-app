@@ -255,7 +255,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D5b | Implement splash (`splash-icon.png` + render script), tests, typecheck, new fingerprint; push | **G3b ✅ 2026-12-01** — splash `ab68ca4`, runtime `ed3a9cbe…`, see "G3b result" below |
 | D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b ✅ 2026-12-01** — EAS `c7cc700a`, see "G5b result" below |
 | D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6 ✅ 2026-12-01 PASS** — see "G6 closed" below |
-| D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7** |
+| D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7 ✅ 2026-12-01** — EAS `2ada6ee8`, see "G7 result" below |
 | D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 45 replaces 42 as candidate |
 | 14a | Screenshots taken from #45 (new icon not visible in screenshots, but the UI is #45's) | **G9** |
 | 15 | Submit 1.0.1 build #45: What's New, review notes, privacy, age rating, no IAP | **G10** |
@@ -521,6 +521,37 @@ STAGING left clean (no `min_supported_build`, `multiplayerV2 = true`, `allAtOnce
 **Ready for G7:** production tag `v1.0.1-build45` on **`d12318a`** (the commit verified as STAGING #44), production Build 45 with the `production` profile, expected runtime `ed3a9cbe…`.
 
 Accounts: S1 = **Lomaco-1** (Phone A; Peter-100 turned out to be a PROD-only account), S2 = **Peter-1** (Phone B).
+
+### G7 result (2026-12-01) — PRODUCTION Build 45 (final release candidate)
+
+**Pre-build:**
+- Branch local = remote = `a78d3af`, tree clean.
+- **0 app-code files changed since `d12318a`** (= STAGING Build 44 source).
+- EAS iOS build number 44.
+- `production` env: PROD Supabase `pyndqehlebtxochwpwex`, `EXPO_PUBLIC_YT_OWN_WRAPPER=1`.
+- Fingerprint `ed3a9cbe…`; no `UIBackgroundModes` in the resolved config.
+- 0 updates target `ed3a9cbe` (production latest `e80008e0`, preview latest `5b056fd2`).
+
+**Tag:** `v1.0.1-build45` (annotated, tag object `40f76ab`) → **`d12318a`**, pushed. The build ran from a detached checkout of that tag:
+`npx eas build --profile production --platform ios --auto-submit --non-interactive`
+
+**Build:** EAS **`2ada6ee8-5e2f-43eb-934e-46ce616091c9`**, FINISHED 2026-12-01 15:49 UTC.
+
+| Check | Result |
+|---|---|
+| Version / build number | **1.0.1 (45)** (EAS 44 → 45; IPA `CFBundleVersion 45`) |
+| Source commit / app code | **`d12318a`** — identical to STAGING Build 44 |
+| Runtime | **`ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`** (same as #44) |
+| Profile / channel / env | `production` / **`production`** (`Expo.plist` `expo-channel-name: production`) / env from EAS **`production`** |
+| Supabase in the JS bundle | **PROD URL only** (`pyndqehlebtxochwpwex.supabase.co` ×1); STAGING ref **absent** (0) |
+| Own YouTube wrapper | `EXPO_PUBLIC_YT_OWN_WRAPPER=1` loaded from `production` |
+| `UIBackgroundModes` | **absent** |
+| Icon A | `AppIcon60x60@2x.png` + `AppIcon76x76@2x~ipad.png` **byte-identical to Build 44** |
+| Splash | `SplashScreenLogo` in `Assets.car`; same size as #44 (142 872 bytes), **all 7 LZFSE image blocks identical**; the only 16 differing bytes are the catalog's index-table order (build-time). Splash storyboard nibs byte-identical to #44 |
+| Upload | EAS submission **`f1b29ad1-7b75-4588-aa1c-a6a2a860a90a`**: "successfully uploaded to App Store Connect". **No App Review submission** |
+| Preserved | Production OTA **`e80008e0`** (Build 40 runtime) unchanged; preview `5b056fd2` unchanged; master `e4525a1`; `v1.0.1` → `9bcbd1b`; staging tags unchanged; no PROD data or config change |
+
+Build 45 = the intended **final release candidate**. G8 (reduced PROD acceptance) checklist: [phase-d-g8-prod-checklist.md](phase-d-g8-prod-checklist.md).
 
 ## Known limitation (accepted by Peter 2026-12-01)
 
