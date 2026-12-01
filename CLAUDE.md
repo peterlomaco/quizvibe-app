@@ -286,7 +286,13 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - 0068 hoppades över med flit, enligt planen (steg 20).
 - Rollback: `supabase/rollback/0069_0070_revert.sql`.
 
-**NÄSTA = readiness steg 9 (full Build 40-smoke: PtP, Individual device, gäst-join).** Därefter steg 10 (e-post i PROD, 13.6). Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 9 KLART 2026-12-01 (PASS):** full Build 40-smoke med telefon A på App Store 1.0.0 och telefon B på TestFlight 42.
+- **Build 40 som host:** Individual device, Re-match, PtP med följare och Single.
+- **Build 40 som joiner:** rejoin, Re-match, gäst-join och lobby deleted.
+- **DB:** `multiplayerV2` false, 0 v2-rum, 0 `device_mode`.
+- **Ett känt UX-fel** ligger i backloggen ("Rejoin visar join-popupen igen").
+
+**NÄSTA = readiness steg 10 (e-post i PROD, avsnitt 13.6 E-P1–E-P7).** Därefter Phase C (steg 12: P1–P5, P7, P8 med `multiplayerV2` AV). Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
@@ -352,6 +358,14 @@ Därefter steg 4 (0060 → `delete-account`-redeploy, smoke med dedikerat testko
 - [ ] terms.md §7.1 bild-text.
 - [ ] Ingång till `/leaderboards`.
 - [ ] `QuizVibeAlertHost` (Modal) kan ritas ovanpå UpdateRequiredScreen — låt gaten stänga öppna dialoger.
+- [ ] **Rejoin visar join-popupen igen** (hittat i PROD-steg 9, 2026-12-01). En friend som lämnar och joinar samma lobby igen ska auto-approvas tyst, men host (Build 42) fick popupen "Approve + Add to Friend list" igen.
+  - **Trolig orsak** (`LobbyScreen` join-watcher):
+    - `passesSilentApproveGuards` nekar medan `lobbyPeerHealth` ännu är `unstable` direkt efter leave;
+    - `promptedIdsRef` gör att spelaren inte omvärderas när hälsan stabiliserats.
+  - **Åtgärder:**
+    - omvärdera köade joiners när peer-health blir OK;
+    - dölj "Add to Friend list" när spelaren redan är friend.
+  - JS-only, kan gå via OTA. Inte relaterat till migrationerna.
 
 ### Pre-launch — Supabase PROD-status (verifierad 2026-09-23)
 

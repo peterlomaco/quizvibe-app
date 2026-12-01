@@ -178,7 +178,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match; plus a Build 40 registration (lands on the new `email-confirmed.html`, new profile has `images_enabled_categories = {}`) | works as before — **DONE 2026-12-01, PASS**, see "Step 6 result" below |
 | 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` — **DONE 2026-12-01, all PASS**, see "Step 7 result" below |
 | 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD — **DONE 2026-12-01, all PASS**, see "Step 8 result" below |
-| 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) |
+| 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) — **DONE 2026-12-01, PASS** (one known UX issue, backlogged), see "Step 9 result" below |
 | 10 | PROD email update, sections 13.6 steps E-P1 → E-P7 (separate approval); requires step 4a (hosted logo) | per 13.6; done before P8 |
 
 ### Phase C — production TestFlight #42 (section 9)
@@ -409,6 +409,33 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
    - `app_config` = `feature_gates,free_premium_promo,paid_subscription`.
    - `check-migrations.sql`: 0069 and 0070 ✅; only 0013, 0016, 0017 and 0068 remain MISSING.
 7. **Rollback:** `supabase/rollback/0069_0070_revert.sql`. Revert 0070 first.
+
+**Step 9 result (2026-12-01): PASS.** Phone A ran App Store 1.0.0 (Build 40); phone B ran TestFlight Build 42.
+
+**Build 40 as host — all PASS.**
+- Individual device: join, approve, 2 rounds to the Final Leaderboard, Re-match.
+- Pass-the-Phone with a `+ Add Guest` player, and B following the leaderboard.
+- Single player.
+
+**Build 40 as joiner (B hosts) — all PASS.**
+- Join, approve, leave and rejoin, 2 rounds, Re-match.
+- Guest join through "Join with Room Code — guest".
+- Lobby deleted by the host shows "Lobby deleted", then Home.
+- Logging back in works.
+
+**Database:**
+- `multiplayerV2` false;
+- 0 v2 rooms;
+- 0 `device_mode` rows.
+
+**Known issue (not a failure, not migration-related, in the backlog):**
+- **What happened:** on the rejoin in test 6, host B (Build 42) showed the join popup again instead of silently re-approving A. A had already been added as a friend on the first join, and the popup again offered "Approve + Add to Friend list".
+- **Result was still correct:** A rejoined and was approved. Adding a friend twice does nothing.
+- **Likely cause (from the code):**
+  - the silent re-approve is skipped while the lobby's connection check still marks the rejoining player as `unstable` right after the leave;
+  - once the player is queued for the popup, they are not re-evaluated;
+  - the popup shows "Add to Friend list" even for existing friends.
+- **Fix:** client side only (JS, can ship via OTA).
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 
