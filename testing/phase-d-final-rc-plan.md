@@ -256,7 +256,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b ✅ 2026-12-01** — EAS `c7cc700a`, see "G5b result" below |
 | D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6 ✅ 2026-12-01 PASS** — see "G6 closed" below |
 | D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7 ✅ 2026-12-01** — EAS `2ada6ee8`, see "G7 result" below |
-| D8 | PROD acceptance P1–P9 (5.3) | **G8** = accept; Build 45 replaces 42 as candidate |
+| D8 | PROD acceptance (reduced, P1–P5) | **G8 ✅ 2026-12-01** — Build 45 replaces 42 as candidate; see "G8 result" below |
 | 14a | Screenshots taken from #45 (new icon not visible in screenshots, but the UI is #45's) | **G9** |
 | 15 | Submit 1.0.1 build #45: What's New, review notes, privacy, age rating, no IAP | **G10** |
 | 16 | After approval: manual release, Phased Release OFF | **G11** |
@@ -552,6 +552,21 @@ Accounts: S1 = **Lomaco-1** (Phone A; Peter-100 turned out to be a PROD-only acc
 | Preserved | Production OTA **`e80008e0`** (Build 40 runtime) unchanged; preview `5b056fd2` unchanged; master `e4525a1`; `v1.0.1` → `9bcbd1b`; staging tags unchanged; no PROD data or config change |
 
 Build 45 = the intended **final release candidate**. G8 (reduced PROD acceptance) checklist: [phase-d-g8-prod-checklist.md](phase-d-g8-prod-checklist.md).
+
+### G8 result (2026-12-01) — PRODUCTION Build 45 acceptance: PASS
+
+Full record: [phase-d-g8-results.md](phase-d-g8-results.md). Test accounts: Prolow (T1), Peter-100 (T2), Apple-1, Apple-2.
+
+| # | Result |
+|---|---|
+| P1 real App Store 1.0.0 → 45 upgrade | **PASS** — session kept, no "Already in a game", old host lobby MC24RU removed, mature content ON; old blue launch image once, gold after one relaunch |
+| P1b other-device protection | **PASS** |
+| P2 PROD configuration | **PASS** — unchanged since the cutover; no `min_supported_build` |
+| P3 multiplayer + YouTube + branding smoke | **PASS** (plus FS04YZ: protection against another installation's lobby worked; logout/login remedy) |
+| P4 Apple review accounts | **PASS** — Apple-1 free month unclaimed, Apple-2 used, two-device game works |
+| P5 cleanup | **PASS** — 0 active lobby rows for all four accounts |
+
+**Build 45 (1.0.1, EAS `2ada6ee8`, tag `v1.0.1-build45` = `d12318a`) is the release candidate for App Review.** Nothing in PROD changed during G8.
 
 ## Known limitation (accepted by Peter 2026-12-01)
 
