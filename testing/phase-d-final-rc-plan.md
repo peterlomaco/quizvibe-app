@@ -252,7 +252,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D4 | Automated checks + review of the full diff; push the branch | **G4** |
 | D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5 ✅ 2026-12-01** — EAS `331bb83f`, see "G5 result" below. **Superseded** (rev 3) |
 | D5a | Splash preview from Brand Master v2 → Peter approves the look | **✅ 2026-12-01 — splash approved** |
-| D5b | Implement splash (`splash-icon.png` + render script), tests, typecheck, new fingerprint; push | **G3b** |
+| D5b | Implement splash (`splash-icon.png` + render script), tests, typecheck, new fingerprint; push | **G3b ✅ 2026-12-01** — splash `ab68ca4`, runtime `ed3a9cbe…`, see "G3b result" below |
 | D5c | Tag `rc/1.0.1-build44-staging`, build STAGING #44, post-build verification | **G5b** |
 | D6 | STAGING round on **#44** (5.2), restarting from setup; icon + splash approval on device; launch sequence navy in light + dark mode | **G6** = accept STAGING results |
 | D7 | Tag `v1.0.1-build45` (same commit), build PROD #45 | **G7** |
@@ -398,6 +398,18 @@ GitHub Pages builds only from master, and EAS builds/updates only start from the
 ⚠ **Build 43 is STAGING only — never select it in App Store Connect.** During G6, don't merge `bot/clip-fix` PRs and don't publish any update to `preview`.
 
 G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checklist.md).
+
+### G3b result (2026-12-01) — splash screen (plan rev 3)
+
+- **Commit `ab68ca4`:** `assets/images/splash-icon.png` replaced, plus `design/app-icon/render-app-icon.cjs` and `README.md`.
+- **The splash image:** pixel-identical to the approved preview (0 differing bytes). 1024 × 1024 with alpha; Brand Master v2 metallic mark 586 × 600 at (219, 212).
+- **Icon A:** the extended script re-renders `icon.png` byte-identical (checksum `7DE8716E85F1` before and after).
+- **No other change:** no code, configuration (`app.json` splash settings: `imageWidth` 200, `contain`, navy `#0B1220` light + dark), dependency or other asset change.
+- **Against the Build 43 source `8fb0ef3`:** the only non-documentation differences are `splash-icon.png` and the render script, which isn't part of the app.
+- **Tests:** 37 files, **733 passed, 3 skipped**.
+- **Typecheck:** **56 errors, identical to the G4 baseline**.
+- **Runtime fingerprint:** **`ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`**. With the old splash put back temporarily it is exactly Build 43's `1b3477aa…`, so the splash image is the **only** runtime-affecting change since Build 43.
+- **Consequences:** Build 44 and Build 45 must both report `ed3a9cbe…`. Nothing published for `1b3477aa` (Build 43), `32682a4` (Build 42/41) or `4b73aa7` (Build 40, `e80008e0`) can reach them, and vice versa.
 
 ## Known limitation (accepted by Peter 2026-12-01)
 
