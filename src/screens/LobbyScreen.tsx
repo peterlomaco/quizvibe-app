@@ -17,7 +17,6 @@ import {
   StyleProp,
   StyleSheet,
   Text,
-  TextInput,
   TextStyle,
   View,
   ViewStyle,
@@ -33,8 +32,8 @@ import { ApproveToggle } from '../components/ApproveToggle';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { QuizVibeDialog } from '../components/QuizVibeDialog';
-import { CodeKeyboard } from '../components/CodeKeyboard';
 import { PlayerNameInput } from '@/src/components/PlayerNameInput';
+import { FocusedInputView } from '../components/FocusedInputView';
 import { EraMarkerMinus, EraMarkerPlus, ERA_THUMB_CONTAINER_STYLE } from '../components/EraSliderMarker';
 import { useLobbyPeerHealth } from '../lib/realtime/lobbyHealthChannel';
 import { Player, PlayerRow } from '../components/PlayerRow';
@@ -153,10 +152,6 @@ import {
 } from '../utils/hostPackages';
 import { consumePendingLobbyPlayers } from '../utils/pendingLobby';
 import {
-  appendPlayerNameDigit,
-  appendPlayerNameLetter,
-  backspacePlayerNameDigits,
-  backspacePlayerNameLetters,
   containsBlockedLetterSubstring,
   containsReservedTakenSubstring,
   extractTakenGuestLetters,
@@ -669,11 +664,14 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
   const [assistance, setAssistance] = useState<AddPlayerAssistance>('full');
   const [yearPickerOpen, setYearPickerOpen] = useState(false);
   const [playerNameStatus, setPlayerNameStatus] = useState<AddPlayerNameStatus>('idle');
-  const [playerNameKbMode, setPlayerNameKbMode] = useState<'letter' | 'digit'>('letter');
-  const [playerNameFocused, setPlayerNameFocused] = useState(false);
-  // Split-field PlayerName: separat ref per fält (letter + digit).
-  const playerNameLettersRef = useRef<TextInput>(null);
-  const playerNameDigitsRef = useRef<TextInput>(null);
+  // Focused Input View (2026-11-30): namnet är ett tappbart värde; tapp
+  // öppnar en fokuserad vy (overlay i samma Modal). `key` byts per öppning.
+  const [nameEditor, setNameEditor] = useState<{ key: number; initial: string } | null>(null);
+  // Synkron spegel så ett sent RPC-svar kan avgöra om namnet hunnit ändras.
+  const nameRef = useRef(name);
+  useEffect(() => {
+    nameRef.current = name;
+  }, [name]);
   // Spårar visible-transition så Auto-fyll bara triggar vid open (inte vid
   // re-render efter manuell rensning).
   const prevVisibleRef = useRef(false);
@@ -687,8 +685,7 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
         setAssistance('full');
         setYearPickerOpen(false);
         setPlayerNameStatus('idle');
-        setPlayerNameFocused(false);
-        setPlayerNameKbMode('letter');
+        setNameEditor(null);
         prevVisibleRef.current = false;
       }, 250);
       return () => clearTimeout(t);
@@ -721,12 +718,15 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
   const yearUnlocked = playerNameStatus === 'available';
   const isFormValid = playerNameStatus === 'available' && birthYear !== null;
 
-  const handleCheckPlayerName = async () => {
-    const trimmed = name.trim();
+  // `value` = nyss bekräftat namn från Focused Input View (state hinner inte
+  // uppdateras i den här closuren). Anropa aldrig som onPress={…} direkt.
+  const handleCheckPlayerName = async (value?: string) => {
+    const trimmed = (value ?? name).trim();
     if (!trimmed) return;
     // Auto-inserta dash om användaren bara typat letters innan Check.
     const normalized = normalizePlayerName(trimmed);
-    if (normalized !== name) setName(normalized);
+    if (normalized !== nameRef.current) setName(normalized);
+    nameRef.current = normalized;
     Keyboard.dismiss();
     setPlayerNameStatus('checking');
     // Snabb lokal validering (format + profanity + lobby-dubletter).
@@ -736,19 +736,27 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
       return;
     }
     // Riktigt uniqueness-check mot Supabase: om namnet finns → 'taken'.
+    let result: AddPlayerNameStatus = 'available';
     try {
-      const exists = await playerNameExists(normalized);
-      setPlayerNameStatus(exists ? 'taken' : 'available');
+      result = (await playerNameExists(normalized)) ? 'taken' : 'available';
     } catch {
-      setPlayerNameStatus('available');
+      // Nätverksfel: fail-open som förut.
     }
+    // Namnet har ändrats under checken → släng svaret.
+    if (nameRef.current !== normalized) return;
+    setPlayerNameStatus(result);
   };
 
-  const handleRemoveName = () => {
-    setName('');
-    setPlayerNameStatus('idle');
-    setPlayerNameKbMode('letter');
-    playerNameLettersRef.current?.focus();
+  const openNameEditor = (initial: string) => {
+    Keyboard.dismiss();
+    setNameEditor({ key: Date.now(), initial });
+  };
+
+  const handleNameEditorConfirm = (value: string) => {
+    setNameEditor(null);
+    if (value === nameRef.current && playerNameStatus === 'available') return;
+    setName(value);
+    void handleCheckPlayerName(value);
   };
 
   const applyAddGenerated = (generated: string) => {
@@ -787,38 +795,6 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
     applyAddGenerated(generatePlayerName(TAKEN_PLAYER_NAMES_LOBBY, { singleLetter: true, excludeLetters: takenGuestLetters }));
   };
 
-  // CodeKeyboard skickar tecknet hit. Helpers upprätthåller format per
-  // tangenttryck: letters först (max 10, första versal/resten gemener),
-  // dash auto-insertas vid första digit-tryck, max 7 digits.
-  const handlePlayerNameKeyPress = (char: string) => {
-    setName((prev) =>
-      playerNameKbMode === 'letter'
-        ? appendPlayerNameLetter(prev, char)
-        : appendPlayerNameDigit(prev, char),
-    );
-    if (playerNameStatus !== 'idle') setPlayerNameStatus('idle');
-  };
-
-  const handlePlayerNameBackspace = () => {
-    setName((prev) =>
-      playerNameKbMode === 'letter'
-        ? backspacePlayerNameLetters(prev)
-        : backspacePlayerNameDigits(prev),
-    );
-    if (playerNameStatus !== 'idle') setPlayerNameStatus('idle');
-  };
-
-  const togglePlayerNameKbMode = () => {
-    if (name.length === 0 && playerNameKbMode === 'letter') return;
-    if (playerNameKbMode === 'letter') {
-      setPlayerNameKbMode('digit');
-      playerNameDigitsRef.current?.focus();
-    } else {
-      setPlayerNameKbMode('letter');
-      playerNameLettersRef.current?.focus();
-    }
-  };
-
   const handleAdd = () => {
     if (!isFormValid || birthYear === null) return;
     const age = CURRENT_YEAR - birthYear;
@@ -847,56 +823,56 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
                 Year låses upp. Speglar Join-as-Guest-flödet 1:1. */}
             <View style={modal.fieldGroup}>
               <Text style={modal.fieldLabel}>Player name</Text>
-              <PlayerNameInput
-                letters={getPlayerNameLetters(name)}
-                digits={getPlayerNameDigits(name)}
-                lettersRef={playerNameLettersRef}
-                digitsRef={playerNameDigitsRef}
-                focusedField={playerNameFocused && playerNameStatus !== 'available' ? playerNameKbMode : null}
-                done={playerNameStatus === 'available'}
-                lettersEditable={playerNameStatus !== 'checking'}
-                digitsEditable={playerNameStatus !== 'checking' && getPlayerNameLetters(name).length > 0}
-                digitsDimmed={getPlayerNameLetters(name).length === 0}
-                onLettersFocus={() => {
-                  setPlayerNameKbMode('letter');
-                  setPlayerNameFocused(true);
-                }}
-                onDigitsFocus={() => {
-                  if (getPlayerNameLetters(name).length === 0) {
-                    playerNameLettersRef.current?.focus();
-                    return;
-                  }
-                  setPlayerNameKbMode('digit');
-                  setPlayerNameFocused(true);
-                }}
-                onBlur={() => setPlayerNameFocused(false)}
-                trailing={
-                  <TouchableOpacity
-                    onPress={handleCheckPlayerName}
-                    disabled={!name.trim() || playerNameStatus === 'checking' || playerNameStatus === 'available'}
+              {/* Visar bara värdet; tapp öppnar Focused Input View. */}
+              <View style={modal.focusedNameRow}>
+                <Pressable
+                  style={modal.focusedNameTap}
+                  onPress={() => openNameEditor(name)}
+                  disabled={playerNameStatus === 'checking'}
+                  accessibilityRole="button"
+                  accessibilityLabel="Edit player name"
+                >
+                  <View pointerEvents="none">
+                    <PlayerNameInput
+                      letters={getPlayerNameLetters(name)}
+                      digits={getPlayerNameDigits(name)}
+                      focusedField={null}
+                      done={playerNameStatus === 'available'}
+                      lettersEditable={false}
+                      digitsEditable={false}
+                      digitsDimmed={getPlayerNameLetters(name).length === 0}
+                      onLettersFocus={() => {}}
+                      onDigitsFocus={() => {}}
+                      onBlur={() => {}}
+                    />
+                  </View>
+                </Pressable>
+                <TouchableOpacity
+                  onPress={() => handleCheckPlayerName()}
+                  disabled={!name.trim() || playerNameStatus === 'checking' || playerNameStatus === 'available'}
+                  style={[
+                    modal.checkBtn,
+                    { height: 46 },
+                    (!name.trim() || playerNameStatus === 'checking') && modal.checkBtnDisabled,
+                    playerNameStatus === 'available' && modal.checkBtnDone,
+                  ]}
+                >
+                  <Text
                     style={[
-                      modal.checkBtn,
-                      { height: 46 },
-                      (!name.trim() || playerNameStatus === 'checking') && modal.checkBtnDisabled,
-                      playerNameStatus === 'available' && modal.checkBtnDone,
+                      modal.checkBtnText,
+                      playerNameStatus === 'available' && modal.checkBtnTextDone,
                     ]}
                   >
-                    <Text
-                      style={[
-                        modal.checkBtnText,
-                        playerNameStatus === 'available' && modal.checkBtnTextDone,
-                      ]}
-                    >
-                      {playerNameStatus === 'checking' ? '…'
-                        : playerNameStatus === 'available' ? '✓'
-                        : 'Check'}
-                    </Text>
-                  </TouchableOpacity>
-                }
-              />
+                    {playerNameStatus === 'checking' ? '…'
+                      : playerNameStatus === 'available' ? '✓'
+                      : 'Check'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
               <View style={modal.playerNameActionRow}>
                 <TouchableOpacity
-                  onPress={handleRemoveName}
+                  // Öppnar Focused Input View tomt; Cancel behåller namnet.
+                  onPress={() => openNameEditor('')}
                   disabled={name.length === 0 || playerNameStatus === 'checking'}
                   style={[
                     modal.nameActionBtn,
@@ -904,7 +880,7 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
                       modal.nameActionBtnDisabled,
                   ]}
                 >
-                  <Text style={modal.nameActionBtnText}>Clear</Text>
+                  <Text style={modal.nameActionBtnText}>Change name</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={handleGenerateName}
@@ -977,19 +953,6 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
                 gäster är alltid Full — handleAddPlayer forcerar 'full'. */}
           </ScrollView>
 
-          {playerNameFocused && (
-            <CodeKeyboard
-              mode={playerNameKbMode}
-              letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-              onPress={handlePlayerNameKeyPress}
-              onBackspace={handlePlayerNameBackspace}
-              onModeToggle={togglePlayerNameKbMode}
-              // Digit-mode kräver minst 1 letter — toggle dimmas i letter-mode
-              // tills letter-sektionen har innehåll.
-              modeToggleDisabled={playerNameKbMode === 'letter' && name.length === 0}
-            />
-          )}
-
           <TouchableOpacity
             style={[modal.joinBtn, !isFormValid && modal.joinBtnDisabled]}
             onPress={handleAdd}
@@ -1040,6 +1003,22 @@ function AddPlayerModal({ visible, onClose, onAdd, takenGuestLetters, existingNa
           </View>
         )}
       </KeyboardAvoidingView>
+      {/* Focused Input View för namnet — overlay i samma Modal. */}
+      {nameEditor && (
+        <FocusedInputView
+          key={nameEditor.key}
+          label="Player name"
+          initialValue={nameEditor.initial}
+          validate={(v) => {
+            const r = validateAddPlayerName(v, existingNames);
+            if (r === 'invalid') return 'Player Name not allowed — must follow format and avoid blocked combinations';
+            if (r === 'taken') return 'Player Name already taken — try another';
+            return null;
+          }}
+          onConfirm={handleNameEditorConfirm}
+          onCancel={() => setNameEditor(null)}
+        />
+      )}
       <QuizVibeAlertHost active={visible} />
     </Modal>
   );
@@ -2478,10 +2457,10 @@ export default function LobbyScreen() {
   // att behöva navigera till Profile först. Nyligen tillagd friend dyker
   // upp i listan med en kryssruta redo att bockas för.
   const [newFriendPlayerName, setNewFriendPlayerName] = useState('');
-  const [addFriendKbMode, setAddFriendKbMode] = useState<'letter' | 'digit'>('letter');
-  const [addFriendFocused, setAddFriendFocused] = useState(false);
-  const addFriendLettersRef = useRef<TextInput>(null);
-  const addFriendDigitsRef = useRef<TextInput>(null);
+  // Focused Input View (2026-11-30): fältet är ett tappbart värde; tapp
+  // öppnar en fokuserad vy (overlay i Share invite-modalen). `key` byts per
+  // öppning. Confirm lägger till namnet direkt (samma kontroll som Add).
+  const [addFriendEditor, setAddFriendEditor] = useState<{ key: number; initial: string } | null>(null);
   // Async uniqueness/existence-check på Add-knappen (playerNameExists) —
   // host får bara lägga till Player Names som faktiskt tillhör en
   // registrerad QuizVibe-user. `addFriendChecking` disable:ar knappen under
@@ -5462,8 +5441,7 @@ export default function LobbyScreen() {
     setInvitedFriendIds(new Set());
     setSelectedFriendIds(new Set());
     setNewFriendPlayerName('');
-    setAddFriendKbMode('letter');
-    setAddFriendFocused(false);
+    setAddFriendEditor(null);
     setAddFriendError(null);
     setShareModalOpen(true);
     const list = await loadFriends();
@@ -5591,8 +5569,10 @@ export default function LobbyScreen() {
   // en riktig, sparad friend först när personen faktiskt joinar DENNA lobby
   // (accepterar inviten) — se watcher-effekten som confirm:ar pendingFriends
   // mot players[].
-  const handleAddFriendFromShare = async () => {
-    const trimmed = normalizePlayerName(newFriendPlayerName.trim());
+  // `value` = nyss bekräftat namn från Focused Input View (state hinner inte
+  // uppdateras i den här closuren). Anropa aldrig som onPress={…} direkt.
+  const handleAddFriendFromShare = async (value?: string) => {
+    const trimmed = normalizePlayerName((value ?? newFriendPlayerName).trim());
     if (!trimmed || addFriendChecking) return;
     setAddFriendError(null);
     setAddFriendChecking(true);
@@ -5619,39 +5599,19 @@ export default function LobbyScreen() {
         setPendingFriends((prev) => [...prev, { id: `pending-${lower}`, playerName: trimmed }]);
       }
       setNewFriendPlayerName('');
-      setAddFriendKbMode('letter');
     } finally {
       setAddFriendChecking(false);
     }
   };
 
-  // CodeKeyboard-handlers för Add-by-Player-Name-fältet — speglar
-  // AddPlayerModal:s handlePlayerNameKeyPress/Backspace/togglePlayerNameKbMode
-  // exakt (samma append/backspace-helpers => samma versal-först/gemener-
-  // resten-format och samma max-längder).
-  const handleAddFriendKeyPress = (char: string) => {
-    setNewFriendPlayerName((prev) =>
-      addFriendKbMode === 'letter' ? appendPlayerNameLetter(prev, char) : appendPlayerNameDigit(prev, char),
-    );
-    if (addFriendError) setAddFriendError(null);
-  };
-
-  const handleAddFriendBackspace = () => {
-    setNewFriendPlayerName((prev) =>
-      addFriendKbMode === 'letter' ? backspacePlayerNameLetters(prev) : backspacePlayerNameDigits(prev),
-    );
-    if (addFriendError) setAddFriendError(null);
-  };
-
-  const toggleAddFriendKbMode = () => {
-    if (newFriendPlayerName.length === 0 && addFriendKbMode === 'letter') return;
-    if (addFriendKbMode === 'letter') {
-      setAddFriendKbMode('digit');
-      addFriendDigitsRef.current?.focus();
-    } else {
-      setAddFriendKbMode('letter');
-      addFriendLettersRef.current?.focus();
-    }
+  // Confirm i Focused Input View: skriv namnet och lägg till det direkt med
+  // samma kontroll som Add-knappen. Vid fel ligger namnet kvar i fältet med
+  // felet under, så host kan trycka på det och rätta.
+  const handleAddFriendEditorConfirm = (value: string) => {
+    setAddFriendEditor(null);
+    setAddFriendError(null);
+    setNewFriendPlayerName(value);
+    void handleAddFriendFromShare(value);
   };
 
   // Merged + sorterad lista för Share invite-renderingen: sparade friends
@@ -5684,21 +5644,6 @@ export default function LobbyScreen() {
     [players],
   );
   lobbyNamesRef.current = lobbyPlayerNames;
-
-  // "Cancel" på CodeKeyboard:et (2026-08-27) — Share invite:s "Done"-knapp
-  // ersattes tidigare med "Send invite" (disabled tills minst en friend är
-  // ibockad), vilket lämnade Add-by-Player-Name-fältet utan något sätt att
-  // avbryta inmatningen och stänga tangentbordet. Tömmer fältet + blur:ar
-  // BÅDA refs (oavsett vilken som var fokuserad) → onBlur döljer
-  // tangentbordet via addFriendFocused.
-  const handleAddFriendCancel = () => {
-    setNewFriendPlayerName('');
-    setAddFriendKbMode('letter');
-    setAddFriendError(null);
-    addFriendLettersRef.current?.blur();
-    addFriendDigitsRef.current?.blur();
-    setAddFriendFocused(false);
-  };
 
   // Skickar invite till alla ibockade friends i ETT svep — sekventiellt
   // (inte Promise.all) så remote-1v1-räknaren i handleInviteFriend (max 4
@@ -10705,64 +10650,32 @@ export default function LobbyScreen() {
                 listan nedan med en kryssruta redo att bockas för. */}
             <Text style={shareSheet.addFieldLabel}>Add by Player Name</Text>
             <View style={shareSheet.addPlayerNameRow}>
-              <TextInput
-                ref={addFriendLettersRef}
-                style={[
-                  shareSheet.addInput,
-                  shareSheet.addPlayerNameLettersInput,
-                  addFriendKbMode === 'letter' && shareSheet.addPlayerNameInputActive,
-                ]}
-                placeholder="Name"
-                placeholderTextColor={Colors.textDisabled}
-                value={getPlayerNameLetters(newFriendPlayerName)}
-                maxLength={PLAYER_NAME_MAX_LETTERS}
-                editable={!addFriendChecking}
-                showSoftInputOnFocus={false}
-                selection={{
-                  start: getPlayerNameLetters(newFriendPlayerName).length,
-                  end: getPlayerNameLetters(newFriendPlayerName).length,
-                }}
-                selectTextOnFocus={false}
-                contextMenuHidden={true}
-                onFocus={() => {
-                  setAddFriendKbMode('letter');
-                  setAddFriendFocused(true);
-                }}
-                onBlur={() => setAddFriendFocused(false)}
-              />
-              <Text style={shareSheet.addPlayerNameSeparator}>–</Text>
-              <TextInput
-                ref={addFriendDigitsRef}
-                style={[
-                  shareSheet.addInput,
-                  shareSheet.addPlayerNameDigitsInput,
-                  addFriendKbMode === 'digit' && shareSheet.addPlayerNameInputActive,
-                  getPlayerNameLetters(newFriendPlayerName).length === 0 && shareSheet.addPlayerNameInputDisabled,
-                ]}
-                placeholder="1234"
-                placeholderTextColor={Colors.textDisabled}
-                value={getPlayerNameDigits(newFriendPlayerName)}
-                maxLength={PLAYER_NAME_MAX_DIGITS}
-                editable={!addFriendChecking && getPlayerNameLetters(newFriendPlayerName).length > 0}
-                showSoftInputOnFocus={false}
-                selection={{
-                  start: getPlayerNameDigits(newFriendPlayerName).length,
-                  end: getPlayerNameDigits(newFriendPlayerName).length,
-                }}
-                selectTextOnFocus={false}
-                contextMenuHidden={true}
-                onFocus={() => {
-                  if (getPlayerNameLetters(newFriendPlayerName).length === 0) {
-                    addFriendLettersRef.current?.focus();
-                    return;
-                  }
-                  setAddFriendKbMode('digit');
-                  setAddFriendFocused(true);
-                }}
-                onBlur={() => setAddFriendFocused(false)}
-              />
               <Pressable
-                onPress={handleAddFriendFromShare}
+                style={shareSheet.addNameTap}
+                onPress={() => {
+                  setAddFriendError(null);
+                  setAddFriendEditor({ key: Date.now(), initial: newFriendPlayerName });
+                }}
+                disabled={addFriendChecking}
+                accessibilityRole="button"
+                accessibilityLabel="Enter player name to add"
+              >
+                <View pointerEvents="none">
+                  <PlayerNameInput
+                    letters={getPlayerNameLetters(newFriendPlayerName)}
+                    digits={getPlayerNameDigits(newFriendPlayerName)}
+                    focusedField={null}
+                    lettersEditable={false}
+                    digitsEditable={false}
+                    digitsDimmed={getPlayerNameLetters(newFriendPlayerName).length === 0}
+                    onLettersFocus={() => {}}
+                    onDigitsFocus={() => {}}
+                    onBlur={() => {}}
+                  />
+                </View>
+              </Pressable>
+              <Pressable
+                onPress={() => handleAddFriendFromShare()}
                 disabled={!newFriendPlayerName.trim() || addFriendChecking}
                 style={({ pressed }) => [
                   shareSheet.addBtn,
@@ -10785,24 +10698,6 @@ export default function LobbyScreen() {
             {addFriendError && (
               <Text style={shareSheet.addErrorText}>{addFriendError}</Text>
             )}
-            {addFriendFocused && (
-              <CodeKeyboard
-                mode={addFriendKbMode}
-                letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                onPress={handleAddFriendKeyPress}
-                onBackspace={handleAddFriendBackspace}
-                onModeToggle={toggleAddFriendKbMode}
-                // Digit-mode kräver minst 1 letter — toggle dimmas i letter-
-                // mode tills letter-sektionen har innehåll.
-                modeToggleDisabled={addFriendKbMode === 'letter' && newFriendPlayerName.length === 0}
-                // Share invite:s botten-knapp är "Send invite" (disabled
-                // tills en friend är ibockad) — ingen "Done" att avbryta
-                // via. Cancel ersätter mode-toggle i botten-raden; togglen
-                // flyttar in i grid:en (direkt efter Z).
-                onCancel={handleAddFriendCancel}
-              />
-            )}
-
             {/* Tjock avdelare mellan Add by Player Name-rutorna och listan
                 nedanför (Peter 2026-08-27) — tydligare sektions-brytning än
                 den tunna 1px-dividern mellan enskilda friend-rader. */}
@@ -10820,7 +10715,7 @@ export default function LobbyScreen() {
               // Player Name fokuserad) så hela sheet:en ryms inom
               // container:s 90%-tak på kortare skärmar.
               <ScrollView
-                style={{ maxHeight: addFriendFocused ? 140 : 260 }}
+                style={{ maxHeight: 260 }}
                 keyboardShouldPersistTaps="handled"
               >
                 {displayFriends.map((friend, i) => {
@@ -10945,6 +10840,17 @@ export default function LobbyScreen() {
             </View>
           </View>
         </KeyboardAvoidingView>
+        {/* Focused Input View för "Add by Player Name" — overlay i samma Modal. */}
+        {addFriendEditor && (
+          <FocusedInputView
+            key={addFriendEditor.key}
+            label="Add by Player Name"
+            initialValue={addFriendEditor.initial}
+            confirmLabel="Add friend"
+            onConfirm={handleAddFriendEditorConfirm}
+            onCancel={() => setAddFriendEditor(null)}
+          />
+        )}
         <QuizVibeAlertHost active={shareModalOpen} />
       </Modal>
 
@@ -14136,6 +14042,9 @@ const styles = StyleSheet.create({
 });
 
 const modal = StyleSheet.create({
+  // Focused Input View: tappbart namnfält + Check/✓ (Add Guest).
+  focusedNameRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  focusedNameTap: { flex: 1, minWidth: 0 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   // maxHeight: '90%' bounder sheet:en till viewport så toppen aldrig spiller
   // över skärmen när PlayerName:s custom CodeKeyboard tar plats nedanför
@@ -14503,6 +14412,8 @@ const shareSheet = StyleSheet.create({
   // siffer-ruta, båda matade av QuizVibe:s egna CodeKeyboard (ingen system-
   // tangentbord). Speglar modal.playerNameLettersInput/-DigitsInput
   // (AddPlayerModal) med samma 7:6-flex-ratio.
+  // Focused Input View: tappbart namnfält (resten av raden = Add-knappen).
+  addNameTap: { flex: 1, minWidth: 0 },
   addFieldLabel: {
     fontSize: 12,
     fontWeight: '600',

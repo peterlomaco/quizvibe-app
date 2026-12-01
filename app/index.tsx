@@ -1,5 +1,5 @@
-import { CodeKeyboard } from '@/src/components/CodeKeyboard';
 import { PlayerNameInput } from '@/src/components/PlayerNameInput';
+import { FocusedInputView } from '@/src/components/FocusedInputView';
 import { RotatingTagline } from '@/src/components/RotatingTagline';
 import { MARK_HEIGHT_FROM_V1, QuizVibeMarkSvg, QuizVibeWordmarkSvg, WORDMARK_LOGO_SCALE } from '@/src/components/brand/QuizVibeBrandSvg';
 import * as WebBrowser from 'expo-web-browser';
@@ -43,10 +43,6 @@ import { MyMatchesSection } from '@/src/components/MyMatchesSection';
 import { HomeExtrasRow } from '@/src/components/HomeExtrasRow';
 import { useWaitingInviteSignal } from '@/src/hooks/useWaitingInviteSignal';
 import {
-  appendPlayerNameDigit,
-  appendPlayerNameLetter,
-  backspacePlayerNameDigits,
-  backspacePlayerNameLetters,
   containsBlockedLetterSubstring,
   containsReservedTakenSubstring,
   extractTakenGuestLetters,
@@ -65,7 +61,7 @@ import { emailExists, getCachedProfile, loadProfile, playerNameExists, saveProfi
 import { checkSpotifyInstalled } from '@/src/utils/spotifyDJ';
 import { hasPremiumSubscription } from '@/src/utils/subscriptionStorage';
 import { supabase } from '@/src/utils/supabase';
-import { formatRoomCode, generateRoomCode, isBlockedLetterPair, isLetterCellIndex, parseRoomCode, ROOM_CODE_DIGITS, ROOM_CODE_LEADING_LETTERS, ROOM_CODE_LENGTH, ROOM_CODE_TRAILING_LETTERS } from '@/src/utils/roomCode';
+import { formatRoomCode, generateRoomCode, parseRoomCode, ROOM_CODE_DIGITS, ROOM_CODE_LEADING_LETTERS, ROOM_CODE_LENGTH } from '@/src/utils/roomCode';
 import { loadInvites, removeInvite, type WaitingInvite } from '@/src/utils/waitingInvites';
 import { addFriend } from '@/src/utils/friendsStorage';
 import { Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold, useFonts } from '@expo-google-fonts/nunito';
@@ -716,121 +712,21 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
       },
     ]);
   };
-  // Index på den code-cell som har fokus — driver vilken `mode` (letter/digit)
-  // CodeKeyboard renderar samt vilken cell tap-knapparna skriver in i. null =
-  // ingen code-cell fokuserad → custom keyboard döljs (system keyboard kan
-  // visas för andra fält som Player Name).
-  const [focusedCodeIdx, setFocusedCodeIdx] = useState<number | null>(null);
-
-  // Refs till de 6 cells för rumkoden — för auto-fokus framåt och bakåt.
-  const codeRefs = useRef<Array<TextInput | null>>([]);
-  // Ref till guest-formens ScrollView så vi kan scrolla det fokuserade
-  // fältet till syn när det custom CodeKeyboardet öppnas. På korta skärmar
-  // (äldre iPhones) krymper ScrollView:n så det aktiva fältet annars hamnar
-  // utanför den synliga ytan ovanför tangentbordet.
+  // Focused Input View (2026-11-30): formuläret visar bara värden; tapp på
+  // namnet eller rumskoden öppnar en fokuserad vy (overlay i samma Modal).
+  // null = stängd. `key` byts vid varje öppning så utkast + tangentbordsläge
+  // alltid seedas färskt; `initial` = värdet utkastet startar från.
+  const [joinEditor, setJoinEditor] = useState<
+    { key: number; field: 'name' | 'code'; initial: string } | null
+  >(null);
+  // Ref till guest-formens ScrollView.
   const guestScrollRef = useRef<ScrollView>(null);
-  // Refs till PlayerName-fältens två separata TextInputs (split-field UI).
-  // Letter-fältet är default-fokus efter Remove; digit-fältet kan fokuseras
-  // bara när letter-sektionen har minst 1 tecken.
-  const playerNameLettersRef = useRef<TextInput>(null);
-  const playerNameDigitsRef = useRef<TextInput>(null);
-  // PlayerName använder samma CodeKeyboard som code-cellerna men med
-  // egen state — fri-text-fält behöver manuell mode-toggle (vs cell-typen
-  // som styr code-keyboardet automatiskt).
-  const [playerNameKbMode, setPlayerNameKbMode] = useState<'letter' | 'digit'>('letter');
-  const [playerNameFocused, setPlayerNameFocused] = useState(false);
   // Spåra om föregående step var 'guest' så Player Name-autofill bara
   // triggar vid transition INTO guest-steget (inte refill om användaren
   // rensat fältet efter en autofill).
   const prevGuestStepRef = useRef(false);
   // Avled cell-värdena från `code`-strängen så de alltid är i sync.
   const codeCells: string[] = Array.from({ length: ROOM_CODE_LENGTH }, (_, i) => code[i] ?? '');
-
-  const handleCodeCellChange = (index: number, char: string) => {
-    // Per-cell-filter: bokstavs-celler (0–1 + 4–5) = A–Z, siffer-celler (2–3) = 0–9.
-    const isLetterCell = isLetterCellIndex(index);
-    const allowed = isLetterCell ? /[^A-Z]/g : /[^0-9]/g;
-    const clean = char.toUpperCase().replace(allowed, '').slice(0, 1);
-    const arr = [...codeCells];
-    arr[index] = clean;
-    // Stoppa manual entry av samma blockerade bokstavspar som
-    // genererings-flödet aldrig delar ut. Två oberoende checks beroende
-    // på vilket par som påverkades — leading-paret (cell 0–1) eller
-    // trailing-paret (cell 4–5). Validering körs när det relevanta paret
-    // är fullt fyllt; samma blocklista gäller båda paren. På träff:
-    // ändringen avbryts (cellen behåller sitt gamla värde), ingen
-    // auto-focus-shift, och användaren får en native Alert.
-    if (isLetterCell && clean) {
-      if (index < ROOM_CODE_LEADING_LETTERS) {
-        const leadingPair = arr.slice(0, ROOM_CODE_LEADING_LETTERS).join('');
-        if (leadingPair.length === ROOM_CODE_LEADING_LETTERS && isBlockedLetterPair(leadingPair)) {
-          quizVibeAlert('Combination not compliant', 'Please re-enter');
-          return;
-        }
-      } else {
-        const trailingStart = ROOM_CODE_LEADING_LETTERS + ROOM_CODE_DIGITS;
-        const trailingPair = arr.slice(trailingStart).join('');
-        if (trailingPair.length === ROOM_CODE_TRAILING_LETTERS && isBlockedLetterPair(trailingPair)) {
-          quizVibeAlert('Combination not compliant', 'Please re-enter');
-          return;
-        }
-      }
-    }
-    setCode(arr.join(''));
-    if (clean && index < ROOM_CODE_LENGTH - 1) {
-      codeRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleCodeCellKeyPress = (index: number, key: string) => {
-    if (key === 'Backspace' && !codeCells[index] && index > 0) {
-      codeRefs.current[index - 1]?.focus();
-    }
-  };
-
-  // Handlers för CodeKeyboard:s knappar. Återanvänder befintliga sanitize/
-  // auto-advance-flöden via handleCodeCellChange — så blocked-triplet-Alert
-  // och cell-tomning fungerar identiskt oavsett om input kommer från system-
-  // tangentbord (legacy-väg om showSoftInputOnFocus skulle aktiveras igen)
-  // eller vår custom keyboard.
-  const handleCustomCharPress = (char: string) => {
-    if (focusedCodeIdx === null) return;
-    handleCodeCellChange(focusedCodeIdx, char);
-  };
-
-  // Strikt sekventiell cell-fokus: cursor:n får bara stå i nästa-tomma cell
-  // (eller på sista cellen om alla är fyllda så backspace fungerar därifrån).
-  // Om användaren tappar en otillåten cell snäpper fokus tillbaka direkt —
-  // ingen "skutta över tomma celler"-trick. Forward = typ ett tecken,
-  // backward = backspace, ingen direkt-tap-navigation.
-  const handleCellFocus = (i: number) => {
-    const empty = codeCells.findIndex((c) => !c);
-    const allowed = empty === -1 ? ROOM_CODE_LENGTH - 1 : empty;
-    if (i !== allowed) {
-      // Redirect:a fokus till tillåten cell. Den cellens egna onFocus
-      // kör handleCellFocus igen (som passerar valideringen och sätter
-      // focusedCodeIdx) — så vi return:ar utan att uppdatera state här.
-      codeRefs.current[allowed]?.focus();
-      return;
-    }
-    setFocusedCodeIdx(i);
-  };
-
-  // Backspace-flow:
-  //   1) Cell:n innehåller något → töm den, stanna kvar (vanligt fall).
-  //   2) Cell:n är tom och inte första cellen → flytta fokus till föregående
-  //      cell och töm den (matchar iOS:s system-keyboard-backspace-beteende
-  //      som handleCodeCellKeyPress redan emulerar för system-tangentbordet).
-  const handleCustomBackspace = () => {
-    if (focusedCodeIdx === null) return;
-    if (codeCells[focusedCodeIdx]) {
-      handleCodeCellChange(focusedCodeIdx, '');
-    } else if (focusedCodeIdx > 0) {
-      const prevIdx = focusedCodeIdx - 1;
-      handleCodeCellChange(prevIdx, '');
-      codeRefs.current[prevIdx]?.focus();
-    }
-  };
 
   // Paste code (Peter 2026-11-15): en giltig inklistrad kod ersätter hela
   // inmatningen och stänger CodeKeyboardet; Join kräver fortfarande ett
@@ -844,8 +740,6 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
       return;
     }
     setCode(parsed);
-    setFocusedCodeIdx(null);
-    codeRefs.current.forEach((r) => r?.blur());
   };
 
   // När modalen öppnas: nollställ ALLT state och börja på det step caller
@@ -870,7 +764,7 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
       setYearPickerOpen(false);
       setPlayerNameStatus('idle');
       setStep(initialStep);
-      setFocusedCodeIdx(null);
+      setJoinEditor(null);
       prevGuestStepRef.current = !!initialGuestDraft;
       setDeviceCtx(null);
       setDeviceChecking(false);
@@ -1227,14 +1121,19 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
   // handleRegCheckPlayerName: lokal validering först, sedan riktig
   // uniqueness-check mot Supabase (player_name_exists) så en guest inte kan
   // ta ett registrerat PlayerName.
-  const handleCheckPlayerName = async () => {
-    const trimmed = guestName.trim();
+  // `value` = ett nyss bekräftat namn från Focused Input View. Det skickas in
+  // direkt i stället för att läsas ur guestName-state, som inte hunnit
+  // uppdateras i den här closuren (annars kontrolleras det GAMLA namnet).
+  // OBS: anropa aldrig som `onPress={handleCheckPlayerName}` — då blir
+  // Pressable-eventet `value`.
+  const handleCheckPlayerName = async (value?: string) => {
+    const trimmed = (value ?? guestName).trim();
     if (!trimmed) return;
     // Auto-inserta dash om användaren bara typat letters innan Check —
     // dashen är "fixed" i format-spec:en så användaren ska inte behöva
     // tänka på den manuellt.
     const normalized = normalizePlayerName(trimmed);
-    if (normalized !== guestName) setGuestName(normalized);
+    if (normalized !== guestNameRef.current) setGuestName(normalized);
     guestNameRef.current = normalized;
     Keyboard.dismiss();
     setPlayerNameStatus('checking');
@@ -1255,15 +1154,34 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
     setPlayerNameStatus(result);
   };
 
-  // Rensa namnet och låt användaren skriva eget. Status faller till 'idle'
-  // så Year-låset stängs igen tills nytt namn validerats via Check.
-  // Refokuserar fältet så CodeKeyboard:n stannar uppe direkt — eftersom
-  // det är ett in-app-keyboard pushar inte layouten upp som system-keyb.
-  const handleGuestRemoveName = () => {
-    setGuestName('');
-    setPlayerNameStatus('idle');
-    setPlayerNameKbMode('letter');
-    playerNameLettersRef.current?.focus();
+  const openNameEditor = (initial: string) => {
+    Keyboard.dismiss();
+    setJoinEditor({ key: Date.now(), field: 'name', initial });
+  };
+
+  // Rumskoden (guest-steget + "Join with Room Code"): samma fokuserade vy.
+  const openCodeEditor = () => {
+    Keyboard.dismiss();
+    setJoinEditor({ key: Date.now(), field: 'code', initial: code });
+  };
+
+  // Lokal validering inne i vyn — samma regler som Check (validatePlayerName),
+  // så ett ogiltigt namn stoppas innan vyn stängs.
+  const validateNameEditor = (value: string): string | null => {
+    const result = validatePlayerName(value);
+    if (result === 'invalid') return 'That name can’t be used — try another';
+    if (result === 'taken') return 'That name is taken — try another';
+    return null;
+  };
+
+  // Confirm: stäng vyn, skriv namnet och kör den vanliga kontrollen (lokal +
+  // player_name_exists) på DET bekräftade värdet. Oförändrat redan godkänt
+  // namn → ingen ny kontroll.
+  const handleNameEditorConfirm = (value: string) => {
+    setJoinEditor(null);
+    if (value === guestNameRef.current && playerNameStatus === 'available') return;
+    setGuestName(value);
+    void handleCheckPlayerName(value);
   };
 
   // Auto-generera-helper: skickar nya namnet till state + status='available'
@@ -1355,43 +1273,6 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
       return;
     }
     fillGuestNameInstant({ dismissKeyboard: true });
-  };
-
-  // CodeKeyboard skickar tecknet hit. Letter/digit dispatch:as via
-  // playerName-helpers så format-reglerna upprätthålls per tangenttryck:
-  //   • Letters: A–Z, första versal/resten gemener, max 10, låst när dash finns.
-  //   • Digits:  0–9, max 7, kräver minst 1 letter (auto-insertar dash).
-  const handlePlayerNameKeyPress = (char: string) => {
-    setGuestName((prev) =>
-      playerNameKbMode === 'letter'
-        ? appendPlayerNameLetter(prev, char)
-        : appendPlayerNameDigit(prev, char),
-    );
-    if (playerNameStatus !== 'idle') setPlayerNameStatus('idle');
-  };
-
-  // Backspace dispatchas per fokuserat fält så letter-fältet aldrig
-  // muteras när digits finns (skyddar mot orphan-digits utan letters).
-  const handlePlayerNameBackspace = () => {
-    setGuestName((prev) =>
-      playerNameKbMode === 'letter'
-        ? backspacePlayerNameLetters(prev)
-        : backspacePlayerNameDigits(prev),
-    );
-    if (playerNameStatus !== 'idle') setPlayerNameStatus('idle');
-  };
-
-  const togglePlayerNameKbMode = () => {
-    // Digit-mode är låst tills letter-sektionen har minst 1 tecken — toggle
-    // är no-op i det läget (knappen renderas dimmad via modeToggleDisabled).
-    if (guestName.length === 0 && playerNameKbMode === 'letter') return;
-    if (playerNameKbMode === 'letter') {
-      setPlayerNameKbMode('digit');
-      playerNameDigitsRef.current?.focus();
-    } else {
-      setPlayerNameKbMode('letter');
-      playerNameLettersRef.current?.focus();
-    }
   };
 
   // Auto-fyll Player Name när användaren går in i guest-steget och fältet
@@ -1590,6 +1471,32 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
     });
   };
 
+  // Check / ✓ till höger om namnfältet — delas av guest- och guest-host-
+  // formen. Arrow-wrap: handleCheckPlayerName tar ett valfritt värde.
+  const playerNameCheckButton = (
+    <TouchableOpacity
+      onPress={() => handleCheckPlayerName()}
+      disabled={!guestName.trim() || playerNameStatus === 'checking' || playerNameStatus === 'available'}
+      style={[
+        modal.checkBtn,
+        modal.checkBtnPlayerName,
+        (!guestName.trim() || playerNameStatus === 'checking') && modal.checkBtnDisabled,
+        playerNameStatus === 'available' && modal.checkBtnDone,
+      ]}
+    >
+      <Text
+        style={[
+          modal.checkBtnText,
+          playerNameStatus === 'available' && modal.checkBtnTextDone,
+        ]}
+      >
+        {playerNameStatus === 'checking' ? '…'
+          : playerNameStatus === 'available' ? '✓'
+          : 'Check'}
+      </Text>
+    </TouchableOpacity>
+  );
+
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView
@@ -1663,65 +1570,36 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
             <>
               <Text style={modal.title}>Enter Room Code</Text>
               <Text style={modal.subtitle}>Ask the host for the code</Text>
-              {/* Samma 6-cell-layout som i guest-steget: 2 bokstäver +
-                  bindestreck + 2 siffror + bindestreck + 2 trailing
-                  bokstäver. Cell 0–1 och 4–5 visar bokstavstangentbord,
-                  2–3 sifferkeypad. Auto-fokus hoppar framåt vid input
-                  och bakåt vid backspace. */}
-              <View style={modal.codeCellRow}>
-                {(() => {
-                  const nextEmpty = codeCells.findIndex((c) => !c);
-                  return codeCells.map((cell, i) => {
-                    const isLetterCell = isLetterCellIndex(i);
-                    const isNextCell = i === nextEmpty;
-                    return (
-                      <React.Fragment key={i}>
-                        <TextInput
-                          ref={(ref) => { codeRefs.current[i] = ref; }}
-                          style={[
+              {/* Visar bara koden; tapp öppnar Focused Input View (overlay
+                  nedan) med samma regler som förut (2026-11-30). */}
+              <Pressable
+                onPress={openCodeEditor}
+                disabled={false}
+                accessibilityRole="button"
+                accessibilityLabel="Edit room code"
+              >
+                <View style={modal.codeCellRow} pointerEvents="none">
+                  {codeCells.map((cell, i) => (
+                    <React.Fragment key={i}>
+                      <TextInput
+                        style={[
                             modal.codeCell,
                             !!cell && modal.codeCellFilled,
-                            isNextCell && !cell && modal.codeCellActive,
-                          ]}
-                          value={cell}
-                          onChangeText={(t) => handleCodeCellChange(i, t)}
-                          onKeyPress={(e) => handleCodeCellKeyPress(i, e.nativeEvent.key)}
-                          maxLength={1}
-                          // System-tangentbord helt avstängt — CodeKeyboard
-                          // (custom in-app, render:as nedanför cellerna) är
-                          // input-mekanism. Garanterar strikt content (bara A–Z
-                          // i letter-celler, bara 0–9 i digit-celler) utan
-                          // 123/ABC-switchar, samt konstant höjd så modal-
-                          // layouten aldrig reflowar mellan letter↔digit-mode.
-                          showSoftInputOnFocus={false}
-                          // Sekventiell fokus — handleCellFocus snäpper tillbaka
-                          // till next-empty-cell om användaren tappar nån annan.
-                          onFocus={() => handleCellFocus(i)}
-                          autoCapitalize={isLetterCell ? 'characters' : 'none'}
-                          autoCorrect={false}
-                          spellCheck={false}
-                          selectTextOnFocus
-                          autoFocus={i === 0}
-                        />
-                        {(i === ROOM_CODE_LEADING_LETTERS - 1 ||
-                          i === ROOM_CODE_LEADING_LETTERS + ROOM_CODE_DIGITS - 1) && (
-                          <Text style={modal.codeDash}>–</Text>
-                        )}
-                      </React.Fragment>
-                    );
-                  });
-                })()}
-              </View>
+                        ]}
+                        value={cell}
+                        editable={false}
+                      />
+                      {(i === ROOM_CODE_LEADING_LETTERS - 1 ||
+                        i === ROOM_CODE_LEADING_LETTERS + ROOM_CODE_DIGITS - 1) && (
+                        <Text style={modal.codeDash}>–</Text>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </View>
+              </Pressable>
               <View style={modal.pasteCodeRow}>
                 <PasteCodeButton onText={(t) => handlePastedCode(t)} />
               </View>
-              {focusedCodeIdx !== null && (
-                <CodeKeyboard
-                  mode={isLetterCellIndex(focusedCodeIdx) ? 'letter' : 'digit'}
-                  onPress={handleCustomCharPress}
-                  onBackspace={handleCustomBackspace}
-                />
-              )}
               {/* Guld primär-CTA (som Log in / Register / gästformuläret)
                   när koden är komplett; dämpad navy annars. Samma
                   aktiveringsvillkor som förut. */}
@@ -1882,18 +1760,14 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                   På korta skärmar (< 700 px) göms titel + subtitel medan det
                   custom CodeKeyboardet är uppe, så fältet som skrivs in ryms
                   ovanför tangentbordet. På högre skärmar visas de alltid. */}
-              {!(SCREEN_HEIGHT < 700 && (playerNameFocused || focusedCodeIdx !== null)) && (
-                <>
-                  <Text style={modal.title}>
-                    {step === 'guest-host' ? 'Start Game - Guest login' : 'Join as Guest'}
-                  </Text>
-                  <Text style={modal.subtitle}>
-                    {step === 'guest-host'
-                      ? 'Host a game without an account'
-                      : 'Enter your details to join the game.'}
-                  </Text>
-                </>
-              )}
+              <Text style={modal.title}>
+                {step === 'guest-host' ? 'Start Game - Guest login' : 'Join as Guest'}
+              </Text>
+              <Text style={modal.subtitle}>
+                {step === 'guest-host'
+                  ? 'Host a game without an account'
+                  : 'Enter your details to join the game.'}
+              </Text>
 
               <ScrollView
                 ref={guestScrollRef}
@@ -1902,7 +1776,7 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                 // Room Code-fältets custom CodeKeyboard tar plats nedanför.
                 // maxHeight sänks på korta skärmar (äldre iPhones) så fält +
                 // tangentbord ryms inom sheet:ens maxHeight (90 %).
-                style={{ flexShrink: 1, maxHeight: SCREEN_HEIGHT < 700 ? 240 : 420 }}
+                style={{ flexShrink: 1 }}
                 // paddingBottom: rumskods-rutorna är sista innehållet; utan luft
                 // under dem klipptes deras nederkant av ScrollView-kanten när
                 // scrollToEnd landat (Peter 2026-11-13).
@@ -1922,66 +1796,37 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       Under huven är det fortfarande två TextInputs (bokstäver
                       resp. siffror) — samma input-logik och validering som
                       förut. Blå kant = fokus, guld kant + guld ✓ = giltigt. */}
-                  <PlayerNameInput
-                    letters={getPlayerNameLetters(guestName)}
-                    digits={getPlayerNameDigits(guestName)}
-                    lettersRef={playerNameLettersRef}
-                    digitsRef={playerNameDigitsRef}
-                    focusedField={
-                      playerNameFocused && playerNameStatus !== 'available' ? playerNameKbMode : null
-                    }
-                    done={playerNameStatus === 'available'}
-                    lettersEditable={playerNameStatus !== 'checking'}
-                    digitsEditable={playerNameStatus !== 'checking' && getPlayerNameLetters(guestName).length > 0}
-                    digitsDimmed={getPlayerNameLetters(guestName).length === 0}
-                    onLettersFocus={() => {
-                      setFocusedCodeIdx(null);
-                      setPlayerNameKbMode('letter');
-                      setPlayerNameFocused(true);
-                      // Scrolla PlayerName (formens första fält) till toppen
-                      // så det syns ovanför CodeKeyboardet på korta skärmar.
-                      requestAnimationFrame(() => {
-                        guestScrollRef.current?.scrollTo({ y: 0, animated: true });
-                      });
-                    }}
-                    onDigitsFocus={() => {
-                      if (getPlayerNameLetters(guestName).length === 0) {
-                        // Bokstäver först — flytta tillbaka fokus.
-                        playerNameLettersRef.current?.focus();
-                        return;
-                      }
-                      setFocusedCodeIdx(null);
-                      setPlayerNameKbMode('digit');
-                      setPlayerNameFocused(true);
-                      requestAnimationFrame(() => {
-                        guestScrollRef.current?.scrollTo({ y: 0, animated: true });
-                      });
-                    }}
-                    onBlur={() => setPlayerNameFocused(false)}
-                    trailing={
-                      <TouchableOpacity
-                        onPress={handleCheckPlayerName}
-                        disabled={!guestName.trim() || playerNameStatus === 'checking' || playerNameStatus === 'available'}
-                        style={[
-                          modal.checkBtn,
-                          modal.checkBtnPlayerName,
-                          (!guestName.trim() || playerNameStatus === 'checking') && modal.checkBtnDisabled,
-                          playerNameStatus === 'available' && modal.checkBtnDone,
-                        ]}
+                  {(
+                    // Fältet visar bara det bekräftade namnet. Tapp
+                    // öppnar Focused Input View (overlay nedan) — inget
+                    // tangentbord i formuläret. pointerEvents="none" så de
+                    // underliggande TextInputs aldrig tar fokus.
+                    <View style={modal.focusedNameRow}>
+                      <Pressable
+                        style={modal.focusedNameTap}
+                        onPress={() => openNameEditor(guestName)}
+                        disabled={playerNameStatus === 'checking'}
+                        accessibilityRole="button"
+                        accessibilityLabel="Edit your name"
                       >
-                        <Text
-                          style={[
-                            modal.checkBtnText,
-                            playerNameStatus === 'available' && modal.checkBtnTextDone,
-                          ]}
-                        >
-                          {playerNameStatus === 'checking' ? '…'
-                            : playerNameStatus === 'available' ? '✓'
-                            : 'Check'}
-                        </Text>
-                      </TouchableOpacity>
-                    }
-                  />
+                        <View pointerEvents="none">
+                          <PlayerNameInput
+                            letters={getPlayerNameLetters(guestName)}
+                            digits={getPlayerNameDigits(guestName)}
+                            focusedField={null}
+                            done={playerNameStatus === 'available'}
+                            lettersEditable={false}
+                            digitsEditable={false}
+                            digitsDimmed={getPlayerNameLetters(guestName).length === 0}
+                            onLettersFocus={() => {}}
+                            onDigitsFocus={() => {}}
+                            onBlur={() => {}}
+                          />
+                        </View>
+                      </Pressable>
+                      {playerNameCheckButton}
+                    </View>
+                  )}
                   {/* Sekundära åtgärder under namnfältet — Remove (töm och skriv
                       eget namn) är aktiv så fort fältet har innehåll. "Generate
                       another" (f.d. Auto-generate) är ALLTID aktiv
@@ -1990,7 +1835,9 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       innan namnet genereras. */}
                   <View style={modal.playerNameActionRow}>
                     <TouchableOpacity
-                      onPress={handleGuestRemoveName}
+                      // Guest Host: "Change name" öppnar Focused Input View
+                      // tom; Cancel där behåller nuvarande namn.
+                      onPress={() => openNameEditor('')}
                       disabled={guestName.length === 0 || playerNameStatus === 'checking'}
                       style={[
                         modal.nameActionBtn,
@@ -2033,6 +1880,9 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       ✗ That name can’t be used — try another
                     </Text>
                   )}
+                  {(playerNameStatus === 'taken' || playerNameStatus === 'invalid') && (
+                    <Text style={modal.statusHint}>Tap your name to edit it</Text>
+                  )}
                 </View>
 
                 {/* Year of birth — drop-down picker (låst tills playerName validerat) */}
@@ -2052,10 +1902,6 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                     activeOpacity={0.7}
                     onPress={() => {
                       Keyboard.dismiss();
-                      // Dölj custom CodeKeyboard om den var aktiv — vi öppnar
-                      // year-pickern över formen och vill inte ha keyboard:n
-                      // synlig under den.
-                      setFocusedCodeIdx(null);
                       setYearPickerOpen(true);
                     }}
                   >
@@ -2098,52 +1944,33 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                       auto-advance/backsteg och validering är oförändrade
                       (handleCellFocus + CodeKeyboard). Tom ruta = ram som
                       väntar, blå = aktiv ruta, guld på alla = komplett kod. */}
-                  <View style={modal.codeCellRow}>
-                    {codeCells.map((cell, i) => {
-                      const isLetterCell = isLetterCellIndex(i);
-                      const complete = code.length === ROOM_CODE_LENGTH;
-                      const isActive = !complete && focusedCodeIdx === i;
-                      return (
+                  <Pressable
+                    onPress={openCodeEditor}
+                    disabled={!codeUnlocked}
+                    accessibilityRole="button"
+                    accessibilityLabel="Edit room code"
+                  >
+                    <View style={modal.codeCellRow} pointerEvents="none">
+                      {codeCells.map((cell, i) => (
                         <React.Fragment key={i}>
                           <TextInput
-                            ref={(ref) => { codeRefs.current[i] = ref; }}
                             style={[
-                              modal.codeCell,
-                              modal.codeCellGuest,
-                              !!cell && modal.codeCellGuestFilled,
-                              isActive && modal.codeCellGuestActive,
-                              complete && modal.fieldDone,
+                            modal.codeCell,
+                            modal.codeCellGuest,
+                            !!cell && modal.codeCellGuestFilled,
+                            code.length === ROOM_CODE_LENGTH && modal.fieldDone,
                             ]}
                             value={cell}
-                            onChangeText={(t) => handleCodeCellChange(i, t)}
-                            onKeyPress={(e) => handleCodeCellKeyPress(i, e.nativeEvent.key)}
-                            maxLength={1}
-                            // Se Room Code-flödet ovan för rationale —
-                            // CodeKeyboard (custom in-app) sköter input,
-                            // handleCellFocus enforcar sekventiell fokus.
-                            showSoftInputOnFocus={false}
-                            onFocus={() => {
-                              handleCellFocus(i);
-                              // Room Code är formens sista fält — scrolla ned
-                              // så det syns ovanför CodeKeyboardet på korta
-                              // skärmar.
-                              requestAnimationFrame(() => {
-                                guestScrollRef.current?.scrollToEnd({ animated: true });
-                              });
-                            }}
-                            autoCapitalize={isLetterCell ? 'characters' : 'none'}
-                            autoCorrect={false}
-                            spellCheck={false}
-                            selectTextOnFocus
+                            editable={false}
                           />
                           {(i === ROOM_CODE_LEADING_LETTERS - 1 ||
                             i === ROOM_CODE_LEADING_LETTERS + ROOM_CODE_DIGITS - 1) && (
                             <Text style={modal.codeDash}>–</Text>
                           )}
                         </React.Fragment>
-                      );
-                    })}
-                  </View>
+                      ))}
+                    </View>
+                  </Pressable>
                   {/* Explicit codeUnlocked-gate: den låsta fieldGroupens
                       pointerEvents räcker inte för native-kontrollen, så
                       knappen får egen disabled + handlern egen guard. */}
@@ -2158,27 +1985,6 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
                 )}
               </ScrollView>
 
-              {focusedCodeIdx !== null && (
-                <CodeKeyboard
-                  mode={isLetterCellIndex(focusedCodeIdx) ? 'letter' : 'digit'}
-                  onPress={handleCustomCharPress}
-                  onBackspace={handleCustomBackspace}
-                />
-              )}
-              {playerNameFocused && (
-                <CodeKeyboard
-                  mode={playerNameKbMode}
-                  // Fullt A–Z för fritext-input (vs Room Code:s 24-bokstavs
-                  // charset som exkluderar O/I för disambiguation).
-                  letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                  onPress={handlePlayerNameKeyPress}
-                  onBackspace={handlePlayerNameBackspace}
-                  onModeToggle={togglePlayerNameKbMode}
-                  // Digit-mode kräver minst 1 letter — toggle-knappen dimmas
-                  // i letter-mode tills letter-sektionen har innehåll.
-                  modeToggleDisabled={playerNameKbMode === 'letter' && guestName.length === 0}
-                />
-              )}
               {step === 'guest' ? (
                 <TouchableOpacity
                   style={[
@@ -2216,6 +2022,33 @@ export function JoinModal({ visible, onClose, initialStep = 'choose', hideGuest 
             <Text style={modal.cancelText}>Cancel</Text>
           </TouchableOpacity>
         </View>
+
+        {/* ── Focused Input View (Guest Host-namnet) ─────────────
+            Ogenomskinlig overlay inuti samma Modal (ingen nästlad Modal).
+            Ny key per öppning → färskt utkast. */}
+        {joinEditor?.field === 'name' && (step === 'guest' || step === 'guest-host') && (
+          <FocusedInputView
+            key={joinEditor.key}
+            label="Your name"
+            initialValue={joinEditor.initial}
+            validate={validateNameEditor}
+            onConfirm={handleNameEditorConfirm}
+            onCancel={() => setJoinEditor(null)}
+          />
+        )}
+        {joinEditor?.field === 'code' && (step === 'guest' || step === 'code') && (
+          <FocusedInputView
+            key={joinEditor.key}
+            kind="roomCode"
+            label="Room code"
+            initialValue={joinEditor.initial}
+            onConfirm={(v) => {
+              setJoinEditor(null);
+              setCode(v);
+            }}
+            onCancel={() => setJoinEditor(null)}
+          />
+        )}
 
         {/* ── Year-picker overlay ─────────────────────────────────
             Renderas inuti samma Modal som conditional overlay för att
@@ -2600,18 +2433,20 @@ export default function HomeScreen() {
   const [forgotNewPassword, setForgotNewPassword] = useState('');
   const [forgotSending, setForgotSending] = useState(false);
 
-  // Login-formens custom CodeKeyboard för PlayerName-fältet (samma mönster
-  // som Register + guest-form). Letter-fältet är fokuserat default; digit
-  // låses upp när minst 1 letter typats.
-  const loginPlayerNameLettersRef = useRef<TextInput>(null);
-  const loginPlayerNameDigitsRef = useRef<TextInput>(null);
-  const [loginPlayerNameKbMode, setLoginPlayerNameKbMode] = useState<'letter' | 'digit'>('letter');
-  const [loginPlayerNameFocused, setLoginPlayerNameFocused] = useState(false);
+  // Login-formen (Focused Input View, 2026-11-30): formuläret visar bara
+  // värden; tapp på Player name / Email / Password öppnar en fokuserad vy
+  // (overlay i samma Modal). null = stängd; `key` byts per öppning så
+  // utkastet alltid seedas färskt.
+  const [loginEditor, setLoginEditor] = useState<
+    { key: number; field: 'playerName' | 'email' | 'password' } | null
+  >(null);
+  const openLoginEditor = (field: 'playerName' | 'email' | 'password') => {
+    Keyboard.dismiss();
+    setLoginEditor({ key: Date.now(), field });
+  };
   const loginScrollRef = useRef<ScrollView>(null);
-  // UI-only (Home v2-login, 2026-10-16): fokus-state för blå ram, visa/dölj
-  // lösenord, och inline-fel ovanför CTA:n i stället för en Alert.
-  const [loginEmailFocused, setLoginEmailFocused] = useState(false);
-  const [loginPasswordFocused, setLoginPasswordFocused] = useState(false);
+  // Visa/dölj lösenord (delas av formuläret och den fokuserade vyn) och
+  // inline-fel ovanför CTA:n i stället för en Alert.
   const [loginShowPassword, setLoginShowPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   useEffect(() => {
@@ -2619,8 +2454,6 @@ export default function HomeScreen() {
   }, [loginPlayerName, loginEmail, loginPassword, loginMode]);
 
   // ── Register-form state (sekventiell upplåsning som guest-flödet) ──
-  // Paus efter sista tangenttrycket innan email/namn kontrolleras automatiskt.
-  const REG_AUTO_CHECK_MS = 700;
   const [regEmail, setRegEmail] = useState('');
   // Email valideras vid email-steget: format + "finns redan?" (Check-knapp).
   // Delar status-type med PlayerName (idle/checking/available/taken/invalid).
@@ -2641,28 +2474,17 @@ export default function HomeScreen() {
   const pulse = useRef(new Animated.Value(1)).current;
 
 
-  // Ref + state för custom CodeKeyboard på Register-formens PlayerName-fält
-  // — speglar guest-formens setup (se JoinModal). Samma motivation:
-  // system-tangentbord pushar upp modalen och döljer fältet.
-  // Split-field PlayerName: separat ref per fält (letter + digit).
-  const regPlayerNameLettersRef = useRef<TextInput>(null);
-  const regPlayerNameDigitsRef = useRef<TextInput>(null);
-  const [regPlayerNameKbMode, setRegPlayerNameKbMode] = useState<'letter' | 'digit'>('letter');
-  const [regPlayerNameFocused, setRegPlayerNameFocused] = useState(false);
-  // Refs för att kunna scrolla PlayerName-fältet till toppen av ScrollView:n
-  // när custom keyboardet öppnas — annars klipps fältet på mitten eftersom
-  // ScrollView:n krymper med flexShrink:1 och PlayerName ligger en bit ner.
-  // Password får samma behandling när system-tangentbordet öppnas så fältet
-  // inte hamnar bakom keyboardet (KAV-padding pushar sheet:en upp men
-  // Password ligger längre ned i ScrollView).
+  // Register-formen (Focused Input View, 2026-11-30): formuläret visar bara
+  // värden; tapp på Email / Player name / Password öppnar en fokuserad vy
+  // (overlay i samma Modal). null = stängd; `key` byts per öppning.
+  const [regEditor, setRegEditor] = useState<
+    { key: number; field: 'email' | 'playerName' | 'password'; initial: string } | null
+  >(null);
+  const openRegEditor = (field: 'email' | 'playerName' | 'password', initial: string) => {
+    Keyboard.dismiss();
+    setRegEditor({ key: Date.now(), field, initial });
+  };
   const regScrollRef = useRef<ScrollView>(null);
-  const regPlayerNameYRef = useRef(0);
-  const regPasswordYRef = useRef(0);
-  // Spårar om Password-fältet är fokuserat så Keyboard.addListener-effekten
-  // kan scrolla till rätt fält när tangentbordet är fullt synligt. Setas i
-  // onFocus/onBlur — keyboardDidShow är då en tillförlitlig trigger för
-  // scroll (vs onFocus + setTimeout som råkar köra mot stale layout).
-  const regPasswordFocusedRef = useRef(false);
 
   // Återställ menyns sub-step + alla form-fields när modalen stängs
   useEffect(() => {
@@ -2672,8 +2494,7 @@ export default function HomeScreen() {
         setLoginPlayerName('');
         setLoginEmail('');
         setLoginMode('playerName');
-        setLoginPlayerNameFocused(false);
-        setLoginPlayerNameKbMode('letter');
+        setLoginEditor(null);
         setLoginPassword('');
         setLoginShowPassword(false);
         setForgotEmail('');
@@ -2691,40 +2512,11 @@ export default function HomeScreen() {
         setRegAssistance('full');
         setRegRegion('sweden');
         setRegYearPickerOpen(false);
-        setRegPlayerNameFocused(false);
-        setRegPlayerNameKbMode('letter');
+        setRegEditor(null);
       }, 300);
       return () => clearTimeout(t);
     }
   }, [profileMenuVisible]);
-
-  // Scrolla Password-fältet till toppen av ScrollView:n när tangentbordet
-  // visats. keyboardDidShow är garanterat efter att layouten stabiliserats
-  // (KAV-padding applicerad) — onFocus + setTimeout var opålitligt.
-  // Vi scrollar endast EN gång per focus-session (didScrollRef) eftersom
-  // iOS:s autofill/QuickType-bar kan trigga keyboardDidShow flera gånger
-  // medan användaren skriver — om vi animerade scroll vid varje fire skulle
-  // ScrollView:n vara i konstant animation och Confirm-knappens hit-target
-  // hoppa under användarens tap.
-  useEffect(() => {
-    const didScrollRef = { current: false };
-    const showSub = Keyboard.addListener('keyboardDidShow', () => {
-      if (regPasswordFocusedRef.current && !didScrollRef.current) {
-        didScrollRef.current = true;
-        regScrollRef.current?.scrollTo({
-          y: regPasswordYRef.current,
-          animated: true,
-        });
-      }
-    });
-    const hideSub = Keyboard.addListener('keyboardDidHide', () => {
-      didScrollRef.current = false;
-    });
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, []);
 
   // Open-side reset — körs direkt när modalen öppnas. Garanterar färska
   // fält oavsett om close-side-resetet (300ms timeout ovan) hann köra
@@ -2748,8 +2540,7 @@ export default function HomeScreen() {
       setLoginPlayerName('');
       setLoginEmail('');
       setLoginMode('playerName');
-      setLoginPlayerNameFocused(false);
-      setLoginPlayerNameKbMode('letter');
+      setLoginEditor(null);
       setLoginPassword('');
       setForgotEmail('');
       setForgotStep('email');
@@ -2766,8 +2557,7 @@ export default function HomeScreen() {
       setRegAssistance('full');
       setRegRegion('sweden');
       setRegYearPickerOpen(false);
-      setRegPlayerNameFocused(false);
-      setRegPlayerNameKbMode('letter');
+      setRegEditor(null);
     }
   }, [profileMenuVisible]);
 
@@ -2789,8 +2579,7 @@ export default function HomeScreen() {
       setRegAssistance('full');
       setRegRegion('sweden');
       setRegYearPickerOpen(false);
-      setRegPlayerNameFocused(false);
-      setRegPlayerNameKbMode('letter');
+      setRegEditor(null);
     }
   }, [profileMenuStep]);
 
@@ -3133,33 +2922,6 @@ export default function HomeScreen() {
   // TODO (auth): byt till riktigt auth-API som validerar Player Name/
   // email + password mot backend, returnerar session-token och hämtar
   // hela profilen (inkl. det riktiga Player Name som hör till email:en).
-  // CodeKeyboard-handlers för Login:s PlayerName-split-field. Speglar
-  // Register-formens handlers exakt — bara state-varianten skiljer.
-  const handleLoginPlayerNameKeyPress = (char: string) => {
-    setLoginPlayerName((prev) =>
-      loginPlayerNameKbMode === 'letter'
-        ? appendPlayerNameLetter(prev, char)
-        : appendPlayerNameDigit(prev, char),
-    );
-  };
-  const handleLoginPlayerNameBackspace = () => {
-    setLoginPlayerName((prev) =>
-      loginPlayerNameKbMode === 'letter'
-        ? backspacePlayerNameLetters(prev)
-        : backspacePlayerNameDigits(prev),
-    );
-  };
-  const toggleLoginPlayerNameKbMode = () => {
-    if (loginPlayerName.length === 0 && loginPlayerNameKbMode === 'letter') return;
-    if (loginPlayerNameKbMode === 'letter') {
-      setLoginPlayerNameKbMode('digit');
-      loginPlayerNameDigitsRef.current?.focus();
-    } else {
-      setLoginPlayerNameKbMode('letter');
-      loginPlayerNameLettersRef.current?.focus();
-    }
-  };
-
   const handleLogin = async () => {
     // Identifier depends on aktuell mode. PlayerName-läget normaliseras
     // (strippar trailing dash) så "Anna-" och "Anna" lookup:as identiskt.
@@ -3354,21 +3116,11 @@ export default function HomeScreen() {
     regPasswordConfirmed &&
     regParsedBirthYear !== null;
 
-  // Email: ändra text → status faller till 'idle' så användaren måste Check:a
-  // igen efter varje redigering (samma mönster som PlayerName).
-  const handleRegEmailChange = (t: string) => {
-    setRegEmail(t);
-    if (regEmailStatus !== 'idle') setRegEmailStatus('idle');
-  };
-
-  // Automatisk validering (2026-10-20) ersätter Check/Confirm-knapparna:
-  // email + Player Name kontrolleras REG_AUTO_CHECK_MS efter sista
-  // tangenttrycket (och direkt vid blur för email). Request-id-refs kastar
-  // svar från en äldre kontroll om användaren hunnit skriva vidare —
+  // Email + Player Name kontrolleras när värdet bekräftas i Focused Input
+  // View (2026-11-30; tidigare efter en paus i skrivandet). Request-id-refs
+  // kastar svar från en äldre kontroll om värdet hunnit ändras —
   // samma RPC:er och lokala regler som förut, inget är försvagat.
   const regEmailCheckIdRef = useRef(0);
-  // Password-fältet — Next-tangenten på namn-keyboardet flyttar fokus hit.
-  const regPasswordInputRef = useRef<TextInput>(null);
   const regNameCheckIdRef = useRef(0);
   // Auto-genererade namn markeras 'available' direkt (som förut) — hoppa
   // över den automatiska kontrollen för exakt det värdet.
@@ -3377,8 +3129,10 @@ export default function HomeScreen() {
   // Check-knapp på email: (1) format via REG_EMAIL_REGEX, (2) uniqueness via
   // email_exists-RPC. Fail-open till 'available' vid nätverksfel — Register-
   // submitens signUp är sista auktoriteten (samma som playerName-checken).
-  const handleRegCheckEmail = async () => {
-    const trimmed = regEmail.trim();
+  // `value` = nyss bekräftat värde från Focused Input View (state hinner inte
+  // uppdateras i den här closuren). Anropa aldrig som onPress={…} direkt.
+  const handleRegCheckEmail = async (value?: string) => {
+    const trimmed = (value ?? regEmail).trim();
     if (!trimmed) return;
     const id = ++regEmailCheckIdRef.current;
     if (!REG_EMAIL_REGEX.test(trimmed)) {
@@ -3396,15 +3150,8 @@ export default function HomeScreen() {
     }
   };
 
-  useEffect(() => {
-    if (profileMenuStep !== 'register' || !regEmail.trim()) return;
-    const t = setTimeout(() => { void handleRegCheckEmail(); }, REG_AUTO_CHECK_MS);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [regEmail, profileMenuStep]);
-
-  const handleRegCheckPlayerName = async () => {
-    const trimmed = regPlayerName.trim();
+  const handleRegCheckPlayerName = async (value?: string) => {
+    const trimmed = (value ?? regPlayerName).trim();
     if (!trimmed) return;
     // Validera den normaliserade formen (orphan-dash strippas). Fältet
     // skrivs INTE om här — kontrollen körs medan användaren skriver, och
@@ -3430,24 +3177,29 @@ export default function HomeScreen() {
     }
   };
 
-  useEffect(() => {
-    if (profileMenuStep !== 'register' || !regPlayerName.trim()) return;
-    if (regGeneratedNameRef.current === regPlayerName) return;
-    const t = setTimeout(() => { void handleRegCheckPlayerName(); }, REG_AUTO_CHECK_MS);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [regPlayerName, profileMenuStep]);
+  // Confirm-handlers: stäng vyn, skriv värdet och kör samma kontroll som
+  // förut på DET bekräftade värdet (ersätter paus-i-skrivandet-kontrollen).
+  // Oförändrat redan godkänt värde → ingen ny kontroll.
+  const handleRegEmailConfirm = (value: string) => {
+    setRegEditor(null);
+    if (value === regEmail && regEmailStatus === 'available') return;
+    setRegEmail(value);
+    setRegEmailStatus('idle');
+    void handleRegCheckEmail(value);
+  };
 
-  // Rensa namnet och låt användaren skriva eget. Status faller till 'idle'
-  // så Password-låset stängs igen tills nytt namn validerats via Check.
-  // Refokus → CodeKeyboard:n stannar uppe (custom keyboard pushar inte layout).
-  const handleRegRemoveName = () => {
-    regNameCheckIdRef.current++;
+  const handleRegNameConfirm = (value: string) => {
+    setRegEditor(null);
+    if (value === regPlayerName && regPlayerNameStatus === 'available') return;
     regGeneratedNameRef.current = null;
-    setRegPlayerName('');
-    setRegPlayerNameStatus('idle');
-    setRegPlayerNameKbMode('letter');
-    regPlayerNameLettersRef.current?.focus();
+    setRegPlayerName(value);
+    void handleRegCheckPlayerName(value);
+  };
+
+  const handleRegPasswordConfirm = (value: string) => {
+    setRegEditor(null);
+    setRegPassword(value);
+    setRegPasswordBlurred(true);
   };
 
   const applyRegGenerated = (generated: string) => {
@@ -3485,47 +3237,9 @@ export default function HomeScreen() {
     applyRegGenerated(generatePlayerName(TAKEN_PLAYER_NAMES));
   };
 
-  // CodeKeyboard skickar tecknet hit. Helpers upprätthåller format per
-  // tangenttryck: letters först (max 10, första versal/resten gemener),
-  // dash auto-insertas vid första digit-tryck, max 7 digits.
-  const handleRegPlayerNameKeyPress = (char: string) => {
-    setRegPlayerName((prev) =>
-      regPlayerNameKbMode === 'letter'
-        ? appendPlayerNameLetter(prev, char)
-        : appendPlayerNameDigit(prev, char),
-    );
-    if (regPlayerNameStatus !== 'idle') setRegPlayerNameStatus('idle');
-  };
-
-  const handleRegPlayerNameBackspace = () => {
-    setRegPlayerName((prev) =>
-      regPlayerNameKbMode === 'letter'
-        ? backspacePlayerNameLetters(prev)
-        : backspacePlayerNameDigits(prev),
-    );
-    if (regPlayerNameStatus !== 'idle') setRegPlayerNameStatus('idle');
-  };
-
-  const toggleRegPlayerNameKbMode = () => {
-    if (regPlayerName.length === 0 && regPlayerNameKbMode === 'letter') return;
-    if (regPlayerNameKbMode === 'letter') {
-      setRegPlayerNameKbMode('digit');
-      regPlayerNameDigitsRef.current?.focus();
-    } else {
-      setRegPlayerNameKbMode('letter');
-      regPlayerNameLettersRef.current?.focus();
-    }
-  };
-
   // Player Name auto-fyll borttagen — användaren ska aktivt välja namn
   // (typa eller trycka Auto-generate). Fältet startar tomt vid open och
   // resets återgår alltid till tom enligt step/visible-effekterna ovan.
-
-  // Password — användaren måste explicit Confirm:a innan year låses upp.
-  // Om de ändrar password efteråt återställs confirmed-state.
-  const handleRegPasswordChange = (t: string) => {
-    setRegPassword(t);
-  };
 
   // När registreringen är klar — skicka aktiveringsmail, logga INTE in.
   // Email-verifiering (Supabase "Confirm email" PÅ): signUp() returnerar en
@@ -4277,24 +3991,14 @@ export default function HomeScreen() {
                   <Text style={profileMenu.backText}>← Back</Text>
                 </TouchableOpacity>
 
-                {/* Rullande yta ovanför tangentbordet (samma mönster som
-                    gästformuläret): flexShrink låter den krympa när custom-
-                    tangentbordet tar plats nedanför, så tangentbordet aldrig
-                    kapas. maxHeight bara medan tangentbordet är uppe. */}
+                {/* Formuläret visar bara värden — inget tangentbord här. Tapp på
+                    ett fält öppnar Focused Input View (overlay nedan). */}
                 <ScrollView
                   ref={loginScrollRef}
                   keyboardShouldPersistTaps="handled"
-                  style={{
-                    flexShrink: 1,
-                    maxHeight: loginPlayerNameFocused ? (SCREEN_HEIGHT < 700 ? 240 : 420) : undefined,
-                  }}
+                  style={{ flexShrink: 1 }}
                   contentContainerStyle={{ gap: SCREEN_HEIGHT < 700 ? Spacing.sm : Spacing.md }}
                 >
-                {/* Medan custom-tangentbordet är uppe döljs rubrik, undertext,
-                    lägesväljare och glömt-länk — annars får tangentbordet inte
-                    plats inom sheet:ens maxHeight (90 %) och kapas i botten. */}
-                {!loginPlayerNameFocused && (
-                <>
                 <Text style={profileMenu.title}>Log in</Text>
                 <Text style={profileMenu.subtitle}>Choose login method</Text>
 
@@ -4307,10 +4011,7 @@ export default function HomeScreen() {
                       profileMenu.loginModeBtn,
                       loginMode === 'playerName' && profileMenu.loginModeBtnActive,
                     ]}
-                    onPress={() => {
-                      setLoginMode('playerName');
-                      setLoginPlayerNameFocused(false);
-                    }}
+                    onPress={() => setLoginMode('playerName')}
                   >
                     <Text
                       style={[
@@ -4326,10 +4027,7 @@ export default function HomeScreen() {
                       profileMenu.loginModeBtn,
                       loginMode === 'email' && profileMenu.loginModeBtnActive,
                     ]}
-                    onPress={() => {
-                      setLoginMode('email');
-                      setLoginPlayerNameFocused(false);
-                    }}
+                    onPress={() => setLoginMode('email')}
                   >
                     <Text
                       style={[
@@ -4341,8 +4039,6 @@ export default function HomeScreen() {
                     </Text>
                   </TouchableOpacity>
                 </View>
-                </>
-                )}
 
                 {(() => {
                   // Lokal giltighet (bara format — INTE autentisering). Driver
@@ -4360,86 +4056,76 @@ export default function HomeScreen() {
                     {/* EN visuell ruta som i gästformuläret: bokstäver + fast
                         "–" + siffror. Under huven två TextInputs (oförändrad
                         input-logik). Blå = redigeras, guld + ✓ = komplett. */}
-                    <PlayerNameInput
-                      letters={getPlayerNameLetters(loginPlayerName)}
-                      digits={getPlayerNameDigits(loginPlayerName)}
-                      lettersRef={loginPlayerNameLettersRef}
-                      digitsRef={loginPlayerNameDigitsRef}
-                      focusedField={loginPlayerNameFocused ? loginPlayerNameKbMode : null}
-                      done={!loginPlayerNameFocused && loginNameValid}
-                      digitsEditable={getPlayerNameLetters(loginPlayerName).length > 0}
-                      digitsDimmed={getPlayerNameLetters(loginPlayerName).length === 0}
-                      onLettersFocus={() => {
-                        setLoginPlayerNameKbMode('letter');
-                        setLoginPlayerNameFocused(true);
-                        // Namnfältet är överst när rubriken döljs — rulla dit.
-                        requestAnimationFrame(() => {
-                          loginScrollRef.current?.scrollTo({ y: 0, animated: true });
-                        });
-                      }}
-                      onDigitsFocus={() => {
-                        if (getPlayerNameLetters(loginPlayerName).length === 0) {
-                          loginPlayerNameLettersRef.current?.focus();
-                          return;
-                        }
-                        setLoginPlayerNameKbMode('digit');
-                        setLoginPlayerNameFocused(true);
-                        requestAnimationFrame(() => {
-                          loginScrollRef.current?.scrollTo({ y: 0, animated: true });
-                        });
-                      }}
-                      onBlur={() => setLoginPlayerNameFocused(false)}
-                    />
+                    {/* Visar bara värdet; tapp öppnar Focused Input View.
+                        pointerEvents="none" så fälten aldrig tar fokus. */}
+                    <Pressable
+                      onPress={() => openLoginEditor('playerName')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit player name"
+                    >
+                      <View pointerEvents="none">
+                        <PlayerNameInput
+                          letters={getPlayerNameLetters(loginPlayerName)}
+                          digits={getPlayerNameDigits(loginPlayerName)}
+                          focusedField={null}
+                          done={loginNameValid}
+                          lettersEditable={false}
+                          digitsEditable={false}
+                          digitsDimmed={getPlayerNameLetters(loginPlayerName).length === 0}
+                          onLettersFocus={() => {}}
+                          onDigitsFocus={() => {}}
+                          onBlur={() => {}}
+                        />
+                      </View>
+                    </Pressable>
                   </View>
                 ) : (
                   <View style={modal.fieldGroup}>
                     <Text style={modal.formLabel}>Email</Text>
-                    <TextInput
-                      style={[
-                        profileMenu.input,
-                        loginEmailFocused && profileMenu.inputActive,
-                        !loginEmailFocused && loginEmailValid && modal.fieldDone,
-                      ]}
-                      placeholder="Email address"
-                      placeholderTextColor={Colors.textDisabled}
-                      value={loginEmail}
-                      onChangeText={setLoginEmail}
-                      onFocus={() => setLoginEmailFocused(true)}
-                      onBlur={() => setLoginEmailFocused(false)}
-                      keyboardType="email-address"
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      returnKeyType="next"
-                    />
+                    <Pressable
+                      onPress={() => openLoginEditor('email')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit email"
+                    >
+                      <View pointerEvents="none">
+                        <TextInput
+                          style={[profileMenu.input, loginEmailValid && modal.fieldDone]}
+                          placeholder="Email address"
+                          placeholderTextColor={Colors.textDisabled}
+                          value={loginEmail}
+                          editable={false}
+                        />
+                      </View>
+                    </Pressable>
                   </View>
                 )}
 
-                {/* Lösenord: blå vid fokus, aldrig guld (ifylld ≠ verifierad). */}
+                {/* Lösenord: aldrig guld (ifylld ≠ verifierad). Rutan visar
+                    maskerat värde; tapp öppnar Focused Input View. Ögat
+                    fungerar även här (samma läge som i den fokuserade vyn). */}
                 <View
                   style={[modal.fieldGroup, !pwUnlocked && { opacity: 0.4 }]}
                   pointerEvents={pwUnlocked ? 'auto' : 'none'}
                 >
                   <Text style={modal.formLabel}>Password</Text>
-                  <View
-                    style={[
-                      profileMenu.passwordBox,
-                      loginPasswordFocused && profileMenu.inputActive,
-                    ]}
-                  >
-                    <TextInput
-                      style={profileMenu.passwordInput}
-                      placeholder="Password"
-                      placeholderTextColor={Colors.textDisabled}
-                      value={loginPassword}
-                      onChangeText={setLoginPassword}
-                      onFocus={() => setLoginPasswordFocused(true)}
-                      onBlur={() => setLoginPasswordFocused(false)}
-                      secureTextEntry={!loginShowPassword}
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      returnKeyType="done"
-                      onSubmitEditing={() => { if (canSubmit) handleLogin(); }}
-                    />
+                  <View style={profileMenu.passwordBox}>
+                    <Pressable
+                      style={profileMenu.passwordTap}
+                      onPress={() => openLoginEditor('password')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit password"
+                    >
+                      <View pointerEvents="none" style={profileMenu.passwordTapInner}>
+                        <TextInput
+                          style={profileMenu.passwordInput}
+                          placeholder="Password"
+                          placeholderTextColor={Colors.textDisabled}
+                          value={loginPassword}
+                          editable={false}
+                          secureTextEntry={!loginShowPassword}
+                        />
+                      </View>
+                    </Pressable>
                     <TouchableOpacity
                       onPress={() => setLoginShowPassword((v) => !v)}
                       hitSlop={10}
@@ -4448,21 +4134,21 @@ export default function HomeScreen() {
                       <EyeIcon off={loginShowPassword} />
                     </TouchableOpacity>
                   </View>
-                  {/* Forgot-länk — diskret, direkt under lösenordet. Leder
-                      till samma email-baserade recovery-flöde som förut.
-                      Dold medan custom-tangentbordet är uppe (platsbrist). */}
-                  {!loginPlayerNameFocused && (
-                  <TouchableOpacity
-                    onPress={() => setProfileMenuStep('forgot')}
-                    style={profileMenu.forgotLinkWrap}
-                    hitSlop={6}
-                  >
-                    <Text style={profileMenu.forgotLinkText}>
-                      {loginMode === 'playerName' ? 'Forgot player name or password?' : 'Forgot password?'}
-                    </Text>
-                  </TouchableOpacity>
-                  )}
                 </View>
+
+                {/* Forgot-länk — direkt under lösenordet men UTANFÖR dess låsta
+                    grupp, så den är tappbar och odimmad direkt när formuläret
+                    öppnas (Peter 2026-11-30), oavsett om namn/e-post fyllts i.
+                    Leder till samma email-baserade recovery-flöde som förut. */}
+                <TouchableOpacity
+                  onPress={() => setProfileMenuStep('forgot')}
+                  style={[profileMenu.forgotLinkWrap, profileMenu.forgotLinkAfterGroup]}
+                  hitSlop={6}
+                >
+                  <Text style={profileMenu.forgotLinkText}>
+                    {loginMode === 'playerName' ? 'Forgot player name or password?' : 'Forgot password?'}
+                  </Text>
+                </TouchableOpacity>
 
                 {loginError && <Text style={profileMenu.loginErrorText}>{loginError}</Text>}
 
@@ -4484,17 +4170,6 @@ export default function HomeScreen() {
                   );
                 })()}
                 </ScrollView>
-
-                {loginPlayerNameFocused && loginMode === 'playerName' && (
-                  <CodeKeyboard
-                    mode={loginPlayerNameKbMode}
-                    letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                    onPress={handleLoginPlayerNameKeyPress}
-                    onBackspace={handleLoginPlayerNameBackspace}
-                    onModeToggle={toggleLoginPlayerNameKbMode}
-                    modeToggleDisabled={loginPlayerNameKbMode === 'letter' && loginPlayerName.length === 0}
-                  />
-                )}
               </>
             )}
 
@@ -4656,14 +4331,8 @@ export default function HomeScreen() {
                   <Text style={profileMenu.backText}>← Back</Text>
                 </TouchableOpacity>
 
-                {/* På korta skärmar göms titel + subtitel medan PlayerName:s
-                    custom CodeKeyboard är uppe, så fältet ryms ovanför det. */}
-                {!(SCREEN_HEIGHT < 700 && regPlayerNameFocused) && (
-                  <>
-                    <Text style={profileMenu.title}>Register</Text>
-                    <Text style={profileMenu.subtitle}>Set up your profile to start playing</Text>
-                  </>
-                )}
+                <Text style={profileMenu.title}>Register</Text>
+                <Text style={profileMenu.subtitle}>Set up your profile to start playing</Text>
 
                 <ScrollView
                   ref={regScrollRef}
@@ -4680,7 +4349,7 @@ export default function HomeScreen() {
                   // flexShrink: 1 låter ScrollView:n krympa när PlayerName:s
                   // custom CodeKeyboard tar plats nedanför; maxHeight 320 är
                   // tak när keyboardet inte är uppe.
-                  style={{ flexShrink: 1, maxHeight: SCREEN_HEIGHT < 600 ? 200 : 320 }}
+                  style={{ flexShrink: 1 }}
                   contentContainerStyle={{ gap: Spacing.md }}
                 >
                   {/* Email — först ut. Måste Check:as (format + "finns redan?")
@@ -4688,31 +4357,28 @@ export default function HomeScreen() {
                       efter Register. */}
                   <View style={modal.fieldGroup}>
                     <Text style={modal.fieldLabel}>Email</Text>
-                    {/* Kontrolleras automatiskt (paus i skrivandet eller blur) —
-                        ingen Check-knapp. Fältet förblir redigerbart under
-                        kontrollen; en ny ändring ersätter den pågående. */}
-                    <TextInput
-                      style={[
-                        modal.inputText,
-                        regEmailStatus !== 'available' && modal.playerNameInputActive,
-                        regEmailStatus === 'available' && modal.fieldDone,
-                      ]}
-                      placeholder="you@example.com"
-                      placeholderTextColor={Colors.textDisabled}
-                      value={regEmail}
-                      onChangeText={handleRegEmailChange}
-                      onBlur={() => {
-                        if (regEmailStatus === 'idle') void handleRegCheckEmail();
-                      }}
-                      keyboardType="email-address"
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      maxLength={60}
-                      returnKeyType="next"
-                      onSubmitEditing={() => {
-                        if (regEmailStatus === 'idle') void handleRegCheckEmail();
-                      }}
-                    />
+                    {/* Visar bara värdet; tapp öppnar Focused Input View. Confirm
+                        kör samma kontroll som förut (format + email_exists). */}
+                    <Pressable
+                      onPress={() => openRegEditor('email', regEmail)}
+                      disabled={regEmailStatus === 'checking'}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit email"
+                    >
+                      <View pointerEvents="none">
+                        <TextInput
+                          style={[
+                            modal.inputText,
+                            regEmailStatus !== 'available' && modal.playerNameInputActive,
+                            regEmailStatus === 'available' && modal.fieldDone,
+                          ]}
+                          placeholder="you@example.com"
+                          placeholderTextColor={Colors.textDisabled}
+                          value={regEmail}
+                          editable={false}
+                        />
+                      </View>
+                    </Pressable>
                     {regEmailStatus === 'idle' && (
                       <Text style={modal.statusHint}>
                         We&apos;ll send an activation link here to verify your address.
@@ -4744,58 +4410,35 @@ export default function HomeScreen() {
                   <View
                     style={[modal.fieldGroup, !regPlayerNameUnlocked && modal.fieldGroupLocked]}
                     pointerEvents={regPlayerNameUnlocked ? 'auto' : 'none'}
-                    onLayout={(e) => {
-                      regPlayerNameYRef.current = e.nativeEvent.layout.y;
-                    }}
                   >
                     <Text style={modal.fieldLabel}>Player name</Text>
-                    <PlayerNameInput
-                      letters={getPlayerNameLetters(regPlayerName)}
-                      digits={getPlayerNameDigits(regPlayerName)}
-                      lettersRef={regPlayerNameLettersRef}
-                      digitsRef={regPlayerNameDigitsRef}
-                      focusedField={
-                        regPlayerNameUnlocked && regPlayerNameFocused && regPlayerNameStatus !== 'available'
-                          ? regPlayerNameKbMode
-                          : null
-                      }
-                      done={regPlayerNameStatus === 'available'}
-                      // Alltid redigerbart: kontrollen körs automatiskt medan
-                      // man skriver. editable=false under 'checking' fick iOS
-                      // att tappa fokus → CodeKeyboard stängdes mitt i namnet.
-                      digitsEditable={getPlayerNameLetters(regPlayerName).length > 0}
-                      digitsDimmed={getPlayerNameLetters(regPlayerName).length === 0}
-                      onLettersFocus={() => {
-                        setRegPlayerNameKbMode('letter');
-                        setRegPlayerNameFocused(true);
-                        requestAnimationFrame(() => {
-                          regScrollRef.current?.scrollTo({
-                            y: regPlayerNameYRef.current,
-                            animated: true,
-                          });
-                        });
-                      }}
-                      onDigitsFocus={() => {
-                        if (getPlayerNameLetters(regPlayerName).length === 0) {
-                          regPlayerNameLettersRef.current?.focus();
-                          return;
-                        }
-                        setRegPlayerNameKbMode('digit');
-                        setRegPlayerNameFocused(true);
-                        requestAnimationFrame(() => {
-                          regScrollRef.current?.scrollTo({
-                            y: regPlayerNameYRef.current,
-                            animated: true,
-                          });
-                        });
-                      }}
-                      onBlur={() => setRegPlayerNameFocused(false)}
-                    />
+                    <Pressable
+                      onPress={() => openRegEditor('playerName', regPlayerName)}
+                      disabled={regPlayerNameStatus === 'checking'}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit player name"
+                    >
+                      <View pointerEvents="none">
+                        <PlayerNameInput
+                          letters={getPlayerNameLetters(regPlayerName)}
+                          digits={getPlayerNameDigits(regPlayerName)}
+                          focusedField={null}
+                          done={regPlayerNameStatus === 'available'}
+                          lettersEditable={false}
+                          digitsEditable={false}
+                          digitsDimmed={getPlayerNameLetters(regPlayerName).length === 0}
+                          onLettersFocus={() => {}}
+                          onDigitsFocus={() => {}}
+                          onBlur={() => {}}
+                        />
+                      </View>
+                    </Pressable>
                     {/* Sekundära åtgärder under namnfältet — se guest-formen
                         ovan för rationale (mutually-exclusive enable). */}
                     <View style={[modal.playerNameActionRow, modal.playerNameActionRowSpaced]}>
                       <TouchableOpacity
-                        onPress={handleRegRemoveName}
+                        // Öppnar Focused Input View tomt; Cancel behåller namnet.
+                        onPress={() => openRegEditor('playerName', '')}
                         disabled={regPlayerName.length === 0 || regPlayerNameStatus === 'checking'}
                         style={[
                           modal.nameActionBtn,
@@ -4803,7 +4446,7 @@ export default function HomeScreen() {
                             modal.nameActionBtnDisabled,
                         ]}
                       >
-                        <Text style={modal.nameActionBtnText}>Clear</Text>
+                        <Text style={modal.nameActionBtnText}>Change name</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
                         onPress={handleRegGenerateName}
@@ -4850,41 +4493,28 @@ export default function HomeScreen() {
                   <View
                     style={[modal.fieldGroup, !regPasswordUnlocked && modal.fieldGroupLocked]}
                     pointerEvents={regPasswordUnlocked ? 'auto' : 'none'}
-                    onLayout={(e) => {
-                      regPasswordYRef.current = e.nativeEvent.layout.y;
-                    }}
                   >
                     <Text style={modal.fieldLabel}>Password</Text>
-                    <TextInput
-                        ref={regPasswordInputRef}
-                        style={[
-                          modal.inputText,
-                          regPasswordUnlocked && !regPasswordConfirmed && modal.playerNameInputActive,
-                          regPasswordConfirmed && modal.fieldDone,
-                        ]}
-                        placeholder={`At least ${REG_PASSWORD_MIN_LENGTH} characters`}
-                        placeholderTextColor={Colors.textDisabled}
-                        value={regPassword}
-                        onChangeText={handleRegPasswordChange}
-                        secureTextEntry
-                        maxLength={REG_PASSWORD_MAX_LENGTH}
-                        returnKeyType="done"
-                        onSubmitEditing={() => {
-                          setRegPasswordBlurred(true);
-                          Keyboard.dismiss();
-                        }}
-                        onFocus={() => {
-                          // Markera fältet som fokuserat — den globala
-                          // keyboardDidShow-effekten plockar upp detta och
-                          // scrollar fältet till toppen när tangentbordet
-                          // är fullt synligt.
-                          regPasswordFocusedRef.current = true;
-                        }}
-                        onBlur={() => {
-                          regPasswordFocusedRef.current = false;
-                          setRegPasswordBlurred(true);
-                        }}
-                      />
+                    <Pressable
+                      onPress={() => openRegEditor('password', regPassword)}
+                      accessibilityRole="button"
+                      accessibilityLabel="Edit password"
+                    >
+                      <View pointerEvents="none">
+                        <TextInput
+                          style={[
+                            modal.inputText,
+                            regPasswordUnlocked && !regPasswordConfirmed && modal.playerNameInputActive,
+                            regPasswordConfirmed && modal.fieldDone,
+                          ]}
+                          placeholder={`At least ${REG_PASSWORD_MIN_LENGTH} characters`}
+                          placeholderTextColor={Colors.textDisabled}
+                          value={regPassword}
+                          editable={false}
+                          secureTextEntry
+                        />
+                      </View>
+                    </Pressable>
                     {regPasswordValid ? (
                       <Text style={[modal.statusHint, modal.statusHintOk]}>
                         ✓ Password meets the requirements
@@ -4935,26 +4565,6 @@ export default function HomeScreen() {
                       'sweden' (App Store-registreringsland, tills vidare bara
                       Sverige) — se regAssistance/regRegion-state. */}
                 </ScrollView>
-
-                {regPlayerNameFocused && (
-                  <CodeKeyboard
-                    mode={regPlayerNameKbMode}
-                    letterCharset="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                    onPress={handleRegPlayerNameKeyPress}
-                    onBackspace={handleRegPlayerNameBackspace}
-                    onModeToggle={toggleRegPlayerNameKbMode}
-                    // Digit-mode kräver minst 1 letter — toggle-knappen dimmas
-                    // i letter-mode tills letter-sektionen har innehåll.
-                    modeToggleDisabled={regPlayerNameKbMode === 'letter' && regPlayerName.length === 0}
-                    // Next → Password (öppnar systemtangentbordet; keyboardDidShow-
-                    // lyssnaren scrollar fältet i vy). Guld först när namnet är godkänt.
-                    nextEnabled={regPasswordUnlocked}
-                    onNext={() => {
-                      setRegPlayerNameFocused(false);
-                      regPasswordInputRef.current?.focus();
-                    }}
-                  />
-                )}
 
                 <TouchableOpacity
                   style={[
@@ -5032,6 +4642,105 @@ export default function HomeScreen() {
           )}
 
         </KeyboardAvoidingView>
+        {/* ── Focused Input View för Login (2026-11-30) ─────────────
+            Utanför KeyboardAvoidingView: vyn hanterar systemtangentbordets
+            höjd själv. Inuti samma Modal (ingen nästlad Modal). */}
+        {loginEditor && !isLoggedIn && profileMenuStep === 'login' && (
+          loginEditor.field === 'playerName' ? (
+            <FocusedInputView
+              key={loginEditor.key}
+              label="Player name"
+              initialValue={loginPlayerName}
+              onConfirm={(v) => {
+                setLoginEditor(null);
+                setLoginPlayerName(v);
+              }}
+              onCancel={() => setLoginEditor(null)}
+            />
+          ) : loginEditor.field === 'email' ? (
+            <FocusedInputView
+              key={loginEditor.key}
+              kind="text"
+              label="Email"
+              initialValue={loginEmail}
+              placeholder="Email address"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              onConfirm={(v) => {
+                setLoginEditor(null);
+                setLoginEmail(v);
+              }}
+              onCancel={() => setLoginEditor(null)}
+            />
+          ) : (
+            <FocusedInputView
+              key={loginEditor.key}
+              kind="text"
+              label="Password"
+              initialValue={loginPassword}
+              placeholder="Password"
+              autoCapitalize="none"
+              autoCorrect={false}
+              secure
+              showSecure={loginShowPassword}
+              onToggleShowSecure={() => setLoginShowPassword((v) => !v)}
+              onConfirm={(v) => {
+                setLoginEditor(null);
+                setLoginPassword(v);
+              }}
+              onCancel={() => setLoginEditor(null)}
+            />
+          )
+        )}
+        {regEditor && !isLoggedIn && profileMenuStep === 'register' && (
+          regEditor.field === 'email' ? (
+            <FocusedInputView
+              key={regEditor.key}
+              kind="text"
+              label="Email"
+              initialValue={regEditor.initial}
+              placeholder="you@example.com"
+              helperText="We'll send an activation link here to verify your address."
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              maxLength={60}
+              onConfirm={handleRegEmailConfirm}
+              onCancel={() => setRegEditor(null)}
+            />
+          ) : regEditor.field === 'playerName' ? (
+            <FocusedInputView
+              key={regEditor.key}
+              label="Player name"
+              initialValue={regEditor.initial}
+              validate={(v) => {
+                const r = validatePlayerName(v);
+                if (r === 'invalid') return 'Player Name not allowed — must follow format and avoid blocked combinations';
+                if (r === 'taken') return 'Player Name already taken — try another';
+                return null;
+              }}
+              onConfirm={handleRegNameConfirm}
+              onCancel={() => setRegEditor(null)}
+            />
+          ) : (
+            <FocusedInputView
+              key={regEditor.key}
+              kind="text"
+              label="Password"
+              initialValue={regEditor.initial}
+              placeholder={`At least ${REG_PASSWORD_MIN_LENGTH} characters`}
+              helperText={`${REG_PASSWORD_MIN_LENGTH}–${REG_PASSWORD_MAX_LENGTH} characters`}
+              maxLength={REG_PASSWORD_MAX_LENGTH}
+              secure
+              validate={(v) =>
+                v.length < REG_PASSWORD_MIN_LENGTH ? `Use at least ${REG_PASSWORD_MIN_LENGTH} characters` : null
+              }
+              onConfirm={handleRegPasswordConfirm}
+              onCancel={() => setRegEditor(null)}
+            />
+          )
+        )}
         {/* Logout-bekräftelse inuti samma Modal (två samtidiga RN-Modals /
             Alert över Modal kan sväljas på iOS). */}
         {logoutConfirmVisible && (
@@ -5562,6 +5271,9 @@ const modal = StyleSheet.create({
   joinBtnGold: { overflow: 'hidden', borderWidth: 1, borderColor: METALLIC_GOLD_EDGE },
   joinBtnGoldText: { color: '#000000', fontWeight: '700' },
   joinBtnTextDisabled: { color: 'rgba(255,255,255,0.35)' },
+  // Guest Host-namnet (Focused Input View): tappbart fält + Check/✓.
+  focusedNameRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  focusedNameTap: { flex: 1, minWidth: 0 },
   // Gästformulärets etiketter (Home v2): title case, ingen versal-overline.
   formLabel: {
     fontSize: 14,
@@ -6344,6 +6056,11 @@ const profileMenu = StyleSheet.create({
     alignSelf: 'flex-end',
     paddingVertical: 2,
   },
+  // Login: länken ligger nu som eget element i ScrollView:n — dra upp den
+  // mot lösenordet så avståndet blir som när den låg inne i gruppen.
+  forgotLinkAfterGroup: {
+    marginTop: -(SCREEN_HEIGHT < 700 ? Spacing.sm : Spacing.md) + Spacing.xs,
+  },
   forgotLinkText: {
     fontSize: 13,
     color: Colors.textSecondary,
@@ -6367,6 +6084,9 @@ const profileMenu = StyleSheet.create({
     fontSize: 16,
     color: Colors.textPrimary,
   },
+  // Focused Input View: lösenordsrutans tappyta (allt utom ögat).
+  passwordTap: { flex: 1, alignSelf: 'stretch' },
+  passwordTapInner: { flex: 1, justifyContent: 'center' },
   // Inline-fel ovanför Log in-CTA:n — lugnt, ingen Alert.
   loginErrorText: {
     fontSize: 13,
