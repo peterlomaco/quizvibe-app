@@ -116,7 +116,9 @@ Se `memory/project_roadmap_phases.md` för bredare fas-status (Fas 4 backlog →
 |---|---|---|
 | 1.0.0 | 40 | Nuvarande publika soft launch (App Store, PROD) |
 | 1.0.1 | 41 | STAGING TestFlight — UI + Multiplayer-releasen (aldrig välj i ASC) |
-| 1.0.1 | 42 (förväntat) | Production-release för Apple App Review, **utan ny betalfunktionalitet** |
+| 1.0.1 | 42 | Ersatt production-bygge (fallback), ej inskickat |
+| 1.0.1 | 43, 44 | STAGING TestFlight (43 ersatt av 44, G6 PASS) — aldrig välj i ASC |
+| 1.0.1 | **45** | **Final release candidate för Apple App Review** (`v1.0.1-build45` = `d12318a`, G8 PASS 2026-12-01), **utan ny betalfunktionalitet** |
 | 2.0.0 | framtida nummer | Kommersiell release: prenumerationer, betalning, presentpass |
 
 **Scope för 1.0.1 och 2.0.0 hålls strikt isär.** Inget betalrelaterat (prenumeration 49 kr, 24 h-pass, årspass/presentkort, rabatt-/ambassadörkoder, RevenueCat-kontobytesskydd) får glida in i 1.0.1. "Build 42 backlog" nedan = 2.0.0-scope plus övrigt uppskjutet.
@@ -242,11 +244,26 @@ Varningen blockerar inte 1.0.1 eller den kommersiella lanseringen.
 
 Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg kräver Peters go.
 
-### ▶ Nästa session — status 2026-12-01 (börja här: [testing/phase-d-handoff.md](testing/phase-d-handoff.md))
+### ▶ Nästa session — status 2026-12-01 efter G8 (börja här: [testing/phase-d-handoff.md](testing/phase-d-handoff.md))
 
-Phase A–C är KLARA i PROD, och `multiplayerV2` = true. Nästa steg är Phase D: beslutet om build #43, screenshots, review-noter och submit. Handoff-filen sammanfattar läget, avvikelserna och öppna punkter. Detaljerna nedan är historik per steg.
+**G8 PASS. Final release candidate = 1.0.1 (45)**:
+- källa `d12318a`, tagg `v1.0.1-build45`;
+- runtime `ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`, EAS `2ada6ee8`;
+- uppladdad till ASC, **ej inskickad**;
+- G8-resultat i commit `dd1b9e8`.
 
-⚠ Release-branchen pushades som backup 2026-12-01. Den har 7 app-kodcommits efter `v1.0.1` (era-slider och Generic Filter) som INTE finns i build 42. Ett bygge #43 från branchen tar med dem.
+Production-OTA står kvar på `e80008e0`. Välj ALDRIG 41/43/44 (STAGING) i ASC; 42 är ersatt (bara fallback).
+
+**Releasescopet är FRYST** — ingen kod, inga byggen, migrationer, gate-ändringar, OTA, master-merge eller submit utan Peters go.
+
+**Nästa steg: 14a — App Store-screenshots från Build 45.** Därefter 14b–23 enligt handoff-filen, med ett go per steg.
+
+**Öppna punkter:**
+- Nattens döda klipp `teenage-mutant-ninja-turtles-1987` (PR #47 `bot/clip-fix`) ligger omergad tills efter release.
+- Build 40-gate-OTA:n måste jämföras exakt mot `e80008e0` före steg 17.
+- **Steg 16a (manuell lobby-städ-SQL) är struken och körs ALDRIG** — den ersattes av host-only-ledgerfixen i Build 45.
+
+Detaljerna nedan (Phase A–C, build #43-beslutet) är historik.
 
 ### Status 2026-11-30 kväll (historik)
 
