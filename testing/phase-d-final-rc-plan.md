@@ -238,7 +238,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 |---|---|---|
 | D1 | Approve this plan + scope (incl. `5f329a0`) | **G1 ✅ 2026-12-01** |
 | D1b | Icon preview from Brand Master v2 → Peter approves the look | **G1b ✅ 2026-12-01 — icon A approved** (mark v2 metallic, height 600/1024, centred, flat navy `#0B1220`, no alpha) |
-| D2 | Merge Focused Input into the branch (no push yet) | **G2** |
+| D2 | Merge Focused Input into the branch (no push yet) | **G2 ✅ 2026-12-01** — merge `66f8ab5` (parents `c53d782` + `ab58c4e`), see "G2 result" below |
 | D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3** |
 | D4 | Automated checks + review of the full diff; push the branch | **G4** |
 | D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5** |
@@ -255,6 +255,28 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | 20–21 | `0068` + `check-clips`, unchanged procedure | **G14** |
 | 22 | 48 h monitoring | — |
 | 23 | master ← `v1.0.1-build44` (merge, section 2.2 step 7) | **G15** |
+
+### G2 result (2026-12-01)
+
+- **Merge:** `git merge --no-ff feat/focused-input` → **`66f8ab5`**, clean (no conflicts), parents `c53d782` (release branch) + `ab58c4e` (Focused Input tip).
+- **Commits:** all 14 are ancestors of HEAD: the 7 slider/Generic Filter commits (`7e8d95f`, `40cc363`, `14dcbc6`, `c8384f8`, `ef271f6`, `03d714f`, `a4d6ab9`) and the 7 Focused Input commits incl. `5f329a0` (`273b3b3`, `defbb8e`, `5f329a0`, `2895c1d`, `acd985c`, `eade73e`, `ab58c4e`).
+- **Scope of the merge:** it changed exactly the 6 Focused Input files (`app/index.tsx`, `FocusedInputView.tsx`, `usePlayerNameDraft.ts`, `useRoomCodeDraft.ts`, `LobbyScreen.tsx`, `ProfileScreen.tsx`); those files equal the Focused Input tip; every other path is identical to the pre-merge HEAD. App code vs `v1.0.1`: only those files plus `EraSliderMarker.tsx`, `FilterGroup.tsx`, `useDragScrollLock.ts` (the 7 commits). No unrelated code.
+- **Preserved:** `docs/`, `testing/`, `supabase/rollback/`, `supabase/MIGRATIONS.md`, `CLAUDE.md` unchanged (43 files).
+- **Unchanged:** tag `v1.0.1` (tag object `1f1f6ad` → `9bcbd1b`), master `e4525a1` = origin/master.
+- **Working tree:** clean apart from the ignored-in-practice `supabase/.temp/`. Branch is ahead of origin by the plan commits + merge; **not pushed** (push is G4).
+- **Typecheck (`npx tsc --noEmit`):** 56 errors, **0 in any merged or post-tag file**.
+  - App: 10, all known baseline: `parentControlled` ×3 (`app/quiz.tsx`), StatusBar prop ×1 (`app/_layout.tsx`), duplicate keys ×6 (`hintsData.ts`).
+  - The rest are Deno Edge Function files (`supabase/functions/*`, not app code) and 1 in `backend/content/distractors.ts`.
+  - 56 = the readiness baseline of 51 + 5 from `supabase/rollback/delete-account-pre-0060.index.ts` (a Deno file added in Phase B, `77f707f`).
+- **Tests (backend vitest):** **36 files, 700 passed, 3 skipped** — identical to the release baseline.
+
+## Known limitation (accepted by Peter 2026-12-01)
+
+**Non-host legacy rows after the Build 40 → 1.0.1 upgrade.** If a phone force-quit while it was a **non-host** in someone else's lobby on Build 40 and upgrades within 24 h, it shows "Already in a game" when it next hosts or joins.
+- **Why:** another device of the same account may have taken that row over by joining the same lobby (section 3.3a), so the app can't tell whether the row is abandoned. Account and device protection takes priority over resolving this automatically.
+- **Workaround:** log out and log back in (logout leaves all of the account's lobbies). Otherwise the row clears when that room's host ends the lobby or after the 24 h room expiry.
+- **Not affected:** leftover **host** rows are fixed by the host-only legacy rule. Another device's ongoing game is never touched.
+- G3 includes the explicit takeover regression test (section 3.4) and device test U1c.
 
 **Fallback:** if #44 fails P1/P8 and can't be fixed quickly, Peter can submit Build 42 as planned before (step 16a then needs its own safe design again).
 
