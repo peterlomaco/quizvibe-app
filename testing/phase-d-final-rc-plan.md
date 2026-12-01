@@ -451,7 +451,18 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 | U5 fresh install (Phone B) | **PASS** | delete → restart → install #44 → login Peter-1 works |
 | I5 launch sequence | **PASS (fresh install)** / accepted limitation (update in place) | Fresh install: gold v2 mark on navy, navy into Home, gold logo. After an in-place update (43 → 44) iOS kept showing its **cached old blue launch image** before the gold splash, even after a restart, until the app was reinstalled. The Build 44 binary is correct. **Peter 2026-12-01: accepted as a known cosmetic limitation for 1.0.1** (upgrading users may briefly see the old mark at launch until iOS refreshes its snapshot); observe again in the PROD upgrade test P1 |
 
-Accounts: S1 = **Peter-100** (Phone A), S2 = **Peter-1** (Phone B).
+| U1 leftover HOST row, Build 40-compat → #44 (Phone A, Lomaco-1) | **PASS** | Compat (1.0.0 (40), STAGING) hosted lobby **YX30SJ**, force-quit → SQL before: `player_id 1`, `is_host true`, `has_left false`, `updated_at` 13:23:40 UTC, `expires_at` 2 Dec 13:23:38. Installed TestFlight #44 over it: still logged in as Lomaco-1, cached old launch image shown (accepted limitation). Start New Game → **no "Already in a game"**, new lobby **YF01AC**. SQL after: **YX30SJ gone**, only YF01AC (`is_host true`, `has_left false`) |
+
+| U7 repeated launches (Phone A, #44) | **PASS** | 3 × force-quit → relaunch → Start New Game: never "Already in a game"; SQL shows only the newest lobby **SA91WG** |
+| U4 account switching (Phone A, #44) | **PASS** | Lomaco-1 → logout → Peter-1 → host → logout → Lomaco-1 → host: no popup, no cross-account data |
+| U1b leftover NON-HOST row, Build 40-compat → #44 (Phone A) | **PASS** (known limitation confirmed) | Phone B on Build 40-compat (Peter-1) hosted legacy lobby **QL06FH**; Phone A (compat, Lomaco-1) joined, was approved, force-quit → SQL: non-host row `joiner-1796133464340-0kky27`, `has_left false`, `updated_at` 13:57:47 UTC. After installing #44: **"Already in a game"** (expected), QL06FH row untouched, Phone B's lobby unchanged. Workaround **log out → log in** → Start New Game works; QL06FH row `has_left true`, Lomaco-1 gone from B's lobby (Peter's report: "all ok") |
+| U1c takeover by a second device of the same account | **NOT RUN** (device test) | Needs three devices (host + two devices of the same account); only two available. **Automated regression test PASS** (`activeLobbyGuard.test.ts`: "REGRESSION: non-host-rad som en annan enhet … tagit över" — popup, row untouched) |
+
+| L2 Build 40-compat hosts legacy lobby, #44 joins (Individual devices) | **PASS** | Phone B compat (Peter-1) host, Phone A #44 (Lomaco-1) joined without device step, approved, 2 rounds to Final Leaderboard on both |
+| L1 Build 40-compat tries to join a #44 v2 lobby | **PASS** | Phone A #44 hosted v2 lobby **JA94XG**; Phone B compat joined by code → stayed in its own lobby view, never shown to the host, left normally; SQL: only Lomaco-1's host row (0070 by design) |
+| U2 upgrade without leftovers, Build 40-compat → #44 (Phone A) | **PASS** | Compat: hosted and properly deleted a lobby (no active rows) → installed #44 over it → still Lomaco-1 → Start New Game, no popup |
+
+Accounts: S1 = **Lomaco-1** (Phone A; Peter-100 turned out to be a PROD-only account), S2 = **Peter-1** (Phone B).
 
 ## Known limitation (accepted by Peter 2026-12-01)
 
