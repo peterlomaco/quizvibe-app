@@ -187,7 +187,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 11 | Build #42 (section 7) — **DONE 2026-11-27**, see 6.2 | build log env = production, build 42 |
 | 12 | Run **P1–P5, P7, P8** with `multiplayerV2` **OFF** | all pass — **DONE 2026-12-01**: P2/P3/P4/P5/P7 PASS, P8 via step 10, P1 PASS with two deviations (Parent Control not carried over — accepted; "Already in a game" after the upgrade — known issue + release-day cleanup), see "Step 12 result" below |
 | 13 | `feature_gates.multiplayerV2 = true` | `select value from public.app_config where key='feature_gates';` → `{"allAtOnce":"everyone","multiplayerV2":true}` (**allAtOnce must be `everyone`**) — **DONE 2026-12-01 10:30:28 UTC, PASS**, see "Step 13 result" below |
-| 14 | Run **P6** and the final smoke (P3 again) with this release configuration | all pass |
+| 14 | Run **P6** and the final smoke (P3 again) with this release configuration | all pass — **DONE 2026-12-01, PASS**, see "Step 14 result" below |
 
 ### Phase D — submission and release
 | Step | Action | Verify |
@@ -548,6 +548,20 @@ P1 step by step:
       set value = jsonb_set(value, '{multiplayerV2}', 'false'::jsonb), updated_at = now()
     where key = 'feature_gates';
    ```
+
+**Step 14 result (2026-12-01, multiplayerV2 ON): PASS.**
+
+Phone A was reinstalled from the App Store (1.0.0) first, so the order was changed: Part 3 → A upgraded to TestFlight 42 → Parts 1–2 → final P3.
+
+| Part | Result |
+|---|---|
+| P6 Part 3 — Build 40 vs v2 | **PASS**. B (Build 42, restarted) showed 1 by 1 / All at Once. A (Build 40) could not join B's v2 room: it stayed on its own view and did not appear for the host. When A (Build 40) hosted a legacy room, B joined and played normally |
+| P6 Part 1 — All at Once | **PASS**. Both Build 42 phones: device step at join ("On my own device"), approve, 2 rounds, Final Leaderboard, Re-match |
+| P6 Part 2 — 1 by 1 | **PASS**. Host-device guest plus an own-device player: turns, watch view, Final Leaderboard |
+| Final smoke P3 | **PASS**, run with **Apple-1** instead of Apple-2. All four of Apple-2's daily host credits had already gone on today's tests (no Premium, and its free month is used). Apple-1's Store still shows the free month unclaimed (**Free**) |
+| Database | `feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": true}`. 1 v2 room and 1 `device_mode` row: lobbies deleted after the tests are gone, which is expected |
+
+**Review-account setup (Peter, already communicated to Apple):** Apple-1 has an unused free month and Apple-2 has used it. Recommendation for the review notes: host with **Apple-1**, because a free account can host 4 games per day and Re-match also uses a credit. Keep Apple-1's free month unclaimed until submission.
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 

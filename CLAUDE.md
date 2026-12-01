@@ -320,7 +320,23 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - Build 40 påverkas inte, men kan inte joina rum som Build 42 skapar (0070).
 - Rollback: sätt `jsonb_set(... '{multiplayerV2}', 'false')` på `feature_gates`. Det gäller från nästa appstart.
 
-**NÄSTA = steg 14: P6 (1 by 1, All at Once, Build 40-spärr) + slut-smoke P3.** Kräver Peters go. Production-OTA står kvar på `e80008e0`.
+**Steg 14 KLART 2026-12-01 (PASS):**
+- **P6:** Build 40 kan inte joina v2-rum men fungerar i legacy-rum. All at Once och 1 by 1 fungerar på två Build 42-telefoner.
+- **Slut-smoke P3** kördes med Apple-1, eftersom Apple-2:s fyra dagliga host-credits var slut.
+- **Granskarkonton:** Apple-1 har sin gratismånad oanvänd, Apple-2 har använt den. Det är redan meddelat till Apple.
+  - Rekommendation till review-noterna: host med Apple-1.
+  - Lämna Apple-1:s gratismånad oclaimad.
+
+**NÄSTA = Phase D:**
+- **Steg 14a:** screenshots.
+- **Beslut om build #43:** ikon, Focused Input och ledger-fixen.
+- **Före submit:**
+  - What's New;
+  - review-noter;
+  - integritets- och åldersgranskning;
+  - steg 15 (submit).
+
+Allt kräver Peters go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
