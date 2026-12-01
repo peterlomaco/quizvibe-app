@@ -441,6 +441,18 @@ G6 device checklist: [phase-d-g6-staging-checklist.md](phase-d-g6-staging-checkl
 
 **G6 on Build 44:** not started. Previous results on Build 43 (setup check, U6) are history only.
 
+### G6 results — Build 44 (in progress)
+
+| # | Result | Notes |
+|---|---|---|
+| Step 0 STAGING config | **PASS** | only `feature_gates` = `{"allAtOnce":"everyone","multiplayerV2":true}`; no `min_supported_build` |
+| U6 (STAGING 43 → 44 in place, Phone B) | **PASS** | still logged in as Peter-1, starts normally |
+| I1 icon | **PASS** | Icon A on the home screen |
+| U5 fresh install (Phone B) | **PASS** | delete → restart → install #44 → login Peter-1 works |
+| I5 launch sequence | **PASS (fresh install)** / accepted limitation (update in place) | Fresh install: gold v2 mark on navy, navy into Home, gold logo. After an in-place update (43 → 44) iOS kept showing its **cached old blue launch image** before the gold splash, even after a restart, until the app was reinstalled. The Build 44 binary is correct. **Peter 2026-12-01: accepted as a known cosmetic limitation for 1.0.1** (upgrading users may briefly see the old mark at launch until iOS refreshes its snapshot); observe again in the PROD upgrade test P1 |
+
+Accounts: S1 = **Peter-100** (Phone A), S2 = **Peter-1** (Phone B).
+
 ## Known limitation (accepted by Peter 2026-12-01)
 
 **Non-host legacy rows after the Build 40 → 1.0.1 upgrade.** If a phone force-quit while it was a **non-host** in someone else's lobby on Build 40 and upgrades within 24 h, it shows "Already in a game" when it next hosts or joins.
