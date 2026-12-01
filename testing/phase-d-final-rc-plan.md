@@ -239,7 +239,7 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
 | D1 | Approve this plan + scope (incl. `5f329a0`) | **G1 ✅ 2026-12-01** |
 | D1b | Icon preview from Brand Master v2 → Peter approves the look | **G1b ✅ 2026-12-01 — icon A approved** (mark v2 metallic, height 600/1024, centred, flat navy `#0B1220`, no alpha) |
 | D2 | Merge Focused Input into the branch (no push yet) | **G2 ✅ 2026-12-01** — merge `66f8ab5` (parents `c53d782` + `ab58c4e`), see "G2 result" below |
-| D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3** |
+| D3 | Implement ledger fix (rev 2, host rows only) + tests; add the approved icon + its render script | **G3 ✅ 2026-12-01** — ledger `8f1ff6e`, icon `96dbd85`, see "G3 result" below |
 | D4 | Automated checks + review of the full diff; push the branch | **G4** |
 | D5 | Tag `rc/1.0.1-build43-staging`, record fingerprint, build STAGING #43 | **G5** |
 | D6 | STAGING round (5.2); icon approval on device | **G6** = accept STAGING results |
@@ -269,6 +269,41 @@ vitest full suite, new ledger tests, app typecheck vs baseline, `expo config` in
   - The rest are Deno Edge Function files (`supabase/functions/*`, not app code) and 1 in `backend/content/distractors.ts`.
   - 56 = the readiness baseline of 51 + 5 from `supabase/rollback/delete-account-pre-0060.index.ts` (a Deno file added in Phase B, `77f707f`).
 - **Tests (backend vitest):** **36 files, 700 passed, 3 skipped** — identical to the release baseline.
+
+### G3 result (2026-12-01)
+
+**Ledger fix — `8f1ff6e`**
+
+| File | Change |
+|---|---|
+| `src/utils/storageTransition.ts` | Preserves the Build 40 ledger (`@quizvibe/ownLobbyLedger/v1`) as `@quizvibe/env/<ref>/legacyOwnLobbyLedger` = `{keys, migratedAt}`. Entries must match `AB23XY:<playerId>`, are de-duplicated, capped at 200; nothing valid → no record. A crash retry keeps the first `migratedAt`. The legacy key is still deleted; writes-before-deletes and marker-last are unchanged. `runTransition` takes an injectable clock |
+| `src/utils/legacyOwnLobbyLedger.ts` (new) | Pure rule `isTrustedLegacyHostRow`: host row only, key in the record, `migratedAt ≤ now < migratedAt + 24 h`, room `expires_at − 24 h ≤ migratedAt`, row `updated_at ≤ migratedAt`. Anything missing/malformed → not trusted |
+| `src/utils/ownLobbyLedger.ts` | `getLegacyOwnLedger` (expired or malformed record → deleted, null); logout (`clearOwnMemberships`) also clears the record |
+| `src/utils/activeLobbyGuard.ts` | Uses the rule for host rows not in the normal ledger; everything else unchanged. Reads the record only when such a host row exists |
+| `src/utils/mockLobbyPlayers.ts` | Own-membership finder also selects `updated_at` (column exists since 0003 on both projects; own rows only) |
+| `backend/content/test/activeLobbyGuard.test.ts` | +10 cases incl. **the same-account non-host takeover regression** (row taken over before the upgrade → popup, row untouched) |
+| `backend/content/test/storageTransition.test.ts` | +9 cases: preservation, malformed/missing/empty ledgers, cap + de-dupe, idempotency, crash retry keeps first `migratedAt`, Build 42 → new (marker present), env separation, no identity in the record, fresh install |
+| `backend/content/test/legacyOwnLobbyLedger.test.ts` (new) | 14 cases: every condition of the rule incl. expiry edges and clock moved back; storage expiry/corruption cleanup; logout clears both ledgers |
+
+Normal lobby create/join/leave/Re-match/logout paths are untouched: the trusted ledger, `recordOwnMembership`/`forget*`, the transition order and the logout cleanup work as before (existing tests unchanged and green).
+
+**Icon — `96dbd85`**
+- `assets/images/icon.png` replaced with Icon A, rendered by `design/app-icon/render-app-icon.cjs` (+ `README.md`).
+- Pixel-identical to the approved preview (0 differing bytes): 1024 × 1024, 3 channels, no alpha, mark 586 × 600 at (219, 212).
+- `app.json` / resolved config: `icon: ./assets/images/icon.png`, no separate `ios.icon`. No other asset changed (`splash-icon.png`, Android icons and favicon untouched). `UIBackgroundModes` absent.
+
+**Verification**
+- Full suite: **37 files, 733 passed, 3 skipped** (G2: 700 + 33 new). No regressions.
+- Typecheck: **56 errors, line-for-line identical to the G2 baseline** (0 new).
+- iOS fingerprint at `96dbd85`: **`1b3477aa8f00bf904ad307e63307f4189eb2f894`**. With the old icon put back it is exactly Build 42's `32682a4…`, so the icon is the only native-level change; all other changes since Build 42 are JS-only.
+- Consequences: #43 and #44 must both report runtime `1b3477aa…`. No update published for `32682a4` (Build 42 / STAGING #41) or `4b73aa7` (Build 40, production OTA `e80008e0`) can reach them, and vice versa.
+
+**Remaining risks:**
+- Device clock skew at the upgrade (`migratedAt` is device time, `updated_at` server time). This only affects host rows, which no other device can write, so it has no takeover consequence.
+- Non-host limitation as documented below.
+- Real-device proof is still pending: U1–U7 + U1c on STAGING #43, P1/P1b on PROD #44.
+
+**Backlog (not fixed in this release):** the 56 typecheck errors, and separating the app typecheck from the Deno Edge Functions / rollback files. See CLAUDE.md "Build 42 backlog".
 
 ## Known limitation (accepted by Peter 2026-12-01)
 

@@ -409,6 +409,8 @@ Därefter steg 4 (0060 → `delete-account`-redeploy, smoke med dedikerat testko
 - [ ] `paid_subscription.enabled` är global: 1.0.0/1.0.1 skulle också visa 79 kr-kortet. Ny konfig-nyckel som bara 2.0.0 läser, eller forced update före paid-aktivering (readiness avsnitt 14).
 - [ ] Reset password: samma lösenord som förut ger 422 och ett omförsök med samma (förbrukade) kod visar "Invalid code" — behåll verifierad session och be bara om ett annat lösenord.
 - [ ] Städ: 11 TS-fel (`parentControlled`-typ, StatusBar-prop, `Generation`-export, dubbla nycklar i `hintsData`), lint-baslinje, backend-tsconfig.
+- [ ] **TypeScript-baslinjen (Phase D, 2026-12-01): `npx tsc --noEmit` ger 56 fel** — 10 i appen (`parentControlled` ×3 i quiz.tsx, StatusBar-prop i `_layout.tsx`, dubbla nycklar ×6 i `hintsData.ts`), 1 i `backend/content/distractors.ts`, resten i Deno-filer (`supabase/functions/*`, `supabase/rollback/delete-account-pre-0060.index.ts`). **Separera app- och Deno-typecheck** (egen tsconfig/exclude för `supabase/`) så appens baslinje blir meningsfull. Fixas INTE i 1.0.1 — inga nya fel får tillkomma (jämför rad för rad mot baslinjen).
+- [ ] Dokumentation: CLAUDE.md:s inledning säger "Expo SDK 54 / RN 0.81", men projektet uppgraderades till **SDK 57 / RN 0.86** 2026-09-08 (`c8f44de`). Rätta beskrivningen och iOS 27-planeringen (som utgår från SDK 54).
 - [ ] terms.md §7.1 bild-text.
 - [ ] Ingång till `/leaderboards`.
 - [ ] `QuizVibeAlertHost` (Modal) kan ritas ovanpå UpdateRequiredScreen — låt gaten stänga öppna dialoger.
