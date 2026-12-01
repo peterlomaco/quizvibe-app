@@ -175,7 +175,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 4 | `0060` → redeploy `delete-account` (Verify JWT OFF, check the Code tab) | `check-migrations.sql` 0060 ✅; deleting a **dedicated test account** adds one row to `deleted_account_tombstones` — **DONE 2026-11-30, all PASS**, see "Step 4 result" below |
 | 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass — **DONE 2026-11-30**: `origin/master` `0c5c667..9bcbd1b` (fast-forward, exactly `v1.0.1^{commit}`), Pages `built 9bcbd1b` 18:22:50 UTC; section 11 results below (iPhone Safari + new-signup landing still to be checked by Peter) |
 | 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` — **DONE 2026-11-30/12-01, all PASS**, see "Step 5 result" below |
-| 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match; plus a Build 40 registration (lands on the new `email-confirmed.html`, new profile has `images_enabled_categories = {}`) | works as before |
+| 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match; plus a Build 40 registration (lands on the new `email-confirmed.html`, new profile has `images_enabled_categories = {}`) | works as before — **DONE 2026-12-01, PASS**, see "Step 6 result" below |
 | 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` |
 | 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD |
 | 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) |
@@ -327,6 +327,19 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
    - The checksum is unchanged (`77f0d48b…`) with the same distribution, so no existing profile changed.
 5. **New profile (5d, build 42 / TestFlight):** test account `Proflow-1`, registered 2026-12-01 06:36:55 UTC, has `images_enabled_categories = {}` (Hints off), not overwritten by the client on login. The account is kept, not deleted.
 6. **Registration checks by Peter:** registration and confirmation tested in the DEV build and in TestFlight Build 42, both landing on the new `email-confirmed.html`. The live App Store Build 40 registration is checked in step 6.
+
+**Step 6 result (2026-12-01): PASS.**
+- **First attempt doesn't count.** The phones ran TestFlight 1.0.1 (build 42) and the "QuizVibe dev" build. The dev build talks to STAGING, so it showed "1 by 1 / All at Once". Build 40 cannot show those labels: they aren't in `b6d08cc`.
+- **Re-run on the right build.** The App Store app was reinstalled on the phones, and Settings shows version 1.0.0 (Build 40). Steps 1–6 were repeated there, all PASS:
+  - login;
+  - lobby with Pass-the-Phone / Individual device;
+  - join and approve;
+  - Individual device game to the Final Leaderboard;
+  - Re-match;
+  - registration and email confirmation, landing on the new `email-confirmed.html`.
+- **Database check.** The Build 40 account `Prolow` (2026-12-01 07:09:46 UTC) has `images_enabled_categories = {}`, so 0061 also applies to Build 40 signups.
+- **Still to check:** `Proflow-1` (the step 5d account, build 42) no longer appears among the newest profiles. Peter to confirm whether it was deleted on purpose with Delete Account; if so it is tombstoned, which is expected.
+- **For P1:** keep one phone on 1.0.0. P1 needs it to test installing TestFlight 42 over Build 40.
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 

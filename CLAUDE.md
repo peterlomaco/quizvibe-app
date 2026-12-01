@@ -267,7 +267,13 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - Rollback: `supabase/rollback/0061_revert.sql`.
 - Registrering + bekräftelse är testad av Peter i DEV-bygget och TestFlight build 42. Build 40-registreringen tas i steg 6.
 
-**NÄSTA = readiness steg 6 (Build 40-smoke, inkl. en Build 40-registrering).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 6 KLART 2026-12-01 (PASS):**
+- Build 40-smoke på App Store 1.0.0 är klar: login, lobby, join, spel, Final Leaderboard och Re-match fungerar.
+- En Build 40-registrering (`Prolow`) fick `{}`.
+- Första försöket gjordes på fel bygge: TestFlight 42 + dev-bygget, som visade "1 by 1" från STAGING. Det räknades inte, och testet gjordes om på 1.0.0.
+- Behåll en telefon på 1.0.0, eftersom P1 behöver den.
+
+**NÄSTA = readiness steg 7 (0062–0067, multiplayerV2 förblir false).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
