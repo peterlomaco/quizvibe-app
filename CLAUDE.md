@@ -208,6 +208,40 @@ Varje steg nedan kräver Peters separata go.
 Destruktiva tester använder dedikerade PROD-testkonton.
 Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-loggan (`b57fa17`) och taglinen "Play your way. Anytime. Anywhere." (`c03e069`) är klara och **verifierade i STAGING 2026-11-27** (Confirm signup-mallen var den gamla från 2026-10-20 och är ersatt; welcome-funktionen deployad, JWT OFF). Loggan är 404 tills master-mergen. PROD-ordning E-P1–E-P7 i readiness 13.6 (backup → jämför → klistra/deploya → testa före P8). Kända: Gmail dimmar upprepat innehåll i trådar, Outlook visar guldknappen som markerad text (valfri fix). Nya App Store-screenshots före review.
 
+### Apple-krav: iOS 27 SDK från april 2027 (ITMS-90725) — planerad uppgradering Q1 2027
+
+Apple varnade vid uppladdningen av build 42 (ITMS-90725):
+- build 42 är byggd med **iOS 26.5 SDK**;
+- från **april 2027** måste nya uppladdningar till App Store Connect byggas med **iOS 27 SDK / Xcode 27** eller senare.
+
+Varningen blockerar inte 1.0.1 eller den kommersiella lanseringen.
+
+⚠ **Uppgradera INGENTING nu.** Inga beroenden, SDK-versioner eller byggkonfigurationer ändras under PROD-cutovern eller lanseringen (Peter 2026-12-01). Det här är enbart planering.
+
+**Teknisk uppgraderingsaktivitet, Q1 2027 — mål klar senast slutet av februari 2027** (så att det finns marginal före april). Utredningen ska täcka:
+1. **Expo SDK:** vilken version som stöder Xcode 27 / iOS 27 SDK, och migreringsstegen från SDK 54.
+2. **React Native:** versionen som följer med det Expo-SDK:t, och ändringar i New Architecture/Fabric.
+3. **EAS build-image:** vilken image som har Xcode 27 och hur den väljs i `eas.json`.
+4. **Xcode 27:** nya varningar och fel, deployment target, Swift-version.
+5. **UIKit scene lifecycle:** krävs `UIScene`-baserad livscykel, och hur påverkar det Expo/RN-appdelegaten, deep links (`spotify:`, e-postbekräftelse) och AppState-hanteringen (musik, Realtime, timers)?
+6. **Native-beroenden:** kompatibilitet och uppgraderingsbehov för bl.a. `react-native-purchases`, `react-native-webview`, `react-native-youtube-iframe` (inkl. `patches/`), `react-native-svg`, `expo-audio`, `expo-speech`, `expo-haptics`, `@react-native-async-storage/async-storage` och `expo-updates`.
+7. **Runtime-fingerprint och OTA:** uppgraderingen ger en ny fingerprint, så befintliga byggen (40/42) kan inte få OTA med den nya JS:en. Planera:
+   - kanaler och release-ordning;
+   - vilka byggen som fortsatt ska få OTA;
+   - en ev. `min_supported_build`-höjning.
+8. **Apple 2.5.4:** kontrollera igen att `UIBackgroundModes` saknas (`npx expo config --type introspect`).
+
+**Före produktionsrelease:** full regressionstest på riktiga enheter, minst i STAGING TestFlight:
+- registrering/inloggning/Delete Account;
+- alla spellägen (Single, 1 by 1, All at Once, H2H, Marathon);
+- YouTube, Spotify-deeplinks, Hints, bakgrundsmusik och ljud;
+- IAP/Restore;
+- OTA-mottagning;
+- Forced Update;
+- små skärmar (SE, Display Zoom).
+
+Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg kräver Peters go.
+
 ### ▶ Nästa session — status 2026-11-30 kväll (börja här)
 
 **Var vi står:** Phase B steg 3 + 4 är KLARA i PROD (2026-11-30). Resultat i readiness 8 + 8.1.
@@ -226,7 +260,14 @@ Obligatorisk release-förberedelse (readiness avsnitt 12–13): e-post — v2-lo
   - Taggen `v1.0.1` (`9bcbd1b`) är orörd och är fortfarande källan för build 42.
   - Regel: `git diff --stat v1.0.1 master -- . ':!docs'` ska vara tomt fram till nästa release-tagg. Se readiness 6.3.
 
-**NÄSTA = readiness steg 5 (`0061`) → steg 6 (Build 40-smoke).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 5 KLART (0061 i PROD 2026-11-30, verifierat 2026-12-01):**
+- Defaulten är `'{}'::text[]`.
+- Befintliga profiler är oförändrade (checksumma `77f0d48b…` före och efter).
+- Nytt testkonto `Proflow-1` (build 42) fick `{}` = Hints av. Kontot är kvar.
+- Rollback: `supabase/rollback/0061_revert.sql`.
+- Registrering + bekräftelse är testad av Peter i DEV-bygget och TestFlight build 42. Build 40-registreringen tas i steg 6.
+
+**NÄSTA = readiness steg 6 (Build 40-smoke, inkl. en Build 40-registrering).** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
@@ -313,7 +354,7 @@ Kör **[supabase/check-migrations.sql](supabase/check-migrations.sql)** (read-on
 - [ ] App Store Connect, version 1.0: 6.9"-screenshots, välj build **#36**, App Review Information (kontakt + `Apple-1`/`Apple-1` + noter), **inga IAP bifogade** (`pkg_sub_monthly` utanför v1.0), bekräfta Pricing (Free, alla territorier).
 - [x] Add for Review → Submit — SUBMITTED 2026-09-24 23:41, build **#38** (ersatte #36/#37 pga Expo-template-ikon), submission `709a5a00-769d-441a-b3e5-9cf5bbd005c9`. **Bytt till MANUELL release 2026-09-26** (under Waiting for Review) — efter godkännande står den i "Pending Developer Release" tills Peter trycker Release. JS-/innehållsfixar före release går via `npx eas update --branch production --platform ios`; nytt binärbygge för 1.0 kräver Developer Reject (= ny review).
 - [x] **KLART 2026-11-30 (före Apple-godkännande, Peters go): återregistrerings-block (0060)** — se readiness 8.1 Step 4 result. Ursprunglig plan:: kör `0060_deleted_account_tombstones.sql` i PROD SQL Editor → redeploya `delete-account` på PROD (Verify JWT OFF, verifiera Code-fliken) → läs + pusha privacy-raden till master → `npx eas update --branch production --platform ios` för Register-texten. Verifiera: radera ett testkonto i PROD → `select * from public.deleted_account_tombstones` ger en rad. Staging klart + verifierat 2026-10-19. ⚠ Ordningen: migrationen FÖRE funktionen (funktionen skriver till tabellen; utan den failar delete med `tombstone_failed`).
-- [ ] **Efter Apple-godkännande — Hints av för nya konton (0061)**: kör `0061_profiles_hints_default_off.sql` i PROD SQL Editor (en rad, ingen OTA). Staging klart 2026-11-04.
+- [x] **KLART 2026-11-30 (PROD, Peters go före Apple-godkännande), verifierat 2026-12-01 — Hints av för nya konton (0061)**: kör `0061_profiles_hints_default_off.sql` i PROD SQL Editor (en rad, ingen OTA). Staging klart 2026-11-04.
 - [ ] **Efter Apple-godkännande — Multiplayer v2-migrationer (0062–0067)**: kör i PROD SQL Editor, i ordning:
   - `0062_multiplayer_v2_gates.sql`: bara huvud-SQL:en, ALDRIG de kommenterade snippetarna längst ned.
   - `0063_lobby_players_device_mode.sql`

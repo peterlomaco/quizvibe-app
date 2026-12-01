@@ -174,8 +174,8 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 3 | Fresh PROD backup / PITR checkpoint, per section 8.1 | PITR status + recovery window recorded, checkpoint timestamp recorded, pre-0060 function definitions + `delete-account` code captured, `supabase/rollback/0060_revert.sql` reviewed |
 | 4 | `0060` → redeploy `delete-account` (Verify JWT OFF, check the Code tab) | `check-migrations.sql` 0060 ✅; deleting a **dedicated test account** adds one row to `deleted_account_tombstones` — **DONE 2026-11-30, all PASS**, see "Step 4 result" below |
 | 4a | Fast-forward master to `v1.0.1` and push (section 6.3) | GitHub Pages deployment succeeds (Actions → "pages build and deployment" green, or `gh api repos/:owner/:repo/pages/builds/latest` = `built`); section 11 checks pass — **DONE 2026-11-30**: `origin/master` `0c5c667..9bcbd1b` (fast-forward, exactly `v1.0.1^{commit}`), Pages `built 9bcbd1b` 18:22:50 UTC; section 11 results below (iPhone Safari + new-signup landing still to be checked by Peter) |
-| 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` |
-| 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match | works as before |
+| 5 | `0061` | `select column_default from information_schema.columns where table_name='profiles' and column_name='images_enabled_categories';` → `'{}'::text[]` — **DONE 2026-11-30/12-01, all PASS**, see "Step 5 result" below |
+| 6 | **Build 40 smoke test** (public App Store 1.0.0): log in, host + join a game on two phones, play to Final Leaderboard, Re-match; plus a Build 40 registration (lands on the new `email-confirmed.html`, new profile has `images_enabled_categories = {}`) | works as before |
 | 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` |
 | 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD |
 | 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) |
@@ -310,6 +310,24 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
 | 0060 must be reverted after the new `delete-account` is live | **1.** Redeploy the OLD `delete-account` (Code tab shows no `deleted_account_tombstones`). **2.** Run `0060_revert.sql` Section A. **3.** The tombstone table is **kept**; Section B (drop) runs only on Peter's explicit approval |
 | Data loss or corruption (not expected: 0060 modifies no existing rows) | Last resort: restore the 2026-11-30 dump (PITR is unavailable on FREE) using the restore procedure above. It discards every write after the dump (new accounts, games, grants) |
 
+**Step 5 result (0061, PROD): ALL PASS.**
+1. **Compatibility analysis (before applying), Build 40 (`b6d08cc`) and Build 42 (`v1.0.1`):**
+   - `handle_new_user` does not insert `images_enabled_categories`, so a new profile gets the column default.
+   - Both builds read the column with `Array.isArray(value) ? value : cache`, so `[]` is kept as an explicit "Hints off" and never replaced by the default on load. Profile's augment step keeps `[]` too.
+   - The client only writes the column on an explicit Save (`profileToRow`). Backfill only runs when no profile row exists.
+   - Existing rows are untouched: 0061 changes the default only.
+2. **Capture (5a):**
+   - The default was `ARRAY['Music'::text, 'Film'::text, 'Sport'::text]`.
+   - 18 profiles: `{Music,Film}` × 15, `{Music,Film,Sport}` × 3.
+   - Checksum `md5(string_agg(id || ':' || images_enabled_categories, ',' order by id))` = `77f0d48ba1d1bc30231472c9e2a0db87`.
+   - Rollback: `supabase/rollback/0061_revert.sql` restores the old default and nothing else.
+3. **0061 applied (5b)** 2026-11-30: "Success. No rows returned".
+4. **Verification (5c):**
+   - The default is `'{}'::text[]`.
+   - The checksum is unchanged (`77f0d48b…`) with the same distribution, so no existing profile changed.
+5. **New profile (5d, build 42 / TestFlight):** test account `Proflow-1`, registered 2026-12-01 06:36:55 UTC, has `images_enabled_categories = {}` (Hints off), not overwritten by the client on login. The account is kept, not deleted.
+6. **Registration checks by Peter:** registration and confirmation tested in the DEV build and in TestFlight Build 42, both landing on the new `email-confirmed.html`. The live App Store Build 40 registration is checked in step 6.
+
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 
 ## 9. Production TestFlight acceptance (#42 against PROD)
@@ -393,7 +411,7 @@ Pages: `built 9bcbd1b`, 18:22:50 UTC, no error, 36 s.
 - ✅ quizvibe.se renders with the new layout.
   - Found: broken relative links on About, Contact and Support (pre-existing, not from this push). Fixed on the branch in `e8d0f4c`; it publishes only when cherry-picked onto master, on Peter's go.
 - ✅ A new signup lands on the new `email-confirmed.html`.
-  - To record: which build or builds were used (40 and/or 42).
+  - Builds used: the DEV build and TestFlight Build 42 (Peter 2026-12-01). The App Store Build 40 registration is verified in step 6.
 
 ## 12. Mandatory release preparation (added 2026-11-27)
 
