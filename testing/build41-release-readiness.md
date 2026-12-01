@@ -186,7 +186,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 |---|---|---|
 | 11 | Build #42 (section 7) — **DONE 2026-11-27**, see 6.2 | build log env = production, build 42 |
 | 12 | Run **P1–P5, P7, P8** with `multiplayerV2` **OFF** | all pass — **DONE 2026-12-01**: P2/P3/P4/P5/P7 PASS, P8 via step 10, P1 PASS with two deviations (Parent Control not carried over — accepted; "Already in a game" after the upgrade — known issue + release-day cleanup), see "Step 12 result" below |
-| 13 | `feature_gates.multiplayerV2 = true` | `select value from public.app_config where key='feature_gates';` → `{"allAtOnce":"everyone","multiplayerV2":true}` (**allAtOnce must be `everyone`**) |
+| 13 | `feature_gates.multiplayerV2 = true` | `select value from public.app_config where key='feature_gates';` → `{"allAtOnce":"everyone","multiplayerV2":true}` (**allAtOnce must be `everyone`**) — **DONE 2026-12-01 10:30:28 UTC, PASS**, see "Step 13 result" below |
 | 14 | Run **P6** and the final smoke (P3 again) with this release configuration | all pass |
 
 ### Phase D — submission and release
@@ -195,7 +195,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 14a | New 1.0.1 screenshots uploaded to App Store Connect (section 12.2), after separate approval | screenshots verified against #42 |
 | 15 | Submit 1.0.1 build #42 for App Review in App Store Connect (section 10) | status "Waiting for Review" |
 | 16 | After approval: manual release (Phased Release OFF) | status "Ready for Distribution" |
-| 16a | Right after the release (separate go): the "Already in a game" cleanup from the step 12 result (preview → update); repeat once 1–2 days later | the preview count drops to 0; no live game affected |
+| 16a | Right after the release (separate go): the "Already in a game" cleanup from the step 12 result; repeat once 1–2 days later. ⚠ **Not ready to run** (Peter 2026-12-01). "Started more than 1 h ago" does not prove that a game has finished. Before 16a, find a safer way to identify genuinely completed games without affecting active players, and get it approved | the preview count drops to 0; no live game affected |
 | 17 | Publish the Build 40 **gate-only** OTA from `release/build40-update-gate` (`a75b457`) — see "Gate OTA" below | runtime `4b73aa7…`; gate stays **inactive** (no `min_supported_build` row) |
 | 18 | **Physical iPhone check:** on an iPhone with App Store 1.0.0 (Build 40), signed in to the **Swedish** App Store, open the App Store page / Updates → 1.0.1 is offered and installs | confirmed with screenshot/date |
 | 19 | Activate Forced Update with the actual public build number, expected `{"ios": 42}`: `insert into public.app_config (key, value) values ('min_supported_build','{"ios": 42}'::jsonb) on conflict (key) do update set value = excluded.value, updated_at = now();` | Build 40 phone: "Update required" after the gate OTA is applied (2nd cold start); 1.0.1 phone: not blocked |
@@ -525,6 +525,29 @@ P1 step by step:
   ```
   - Only target rooms that started more than 1 h ago, so live Build 40 games are not shown as "left".
   - Users who play on Build 40 after the cleanup and upgrade later can still be blocked for up to 24 h. A recurring cron would close that gap, but it is a separate decision.
+
+**Step 13 result (2026-12-01): PASS. Multiplayer v2 is ON in PROD.**
+1. **Review:**
+   - Build 42 reads `feature_gates` only at app start, so phones that are already open need a full restart.
+   - Each room captures the flag at creation in `rooms.multiplayer_v2` and never changes model during its lifetime.
+   - Build 40 never reads the gate, so it keeps creating legacy rooms and its games are unaffected.
+   - Rooms created by Build 42 are now v2. A Build 40 player entering such a code is rejected by 0070 (`update_required`), which is intended and checked in P6.
+2. **Capture at 10:29:51 UTC:**
+   - `feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": false}` (last changed by 0062 at 07:24:39);
+   - 2 active rooms, 1 game in progress, 2 active players;
+   - 0 v2 rooms.
+3. **Activation:** `jsonb_set(value, '{multiplayerV2}', 'true')` on the `feature_gates` row.
+4. **Verification:**
+   - `feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": true}`;
+   - `updated_at` 10:30:28 UTC;
+   - 0 v2 rooms, so no existing room was converted;
+   - the 2 active rooms are still legacy.
+5. **Rollback** (takes effect at each phone's next app start; v2 rooms created in between expire within 24 h; no data to restore):
+   ```sql
+   update public.app_config
+      set value = jsonb_set(value, '{multiplayerV2}', 'false'::jsonb), updated_at = now()
+    where key = 'feature_gates';
+   ```
 
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 

@@ -314,7 +314,13 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
      - Mitigering: cleanup-SQL på release-dagen, readiness steg 16a, kräver Peters go.
      - Riktig fix: kräver nytt bygge och ligger i backlog.
 
-**NÄSTA = steg 13: `feature_gates.multiplayerV2 = true`.** Kräver Peters separata, uttryckliga go. Därefter steg 14 (P6 och slut-smoke). Production-OTA står kvar på `e80008e0`.
+**Steg 13 KLART 2026-12-01 10:30:28 UTC: `multiplayerV2 = true` i PROD.**
+- `feature_gates` = `{"allAtOnce": "everyone", "multiplayerV2": true}`.
+- 0 v2-rum vid aktiveringen. Befintliga rum förblir legacy.
+- Build 40 påverkas inte, men kan inte joina rum som Build 42 skapar (0070).
+- Rollback: sätt `jsonb_set(... '{multiplayerV2}', 'false')` på `feature_gates`. Det gäller från nästa appstart.
+
+**NÄSTA = steg 14: P6 (1 by 1, All at Once, Build 40-spärr) + slut-smoke P3.** Kräver Peters go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.
@@ -324,6 +330,10 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - App-ikonen (`assets/images/icon.png`) ingår i fingerprinten. En ny ikon kräver därför nytt bygge och kan aldrig levereras via OTA.
 
 **Öppna beslut före steg 14a:**
+- **Permanent fix för "Already in a game" efter uppgradering** ska ingå i beslutet om build #43 (Peter 2026-12-01).
+  - Föredraget: bevara Build 40:s `@quizvibe/ownLobbyLedger/v1` i övergången, så länge kontoisolering, sessionsintegritet och miljöseparationen STAGING/PROD bevaras.
+  - Ingen implementation förrän Peter har godkänt.
+- Cleanup-SQL:en för steg 16a får **inte** köras ännu. Villkoret `game_started` + skapad > 1 h bevisar inte att spelet är slut. Hitta först ett säkrare sätt att identifiera avslutade spel.
 - Ny app-ikon kräver nytt bygge (#43), eftersom ikonen ligger i binären.
 - Nya screenshots kräver inget bygge.
 - Focused Input View (`feat/focused-input`) finns inte i build 42.
