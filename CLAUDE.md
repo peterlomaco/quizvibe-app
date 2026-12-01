@@ -292,7 +292,17 @@ Görs i egen branch med eget byggnummer; varje PROD-, bygg- och submit-steg krä
 - **DB:** `multiplayerV2` false, 0 v2-rum, 0 `device_mode`.
 - **Ett känt UX-fel** ligger i backloggen ("Rejoin visar join-popupen igen").
 
-**NÄSTA = readiness steg 10 (e-post i PROD, avsnitt 13.6 E-P1–E-P7).** Därefter Phase C (steg 12: P1–P5, P7, P8 med `multiplayerV2` AV). Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
+**Steg 10 KLART 2026-12-01 (PASS): e-post i PROD.**
+- Confirm signup, Reset password och `send-welcome-email` har nu v2-loggan, navy/guld och "Play your way. Anytime. Anywhere.".
+- PROD körde tidigare ursprungsversionerna från före Brand Master.
+- Backup ligger i `…\QuizVibe-Backups\2026-12-01-pre-emails\`.
+- Testat på iPhone:
+  - signup, bekräftelselänk, `email-confirmed.html` och välkomstmail i Build 42;
+  - reset i Build 42 och Build 40.
+- Resend kördes inte (ingen ledig adress), men den täcks av A.
+- P8 räknas som klar genom E-P6.
+
+**NÄSTA = Phase C steg 12: P1–P5 och P7 med `multiplayerV2` AV.** Varje steg kräver Peters separata go. Production-OTA står kvar på `e80008e0`.
 
 **Focused Input View (`feat/focused-input` `ab58c4e`), undersökt 2026-11-30:**
 - iOS-fingerprinten är **identisk med build 42**, `32682a4…`. Mätt i en ren worktree med egen `npm ci`; HEAD gav samma hash, så mätmetoden är verifierad.

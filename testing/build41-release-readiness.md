@@ -179,7 +179,7 @@ Test accounts: every destructive test (deletes, the R6 upgrade, re-registration)
 | 7 | `0062` (main SQL only, never the commented snippets), `0063`, `0064`, `0065`, `0066`, `0067` | `check-migrations.sql` all ✅; `feature_gates.multiplayerV2` still `false` — **DONE 2026-12-01, all PASS**, see "Step 7 result" below |
 | 8 | `0069`, then `0070` | `check-migrations.sql` 0069 + 0070 ✅. Never run `0070-staging-tests.sql` in PROD — **DONE 2026-12-01, all PASS**, see "Step 8 result" below |
 | 9 | **Build 40 smoke test** again (same as step 6, plus Pass-the-Phone and a guest join) | works as before (legacy rooms are untouched by the v2 migrations) — **DONE 2026-12-01, PASS** (one known UX issue, backlogged), see "Step 9 result" below |
-| 10 | PROD email update, sections 13.6 steps E-P1 → E-P7 (separate approval); requires step 4a (hosted logo) | per 13.6; done before P8 |
+| 10 | PROD email update, sections 13.6 steps E-P1 → E-P7 (separate approval); requires step 4a (hosted logo) | per 13.6; done before P8 — **DONE 2026-12-01, PASS**, see "Step 10 result" below |
 
 ### Phase C — production TestFlight #42 (section 9)
 | Step | Action | Verify |
@@ -437,6 +437,41 @@ Read-only, no PROD change. Done in the `QuizVibe` (`pyndqehlebtxochwpwex`) dashb
   - the popup shows "Add to Friend list" even for existing friends.
 - **Fix:** client side only (JS, can ship via OTA).
 
+**Step 10 result (PROD emails, 2026-12-01): PASS.** multiplayerV2 stayed OFF throughout.
+
+1. **E-P1:** the live `quizvibe-logo-email.png` returns 200 and is byte-identical to the repo v2 logo. The new `email-confirmed.html` and the home page both return 200.
+2. **E-P2 (backup + compare):**
+   - **Backup:** `…\QuizVibe-Backups\2026-12-01-pre-emails\`
+     - `confirm-signup.PROD-before.txt` (subject "Confirm Your Signup");
+     - `Reset Your Password.PROD-beofre.txt` (subject "Reset Your Password");
+     - `send-welcome-email.PROD-before.txt`.
+
+     The paste-ready new versions are in `PASTE-new\`.
+   - **What PROD was running:** the **original pre-Brand-Master** branding in all three — light background, `quizvibe-logo.png` (still 200, so a rollback renders) and "Music. Film. Play.". The change was therefore larger than the "tagline only" that 13.6 anticipated, and the same jump STAGING made on 2026-11-27.
+   - **Welcome function:** differences were HTML styling only. The secret check, `RESEND_API_KEY`, the Resend call, `from` and the subject were unchanged.
+   - **Settings:**
+     - secrets `WELCOME_HOOK_SECRET`, `RESEND_API_KEY` (and `YOUTUBE_API_KEY`) exist;
+     - Vault `welcome_email_secret` and `welcome_email_url` exist;
+     - Email OTP length 8, expiry 3600 s;
+     - `send-welcome-email` Verify JWT OFF.
+3. **E-P3 / E-P4 / E-P5 (all saved and verified after a reload):**
+   - **E-P3, Confirm signup:** `confirm-signup.html` pasted without its comment header (the header mentions `{{ .ConfirmationURL }}`, which Supabase would render even inside a comment). Subject unchanged.
+   - **E-P4, Reset password:** same treatment. Subject unchanged.
+   - **E-P5, `send-welcome-email`:** the repo code pasted and deployed. The Code tab shows the v2 logo + new tagline after a reload, Overview shows "deployed a minute ago", and Verify JWT is still OFF. Secrets untouched.
+4. **E-P6 (iPhone, Apple Mail; = P8):**
+
+   | Part | Test | Result |
+   |---|---|---|
+   | A | Build 42 signup → confirmation mail (v2 logo, tagline, gold button) → link on the phone → new `email-confirmed.html` → login → welcome mail with the Player Name. Profile: Hints OFF, mature content ON | PASS |
+   | B | Build 42 forgot password → reset mail with an 8-digit code → new password → login. The old password is rejected | PASS |
+   | C | Resend confirmation (email + Player Name) | **NOT RUN** — no spare address. Covered by A: resend uses the same Confirm signup template, and the resend logic is unchanged |
+   | D | Build 40 (App Store 1.0.0) forgot password + new password + login | PASS — Build 40 is compatible with the new templates |
+
+   - During A Peter noticed Pass-the-Phone / Individual device labels and the old register form. Both are expected: v2 is OFF, and Focused Input View is not in build 42 (open decision before 14a).
+   - **Test accounts:** the A account (plus the B password change) and `Prolow` (D password change) stay in PROD.
+5. **E-P7 rendering:** PASS. The logo is sharp, the tagline is readable and the layout is correct.
+6. **Rollback:** paste the three `PROD-before` files back (function: paste + Deploy, Verify JWT OFF).
+
 If PITR is not enabled: the targeted rollback above remains the primary plan; the daily backup (up to 24 h of data loss) is the fallback; a full logical dump (`supabase db dump` / `pg_dump` with the database password, run by Peter) can be taken immediately before 0060 for an exact checkpoint.
 
 ## 9. Production TestFlight acceptance (#42 against PROD)
@@ -465,7 +500,7 @@ Upload vs submission: the EAS `--auto-submit` step only uploads #42 to App Store
 - [ ] Version 1.0.1, build **#42** selected (not #41)
 - [ ] What's New text (UI + Multiplayer)
 - [ ] New 1.0.1 screenshots uploaded and verified against #42 (section 12.2)
-- [ ] Email templates in PROD updated and verified (section 12.1) before P8
+- [x] Email templates in PROD updated and verified (section 12.1) before P8 — 2026-12-01, step 10
 - [ ] App Review Information: contact, `Apple-2` credentials, notes describing the two-device test (Apple-1 + Apple-2), All at Once vs 1 by 1
 - [ ] **No IAP attached**, no paid features in the build (`pkg_sub_monthly` stays for 2.0.0)
 - [ ] **Privacy declarations reviewed for 1.0.1** (not assumed unchanged): data types collected (incl. the deleted-account block — a one-way hash of the email + Player Name kept 12 months), purposes, linking to identity, third parties (Supabase, RevenueCat, YouTube, Spotify link-out), privacy policy URL current
