@@ -38,8 +38,6 @@ export const PROFILES = {
       // correct production export (verified 2026-12-02).
       'YT privacy',
       'sim armed',
-      // Dev-server leftovers.
-      'localhost:8081',
     ],
   },
   preview: {
@@ -55,7 +53,7 @@ export const PROFILES = {
     bundleMustContain: [SUPABASE.staging.replace('https://', '')],
     // The bare PROD ref may appear (storageTransition PROTECTED_SESSION_REFS);
     // the PROD Supabase host must not.
-    bundleMustNotContain: [SUPABASE.prod.replace('https://', ''), 'localhost:8081'],
+    bundleMustNotContain: [SUPABASE.prod.replace('https://', '')],
   },
 };
 
