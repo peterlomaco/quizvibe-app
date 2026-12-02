@@ -34,16 +34,19 @@
 // avslöjande text, och välja videor vars titel inte avslöjar svaret.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import {
   LIBRARY_DEFAULT_BASE_URL,
-  PRIVACY_EMBED_SCRIPT,
+  armYoutubePrivacyFailureSimulation,
   decideYoutubeNavigation,
   isYoutubePrivacyBlocked,
+  isYoutubePrivacyFailureSimulationArmed,
   markYoutubePrivacyBlocked,
+  privacyScriptForMount,
   subscribeYoutubePrivacyBlocked,
+  subscribeYoutubePrivacyFailureSimulation,
   type NavigationRequestLike,
 } from '@/src/utils/ytPrivacyEmbed';
 import {
@@ -205,6 +208,12 @@ export function YouTubeMediaPlayer({
   const [privacyConfirmed, setPrivacyConfirmed] = useState(false);
 
   useEffect(() => subscribeYoutubePrivacyBlocked(() => setPrivacyBlocked(true)), []);
+  // STAGING-only failure simulation state (drives the debug badge text).
+  const [simulationArmed, setSimulationArmed] = useState(isYoutubePrivacyFailureSimulationArmed);
+  useEffect(
+    () => subscribeYoutubePrivacyFailureSimulation(() => setSimulationArmed(true)),
+    [],
+  );
 
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -373,21 +382,40 @@ export function YouTubeMediaPlayer({
           mediaPlaybackRequiresUserAction: false,
           injectedJavaScript: DISABLE_CAPTIONS_SCRIPT,
           // S8: configure privacy-enhanced host before the page's scripts run…
-          injectedJavaScriptBeforeContentLoaded: PRIVACY_EMBED_SCRIPT,
+          // (STAGING only: omitted once a failure simulation is armed, so the
+          // guard below must catch the standard embed.)
+          injectedJavaScriptBeforeContentLoaded: privacyScriptForMount(SHOW_PRIVACY_DEBUG_BADGE),
           // …and enforce it before any frame loads (replaces the library's
           // handler with privacy rule + identical library behaviour).
           onShouldStartLoadWithRequest: handleShouldStartLoad,
+          // STAGING/dev only: lets Safari Web Inspector (Mac) inspect cookies
+          // and storage of the player page for the privacy review.
+          webviewDebuggingEnabled: SHOW_PRIVACY_DEBUG_BADGE,
         }}
       />
       {SHOW_PRIVACY_DEBUG_BADGE && (
-        <View
-          style={[styles.debugBadge, privacyConfirmed ? styles.debugBadgeOk : styles.debugBadgePending]}
-          pointerEvents="none"
+        // Long-press (STAGING only) arms the failure simulation for the NEXT clip.
+        <Pressable
+          style={[
+            styles.debugBadge,
+            simulationArmed
+              ? styles.debugBadgeArmed
+              : privacyConfirmed
+                ? styles.debugBadgeOk
+                : styles.debugBadgePending,
+          ]}
+          onLongPress={armYoutubePrivacyFailureSimulation}
+          delayLongPress={1200}
+          hitSlop={6}
         >
           <Text style={styles.debugBadgeText}>
-            {privacyConfirmed ? 'YT privacy ✓ nocookie' : 'YT privacy …'}
+            {simulationArmed
+              ? `YT privacy ${privacyConfirmed ? '✓' : '…'} · sim armed (next clip)`
+              : privacyConfirmed
+                ? 'YT privacy ✓ nocookie'
+                : 'YT privacy …'}
           </Text>
-        </View>
+        </Pressable>
       )}
       {/* End-of-clip overlay — täcker iframe:n helt så ingen YouTube-
           branding (logo / pause-skärm / "more videos") visas på en idle
@@ -513,6 +541,7 @@ const styles = StyleSheet.create({
   debugBadgeOk: { backgroundColor: 'rgba(52,199,89,0.9)' },
   debugBadgePending: { backgroundColor: 'rgba(120,120,120,0.85)' },
   debugBadgeBad: { backgroundColor: 'rgba(255,59,48,0.9)' },
+  debugBadgeArmed: { backgroundColor: 'rgba(255,149,0,0.9)' },
   debugBadgeText: {
     fontSize: 10,
     fontWeight: FontWeight.semibold,

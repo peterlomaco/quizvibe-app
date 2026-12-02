@@ -196,8 +196,50 @@ export function subscribeYoutubePrivacyBlocked(listener: () => void): () => void
   };
 }
 
+// ── STAGING-only failure simulation (device verification of fail-closed) ──
+// When armed, the NEXT player mount omits PRIVACY_EMBED_SCRIPT, so Google's
+// API builds a standard youtube.com embed and the real navigation guard must
+// cancel it. Only reachable from the STAGING/dev debug badge (long-press);
+// the component gates every use on its STAGING flag, so PROD can never arm it.
+let simulationArmed = false;
+const simulationListeners = new Set<() => void>();
+
+export function armYoutubePrivacyFailureSimulation(): void {
+  if (simulationArmed) return;
+  simulationArmed = true;
+  simulationListeners.forEach((l) => {
+    try {
+      l();
+    } catch {
+      /* ignore */
+    }
+  });
+}
+
+export function isYoutubePrivacyFailureSimulationArmed(): boolean {
+  return simulationArmed;
+}
+
+export function subscribeYoutubePrivacyFailureSimulation(listener: () => void): () => void {
+  simulationListeners.add(listener);
+  return () => {
+    simulationListeners.delete(listener);
+  };
+}
+
+/**
+ * Script to inject before content. `stagingDebug` must be the component's
+ * STAGING/dev flag: outside STAGING the privacy script is ALWAYS injected.
+ */
+export function privacyScriptForMount(stagingDebug: boolean): string | undefined {
+  if (stagingDebug && simulationArmed) return undefined;
+  return PRIVACY_EMBED_SCRIPT;
+}
+
 /** Tests only. */
 export function __resetYoutubePrivacyLatchForTests(): void {
   privacyBlocked = false;
   listeners.clear();
+  simulationArmed = false;
+  simulationListeners.clear();
 }

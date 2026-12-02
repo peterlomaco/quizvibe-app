@@ -10,7 +10,11 @@ import {
   PRIVACY_EMBED_SCRIPT,
   YT_PRIVACY_HOST,
   __resetYoutubePrivacyLatchForTests,
+  armYoutubePrivacyFailureSimulation,
   decideYoutubeNavigation,
+  isYoutubePrivacyFailureSimulationArmed,
+  privacyScriptForMount,
+  subscribeYoutubePrivacyFailureSimulation,
   isPrivacyYoutubeEmbedUrl,
   isStandardYoutubeEmbedUrl,
   isYoutubePrivacyBlocked,
@@ -257,6 +261,37 @@ describe('decideYoutubeNavigation', () => {
       { baseUrl: LIBRARY_DEFAULT_BASE_URL, isIOS: true },
     );
     expect(d.allow).toBe(true);
+  });
+});
+
+describe('STAGING failure simulation', () => {
+  beforeEach(() => __resetYoutubePrivacyLatchForTests());
+
+  it('always injects the privacy script outside STAGING, even if armed', () => {
+    armYoutubePrivacyFailureSimulation();
+    expect(privacyScriptForMount(false)).toBe(PRIVACY_EMBED_SCRIPT);
+  });
+
+  it('STAGING: injects until armed, then omits the script (guard must catch the standard embed)', () => {
+    expect(privacyScriptForMount(true)).toBe(PRIVACY_EMBED_SCRIPT);
+    let notified = 0;
+    subscribeYoutubePrivacyFailureSimulation(() => notified++);
+    armYoutubePrivacyFailureSimulation();
+    armYoutubePrivacyFailureSimulation();
+    expect(isYoutubePrivacyFailureSimulationArmed()).toBe(true);
+    expect(notified).toBe(1);
+    expect(privacyScriptForMount(true)).toBeUndefined();
+  });
+
+  it('without the script, the embed Google builds is the standard one and the guard cancels it', () => {
+    // Without our injection iframe_api falls back to YTConfig.host = www.youtube.com.
+    const built = 'https://www.youtube.com/embed/abcdefghijk?enablejsapi=1';
+    const d = decideYoutubeNavigation(
+      { url: built, mainDocumentURL: BASE, isTopFrame: false },
+      { baseUrl: BASE, isIOS: true },
+    );
+    expect(d.reason).toBe('privacy-standard-embed');
+    expect(d.allow).toBe(false);
   });
 });
 
