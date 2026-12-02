@@ -85,3 +85,24 @@ from public.clip_playback_errors
 where cleared = false and created_at > now() - interval '7 days'
 group by video_id order by reports desc;
 ```
+
+## Results log (Peter, 2026-12-02, STAGING Build 44 + update 87b40db8)
+
+| # | Result | Notes |
+|---|---|---|
+| Y1 | PASS | Build 1.0.1 (44); badge green "YT privacy ✓ nocookie"; app on STAGING |
+| Y2 | PASS | 12 clips (incl. 1 Film), all green |
+| Y3 | PASS | Autoplay and playback normal |
+| Y4 | PASS | No captions seen; "Audio this device" Off by default → On gives sound → Off gives silence (verified in Y6) |
+| Y5 | PASS | 1 by 1, Phone A Guest (not logged in) + Phone B user; both green, in sync |
+| Y6 | PASS | All at Once, registered host; both green; countdown and timer in sync |
+| Y7 | PASS | Covered by Y2 (Single Games, Music + Film) |
+| Y8 | PASS | H2H, two users; both green; result correct |
+| Y9 | NOT CONCLUSIVE | Film-only, era 1984–1990, 12 questions: TMNT (only known dead clip) never drawn |
+| Y10/Y11 | Covered by code identity (option A, Peter) | `git diff d12318a 4b47dd6`: only YouTubeMediaPlayer.tsx + ytPrivacyEmbed.ts changed; swap/report/backup logic byte-identical to Build 45. Natural occurrences during testing get logged |
+| Y12 | PASS (passive) | ~30 clips across all modes, no error 152/153 |
+| Y13 | PASS | Attribution opens YouTube externally |
+| Y14–Y21 | PENDING | — |
+
+Ads: Not observed in any clip so far (also never seen in ~1,000 questions historically, per Peter).
+Catalogue note (outside S8): "Pitbull – Fireball (Lyrics)" is a 7clouds lyrics re-upload, against clip policy R1.
