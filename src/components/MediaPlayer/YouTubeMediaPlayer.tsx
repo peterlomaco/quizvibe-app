@@ -34,9 +34,18 @@
 // avslöjande text, och välja videor vars titel inte avslöjar svaret.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import YoutubePlayer from 'react-native-youtube-iframe';
+import {
+  LIBRARY_DEFAULT_BASE_URL,
+  PRIVACY_EMBED_SCRIPT,
+  decideYoutubeNavigation,
+  isYoutubePrivacyBlocked,
+  markYoutubePrivacyBlocked,
+  subscribeYoutubePrivacyBlocked,
+  type NavigationRequestLike,
+} from '@/src/utils/ytPrivacyEmbed';
 import {
   MARK_HEIGHT_FROM_V1,
   QuizVibeMarkSvg,
@@ -84,6 +93,16 @@ interface Props {
 const OWN_PLAYER_WRAPPER = process.env.EXPO_PUBLIC_YT_OWN_WRAPPER === '1';
 const APP_ID = (Constants.expoConfig?.ios?.bundleIdentifier ?? 'se.quizvibe.app').toLowerCase();
 const EMBED_BASE_URL = `https://${APP_ID}/`;
+// Same base URL the library uses for its own navigation policy, so our
+// replacement handler (privacy rule + verbatim library logic) decides
+// identically for everything except standard embeds.
+const NAV_BASE_URL = OWN_PLAYER_WRAPPER ? EMBED_BASE_URL : LIBRARY_DEFAULT_BASE_URL;
+
+// STAGING/dev-only debug badge showing whether the privacy-enhanced embed was
+// observed (✓) or a standard embed was blocked (✗). Never shown in PROD:
+// keyed on the STAGING Supabase project ref (quizvibe-staging) or __DEV__.
+const SHOW_PRIVACY_DEBUG_BADGE =
+  __DEV__ || (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').includes('tottbiuikbdarsjlpxwn');
 
 const PLAYER_W = QUIZ_MEDIA_W;
 const PLAYER_H = QUIZ_MEDIA_H;
@@ -178,6 +197,14 @@ export function YouTubeMediaPlayer({
   // Visar "Video ej tillgänglig"-overlay i spelaren och signalerar
   // uppåt via onError-prop så quiz.tsx kan skippa frågan.
   const [hasError, setHasError] = useState(false);
+  // Privacy-enhanced mode (S8). `privacyBlocked` = a standard embed was
+  // attempted and cancelled before load (systemic, session-wide latch).
+  // While blocked we never mount the YouTube WebView again and never report
+  // the clip as broken — see ytPrivacyEmbed.ts.
+  const [privacyBlocked, setPrivacyBlocked] = useState(isYoutubePrivacyBlocked);
+  const [privacyConfirmed, setPrivacyConfirmed] = useState(false);
+
+  useEffect(() => subscribeYoutubePrivacyBlocked(() => setPrivacyBlocked(true)), []);
 
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -188,6 +215,7 @@ export function YouTubeMediaPlayer({
     setIsPlayerReady(false);
     setHasEnded(false);
     setHasError(false);
+    setPrivacyConfirmed(false);
   }, [clip.videoId]);
 
   // Schemalägg tap-prompt om autoplay inte startat
@@ -241,13 +269,58 @@ export function YouTubeMediaPlayer({
     onReady?.();
   }, [onReady]);
 
+  // Navigation policy for the player WebView (fires for every frame BEFORE it
+  // loads). A standard youtube.com embed is cancelled → nothing from it loads.
+  const handleShouldStartLoad = useCallback((request: NavigationRequestLike) => {
+    const decision = decideYoutubeNavigation(request, {
+      baseUrl: NAV_BASE_URL,
+      isIOS: Platform.OS === 'ios',
+    });
+    if (decision.reason === 'privacy-standard-embed') {
+      console.warn('[yt-privacy] standard YouTube embed blocked before load:', request.url);
+      markYoutubePrivacyBlocked();
+      setPrivacyBlocked(true);
+      return false;
+    }
+    if (decision.reason === 'open-external') {
+      Linking.openURL(decision.externalUrl).catch((error) => {
+        console.warn('Error opening URL:', error);
+      });
+      return false;
+    }
+    if (decision.privacyEmbedConfirmed) setPrivacyConfirmed(true);
+    return decision.allow;
+  }, []);
+
   const handleError = useCallback(
     (err: string) => {
+      // A privacy block is a configuration failure, not a broken clip: never
+      // forward it as a clip error (no report, no blocklist, no backup swap).
+      if (isYoutubePrivacyBlocked()) return;
       setHasError(true);
       onError?.(new Error(`YouTube embed error: ${err}`));
     },
     [onError],
   );
+
+  // Fail closed: once privacy-enhanced playback can't be guaranteed, no
+  // YouTube WebView is mounted for the rest of the session. The question
+  // itself continues (timer + answer are independent of the player).
+  if (privacyBlocked) {
+    return (
+      <View style={styles.card}>
+        <View style={styles.errorOverlay} pointerEvents="none">
+          <Text style={styles.errorIcon}>⚠</Text>
+          <Text style={styles.errorTitle}>Video playback unavailable</Text>
+        </View>
+        {SHOW_PRIVACY_DEBUG_BADGE && (
+          <View style={[styles.debugBadge, styles.debugBadgeBad]} pointerEvents="none">
+            <Text style={styles.debugBadgeText}>YT privacy ✗ blocked</Text>
+          </View>
+        )}
+      </View>
+    );
+  }
 
   return (
     <View style={styles.card}>
@@ -299,8 +372,23 @@ export function YouTubeMediaPlayer({
           allowsInlineMediaPlayback: true,
           mediaPlaybackRequiresUserAction: false,
           injectedJavaScript: DISABLE_CAPTIONS_SCRIPT,
+          // S8: configure privacy-enhanced host before the page's scripts run…
+          injectedJavaScriptBeforeContentLoaded: PRIVACY_EMBED_SCRIPT,
+          // …and enforce it before any frame loads (replaces the library's
+          // handler with privacy rule + identical library behaviour).
+          onShouldStartLoadWithRequest: handleShouldStartLoad,
         }}
       />
+      {SHOW_PRIVACY_DEBUG_BADGE && (
+        <View
+          style={[styles.debugBadge, privacyConfirmed ? styles.debugBadgeOk : styles.debugBadgePending]}
+          pointerEvents="none"
+        >
+          <Text style={styles.debugBadgeText}>
+            {privacyConfirmed ? 'YT privacy ✓ nocookie' : 'YT privacy …'}
+          </Text>
+        </View>
+      )}
       {/* End-of-clip overlay — täcker iframe:n helt så ingen YouTube-
           branding (logo / pause-skärm / "more videos") visas på en idle
           player. Renderas EFTER playback ended (YouTube ToS: branding
@@ -412,5 +500,22 @@ const styles = StyleSheet.create({
     fontSize: FontSize.sm,
     fontWeight: FontWeight.semibold,
     color: Colors.textSecondary,
+  },
+  // STAGING/dev only (SHOW_PRIVACY_DEBUG_BADGE). Tiny corner pill.
+  debugBadge: {
+    position: 'absolute',
+    top: 4,
+    left: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  debugBadgeOk: { backgroundColor: 'rgba(52,199,89,0.9)' },
+  debugBadgePending: { backgroundColor: 'rgba(120,120,120,0.85)' },
+  debugBadgeBad: { backgroundColor: 'rgba(255,59,48,0.9)' },
+  debugBadgeText: {
+    fontSize: 10,
+    fontWeight: FontWeight.semibold,
+    color: '#FFFFFF',
   },
 });
