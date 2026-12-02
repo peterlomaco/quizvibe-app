@@ -6,9 +6,6 @@ node_modules/
 # Expo
 .expo/
 dist/
-# OTA release guard exports + records (scripts/ota-release-guard.mjs)
-dist-ota*/
-dist-ota*.record.json
 web-build/
 expo-env.d.ts
 

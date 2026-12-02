@@ -119,7 +119,7 @@ describe('misc guards', () => {
   it('commands target the right branch and use --skip-bundler', () => {
     expect(rollbackCommand(prod, 'ed3a9cbe8c54')).toContain('--branch production');
     const p = publishCommand(prod, 'dist-ota', 'msg "x"');
-    expect(p).toContain('--skip-bundler --input-dir dist-ota');
+    expect(p).toContain('--skip-bundler --input-dir "dist-ota"');
     expect(p).toContain('--environment production');
     expect(p).not.toContain('"x"');
   });

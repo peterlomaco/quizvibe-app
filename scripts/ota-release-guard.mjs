@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // OTA release guard — MANDATORY for every production OTA (Peter 2026-12-02).
 //
-//   node scripts/ota-release-guard.mjs verify  --profile production --expected-runtime <fp> [--build-id <easBuildId>] [--require <str>]... [--out dist-ota]
-//   node scripts/ota-release-guard.mjs publish --record dist-ota.record.json --confirm <checksum>
+//   node scripts/ota-release-guard.mjs verify  --profile production --expected-runtime <fp> [--build-id <easBuildId>] [--require <str>]... [--out <dir outside the repo>]
+//   node scripts/ota-release-guard.mjs publish --record <outDir>.record.json --confirm <checksum>
 //
 // verify (read-only towards EAS; writes only the local export + record):
 //   1. clean git tree, no local .env files, HEAD recorded
@@ -20,7 +20,7 @@
 
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   PROFILES,
   checkEnv,
@@ -79,7 +79,11 @@ if (cmd === 'verify') {
   const profile = PROFILES[profileName];
   const expectedRuntime = opt('expected-runtime');
   const buildId = opt('build-id');
-  const outDir = opt('out') ?? 'dist-ota';
+  // Export OUTSIDE the repo by default: .gitignore and other repo files are
+  // part of the Expo fingerprint (verified 2026-12-02), so the guard must not
+  // need any repo change to hold its output.
+  const git0 = gitState();
+  const outDir = resolve(opt('out') ?? join('..', 'qv-ota-exports', `${profileName}-${git0.head.slice(0, 7)}`));
   const extra = opt('require', true);
   if (!profile || !expectedRuntime) {
     console.error('usage: verify --profile production|preview --expected-runtime <fp> [--build-id <id>] [--require <str>] [--out dir]');

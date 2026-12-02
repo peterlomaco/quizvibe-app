@@ -145,5 +145,5 @@ export function rollbackCommand(profile, runtime) {
 }
 
 export function publishCommand(profile, outDir, message) {
-  return `npx eas update --branch ${profile.branch} --environment ${profile.easEnvironment} --platform ios --skip-bundler --input-dir ${outDir} --message "${message.replace(/"/g, "'")}" --non-interactive --json`;
+  return `npx eas update --branch ${profile.branch} --environment ${profile.easEnvironment} --platform ios --skip-bundler --input-dir "${outDir}" --message "${message.replace(/"/g, "'")}" --non-interactive --json`;
 }
