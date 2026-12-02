@@ -1,43 +1,87 @@
-# S8 — YouTube privacy-enhanced mode: STAGING device checklist
+# S8 — YouTube privacy-enhanced mode: STAGING physical-device checklist
 
-**Branch:** `feat/yt-privacy-enhanced`, commit `7159047`, based on `v1.0.1-build45` (d12318a).
-**Runtime fingerprint:** `ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`. It matches the Build 45 artifact (`EXUpdates.bundle/fingerprint`) and the EAS build record. The branch re-check also gives the same hash.
+**Status: device verification PENDING.** S8 is not passed until this checklist is completed on physical devices.
 
-**Delivery (needs Peter's separate go):** a `preview`-channel OTA to STAGING TestFlight Build 44 (same runtime). It never touches `production`.
-- **Before publishing,** record the current `preview` update group ID. That ID is the rollback target.
-- **Rollback:** `eas update:republish --group <previous group id>` on the `preview` branch.
+## Published update (2026-12-02)
+
+| | |
+|---|---|
+| Update group | `87b40db8-2ba4-4307-90d3-b96cde16ca8e` (iOS update `01a2360c-4274-7934-b529-f9aae5063b9f`) |
+| Branch / channel | `preview` / `preview`. STAGING only. Production stays on `e80008e0` |
+| EAS environment | `preview` (STAGING Supabase `tottbiuikbdarsjlpxwn`, `EXPO_PUBLIC_YT_OWN_WRAPPER=1`) |
+| Runtime | `ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1`, the same as the Build 44 and Build 45 artifacts |
+| Reaches | STAGING TestFlight **Build 44** only. Build 43 and Build 41 have other runtimes |
+| Source commit | `4b47dd6` on `feat/yt-privacy-enhanced` (from `v1.0.1-build45`) |
+
+What `4b47dd6` contains:
+- `7159047`: the S8 implementation, unchanged;
+- `685d6cd`: docs only;
+- the STAGING-only forced-failure hook and Web Inspector switch.
+
+**Rollback point:** before publishing, the preview branch had **no** update for runtime `ed3a9cbe` (0 of 26), so Build 44 ran its embedded bundle. To roll back:
+`npx eas update:roll-back-to-embedded --branch preview --platform ios --runtime-version ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1 --message "Rollback S8"`
+
+## Setup
 
 **Devices:**
-- Phone A and Phone B: Build 44 with the S8 OTA.
-- Phone C: Build 40-compat as a control. It never receives this OTA.
+- **Phone A** and **Phone B**: STAGING TestFlight Build 44.
+- **Phone C** (control): Build 40-compat. It never receives this update.
 
-The debug badge (STAGING only) sits in the player's top-left corner:
-- **"YT privacy ✓ nocookie"**: the WKWebView navigation guard saw the iframe navigate to `https://www.youtube-nocookie.com/embed/…`.
-- **"YT privacy …"**: no embed navigation seen yet.
-- **"YT privacy ✗ blocked"**: a standard youtube.com embed was cancelled before it loaded (fail-closed).
+**Getting the update onto A and B:** open the app, wait about 10 s, force-quit it, then open it again. expo-updates applies a downloaded update on the next cold start.
 
-## Tests
+**Debug badge (STAGING only), top-left of the video player:**
+- grey **"YT privacy …"**: no embed loaded yet;
+- green **"YT privacy ✓ nocookie"**: the video frame was loaded from `https://www.youtube-nocookie.com/embed/…`, as seen by the native navigation guard before load;
+- orange **"… sim armed (next clip)"**: failure simulation armed;
+- red **"YT privacy ✗ blocked"**: a standard youtube.com embed was cancelled before it loaded.
+
+**Long-pressing the badge for 1.2 s** arms the failure simulation for the **next** clip. To clear it, force-quit and reopen the app.
+
+**For each test, record:** device model, iOS version, pass or fail, a screenshot of the badge, and the time (for SQL checks).
+
+## Core tests Y1–Y13
 
 | # | Test | Steps | Pass |
 |---|---|---|---|
-| Y0 | OTA received | Kill and start the app twice, then open any YouTube question | Badge visible = new JS is running |
-| Y1 | Host enforced | Play ≥10 YouTube clips (Music + Film/TV) | Every clip shows ✓ nocookie. Never "…" while the video plays. Never ✗ |
-| Y2 | Playback | Same clips | Starts at `startSec`, plays inline, controls hidden, plays to the end, end-of-clip Q-logo overlay appears |
-| Y3 | Autoplay | IndDev non-host (no gesture), and host | Autoplays (muted where the role is muted). The "Tap the play button" hint only appears where it did before |
-| Y4 | Mute/unmute | "Audio this device" toggle; host IndDev | Audio follows the toggle mid-clip |
-| Y5 | Captions | Clip with a caption track (e.g. Ylvis) | No captions shown |
-| Y6 | 1 by 1 | Phone A host + Phone B own-device player | Clips play on the turn owner's and the watcher's devices |
-| Y7 | All at Once | A + B | Both play. Countdown and timer in sync |
-| Y8 | Single player | A | Music and Film/TV YouTube questions |
-| Y9 | H2H | A vs B | Both sides play their clips |
-| Y10 | Backup clip | Put a known-dead clip into a test game (STAGING blocklist row or a dead ID) | The pre-game check swaps it before Play. Badge ✓ on the replacement |
-| Y11 | In-game clip error | Force an unavailable clip (blocked/removed ID) | "Clip unavailable" popup, question swapped, `clip_playback_errors` row in STAGING. **Badge stays ✓** (a clip error is not a privacy error) |
-| Y12 | Referer/origin | All of the above | No error 152/153 ("Video unavailable" without reason) on clips that played on Build 45 |
-| Y13 | Attribution | Tap the YouTube logo / title in the player | Opens YouTube externally (app or Safari), as on Build 45 |
-| Y14 | Ads | Play ≥10 monetised official music videos | Record whether an ad appears (pre-roll, skippable?) and whether it plays. Ads must not be blocked |
-| Y15 | No standard embed | (Desk check) the vitest suite covers the guard; there is no device step to force it | — |
-| Y16 | Build 40 control (Phone C) | Join a legacy room / play | Unchanged; no badge |
-| Y17 | Regression | Lobby → game → Final Leaderboard → re-match; Hints; Spotify link | No new errors |
+| Y1 | Update received | A and B: cold start twice, then open a YouTube question | Badge is visible |
+| Y2 | Privacy embed on **every** clip | Play ≥ 10 YouTube clips across Music and Film/TV | Every clip turns **green ✓** before or at playback start. Never red. Grey only briefly |
+| Y3 | Playback and autoplay | Host, IndDev non-host (no tap), Single | Starts at the curated start, plays inline, controls hidden, plays to the end, Q-logo end overlay. "Tap the play button" hint only where it appeared on Build 45 |
+| Y4 | Mute and captions | "Audio this device" on/off mid-clip; a clip with captions (e.g. Ylvis) | Audio follows the toggle; no captions |
+| Y5 | 1 by 1 | A host + B own-device player | The turn owner's and the watcher's clips play, timers stay in sync, badge green on both |
+| Y6 | All at Once | A + B | Both play, countdown and timers in sync, badge green on both |
+| Y7 | Single player | A | Music and Film/TV YouTube questions play |
+| Y8 | H2H | A vs B | Both sides' clips play (Music + Film/TV) |
+| Y9 | Clip availability (pre-game) | Make a game whose sequence contains a known-dead clip (STAGING) | Swapped before Play; the replacement plays green |
+| Y10 | Intentional backup video | A multi-clip item whose first clip is dead or blocked | The backup clip of the same item plays green |
+| Y11 | In-game clip error is still a clip error | Force an unavailable clip during play | "Clip unavailable" popup, question swapped, **badge stays green** (a clip error is not a privacy error), a `clip_playback_errors` row exists (SQL 1) |
+| Y12 | Referer / origin | All clips above | No unexplained "Video unavailable" (errors 152/153) on clips that play on Build 45 |
+| Y13 | Attribution | Tap the YouTube logo or title in the player | YouTube opens externally, as on Build 45 |
 
-## Record per test
-Device model / iOS version, pass/fail, screenshot of the badge, and ad observations (Y14).
+## Additional tests (Peter's requirements)
+
+| # | Test | Steps | Pass / record |
+|---|---|---|---|
+| Y14 | **Forced privacy failure (fail-closed)** | Single player on A. During a YouTube clip, long-press the badge (it turns orange). Continue to the **next YouTube question** | The next player shows **red "✗ blocked"** and "Video playback unavailable". No YouTube video or audio plays at all. No "Clip unavailable" popup. No question swap |
+| Y15 | No false clip report or blocklist entry | Straight after Y14, run SQL 1 and SQL 2 for the Y14 time window | **0** new `clip_playback_errors` rows for the Y14 video IDs; the blocklist is unaffected |
+| Y16 | Rest-of-session experience | After Y14, play the remaining questions; then force-quit and reopen | Every later YouTube question shows "Video playback unavailable" immediately (no retries, no swaps). Timer, answering, Hints and Spotify questions work. Final Leaderboard OK. Describe what the player experiences. After restart, clips play green again |
+| Y17 | Forced failure in multiplayer | All at Once on A + B; arm on A only | A fails closed as in Y14/Y16. **B keeps playing green.** Sync between A and B is not broken (both reach reveal and next question together). Record any fairness impact (A answers without the clip) |
+| Y18 | Ads and fairness | Play ≥ 10 monetised official music videos (A + B in All at Once, and Single) | Record: ad shown (yes/no), type (pre-roll/mid-roll, skippable), length, which device. Check: the question timer does **not** pause for the ad, the clip starts late on that device, and the other device is unaffected. Note any fairness or sync impact. **Do not** skip or block ads programmatically |
+| Y19 | Cookies and local storage | Optional, needs a Mac with Safari. Phone A via cable → Safari ▸ Develop ▸ [iPhone] ▸ QuizVibe page `se.quizvibe.app` (STAGING enables Web Inspector) | Record from the Storage tab: cookies and Local Storage for `se.quizvibe.app`, plus anything visible for `youtube-nocookie.com` / `youtube.com` (cross-origin frame storage may only be visible by selecting the iframe context). Without a Mac: record "not observable" |
+| Y20 | Control | Phone C (Build 40-compat): play YouTube questions | Unchanged, no badge |
+| Y21 | Regression | A + B: lobby → game → Final Leaderboard → re-match; Hints; Spotify link | No new errors |
+
+## SQL (STAGING, read-only)
+
+```sql
+-- 1. Clip error rows in the test window (replace the time)
+select id, video_id, item_id, error_code, platform, game_mode, created_at
+from public.clip_playback_errors
+where created_at > '2026-12-0X 10:00+01'
+order by created_at desc;
+
+-- 2. Blocklist candidates (same logic window as check-clips: last 7 days)
+select video_id, count(*) as reports, count(distinct reporter) as reporters
+from public.clip_playback_errors
+where cleared = false and created_at > now() - interval '7 days'
+group by video_id order by reports desc;
+```
