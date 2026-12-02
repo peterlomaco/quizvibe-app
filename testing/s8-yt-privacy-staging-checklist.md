@@ -102,7 +102,24 @@ group by video_id order by reports desc;
 | Y10/Y11 | Covered by code identity (option A, Peter) | `git diff d12318a 4b47dd6`: only YouTubeMediaPlayer.tsx + ytPrivacyEmbed.ts changed; swap/report/backup logic byte-identical to Build 45. Natural occurrences during testing get logged |
 | Y12 | PASS (passive) | ~30 clips across all modes, no error 152/153 |
 | Y13 | PASS | Attribution opens YouTube externally |
-| Y14–Y21 | PENDING | — |
+| Y14 | PASS | Single, long-press on Q1 → Q2 red "✗ blocked", "Video playback unavailable", no YouTube content, no popup/swap; timer + answering work |
+| Y15 | PASS | STAGING `clip_playback_errors` 14:15–14:45 CET: 0 rows (no false report). Positive control (real errors still reported) not run, covered by code identity |
+| Y16 | PASS (technical) | Q3–Q4 blocked immediately, no retries; after restart clips green again. Blocked questions COUNT: 0/4, enter score, HCP window and history |
+| Y17 | PASS (note) | All at Once, armed on non-host A only: A blocked (confirmed Q3–Q4; Q2 uncertain), B green; sync OK, same questions, same leaderboard; STAGING DB 14:40–15:05: 0 rows |
+| Y18 | Not observed | No ads in ~50 clips this run (nor in ~1,000 questions historically) |
+| Y19 | Not observable | No Mac / Safari Web Inspector; storage question stays in EU legal brief |
+| Y20 | Not run on device | No Phone C; Build 40 cannot receive the update (different runtime) |
+| Y21 | PASS | After restart of both phones: YouTube green on both, Hints, Spotify, re-match OK |
+
+### Findings (documented, no change proposed)
+1. **Fairness after a privacy failure:** blocked questions still count (score, correct answers, HCP progression, history) for the affected device only. Confirmed on device in Y16, Y17 and Y21 (HCP progression worsened on Phone A only).
+2. **Block lasts for the whole app session:** carries over into later games (seen in Y21 before restart) until the app is force-quit, with no explanation to the player beyond "Video playback unavailable".
+3. **Debug hook timing:** in Y17 the simulated failure may have applied one clip later than armed (STAGING-only hook; the guard blocked every standard embed it saw).
+4. **STAGING badge** covers the channel avatar/title (STAGING only).
+5. **Catalogue (outside S8):** "Pitbull – Fireball (Lyrics)" from 7clouds is a lyrics re-upload (clip policy R1).
+
+### S8 device verification: COMPLETED
+PASS for privacy enforcement and fail-closed behaviour on physical devices. Limitations: Y9 not conclusive; Y10/Y11 and the Y15 positive control rely on code identity with Build 45; Y19 not observable; Y20 not run on device.
 
 Ads: Not observed in any clip so far (also never seen in ~1,000 questions historically, per Peter).
 Catalogue note (outside S8): "Pitbull – Fireball (Lyrics)" is a 7clouds lyrics re-upload, against clip policy R1.
