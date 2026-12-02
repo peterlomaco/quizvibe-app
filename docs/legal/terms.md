@@ -5,8 +5,7 @@ description: The rules for using QuizVibe.
 
 # Terms of Service
 
-**Last updated:** 2026-09-17
-**Effective date:** Upon app launch on the Apple App Store
+**Last updated:** 2026-12-02
 
 These Terms of Service ("Terms") govern your use of the **QuizVibe** mobile application ("the app", "we", "us"). By downloading, installing, or using the app, you agree to these Terms. If you don't agree, please don't use the app.
 
@@ -18,8 +17,7 @@ QuizVibe is operated by **LoMaCo AB** (org. no. 559388-9511), a limited company 
 
 - **You must be 15 or older** to use the app.
 - **Play fair** — no cheating, harassment, profanity, or trying to break the game.
-- **Purchases are final** unless the law in your country gives you a right to refund (we follow Apple's refund process).
-- **Subscriptions auto-renew** until you cancel them in your Apple App Store account.
+- **This version of QuizVibe sells nothing.** Free Host Game Credits and any free Premium period are promotional and have no cash value.
 - **YouTube clips** play under YouTube's own terms — we don't own that content.
 - **We can suspend or terminate your account** if you abuse the service.
 - **Swedish law applies**, disputes go to Swedish courts.
@@ -37,7 +35,7 @@ The rest of this document is the full version.
 | **App name** | QuizVibe |
 | **Platforms** | Apple App Store (iOS) |
 
-QuizVibe is provided by LoMaCo AB, a Swedish limited company (aktiebolag). If our company information changes, we will update these Terms and notify users via the app.
+QuizVibe is provided by LoMaCo AB, a Swedish limited company (aktiebolag). If our company information changes, we will update these Terms.
 
 ---
 
@@ -46,7 +44,7 @@ QuizVibe is provided by LoMaCo AB, a Swedish limited company (aktiebolag). If ou
 By creating an account, joining a game as a guest, or otherwise using the app, you confirm that:
 
 - You have read and agree to these Terms.
-- You have read and agree to our [Privacy Policy](../privacy/).
+- You have been informed about our [Privacy Policy](../privacy/), which explains how we process personal data. Processing is based on the legal grounds stated there, not on your acceptance of these Terms.
 - You are at least 15 years old (see Section 4).
 - You have the legal capacity to enter into this agreement under the laws of your country.
 
@@ -66,9 +64,9 @@ Where these Terms and Apple's Standard EULA conflict, **Apple's Standard EULA co
 
 **You must be 15 years of age or older to use QuizVibe.**
 
-The app enforces this by limiting the birth-year picker in registration so that no user younger than 15 can complete signup or guest entry. If we discover that a user under 15 has registered (e.g., by misrepresenting their age), we will terminate the account and delete associated data — see our [Privacy Policy, Section 7](../privacy/#7-age-restrictions-and-childrens-privacy).
+The app checks eligibility from the birth year you enter: registration and guest entry only accept birth years that make you at least 15 this year. We do not verify identity or exact age. If we discover that a user under 15 has registered (e.g., by misrepresenting their age), we will terminate the account and delete associated data — see our [Privacy Policy, Section 9](../privacy/#9-age).
 
-If you are between 15 and 18 (or the age of majority in your country), you confirm that a parent or legal guardian is aware of and approves your use of the app.
+If you are under 18 (or the age of majority in your country) and the law of your country requires a parent's or guardian's approval for you to accept these Terms, you confirm that you have that approval.
 
 ---
 
@@ -86,7 +84,7 @@ Notify us immediately at info@quizvibe.se if you suspect unauthorized access.
 
 ### 5.2 Guest accounts
 
-You can also join games without registering, as a "guest". Guests are identified by an anonymous session ID and do not provide email/password. Guest accounts are temporary and may be deleted when you leave a lobby or after a period of inactivity.
+You can also join games without registering, as a "guest". Guests are identified by an anonymous session ID and do not provide email/password. The guest ID is stored on your device; we may delete guest records at any time. See the [Privacy Policy, Section 3](../privacy/#3-how-long-we-keep-data) for how long guest data is kept today.
 
 ### 5.3 One person, one account
 
@@ -160,56 +158,27 @@ We will respond within a reasonable time and remove infringing content if the cl
 
 ---
 
-## 8. In-app purchases
+## 8. Credits, Premium and purchases
 
-### 8.1 What you can buy
+### 8.1 No paid purchases in this version
 
-QuizVibe is free to download and play, with an optional paid subscription via Apple StoreKit:
+Version 1.0.1 of QuizVibe does not sell anything. There are no in-app purchases, subscriptions or paid packages in this version, and you will not be charged by us. If we introduce paid features in a later version, we will update these Terms before they become available and show prices and conditions in the app and the App Store at that time.
 
-- **Free tier** — every registered user gets a daily allowance of free Host Game Credits (see Section 8.6) plus unlimited play as an invited (non-host) player, at no cost.
-- **QuizVibe Premium** — a single **monthly, auto-renewing subscription** that unlocks premium features, including unlimited game hosting, all themed host packages, and expanded multiplayer options (Individual Devices mode, up to 12 players, and more rounds). Themed host packages and extra host capacity are **included in Premium** and are not sold separately.
+### 8.2 Free Host Game Credits
 
-From time to time we may offer promotional or introductory pricing (for example, a free introductory period at launch). Any such offer, its price, and its duration are shown in the app and in the Apple App Store at the time it is available.
+Registered users receive a daily allowance of free Host Game Credits: currently 4. After midnight Swedish time (CET/CEST), your free credits are topped up to 4 the next time you open the app. Hosting a game uses one credit. This allowance may change over time at our discretion; we will give reasonable notice before reducing it.
 
-Prices are displayed in the app at the time of purchase, in your local currency as provided by Apple.
+### 8.3 Free Premium period
 
-### 8.2 How payment is processed
+From time to time we may offer QuizVibe Premium free of charge for a limited period (for example, one month per account at launch). The offer, its duration and what Premium includes are shown in the app when the offer is available. A free period ends automatically; it never turns into a paid subscription. Each account can claim an offer only as often as the offer states.
 
-**All payments are processed by Apple**, not by us. We never see your credit card, Apple ID password, or billing address. Apple sends us only a transaction confirmation indicating which product you bought.
+### 8.4 Restoring purchases
 
-By making a purchase, you also agree to Apple's payment terms: https://www.apple.com/legal/internet-services/itunes/
-
-### 8.3 Subscriptions auto-renew
-
-The QuizVibe Premium subscription **automatically renews** for another month at the end of each monthly billing period unless you cancel at least 24 hours before the renewal date. The renewal charge is taken from your Apple ID account. (A promotional free period, if offered, does not renew into a paid subscription unless clearly stated at the time of the offer.)
-
-**To cancel a subscription:**
-1. Open the **Settings** app on your iPhone/iPad.
-2. Tap your **Apple ID** at the top.
-3. Tap **Subscriptions**.
-4. Find QuizVibe and tap **Cancel Subscription**.
-
-Cancellation takes effect at the end of the current billing period — you keep premium features until then but won't be charged again.
-
-### 8.4 Refunds
-
-All purchases are processed by Apple and refund requests must be made through Apple, not us. To request a refund:
-
-- Visit https://reportaproblem.apple.com/
-- Sign in with your Apple ID.
-- Find the QuizVibe purchase and request a refund.
-
-Apple has sole discretion over refund approval. We do not control the outcome.
-
-**Statutory consumer rights:** If you are in the EU or another jurisdiction that grants statutory refund rights for digital content (e.g., the EU 14-day right of withdrawal under the Consumer Rights Directive), those rights apply where legally required. Note that EU law allows the right of withdrawal to be waived once digital content delivery begins with your explicit consent — by default, opening or using a purchased item in QuizVibe is treated as such consent.
+The app includes a "Restore Purchases" function, which asks Apple for purchases made with your Apple ID. All payments, if any, are processed by Apple under Apple's terms (https://www.apple.com/legal/internet-services/itunes/); we never see your payment details. Refunds for any Apple purchase are requested through Apple at https://reportaproblem.apple.com/. Your statutory consumer rights are not affected.
 
 ### 8.5 Virtual items have no real-world value
 
-Host Game Credits, package unlocks, and subscription benefits are **virtual items** with no cash value. You cannot exchange them for money, transfer them between accounts, or claim ownership of them outside the app. If your account is terminated (Section 12), unused virtual items are forfeited.
-
-### 8.6 Daily free credits
-
-Registered users receive a daily allowance of free Host Game Credits (currently 4, refreshing at midnight Central European Time). This allowance may change over time at our discretion. We will give reasonable notice before reducing it.
+Host Game Credits and Premium benefits are **virtual items** with no cash value. You cannot exchange them for money, transfer them between accounts, or claim ownership of them outside the app. If your account is deleted or terminated (Section 12), unused virtual items end.
 
 ---
 
@@ -228,7 +197,7 @@ This license does **not** grant you the right to:
 
 ### 9.2 Third-party IP
 
-Quiz content includes references to people, songs, films, places, and events that are the intellectual property of others. We use this content under fair use, fair dealing, public-domain, or Creative Commons licenses as applicable. **Nothing in the app implies endorsement by, or affiliation with, the people, brands, or rights holders depicted.**
+Quiz content includes references to people, songs, films, places, and events. Third-party content remains the property of its respective rights holders. Such content is used subject to applicable licences, platform terms and copyright law. **Nothing in QuizVibe implies endorsement by or affiliation with those rights holders.**
 
 ### 9.3 Open-source components
 
@@ -275,8 +244,7 @@ To the maximum extent permitted by applicable law, **we are not liable if any su
 To the maximum extent permitted by applicable law:
 
 - We are **not liable** for indirect, consequential, incidental, special, or punitive damages arising from your use of the app — including loss of data, loss of profits, business interruption, or emotional distress.
-- Our **total liability** for any claim related to the app is limited to the amount you paid us for the app in the 1 month preceding the claim. For free users, this is zero. For paying users, this is the amount of your most recent monthly payment. Because the subscription is billed monthly and can be cancelled at any time, one month is the maximum amount at risk for any user.
-- The above limitations **do not apply** to damages caused by our gross negligence or intentional misconduct, or to liability that cannot be limited under mandatory law (e.g., consumer protection law in Sweden and the EU).
+- The above limitation **does not apply** to damages caused by our gross negligence or intentional misconduct, or to liability that cannot be limited under mandatory law. It does not affect your rights under mandatory consumer protection law (e.g., in Sweden and the EU).
 
 ---
 
@@ -295,14 +263,13 @@ For minor violations, we will typically warn you first. For serious violations (
 ### 12.2 What happens when an account is terminated
 
 When your account is terminated:
-- Your profile data and game history are deleted (subject to retention requirements in our Privacy Policy).
-- Unused virtual items (Host Game Credits, package unlocks) are forfeited.
-- Active subscriptions are not refunded for the unused portion (cancellation must be done via Apple).
+- Your account and profile are deleted as described in the [Privacy Policy, Section 4](../privacy/#4-deleting-your-account), including what remains and why.
+- Unused virtual items (Host Game Credits, a free Premium period) end.
 - You lose access to the app's premium features.
 
 ### 12.3 You can terminate at any time
 
-You can stop using the app and delete your account at any time, directly in-app: open **Profile → tap your name in the top-right → Delete Account**. Server-side data is removed automatically. If you need help, email **info@quizvibe.se** with the subject "Account deletion request". See our [Privacy Policy, Section 6](../privacy/#6-your-rights-under-gdpr) for what gets deleted.
+You can stop using the app and delete your account at any time, directly in-app: open the **Profile** tab, scroll to the **Danger zone** at the bottom, select **Delete Account** and slide to confirm. Data that the in-app deletion does not remove at once is removed or anonymised in our regular clean-up, normally within 30 days, without a further request from you. The [Privacy Policy, Section 4](../privacy/#4-deleting-your-account) explains what is deleted, what is kept and why. If you need help, email **info@quizvibe.se** with the subject "Privacy: deletion". Note that deleting your account also deletes marathon tables you created, including for the other participants.
 
 ---
 
@@ -311,7 +278,7 @@ You can stop using the app and delete your account at any time, directly in-app:
 We may update these Terms from time to time. When we do:
 
 - The "Last updated" date at the top of this document will change.
-- For **material changes** (changes that affect your rights, prices, or core obligations), we will notify you via an in-app message and require you to acknowledge before continuing to use the app.
+- For **material changes** (changes that affect your rights, prices, or core obligations), we will inform you in advance, for example in the app, on this page or by email.
 - For **minor changes** (typo fixes, clarifications, adding new third-party services without changing data use), we will not actively notify but the updated version will be available at the same URL.
 
 If you don't agree with material changes, you should stop using the app and may request account deletion before the new Terms take effect. Continued use of the app after a material change constitutes acceptance.
@@ -332,9 +299,9 @@ Any dispute arising from these Terms or your use of the app will be brought befo
 
 Before filing a legal claim, please try to resolve disputes by emailing **info@quizvibe.se**. We aim to respond within 30 days and resolve most issues informally.
 
-### 14.4 EU online dispute resolution
+### 14.4 Consumer dispute resolution
 
-If you are a consumer in the EU, you have the right to use the European Commission's Online Dispute Resolution platform: https://ec.europa.eu/consumers/odr/
+If you are a consumer and we cannot resolve a dispute together, you may be able to refer it to the Swedish National Board for Consumer Disputes (Allmänna reklamationsnämnden, ARN), https://www.arn.se/, subject to its eligibility requirements.
 
 ---
 
@@ -354,7 +321,7 @@ Our failure to enforce a provision of these Terms is not a waiver of our right t
 
 ### 15.4 Assignment
 
-You may not assign your rights or obligations under these Terms without our written consent. We may assign these Terms (e.g., if we ever incorporate QuizVibe as a company) with notice to you.
+You may not assign your rights or obligations under these Terms without our written consent. We may assign these Terms (for example, if QuizVibe is transferred to another company) with notice to you.
 
 ### 15.5 No third-party beneficiaries
 
