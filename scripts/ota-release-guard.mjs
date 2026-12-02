@@ -96,18 +96,34 @@ if (cmd === 'verify') {
   abortIfErrors('git/env-files');
 
   // 2. EAS environment
-  const envText = sh(`npx eas env:list --environment ${profile.easEnvironment} --format long --include-sensitive --non-interactive`, { quiet: true });
+  let envText = '';
+  try {
+    envText = sh(`npx eas env:list --environment ${profile.easEnvironment} --format long --include-sensitive`, { quiet: true });
+  } catch (e) {
+    fail(`eas env:list failed: ${String(e.stdout || e.message).split('\n')[0]}`);
+  }
+  abortIfErrors('EAS environment');
   const envErrors = checkEnv(parseEasEnvList(envText), profile);
   envErrors.forEach(fail);
   if (!envErrors.length) ok(`EAS environment "${profile.easEnvironment}" matches profile`);
   abortIfErrors('EAS environment');
 
   // 3. fingerprint
-  const fp = fingerprint();
-  if (fp !== expectedRuntime) fail(`runtime fingerprint ${fp} != expected ${expectedRuntime}`);
-  else ok(`fingerprint ${fp}`);
+  let fp = '';
+  try {
+    fp = fingerprint();
+  } catch (e) {
+    fail(`fingerprint generation failed: ${e.message}`);
+  }
+  if (fp && fp !== expectedRuntime) fail(`runtime fingerprint ${fp} != expected ${expectedRuntime}`);
+  else if (fp) ok(`fingerprint ${fp}`);
   if (buildId) {
-    const b = JSON.parse(sh(`npx eas build:view ${buildId} --json`, { quiet: true }));
+    let b = {};
+    try {
+      b = JSON.parse(sh(`npx eas build:view ${buildId} --json`, { quiet: true }));
+    } catch (e) {
+      fail(`eas build:view ${buildId} failed: ${e.message}`);
+    }
     if (b.runtimeVersion !== expectedRuntime) fail(`EAS build ${buildId} runtime ${b.runtimeVersion} != expected ${expectedRuntime}`);
     else ok(`EAS build ${buildId} runtime matches (build ${b.appBuildVersion}, channel ${b.channel})`);
     if (b.channel && b.channel !== profile.channel) fail(`EAS build channel ${b.channel} != profile channel ${profile.channel}`);
@@ -116,7 +132,12 @@ if (cmd === 'verify') {
 
   // 4. export with cleared cache
   rmSync(outDir, { recursive: true, force: true });
-  sh(`npx eas env:exec ${profile.easEnvironment} "npx expo export --platform ios --output-dir ${outDir} --clear" --non-interactive`);
+  try {
+    sh(`npx eas env:exec ${profile.easEnvironment} "npx expo export --platform ios --output-dir ${outDir} --clear" --non-interactive`, { quiet: true });
+  } catch (e) {
+    fail(`export failed: ${String(e.stderr || e.message).split('\n').filter(Boolean).slice(-1)[0]}`);
+  }
+  abortIfErrors('export');
   const bundle = findBundle(outDir);
   if (!bundle) fail('export produced no iOS .hbc bundle');
   abortIfErrors('export');
