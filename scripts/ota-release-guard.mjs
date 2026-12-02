@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // OTA release guard — MANDATORY for every production OTA (Peter 2026-12-02).
 //
-//   node scripts/ota-release-guard.mjs verify  --profile production --expected-runtime <fp> [--build-id <easBuildId>] [--require <str>]... [--out <dir outside the repo>]
+//   node scripts/ota-release-guard.mjs verify  --profile production --expected-runtime <fp> --build-id <easBuildId> [--require <str>]... [--out <dir outside the repo>]
 //   node scripts/ota-release-guard.mjs publish --record <outDir>.record.json --confirm <checksum>
 //
 // verify (read-only towards EAS; writes only the local export + record):
@@ -85,8 +85,10 @@ if (cmd === 'verify') {
   const git0 = gitState();
   const outDir = resolve(opt('out') ?? join('..', 'qv-ota-exports', `${profileName}-${git0.head.slice(0, 7)}`));
   const extra = opt('require', true);
-  if (!profile || !expectedRuntime) {
-    console.error('usage: verify --profile production|preview --expected-runtime <fp> [--build-id <id>] [--require <str>] [--out dir]');
+  // --build-id is mandatory: the expected runtime must be checked against the
+  // EAS build record of the binary the update targets, not typed from memory.
+  if (!profile || !expectedRuntime || !buildId) {
+    console.error('usage: verify --profile production|preview --expected-runtime <fp> --build-id <easBuildId> [--require <str>] [--out dir]');
     process.exit(2);
   }
 
