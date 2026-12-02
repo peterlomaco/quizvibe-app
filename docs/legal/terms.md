@@ -54,7 +54,7 @@ If you are using the app on behalf of someone else (e.g., a parent setting up a 
 
 ## 3. Apple's Standard EULA also applies
 
-In addition to these Terms, your use of QuizVibe on iOS is governed by **Apple's Standard End User License Agreement (EULA)** for licensed apps, which is incorporated by reference. You can read it here: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+In addition to these Terms, your use of QuizVibe on iOS is governed by **Apple's Standard End User License Agreement (EULA)** for licensed apps, which is incorporated by reference. You can read it here: <https://www.apple.com/legal/internet-services/itunes/dev/stdeula/>
 
 Where these Terms and Apple's Standard EULA conflict, **Apple's Standard EULA controls for matters relating to the iOS license itself** (e.g., installation, device limits, software restrictions). Our Terms control for matters specific to QuizVibe (gameplay, content, accounts, our purchases).
 
@@ -138,7 +138,7 @@ QuizVibe presents quiz questions that include:
 - **Text hints** — short factual clues (for example profession, era, notable works, or career milestones) compiled from open knowledge sources such as Wikidata and Wikipedia, which publish under open licenses (typically CC0 or Creative Commons), and edited by us.
 - **Question text and gameplay structure** — written and designed by us. These are our intellectual property.
 
-Your use of YouTube content within QuizVibe is also governed by **YouTube's Terms of Service**: https://www.youtube.com/t/terms. If you don't agree to YouTube's terms, you cannot use the parts of QuizVibe that play YouTube clips.
+Your use of YouTube content within QuizVibe is also governed by **YouTube's Terms of Service**: <https://www.youtube.com/t/terms>. If you don't agree to YouTube's terms, you cannot use the parts of QuizVibe that play YouTube clips.
 
 ### 7.2 No download or extraction
 
@@ -174,7 +174,7 @@ From time to time we may offer QuizVibe Premium free of charge for a limited per
 
 ### 8.4 Restoring purchases
 
-The app includes a "Restore Purchases" function, which asks Apple for purchases made with your Apple ID. All payments, if any, are processed by Apple under Apple's terms (https://www.apple.com/legal/internet-services/itunes/); we never see your payment details. Refunds for any Apple purchase are requested through Apple at https://reportaproblem.apple.com/. Your statutory consumer rights are not affected.
+The app includes a "Restore Purchases" function, which asks Apple for purchases made with your Apple ID. All payments, if any, are processed by Apple under Apple's terms (<https://www.apple.com/legal/internet-services/itunes/>); we never see your payment details. Refunds for any Apple purchase are requested through Apple at <https://reportaproblem.apple.com/>. Your statutory consumer rights are not affected.
 
 ### 8.5 Virtual items have no real-world value
 
@@ -203,7 +203,7 @@ Quiz content includes references to people, songs, films, places, and events. Th
 
 QuizVibe includes open-source libraries (React Native, Expo, Supabase client, etc.) that are licensed under their respective open-source licenses. A list of these libraries and their licenses is available on request via info@quizvibe.se.
 
-The QuizVibe app's own source code is hosted on GitHub at https://github.com/peterlomaco/quizvibe-app and is visible publicly, but its visibility does **not** constitute an open-source license — see Section 9.1.
+The QuizVibe app's own source code is hosted on GitHub at <https://github.com/peterlomaco/quizvibe-app> and is visible publicly, but its visibility does **not** constitute an open-source license — see Section 9.1.
 
 ---
 
@@ -301,7 +301,7 @@ Before filing a legal claim, please try to resolve disputes by emailing **info@q
 
 ### 14.4 Consumer dispute resolution
 
-If you are a consumer and we cannot resolve a dispute together, you may be able to refer it to the Swedish National Board for Consumer Disputes (Allmänna reklamationsnämnden, ARN), https://www.arn.se/, subject to its eligibility requirements.
+If you are a consumer and we cannot resolve a dispute together, you may be able to refer it to the Swedish National Board for Consumer Disputes (Allmänna reklamationsnämnden, ARN), <https://www.arn.se/>, subject to its eligibility requirements.
 
 ---
 

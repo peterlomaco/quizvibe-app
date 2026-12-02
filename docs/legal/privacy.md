@@ -148,45 +148,45 @@ These providers process data on our behalf, except where we say otherwise.
 - Our database is in Supabase's EU region (AWS, Ireland). Supabase support, some infrastructure and its sub-processors are outside the EU (section 6).
 - Our server functions may run in the data centre closest to the user.
 - Contracting entity: Supabase Pte. Ltd.
-- https://supabase.com/privacy
+- <https://supabase.com/privacy>
 
 ### 5.2 RevenueCat: purchases
 - Receives your user ID and purchase information from Apple to manage and restore purchases.
-- https://www.revenuecat.com/privacy
+- <https://www.revenuecat.com/privacy>
 
 ### 5.3 YouTube (Google): video clips
-- QuizVibe uses **YouTube API Services** to play clips in YouTube's embedded player. By using QuizVibe you agree to be bound by the **YouTube Terms of Service** (https://www.youtube.com/t/terms).
+- QuizVibe uses **YouTube API Services** to play clips in YouTube's embedded player. By using QuizVibe you agree to be bound by the **YouTube Terms of Service** (<https://www.youtube.com/t/terms>).
 - **When does your device connect to YouTube?**
   - when a clip starts, which happens automatically (autoplay) when a question appears;
   - before a game, when the app preloads the player.
 - **What Google collects:** data such as your IP address, device information and the videos played. Google may **place, access or recognise cookies or similar technologies** (such as local storage) in the app's embedded browser, and may **show ads**, including ads that may be personalised.
-- **Who is responsible:** Google handles this data under the **Google Privacy Policy** (http://www.google.com/policies/privacy).
+- **Who is responsible:** Google handles this data under the **Google Privacy Policy** (<http://www.google.com/policies/privacy>).
 - This section informs you about Google's processing. It is not a request for, or a record of, your consent.
 - **What QuizVibe sends and stores:** we send YouTube no account data, and we do not receive or store YouTube user data.
 - **Availability check:** before a game, the app asks YouTube whether each clip is still available, sending only the video ID.
-- **Your controls:** you can manage Google's access to your Google account at https://security.google.com/settings/security/permissions.
+- **Your controls:** you can manage Google's access to your Google account at <https://security.google.com/settings/security/permissions>.
 
 ### 5.4 Expo (650 Industries, Inc.): app updates
 - Delivers app updates and receives the technical data in section 1.6. Expo deletes the error messages after a few days.
-- https://expo.dev/privacy
+- <https://expo.dev/privacy>
 
 ### 5.5 Resend (Plus Five Five, Inc.): email delivery
 - Sends confirmation, password-reset and welcome emails, and receives your email address and Player Name.
 - Its logs are stored in the United States.
-- https://resend.com/legal/privacy-policy
+- <https://resend.com/legal/privacy-policy>
 
 ### 5.6 Apple: App Store
 - Apple handles downloads and payments under its own policy; we never see your payment details.
-- https://www.apple.com/legal/privacy/
+- <https://www.apple.com/legal/privacy/>
 
 ### 5.7 Spotify: optional link
 - Some questions open a track in the Spotify app through a link, and the app checks whether Spotify is installed on your device.
 - QuizVibe does not connect to or exchange data with Spotify.
-- https://www.spotify.com/legal/privacy-policy/
+- <https://www.spotify.com/legal/privacy-policy/>
 
 ### 5.8 GitHub: website
 - Our website quizvibe.se, including this policy, is hosted on GitHub Pages. GitHub processes visitors' technical data.
-- https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+- <https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement>
 
 ## 6. International transfers
 - **Where data is stored.** We store account and game data mainly in the EU (Supabase, AWS region Ireland).
@@ -215,7 +215,7 @@ You have the right to:
 
 **How to exercise them:** email info@quizvibe.se with the subject "Privacy: request". We handle requests without undue delay and answer at the latest within one month.
 
-**Complaints:** you can complain to the Swedish Authority for Privacy Protection (IMY), https://www.imy.se.
+**Complaints:** you can complain to the Swedish Authority for Privacy Protection (IMY), <https://www.imy.se>.
 
 ## 9. Age
 - The minimum age for QuizVibe is 15. The app checks eligibility from the birth year you enter: registration and guest play only accept birth years that make you at least 15 this year. We do not verify your identity or exact age.
