@@ -366,7 +366,7 @@ items:
     correctNames: ["Leonardo", "Michelangelo"]
     distractorNames: ["Garfield", "Snoopy", "Popeye", "He-Man"]
     youtubeClips:
-      - videoId: "MapBJJvjhoI"
+      - videoId: "IHvzw4Ibuho"
         startSec: 0
         endSec: 30
         channelTitle: "Dalton Barron"
