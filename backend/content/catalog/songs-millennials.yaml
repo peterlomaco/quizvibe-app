@@ -1388,23 +1388,6 @@ items:
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
     region: ["unknown-region"]
-  - id: niamh-kavanagh-in-your-eyes
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "In Your Eyes — Niamh Kavanagh"
-    correctYear: 1993
-    probability: 68
-    wikimediaSearchHints: ["Niamh Kavanagh In Your Eyes Eurovision 1993 Ireland"]
-    answerMethods: ["timeline"]
-    spotifyTrackId: "7LBBL20GLOtjBJwxgVmzPK"
-    region: ["europe"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "pysQioMtrAU"
-        startSec: 5
-        endSec: 20
-        channelTitle: "Eurovision Song Contest"
-        notes: "ESC 1993 vinnare — Irland."
-    genrePackages: ["Eurovision"]
   - id: paul-harrington-rock-n-roll-kids
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Rock 'n' Roll Kids — Paul Harrington & Charlie McGettigan"
@@ -1760,8 +1743,8 @@ items:
     spotifyTrackId: "7Dbg5O9nNWu6SWxDjJ9qoq"
     youtubeClips:
       - videoId: "YkADj0TPrJA"
-        startSec: 5
-        endSec: 35
+        startSec: 35
+        endSec: 65
         notes: "Peter-kurerad 2026-08-14, startSec angiven av Peter. Kanal ej verifierad."
     notes: "correctYear = singeln (5 jan 1981), strax fore albumet Face Value (13 feb 1981)."
     region: ["global"]
@@ -3640,8 +3623,8 @@ items:
     genrePackages: ["Film edition"]
     youtubeClips:
       - videoId: "v6Mzz9mLcsg"
-        startSec: 20
-        endSec: 50
+        startSec: 75
+        endSec: 105
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1318)."
   - id: neneh-cherry-manchild
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]

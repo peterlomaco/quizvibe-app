@@ -6604,8 +6604,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "YkADj0TPrJA",
-        "startSec": 5,
-        "endSec": 35,
+        "startSec": 35,
+        "endSec": 65,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14, startSec angiven av Peter. Kanal ej verifierad."
       }
@@ -11166,8 +11166,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "v6Mzz9mLcsg",
-        "startSec": 20,
-        "endSec": 50,
+        "startSec": 75,
+        "endSec": 105,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1318)."
       }
@@ -15583,39 +15583,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "channelTitle": "MariahCareyVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). OBS: detta ar Vevo-kanalens LIVE-version, inte studioinspelningen."
-      }
-    ]
-  },
-  {
-    "id": "niamh-kavanagh-in-your-eyes",
-    "displayName": "In Your Eyes — Niamh Kavanagh",
-    "correctYear": 1993,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 68,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "europe"
-    ],
-    "genrePackages": [
-      "Eurovision"
-    ],
-    "inBaseCatalog": false,
-    "spotifyTrackId": "7LBBL20GLOtjBJwxgVmzPK",
-    "youtubeClips": [
-      {
-        "videoId": "pysQioMtrAU",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
-        "license": "standard",
-        "notes": "ESC 1993 vinnare — Irland."
       }
     ]
   },
@@ -23395,6 +23362,38 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
+    "id": "enrique-iglesias-hero",
+    "displayName": "Hero — Enrique Iglesias",
+    "correctYear": 2001,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 82,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Peace & Love"
+    ],
+    "inBaseCatalog": false,
+    "youtubeClips": [
+      {
+        "videoId": "koJlIGDImiU",
+        "startSec": 10,
+        "endSec": 40,
+        "channelTitle": "EnriqueIglesiasVEVO",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
+      }
+    ]
+  },
+  {
     "id": "fat-joe-what-s-luv",
     "displayName": "What's Luv? — Fat Joe ft. Ashanti",
     "correctYear": 2001,
@@ -24667,6 +24666,38 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "channelTitle": "BritneySpearsVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
+      }
+    ]
+  },
+  {
+    "id": "chingy-one-call-away",
+    "displayName": "One Call Away — Chingy ft. J. Weav",
+    "correctYear": 2003,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 75,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
+    "youtubeClips": [
+      {
+        "videoId": "zhPiBZLun5k",
+        "startSec": 0,
+        "endSec": 30,
+        "channelTitle": "ChingyVEVO",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video. correctYear = albumet Jackpot (2003), före singeln."
       }
     ]
   },
@@ -26027,6 +26058,34 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2005 vinnare — Grekland."
+      }
+    ]
+  },
+  {
+    "id": "jennifer-lopez-get-right",
+    "displayName": "Get Right — Jennifer Lopez",
+    "correctYear": 2005,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 80,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "1WIsnC-h1d0",
+        "startSec": 103,
+        "endSec": 133,
+        "channelTitle": "JenniferLopezVEVO",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -28379,12 +28438,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "28qkNp9shSV8AQrBwxZf48",
     "youtubeClips": [
       {
-        "videoId": "B3SSPURxGJ0",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "Mando Diao - Topic",
+        "videoId": "qkyRHRIvoGo",
+        "startSec": 3,
+        "endSec": 33,
+        "channelTitle": "Mando Diao",
         "license": "standard",
-        "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+        "notes": "Peter-kurerad 2026-12-07. Officiell video (ersatte Topic-klippet B3SSPURxGJ0)."
       }
     ]
   },
@@ -28963,6 +29022,37 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "channelTitle": "KatyPerryVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 10 angiven av Peter."
+      }
+    ]
+  },
+  {
+    "id": "kesha-we-r-who-we-r",
+    "displayName": "We R Who We R — Kesha",
+    "correctYear": 2010,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 80,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "mXvmSaE0JXA",
+        "startSec": 5,
+        "endSec": 35,
+        "channelTitle": "keshaVEVO",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -31051,6 +31141,37 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "channelTitle": "Marvel Entertainment",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Marvel-trailer, ingen ar-spoiler. parentControlled=true per Film.xlsx."
+      }
+    ]
+  },
+  {
+    "id": "will-i-am-scream-and-shout",
+    "displayName": "Scream & Shout — will.i.am ft. Britney Spears",
+    "correctYear": 2012,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 82,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "kYtGl1dX5qI",
+        "startSec": 0,
+        "endSec": 30,
+        "channelTitle": "williamVEVO",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -33683,11 +33804,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "4IbRT6Vfl_U",
-        "startSec": 0,
+        "startSec": 3,
         "endSec": 175,
         "channelTitle": "Drake - Topic",
         "license": "standard",
         "notes": "2026-09-23: ersatte re-upload ki0Ocze98U8 (Billion Stars) som gav Video unavailable i TestFlight (SE)."
+      },
+      {
+        "videoId": "jCuN2iWFul4",
+        "startSec": 3,
+        "endSec": 175,
+        "channelTitle": "TheDrakeMusic4K",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Inofficiell re-upload, reservklipp."
       }
     ]
   },
@@ -35573,7 +35702,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "XcXNVsNgdwg",
-        "startSec": 0,
+        "startSec": 3,
         "endSec": 30,
         "channelTitle": "Arvingarna",
         "license": "standard",
@@ -37683,6 +37812,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "startSec": 15,
         "endSec": 30,
         "license": "standard"
+      },
+      {
+        "videoId": "FyjnbSsZ2tc",
+        "startSec": 0,
+        "endSec": 15,
+        "channelTitle": "Dasha",
+        "license": "standard",
+        "notes": "Officiell musikvideo, Peter-kurerad 2026-12-07."
       }
     ]
   },

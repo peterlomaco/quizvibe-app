@@ -859,11 +859,11 @@ items:
     genrePackages: ["Disco & Pop"]
     spotifyTrackId: "28qkNp9shSV8AQrBwxZf48"
     youtubeClips:
-      - videoId: "B3SSPURxGJ0"
-        startSec: 30
-        endSec: 45
-        channelTitle: "Mando Diao - Topic"
-        notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+      - videoId: "qkyRHRIvoGo"
+        startSec: 3
+        endSec: 33
+        channelTitle: "Mando Diao"
+        notes: "Peter-kurerad 2026-12-07. Officiell video (ersatte Topic-klippet B3SSPURxGJ0)."
   - id: rihanna-diamonds
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Diamonds — Rihanna"
@@ -5340,3 +5340,82 @@ items:
       - videoId: "SgM3r8xKfGE"
         startSec: 40
         endSec: 55
+  - id: will-i-am-scream-and-shout
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Scream & Shout — will.i.am ft. Britney Spears"
+    correctYear: 2012
+    probability: 82
+    wikimediaSearchHints: ["will.i.am ft. Britney Spears Scream & Shout 2012"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
+    inBaseCatalog: true
+    region: ["global"]
+    youtubeClips:
+      - videoId: "kYtGl1dX5qI"
+        startSec: 0
+        endSec: 30
+        channelTitle: "williamVEVO"
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: jennifer-lopez-get-right
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Get Right — Jennifer Lopez"
+    correctYear: 2005
+    probability: 80
+    wikimediaSearchHints: ["Jennifer Lopez Get Right 2005"]
+    answerMethods: ["timeline"]
+    inBaseCatalog: true
+    region: ["global"]
+    youtubeClips:
+      - videoId: "1WIsnC-h1d0"
+        startSec: 103
+        endSec: 133
+        channelTitle: "JenniferLopezVEVO"
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: enrique-iglesias-hero
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Hero — Enrique Iglesias"
+    correctYear: 2001
+    probability: 82
+    wikimediaSearchHints: ["Enrique Iglesias Hero 2001"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Peace & Love"]
+    inBaseCatalog: false
+    region: ["global"]
+    youtubeClips:
+      - videoId: "koJlIGDImiU"
+        startSec: 10
+        endSec: 40
+        channelTitle: "EnriqueIglesiasVEVO"
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: kesha-we-r-who-we-r
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "We R Who We R — Kesha"
+    correctYear: 2010
+    probability: 80
+    wikimediaSearchHints: ["Kesha We R Who We R 2010"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
+    inBaseCatalog: true
+    region: ["global"]
+    youtubeClips:
+      - videoId: "mXvmSaE0JXA"
+        startSec: 5
+        endSec: 35
+        channelTitle: "keshaVEVO"
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: chingy-one-call-away
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "One Call Away — Chingy ft. J. Weav"
+    correctYear: 2003
+    probability: 75
+    wikimediaSearchHints: ["Chingy One Call Away Jackpot 2003"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
+    inBaseCatalog: false
+    region: ["global"]
+    youtubeClips:
+      - videoId: "zhPiBZLun5k"
+        startSec: 0
+        endSec: 30
+        channelTitle: "ChingyVEVO"
+        notes: "Peter-kurerad 2026-12-07. Officiell video. correctYear = albumet Jackpot (2003), före singeln."

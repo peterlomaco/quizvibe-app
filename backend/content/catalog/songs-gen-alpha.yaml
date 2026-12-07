@@ -134,10 +134,15 @@ items:
     genrePackages: ["Hip Hop"]
     youtubeClips:
       - videoId: "4IbRT6Vfl_U"
-        startSec: 0
+        startSec: 3
         endSec: 175
         channelTitle: "Drake - Topic"
         notes: "2026-09-23: ersatte re-upload ki0Ocze98U8 (Billion Stars) som gav Video unavailable i TestFlight (SE)."
+      - videoId: "jCuN2iWFul4"
+        startSec: 3
+        endSec: 175
+        channelTitle: "TheDrakeMusic4K"
+        notes: "Peter-kurerad 2026-12-07. Inofficiell re-upload, reservklipp."
     region: ["global"]
   - id: chainsmokers-closer
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1135,7 +1140,7 @@ items:
     spotifyTrackId: "0pGX4KgirIW7JAHh93rzPU"
     youtubeClips:
       - videoId: "XcXNVsNgdwg"
-        startSec: 0
+        startSec: 3
         endSec: 30
         channelTitle: "Arvingarna"
         notes: "Officiell video från Arvingarna-kanalen 2019."
@@ -3142,6 +3147,11 @@ items:
       - videoId: "qx7gZxLCs1c"
         startSec: 15
         endSec: 30
+      - videoId: "FyjnbSsZ2tc"
+        startSec: 0
+        endSec: 15
+        channelTitle: "Dasha"
+        notes: "Officiell musikvideo, Peter-kurerad 2026-12-07."
   - id: naughty-boy-la-la-la
     displayName: "La La La — Naughty Boy ft. Sam Smith"
     correctYear: 2013

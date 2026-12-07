@@ -734,16 +734,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Natalie Imbruglia"]
     answerMethods: ["name-letters"]
-  - id: niamh-kavanagh
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Niamh Kavanagh"
-    correctYear: 1968
-    probability: 65
-    region: ["europe"]
-    inBaseCatalog: false
-    genrePackages: ["Eurovision"]
-    wikimediaSearchHints: ["Niamh Kavanagh"]
-    answerMethods: ["name-letters"]
   - id: psy
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "PSY"
