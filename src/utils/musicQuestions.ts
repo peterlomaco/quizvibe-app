@@ -33803,20 +33803,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "1zi7xx7UVEFkmKfv06H8x0",
     "youtubeClips": [
       {
-        "videoId": "4IbRT6Vfl_U",
+        "videoId": "u4RFOL9lKUI",
         "startSec": 3,
-        "endSec": 175,
-        "channelTitle": "Drake - Topic",
+        "endSec": 33,
+        "channelTitle": "TRAPHUB",
         "license": "standard",
-        "notes": "2026-09-23: ersatte re-upload ki0Ocze98U8 (Billion Stars) som gav Video unavailable i TestFlight (SE)."
+        "notes": "Peter-kurerad 2026-12-07. Inofficiell re-upload (TRAPHUB); ersatte 4IbRT6Vfl_U (Drake - Topic) och reservklippet jCuN2iWFul4."
       },
       {
-        "videoId": "jCuN2iWFul4",
+        "videoId": "ki0Ocze98U8",
         "startSec": 3,
-        "endSec": 175,
-        "channelTitle": "TheDrakeMusic4K",
+        "endSec": 33,
+        "channelTitle": "Billion Stars",
         "license": "standard",
-        "notes": "Peter-kurerad 2026-12-07. Inofficiell re-upload, reservklipp."
+        "notes": "Peter-kurerad 2026-12-07, reservklipp. OBS: gav Video unavailable i TestFlight (SE) 2026-09-23."
       }
     ]
   },
@@ -36300,6 +36300,38 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 38,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 ur YT-lista (xlsx)."
+      }
+    ]
+  },
+  {
+    "id": "anis-don-demina-vem-e-som-oss",
+    "displayName": "Vem e som oss — Anis Don Demina",
+    "correctYear": 2020,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 78,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "sweden"
+    ],
+    "genrePackages": [
+      "Melodifestivalen",
+      "100% in swedish"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "9rlWQsPQQWc",
+        "startSec": 3,
+        "endSec": 33,
+        "channelTitle": "Melodifestivalen",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Melodifestivalen 2020 (5:a i finalen)."
       }
     ]
   },
@@ -38793,6 +38825,39 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
+    "id": "anis-don-demina-superman",
+    "displayName": "Superman — Anis Don Demina feat. Pontus",
+    "correctYear": 2026,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 75,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "sweden"
+    ],
+    "genrePackages": [
+      "100% in swedish",
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
+    "youtubeClips": [
+      {
+        "videoId": "zox7UYTdBic",
+        "startSec": 0,
+        "endSec": 30,
+        "channelTitle": "Anis Don Demina",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell musikvideo. Singel 25 sep 2026."
+      }
+    ]
+  },
+  {
     "id": "bolaget-det-ligger-nat-i-luften",
     "displayName": "Det ligger nåt i luften — Bolaget",
     "correctYear": 2026,
@@ -38998,6 +39063,42 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 50,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-20 ur YT-lista (xlsx)."
+      }
+    ]
+  },
+  {
+    "id": "justice-flower-in-a-hurricane",
+    "displayName": "Flower in a Hurricane — Justice ft. Tame Impala, SZA & King Gizzard & the Lizard Wizard",
+    "correctYear": 2026,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 75,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "5dPwBWvmcbQ",
+        "startSec": 30,
+        "endSec": 60,
+        "channelTitle": "Justice",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video. Singel 15 okt 2026 (GTA VI-soundtracket)."
+      },
+      {
+        "videoId": "UIRwXOqHNXU",
+        "startSec": 30,
+        "endSec": 60,
+        "channelTitle": "Vibe Music",
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07, reservklipp."
       }
     ]
   },

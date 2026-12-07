@@ -133,16 +133,16 @@ items:
     spotifyTrackId: "1zi7xx7UVEFkmKfv06H8x0"
     genrePackages: ["Hip Hop"]
     youtubeClips:
-      - videoId: "4IbRT6Vfl_U"
+      - videoId: "u4RFOL9lKUI"
         startSec: 3
-        endSec: 175
-        channelTitle: "Drake - Topic"
-        notes: "2026-09-23: ersatte re-upload ki0Ocze98U8 (Billion Stars) som gav Video unavailable i TestFlight (SE)."
-      - videoId: "jCuN2iWFul4"
+        endSec: 33
+        channelTitle: "TRAPHUB"
+        notes: "Peter-kurerad 2026-12-07. Inofficiell re-upload (TRAPHUB); ersatte 4IbRT6Vfl_U (Drake - Topic) och reservklippet jCuN2iWFul4."
+      - videoId: "ki0Ocze98U8"
         startSec: 3
-        endSec: 175
-        channelTitle: "TheDrakeMusic4K"
-        notes: "Peter-kurerad 2026-12-07. Inofficiell re-upload, reservklipp."
+        endSec: 33
+        channelTitle: "Billion Stars"
+        notes: "Peter-kurerad 2026-12-07, reservklipp. OBS: gav Video unavailable i TestFlight (SE) 2026-09-23."
     region: ["global"]
   - id: chainsmokers-closer
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3516,3 +3516,53 @@ items:
       - videoId: "LjxulQ1bEWg"
         startSec: 0
         endSec: 15
+  - id: justice-flower-in-a-hurricane
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Flower in a Hurricane — Justice ft. Tame Impala, SZA & King Gizzard & the Lizard Wizard"
+    correctYear: 2026
+    probability: 75
+    wikimediaSearchHints: ["Justice Flower in a Hurricane GTA VI 2026"]
+    answerMethods: ["timeline"]
+    region: ["global"]
+    youtubeClips:
+      - videoId: "5dPwBWvmcbQ"
+        startSec: 30
+        endSec: 60
+        channelTitle: "Justice"
+        notes: "Peter-kurerad 2026-12-07. Officiell video. Singel 15 okt 2026 (GTA VI-soundtracket)."
+      - videoId: "UIRwXOqHNXU"
+        startSec: 30
+        endSec: 60
+        channelTitle: "Vibe Music"
+        notes: "Peter-kurerad 2026-12-07, reservklipp."
+  - id: anis-don-demina-superman
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Superman — Anis Don Demina feat. Pontus"
+    correctYear: 2026
+    probability: 75
+    wikimediaSearchHints: ["Anis Don Demina Superman Pontus 2026"]
+    answerMethods: ["timeline"]
+    genrePackages: ["100% in swedish", "Dance Music"]
+    inBaseCatalog: false
+    region: ["sweden"]
+    youtubeClips:
+      - videoId: "zox7UYTdBic"
+        startSec: 0
+        endSec: 30
+        channelTitle: "Anis Don Demina"
+        notes: "Peter-kurerad 2026-12-07. Officiell musikvideo. Singel 25 sep 2026."
+  - id: anis-don-demina-vem-e-som-oss
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Vem e som oss — Anis Don Demina"
+    correctYear: 2020
+    probability: 78
+    wikimediaSearchHints: ["Anis Don Demina Vem e som oss Melodifestivalen 2020"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Melodifestivalen", "100% in swedish"]
+    region: ["sweden"]
+    youtubeClips:
+      - videoId: "9rlWQsPQQWc"
+        startSec: 3
+        endSec: 33
+        channelTitle: "Melodifestivalen"
+        notes: "Peter-kurerad 2026-12-07. Melodifestivalen 2020 (5:a i finalen)."
