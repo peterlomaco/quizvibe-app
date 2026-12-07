@@ -10,7 +10,8 @@
 //   3. runtime fingerprint == --expected-runtime (and == EAS build record if --build-id)
 //   4. export with a CLEARED Metro cache via `eas env:exec <env>` (iOS)
 //   5. bundle scan: PROD/STAGING URLs, STAGING-only markers, extra --require strings
-//   6. checksum of the export, channel/branch baseline, rollback + publish commands
+//   6. checksum of the export, channel/branch mapping, the group live for THIS
+//      runtime (update:list), rollback (= republish that group) + publish commands
 //   → writes <out>.record.json; exit 1 on ANY mismatch.
 //
 // publish (NOT for use without Peter's explicit go):
@@ -24,6 +25,7 @@ import { join, resolve } from 'node:path';
 import {
   PROFILES,
   checkEnv,
+  currentGroupForRuntime,
   dirChecksum,
   forbiddenEnvFiles,
   isCleanGitStatus,
@@ -161,15 +163,33 @@ if (cmd === 'verify') {
   const checksum = dirChecksum(outDir);
   ok(`export checksum ${checksum}`);
   let baseline = null;
+  let currentGroup = null;
   try {
+    // channel → branch mapping only; channel:view lists just the branch's
+    // newest group across ALL runtimes, so it cannot give the live group.
     const ch = JSON.parse(sh(`npx eas channel:view ${profile.channel} --json --non-interactive`, { quiet: true }));
     const br = ch.currentPage.updateBranches.find((x) => x.name === profile.branch);
     if (!br) fail(`channel ${profile.channel} does not map to branch ${profile.branch}`);
-    baseline = (br?.updateGroups ?? []).map((g) => ({ group: g[0].group, runtimeVersion: g[0].runtimeVersion, createdAt: g[0].createdAt }));
-    const forRuntime = baseline.filter((g) => g.runtimeVersion === expectedRuntime);
-    ok(`baseline: ${forRuntime.length ? `current group for runtime = ${forRuntime[0].group}` : 'no update for this runtime (devices run the embedded bundle)'}`);
   } catch (e) {
     fail(`could not read channel ${profile.channel}: ${e.message}`);
+  }
+  try {
+    const list = JSON.parse(
+      sh(
+        `npx eas update:list --branch ${profile.branch} --platform ios --runtime-version ${expectedRuntime} --limit 10 --json --non-interactive`,
+        { quiet: true },
+      ),
+    );
+    baseline = (list.currentPage ?? []).map((u) => ({
+      group: u.group,
+      runtimeVersion: u.runtimeVersion,
+      isRollBackToEmbedded: !!u.isRollBackToEmbedded,
+      message: u.message,
+    }));
+    currentGroup = currentGroupForRuntime(baseline, expectedRuntime);
+    ok(`baseline: ${currentGroup ? `live group for runtime = ${currentGroup}` : 'no update for this runtime (devices run the embedded bundle)'}`);
+  } catch (e) {
+    fail(`could not list updates on branch ${profile.branch} for runtime ${expectedRuntime}: ${e.message}`);
   }
   abortIfErrors('baseline');
 
@@ -185,7 +205,8 @@ if (cmd === 'verify') {
     checksum,
     requiredExtraStrings: extra,
     baseline,
-    rollbackCommand: rollbackCommand(profile, expectedRuntime),
+    liveGroupBeforePublish: currentGroup,
+    rollbackCommand: rollbackCommand(profile, expectedRuntime, currentGroup),
     publishCommand: publishCommand(profile, outDir, message),
     postPublishSmokeTest: 'CLAUDE.md → "OTA release guard" → smoke test',
   };

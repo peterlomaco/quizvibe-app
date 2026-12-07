@@ -138,7 +138,32 @@ export function forbiddenEnvFiles(fileNames) {
   return fileNames.filter((n) => /^\.env(\..+)?$/.test(n) && n !== '.env.example');
 }
 
-export function rollbackCommand(profile, runtime) {
+/**
+ * The update group devices of `runtime` are served right now, from
+ * `eas update:list --branch <b> --platform ios --runtime-version <rt> --json`
+ * (`currentPage`, newest first). null = devices run the embedded bundle
+ * (no update for the runtime, or the newest one is a roll-back-to-embedded).
+ *
+ * Do NOT use `eas channel:view` for this: it returns only the branch's newest
+ * group across ALL runtimes, so another build's update (e.g. the Build 40 gate)
+ * hides the group that is live for this runtime (bug found 2026-12-07: S8 was
+ * live but the guard reported "no update" and printed a rollback that would
+ * have dropped S8).
+ */
+export function currentGroupForRuntime(updates, runtime) {
+  const newest = (updates ?? []).find((u) => u.runtimeVersion === runtime);
+  if (!newest || newest.isRollBackToEmbedded) return null;
+  return newest.group;
+}
+
+/**
+ * Rollback = restore what is live BEFORE this publish: republish that group,
+ * or roll back to the embedded bundle when no update was live.
+ */
+export function rollbackCommand(profile, runtime, currentGroup = null) {
+  if (currentGroup) {
+    return `npx eas update:republish --group ${currentGroup} --platform ios --message "Rollback to ${currentGroup.slice(0, 8)} (runtime ${runtime.slice(0, 8)})" --non-interactive`;
+  }
   return `npx eas update:roll-back-to-embedded --branch ${profile.branch} --platform ios --runtime-version ${runtime} --message "Rollback to embedded (${runtime.slice(0, 8)})"`;
 }
 

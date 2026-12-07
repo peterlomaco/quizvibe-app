@@ -9,6 +9,7 @@ import {
   PROFILES,
   SUPABASE,
   checkEnv,
+  currentGroupForRuntime,
   dirChecksum,
   forbiddenEnvFiles,
   isCleanGitStatus,
@@ -122,5 +123,49 @@ describe('misc guards', () => {
     expect(p).toContain('--skip-bundler --input-dir "dist-ota"');
     expect(p).toContain('--environment production');
     expect(p).not.toContain('"x"');
+  });
+});
+
+describe('live group + rollback (bug 2026-12-07)', () => {
+  const RT45 = 'ed3a9cbe8c5433370b6ae755ac27ba6f99f01ca1';
+  const RT40 = '4b73aa7f78faf1a756a2b27b43fe7161d9ff841e';
+  const S8 = '52368cf4-99d0-4913-b5d7-82f915ae2a23';
+  const GATE = 'de760241-d12d-4bbf-a164-225ddbe11897';
+
+  it('finds the group live for this runtime even when another runtime published later', () => {
+    // channel:view would only show GATE (newest on the branch) — the old bug.
+    const updates = [
+      { group: GATE, runtimeVersion: RT40, isRollBackToEmbedded: false },
+      { group: S8, runtimeVersion: RT45, isRollBackToEmbedded: false },
+    ];
+    expect(currentGroupForRuntime(updates, RT45)).toBe(S8);
+    expect(currentGroupForRuntime(updates, RT40)).toBe(GATE);
+  });
+
+  it('null when nothing was published or the newest entry is a roll-back-to-embedded', () => {
+    expect(currentGroupForRuntime([], RT45)).toBeNull();
+    expect(currentGroupForRuntime(undefined, RT45)).toBeNull();
+    expect(
+      currentGroupForRuntime(
+        [
+          { group: 'r', runtimeVersion: RT45, isRollBackToEmbedded: true },
+          { group: S8, runtimeVersion: RT45, isRollBackToEmbedded: false },
+        ],
+        RT45,
+      ),
+    ).toBeNull();
+  });
+
+  it('rollback republishes the live group, never roll-back-to-embedded, when one is live', () => {
+    const cmd = rollbackCommand(prod, RT45, S8);
+    expect(cmd).toContain(`update:republish --group ${S8}`);
+    expect(cmd).toContain('--platform ios');
+    expect(cmd).not.toContain('roll-back-to-embedded');
+  });
+
+  it('rollback goes to the embedded bundle only when no group was live', () => {
+    const cmd = rollbackCommand(prod, RT45, null);
+    expect(cmd).toContain('roll-back-to-embedded --branch production');
+    expect(cmd).toContain(`--runtime-version ${RT45}`);
   });
 });
