@@ -79,7 +79,7 @@ Checked in the in-app browser at 375 × 812 (mobile), 768 × 1024 (tablet) and 1
 
 ### Widths 375, 393, 430 and 768 px
 
-Checked with headless Edge through the Wi-Fi address (`http://192.168.0.214:4000/`), 2× pixels, touch enabled. Screenshots of the top and the Premium table per width are in `qv-site/_review/widths/` (not committed).
+Checked with headless Edge through the PC's local network address (the same URL a phone on the network uses), 2× pixels, touch enabled. Screenshots are kept locally, not committed.
 
 | Check | 375 | 393 | 430 | 768 |
 |---|---|---|---|---|
@@ -94,13 +94,11 @@ Checked with headless Edge through the Wi-Fi address (`http://192.168.0.214:4000
 
 The only element wider than the screen is the decorative glow behind the hero image; the hero section clips it, so it never causes scrolling. Smallest text is 11 px (the "FREE" tag); all other text is 13 px or larger. At 768 px (iPad portrait) the phone menu is used; the full section links appear from 900 px.
 
-### Preview on a real iPhone (local network only)
+### Preview on a phone (local network only)
 
-- The preview server listens only on `127.0.0.1:4000` (this PC) and `192.168.0.214:4000` (the PC's Wi-Fi address). It no longer listens on IPv6, because the PC has public IPv6 addresses (`2001:9b1:…`) that could otherwise be reachable from the internet. Checked: the IPv6 address no longer answers; the two IPv4 addresses do.
-- 192.168.0.214 is a private address. It can only be reached from devices on the same network unless the router forwards the port, and Docker does not set up port forwarding on the router.
-- No tunnel or external service is used.
-- Whether the iPhone can actually connect depends on the Norton firewall (Wi-Fi "Familia2026" is marked as a Public network in Windows) and on the router allowing devices to talk to each other. This can only be tested from the phone.
-- On the preview, metadata such as the canonical link points at `http://0.0.0.0:4000/`. That is the local Jekyll server's own address; every link and image uses relative paths. The production build uses `https://quizvibe.se/` (section 4).
+- The local preview server is bound only to the PC itself and its private local-network IPv4 address — never to all interfaces, because public IPv6 addresses would otherwise make it reachable from the internet. No tunnel or external service is used.
+- Opening it from a phone also needs the PC's firewalls to allow the port; a temporary rule limited to that port and the local network was used during review and is removed afterwards.
+- On the preview, metadata such as the canonical link points at the local Jekyll server's own address; every link and image uses relative paths. The production build uses `https://quizvibe.se/` (section 4).
 
 ## 7. Lighthouse (local server, no gzip/CDN)
 
