@@ -6,7 +6,7 @@
 
 meta:
   title: "QuizVibe — Play your way. Anytime. Anywhere."
-  description: "A party game you always have in your pocket. Music and film/TV quizzes for friends, family or just you. Free to download. Free to play."
+  description: "The party game you always have in your pocket. Music and film/TV quizzes for friends, family or just you. Free to download. Free to play."
   og_alt: "QuizVibe — Play your way. Anytime. Anywhere."
 
 nav:
@@ -24,7 +24,7 @@ banner:
 hero:
   title_1: Play your way.
   title_2: Anytime. Anywhere.
-  lead: A party game you always have in your pocket. Music, film and TV quizzes for friends, family — or just you.
+  lead: The party game you always have in your pocket. Music and film/TV quizzes for friends, family — or just you.
   free: Free to download. Free to play.
   image_alt: "QuizVibe — Play your way. Anytime. Anywhere. Music. Film/TV. Memories. Solo. Together. Apart."
   badge_alt: Download on the App Store
@@ -60,7 +60,7 @@ discover:
 
 gallery:
   eyebrow: Explore the app
-  title: One app. Endless game nights.
+  title: One app. Countless ways to play.
   prev: Previous image
   next: Next image
   label: QuizVibe App Store images
@@ -95,7 +95,7 @@ gallery:
 
 anywhere:
   eyebrow: Play your way
-  title: Not just around the table.
+  title: Play anywhere life happens.
   lead: QuizVibe goes wherever you go.
   image_alt: "Turn spare time into playtime — QuizVibe in the car, on a trip and at home."
   items:
@@ -169,13 +169,13 @@ download:
 
 social:
   title: Follow the vibe
-  text: New questions, features and game-night ideas — follow us on Instagram.
+  text: New questions. New features. New ways to play. Follow us on Instagram.
   cta: Follow
 
 partners:
   eyebrow: Partnerships
   title: Want to be part of our journey?
-  text: QuizVibe is a newly launched Swedish entertainment app with big international plans. Our vision is to transform how people play music and film quizzes — all over the world.
+  text: QuizVibe is a newly launched Swedish entertainment app with ambitious international growth plans. Our vision is to transform how people play music and film quizzes worldwide.
   cta: Get in touch
   items:
     - icon: video

@@ -1,6 +1,6 @@
 # quizvibe.se landing page — verification report
 
-Branch `site/marketing-v1`, based on master `05b7e27`. Checked 2026-12-08 against a local GitHub Pages build (Docker image `jekyll/jekyll:pages`, github-pages 232, Jekyll 3.10.0). Not merged, not published.
+Branch `site/marketing-v1`, based on master `05b7e27`. Checked 2026-12-08 (first review round and design refinements) against a local GitHub Pages build (Docker image `jekyll/jekyll:pages`, github-pages 232, Jekyll 3.10.0). Not merged, not published.
 
 ## 1. Scope
 
@@ -49,25 +49,46 @@ Only the shared footer (more links, Instagram, trademark note) and the `<head>` 
 
 `docs/_tools/` and the internal docs (FIFA, licence audits, App Store listing) are not in the build output.
 
+## 5b. Design refinements (Peter's review, 2026-12-08)
+
+| Area | Change |
+|---|---|
+| Hero | "The party game you always have in your pocket. Music and film/TV quizzes for friends, family — or just you." (also in the page description) |
+| Explore the app | "One app. Countless ways to play." No "game night" wording remains anywhere on the page. |
+| Play your way | "Play anywhere life happens." Lead, tiles and image unchanged. |
+| Instagram | "New questions. New features. New ways to play. Follow us on Instagram." Section is shorter and has a thin divider above it. |
+| Partnerships | Intro replaced with the approved text; four categories unchanged. |
+| Spacing | Section spacing reduced (phone 72 → 56 px, desktop 104 → 84 px), shorter heading gaps, smaller hero padding. |
+| Phones | Feature and partnership cards show the icon beside the title, so each card is about a third shorter. Phone images are slightly smaller (60–66 % of the screen width instead of 64–72 %) so text and image share the screen. |
+| Header | Less transparent with a soft shadow, so it stays readable over images. |
+| Mobile menu | New menu button next to Download (native `<details>`, works without JavaScript) with Discover, The app, Premium, Partners. It closes after a tap. |
+| Anchors | Every section heading lands below the sticky header (mobile: header ends at 63 px, headings at 151–153 px; desktop: header 59 px, headings 118–180 px). |
+
+The App Store artwork is unchanged.
+
 ## 6. Responsive check
 
-Checked in the in-app browser at 375 × 812 (mobile), 768 × 1024 (tablet) and 1280 × 800 (desktop):
+Checked in the in-app browser at 375 × 812 (mobile), 768 × 1024 (tablet) and 1280 × 800 (desktop), and with headless Edge at 390 × 844 (iPhone size, 2× pixels). The phone screenshots are in `qv-site/_review/mobile/` (not committed):
 
 - No horizontal scrolling at any width.
 - The gallery swipes on touch and scrolls with the arrows on desktop; arrows are hidden on mobile and without JavaScript.
 - The plans table fits at 375 px.
+- Every App Store image keeps its exact proportions (height/width 2.174 = 2622/1206).
+- Smallest text on the page: 11 px (the "FREE" tag); body text 15–18 px. App Store badges are 56 px high.
+- The gallery swipes on a touch viewport (scrolled two images along in the test).
 
 ## 7. Lighthouse (local server, no gzip/CDN)
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Home, mobile | 71–99 | 96 | 100 | 100 |
-| Home, desktop | 79 | 100 | 100 | 100 |
+| Home, mobile | 100 | 100 | 100 | 100 |
+| Home, desktop | 62–100 | 100 | 100 | 100 |
 | Privacy, mobile | 100 | 100 | 100 | 100 |
 
-- Home on mobile: LCP 1.8 s, CLS 0, 168 KB loaded before scrolling.
+- Home on mobile: LCP 1.8 s, CLS 0, total blocking time 0 ms.
+- Desktop: three of five runs scored 100 with 0 ms blocking time; two scored 62–67 with time the browser could not attribute to the page (no script runs). The same CSS scored 100 when re-run, so the low runs are measurement noise on this PC.
 - Performance varies between runs on this PC because of the dev server and headless browser. The page has almost no JavaScript; remaining blocking time is paint work, not script. GitHub Pages adds gzip and a CDN, so expect the same or better there. Re-measure after publishing.
-- Accessibility 96: one flag that the footer Instagram link is "partially obscured". Checked in the browser: nothing covers it, and it is 62 × 30 px. The flag comes from the sticky header overlapping during Lighthouse's own scroll position.
+- Accessibility is now 100 on both; the earlier "partially obscured" flag on the footer Instagram link no longer appears.
 
 ## 8. Feature claims and where they were checked
 

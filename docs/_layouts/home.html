@@ -28,7 +28,7 @@
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/brand/quizvibe-mark.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/quizvibe.css' | relative_url }}?v=4">
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,6 +68,15 @@
         <a href="#partners">{{ t.nav.partners }}</a>
       </nav>
       <a class="btn btn--gold btn--small" href="{{ qv.app_store_url }}" rel="noopener">{{ t.nav.download }}</a>
+      <details class="topbar__menu">
+        <summary aria-label="{{ t.nav.menu }}">{% include icon.html name="menu" %}</summary>
+        <nav class="topbar__menu-panel" aria-label="Sections">
+          <a href="#discover">{{ t.nav.discover }}</a>
+          <a href="#app">{{ t.nav.app }}</a>
+          <a href="#premium">{{ t.nav.premium }}</a>
+          <a href="#partners">{{ t.nav.partners }}</a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -93,7 +102,7 @@
           <img class="poster poster--hero"
                src="{{ store }}01-hero-960.webp"
                srcset="{{ store }}01-hero-480.webp 480w, {{ store }}01-hero-720.webp 720w, {{ store }}01-hero-960.webp 960w"
-               sizes="(min-width: 900px) 340px, 72vw"
+               sizes="(min-width: 900px) 340px, 66vw"
                width="1206" height="2622" fetchpriority="high"
                alt="{{ t.hero.image_alt | escape }}">
         </div>
@@ -187,7 +196,7 @@
         <div class="split__visual">
           <img class="poster" src="{{ store }}03-on-the-go-960.webp"
                srcset="{{ store }}03-on-the-go-480.webp 480w, {{ store }}03-on-the-go-720.webp 720w, {{ store }}03-on-the-go-960.webp 960w"
-               sizes="(min-width: 900px) 320px, 70vw" width="1206" height="2622" loading="lazy" decoding="async"
+               sizes="(min-width: 900px) 320px, 60vw" width="1206" height="2622" loading="lazy" decoding="async"
                alt="{{ t.anywhere.image_alt | escape }}">
         </div>
       </div>
@@ -208,7 +217,7 @@
         <div class="split__visual">
           <img class="poster" src="{{ store }}05-remote-960.webp"
                srcset="{{ store }}05-remote-480.webp 480w, {{ store }}05-remote-720.webp 720w, {{ store }}05-remote-960.webp 960w"
-               sizes="(min-width: 900px) 320px, 70vw" width="1206" height="2622" loading="lazy" decoding="async"
+               sizes="(min-width: 900px) 320px, 60vw" width="1206" height="2622" loading="lazy" decoding="async"
                alt="{{ t.remote.image_alt | escape }}">
         </div>
       </div>
@@ -228,7 +237,7 @@
         <div class="split__visual">
           <img class="poster" src="{{ store }}08-customization-960.webp"
                srcset="{{ store }}08-customization-480.webp 480w, {{ store }}08-customization-720.webp 720w, {{ store }}08-customization-960.webp 960w"
-               sizes="(min-width: 900px) 320px, 70vw" width="1206" height="2622" loading="lazy" decoding="async"
+               sizes="(min-width: 900px) 320px, 60vw" width="1206" height="2622" loading="lazy" decoding="async"
                alt="{{ t.era.image_alt | escape }}">
         </div>
       </div>
@@ -281,14 +290,14 @@
         <div class="download__visual">
           <img class="poster" src="{{ store }}09-rematch-960.webp"
                srcset="{{ store }}09-rematch-480.webp 480w, {{ store }}09-rematch-720.webp 720w, {{ store }}09-rematch-960.webp 960w"
-               sizes="(min-width: 900px) 280px, 64vw" width="1206" height="2622" loading="lazy" decoding="async"
+               sizes="(min-width: 900px) 280px, 58vw" width="1206" height="2622" loading="lazy" decoding="async"
                alt="{{ t.download.image_alt | escape }}">
         </div>
       </div>
     </section>
 
     <!-- J · Instagram -->
-    <section class="section section--slim" aria-labelledby="social-title">
+    <section class="section section--slim section--social" aria-labelledby="social-title">
       <div class="wrap social">
         <span class="social__icon">{% include icon.html name="camera" %}</span>
         <div class="social__copy">
@@ -336,6 +345,11 @@
       if (close) close.addEventListener('click', function () {
         var b = document.getElementById('promo-banner');
         if (b) b.hidden = true;
+      });
+      // Mobile menu: close after picking a section.
+      var menu = document.querySelector('.topbar__menu');
+      if (menu) menu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) menu.open = false;
       });
       // Gallery arrows (swipe / scroll works without them).
       var g = document.querySelector('.gallery');
