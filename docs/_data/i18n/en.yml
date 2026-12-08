@@ -169,8 +169,10 @@ download:
 
 social:
   title: Follow the vibe
-  text: New questions. New features. New ways to play. Follow us on Instagram.
+  text: New questions. New features. New ways to play. Follow us on Instagram and TikTok.
   cta: Follow
+  instagram: Instagram
+  tiktok: TikTok
 
 partners:
   eyebrow: Partnerships
@@ -205,3 +207,5 @@ footer:
   about: About us
   home: Home
   trademarks: Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Spotify and YouTube are trademarks of their respective owners; QuizVibe is not affiliated with or endorsed by them.
+  instagram: Instagram
+  tiktok: TikTok

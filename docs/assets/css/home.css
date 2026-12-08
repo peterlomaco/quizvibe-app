@@ -314,8 +314,10 @@ body.home {
   color: var(--qv-gold); background: rgba(245,166,35,0.10); border: 1px solid rgba(245,166,35,0.25); font-size: 26px;
 }
 .social__copy p { margin: 6px 0 0; color: var(--qv-muted); }
+.social__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 @media (min-width: 768px) {
   .social { grid-template-columns: auto 1fr auto; text-align: left; justify-items: start; align-items: center; gap: 24px; }
+  .social__links { justify-content: flex-end; }
 }
 
 /* ── Partners ──────────────────────────────────────────── */

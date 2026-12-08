@@ -28,7 +28,7 @@
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/brand/quizvibe-mark.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/quizvibe.css' | relative_url }}?v=4">
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=5">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -304,7 +304,10 @@
           <h2 id="social-title" class="h3">{{ t.social.title }}</h2>
           <p>{{ t.social.text }}</p>
         </div>
-        <a class="btn btn--outline" href="{{ qv.instagram_url }}" rel="noopener">{{ t.social.cta }} {{ qv.instagram_handle }}</a>
+        <div class="social__links">
+          <a class="btn btn--outline" href="{{ qv.instagram_url }}" rel="noopener" aria-label="{{ t.social.cta }} {{ qv.instagram_handle }} on {{ t.social.instagram }}">{{ t.social.instagram }} {{ qv.instagram_handle }}</a>
+          <a class="btn btn--outline" href="{{ qv.tiktok_url }}" rel="noopener" aria-label="{{ t.social.cta }} {{ qv.tiktok_handle }} on {{ t.social.tiktok }}">{{ t.social.tiktok }} {{ qv.tiktok_handle }}</a>
+        </div>
       </div>
     </section>
 
