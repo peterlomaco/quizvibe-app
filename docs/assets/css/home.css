@@ -132,6 +132,9 @@ body.home {
   font-size: clamp(42px, 10.5vw, 74px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em;
 }
 .display span { display: block; }
+/* Gradient text is painted only inside its box: give descenders (y, p) room
+   without moving the next line. */
+.display .gold { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .display--md { font-size: clamp(36px, 8vw, 60px); }
 .gold, .gold-text {
   background: var(--qv-gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
