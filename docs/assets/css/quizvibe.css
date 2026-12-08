@@ -202,6 +202,15 @@ a:focus-visible { outline: 2px solid var(--qv-gold); outline-offset: 2px; border
 .site-footer__about { margin: 0 0 10px; }
 .site-footer__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .site-footer a { color: var(--qv-muted); text-decoration-color: rgba(168, 179, 199, 0.35); }
+.site-footer__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 10px; }
+.site-footer__brand img:first-child { width: 26px; height: auto; }
+.site-footer__brand img:last-child { width: 100px; height: auto; }
+.site-footer__tagline { margin: 0 0 16px; color: var(--qv-muted); font-size: 14px; }
+.site-footer__links { margin-bottom: 14px; font-size: 14px; gap: 4px 20px; }
+.site-footer__links a, .site-footer__contact a { display: inline-block; padding: 4px 0; min-height: 28px; }
+.site-footer__contact { margin: 0 0 14px; font-size: 14px; }
+.site-footer__legal { margin: 0 0 6px; }
+.site-footer__tm { font-size: 12px; color: #8E99AD; }
 
 @media (min-width: 768px) {
   :root { --qv-gutter: 32px; }

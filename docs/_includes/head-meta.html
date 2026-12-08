@@ -1,0 +1,28 @@
+{%- comment -%}
+  Shared <head> metadata for every page (landing + info/legal pages):
+  description, canonical, Open Graph / Twitter card, Safari App Store banner.
+  No analytics, no third-party requests.
+{%- endcomment -%}
+{%- assign qv = site.quizvibe -%}
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- if page.title -%}{%- assign meta_title = page.title -%}{%- else -%}{%- assign meta_title = t.meta.title -%}{%- endif -%}
+{%- assign meta_desc = page.description | default: t.meta.description -%}
+{%- assign canonical = page.url | replace: 'index.html', '' | absolute_url -%}
+  <meta name="description" content="{{ meta_desc | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="apple-itunes-app" content="app-id={{ qv.app_store_id }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuizVibe">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:locale" content="{% if page.lang == 'sv' %}sv_SE{% else %}en_GB{% endif %}">
+  <meta property="og:image" content="{{ '/assets/og/quizvibe-og.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.meta.og_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta_title | escape }}">
+  <meta name="twitter:description" content="{{ meta_desc | escape }}">
+  <meta name="twitter:image" content="{{ '/assets/og/quizvibe-og.png' | absolute_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/brand/quizvibe-app-icon-180.png' | relative_url }}">

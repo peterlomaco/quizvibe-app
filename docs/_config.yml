@@ -25,3 +25,50 @@ exclude:
   - full-license-audit-verified.md
   - full-license-audit.md
   - new-swedes-attribution.md
+
+# ── Website (landing page) ────────────────────────────────────────────
+lang: en
+url: https://quizvibe.se
+baseurl: ""
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-default-layout   # on by default on GitHub Pages; listed so local builds match
+
+quizvibe:
+  # Swedish storefront link. The generic /app/id… URL returns 404 because the
+  # app is only published in the Swedish App Store.
+  app_store_url: https://apps.apple.com/se/app/quizvibe/id6772559846
+  app_store_id: "6772559846"
+  instagram_url: https://www.instagram.com/quizvibeapp/
+  instagram_handle: "@quizvibeapp"
+  contact_email: info@quizvibe.se
+  company: LoMaCo AB
+  company_reg_no: 559388-9511
+
+  # Promotional video. Leave empty = the video section is not rendered at all.
+  # Self-hosted MP4 (no third-party cookies), e.g. /assets/video/quizvibe-promo.mp4
+  promo_video: ""
+  promo_poster: ""   # optional still image shown before play, e.g. /assets/video/poster.webp
+
+  # Premium price. Leave empty = no price shown anywhere.
+  # Only fill in once paid subscriptions are approved and live, e.g. "SEK 49 / month".
+  premium_price: ""
+
+  # Campaign banner above the header. Hidden unless enabled: true.
+  # "until" (YYYY-MM-DD, optional) hides it automatically after that date
+  # on the next site build.
+  promo_banner:
+    enabled: false
+    text: ""
+    link: ""
+    link_label: ""
+    until: ""
+
+# Keep the signup-confirmation landing page out of the sitemap (the file is
+# served unchanged; this only affects jekyll-sitemap).
+defaults:
+  - scope:
+      path: "email-confirmed.html"
+    values:
+      sitemap: false

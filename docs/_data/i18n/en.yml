@@ -1,0 +1,207 @@
+# Landing page copy — English.
+# Every visible text on the landing page comes from this file, so a new
+# language is a copy of this file (e.g. sv.yml) + a page with `lang: sv`.
+# Feature claims are checked against the released app (1.0.1) — see
+# docs/_tools/VERIFICATION.md before changing them.
+
+meta:
+  title: "QuizVibe — Play your way. Anytime. Anywhere."
+  description: "A party game you always have in your pocket. Music and film/TV quizzes for friends, family or just you. Free to download. Free to play."
+  og_alt: "QuizVibe — Play your way. Anytime. Anywhere."
+
+nav:
+  discover: Discover
+  app: The app
+  premium: Premium
+  partners: Partners
+  download: Download
+  skip: Skip to content
+  menu: Menu
+
+banner:
+  dismiss: Hide this message
+
+hero:
+  title_1: Play your way.
+  title_2: Anytime. Anywhere.
+  lead: A party game you always have in your pocket. Music, film and TV quizzes for friends, family — or just you.
+  free: Free to download. Free to play.
+  image_alt: "QuizVibe — Play your way. Anytime. Anywhere. Music. Film/TV. Memories. Solo. Together. Apart."
+  badge_alt: Download on the App Store
+
+video:
+  title: See QuizVibe in action
+  lead: The music, the moments and the friendly competition.
+  fallback: Your browser can't play this video.
+
+discover:
+  eyebrow: Discover QuizVibe
+  title: Music. Film/TV. Memories.
+  lead: 1,000+ questions — and growing.
+  items:
+    - icon: music
+      title: 1,000+ questions
+      text: Music and film/TV from the decades you love, with new questions added regularly.
+    - icon: users
+      title: Solo or together
+      text: Play on your own, pass one phone around, or let everyone answer on their own phone.
+    - icon: sliders
+      title: Your rules
+      text: Pick the era, the number of rounds, the answer time and the mix.
+    - icon: shield
+      title: Your level
+      text: Choose how much help you get, and follow your personal handicap (HCP) game by game.
+    - icon: play
+      title: Hear it, see it
+      text: Video clips from YouTube play right in the app. In Spotify DJ mode, one player plays the track in their own Spotify app.
+    - icon: trophy
+      title: Keep score
+      text: Save your results, re-match and build marathon tables with your friends.
+
+gallery:
+  eyebrow: Explore the app
+  title: One app. Endless game nights.
+  prev: Previous image
+  next: Next image
+  label: QuizVibe App Store images
+  items:
+    - slug: 01-hero
+      caption: Solo. Together. Apart.
+      alt: "Play your way. Anytime. Anywhere. Music. Film/TV. Memories. The QuizVibe app showing Single Player, Multiplayer and Head-to-head."
+    - slug: 02-party
+      caption: 1 by 1. All at Once.
+      alt: "Bring the party to life. One phone or multiple devices. Friends laughing around a table while playing QuizVibe."
+    - slug: 03-on-the-go
+      caption: In the car, on a trip, at home.
+      alt: "Turn spare time into playtime. A quick and fun quiz, whenever you want. In the car, on a trip, at home, solo and with friends."
+    - slug: 04-just-play
+      caption: Start as a guest.
+      alt: "Just download. Just play. Start as a guest. Register for free."
+    - slug: 05-remote
+      caption: Head-to-head, from anywhere.
+      alt: "Together. Even miles apart. Play with friends and family, wherever you are."
+    - slug: 06-generations
+      caption: A game for every generation.
+      alt: "Different ages. Different eras. Same game. A quiz experience that adapts to you."
+    - slug: 07-memories
+      caption: Your favourites. Your memories.
+      alt: "Music. Film/TV. Memories. 1,000+ questions and growing."
+    - slug: 08-customization
+      caption: Your rules. Your game.
+      alt: "Make it your game. Game Era and Quiz Mixer. Number of rounds, answer response time and customized packages."
+    - slug: 09-rematch
+      caption: Play. Rematch. Repeat.
+      alt: "One more round? Play. Rematch. Repeat. Keep the competition going."
+
+anywhere:
+  eyebrow: Play your way
+  title: Not just around the table.
+  lead: QuizVibe goes wherever you go.
+  image_alt: "Turn spare time into playtime — QuizVibe in the car, on a trip and at home."
+  items:
+    - icon: home
+      text: At home
+    - icon: sparkles
+      text: Parties & celebrations
+    - icon: car
+      text: On the road
+    - icon: plane
+      text: Airports & trains
+    - icon: coffee
+      text: On a break
+    - icon: users
+      text: Friends & family
+    - icon: user
+      text: Just you
+    - icon: wifi
+      text: Miles apart
+
+remote:
+  eyebrow: Head-to-head
+  title: Together. Even miles apart.
+  text: Challenge a friend wherever they are. You each answer the same questions at your own pace — all in one go, or a few at a time — within 48 hours.
+  points:
+    - Same questions for both players
+    - Play now or finish later
+    - The best score wins
+  note: Head-to-head needs a free QuizVibe account.
+  image_alt: "Together. Even miles apart. Two friends playing QuizVibe Head-to-head from different places."
+
+era:
+  eyebrow: Game Era
+  title: Your era. Your game.
+  text: Pick the years your music and film/TV questions come from — the songs you grew up with, the films your kids love, or everything in between.
+  points:
+    - Choose the year range for every game
+    - Set rounds and answer time
+    - Mix music and film/TV your way
+  image_alt: "Make it your game. Choose your Game Era, rounds, answer time and quiz mix."
+
+plans:
+  eyebrow: Basic & Premium
+  title: Free to download. Free to play.
+  lead: Want bigger games? Premium is there when you are.
+  feature: Feature
+  basic: Basic
+  premium: Premium
+  basic_tag: Free
+  rows:
+    - feature: Host games
+      basic: 4 games per day
+      premium: Unlimited
+    - feature: Rounds per game
+      note: All at Once & Head-to-head
+      basic: Up to 4
+      premium: Up to 20
+    - feature: Players per game
+      note: All at Once
+      basic: Up to 4
+      premium: Up to 12
+    - feature: Extra Host packages
+      basic: Generic content
+      premium: All available packages
+  footnote: Premium is an optional subscription, managed in the app.
+
+download:
+  title: One more round?
+  text: Download QuizVibe and start your first game — no account needed.
+  image_alt: "One more round? Play. Rematch. Repeat."
+
+social:
+  title: Follow the vibe
+  text: New questions, features and game-night ideas — follow us on Instagram.
+  cta: Follow
+
+partners:
+  eyebrow: Partnerships
+  title: Want to be part of our journey?
+  text: QuizVibe is a newly launched Swedish entertainment app with big international plans. Our vision is to transform how people play music and film quizzes — all over the world.
+  cta: Get in touch
+  items:
+    - icon: video
+      title: Creators & influencers
+      text: Bring QuizVibe to your audience.
+      subject: "Creator collaboration"
+    - icon: megaphone
+      title: Marketing collaborations
+      text: Campaigns, events and brand moments.
+      subject: "Marketing collaboration"
+    - icon: briefcase
+      title: Business partners
+      text: Content, distribution and more.
+      subject: "Business partnership"
+    - icon: trending
+      title: Investors
+      text: Join us as we grow internationally.
+      subject: "Investor enquiry"
+
+footer:
+  tagline: Play your way. Anytime. Anywhere.
+  company: QuizVibe is developed and operated by LoMaCo AB, Sweden.
+  contact: Contact
+  privacy: Privacy Policy
+  terms: Terms of Service
+  support: Support
+  about: About us
+  home: Home
+  trademarks: Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Spotify and YouTube are trademarks of their respective owners; QuizVibe is not affiliated with or endorsed by them.

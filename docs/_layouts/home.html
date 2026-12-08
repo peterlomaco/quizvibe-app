@@ -1,0 +1,356 @@
+<!doctype html>
+<!--
+  QuizVibe – landing page layout (quizvibe.se/).
+  All copy comes from _data/i18n/<lang>.yml; all switches (video, price,
+  campaign banner, links) from _config.yml → quizvibe:. Info and legal pages
+  keep using _layouts/default.html.
+  No analytics, no cookies, no third-party requests.
+-->
+{%- assign qv = site.quizvibe -%}
+{%- assign lang = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign store = '/assets/store/' | relative_url -%}
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign banner = qv.promo_banner -%}
+{%- assign show_banner = false -%}
+{%- if banner.enabled and banner.text != "" -%}
+  {%- if banner.until == nil or banner.until == "" or banner.until >= today -%}{%- assign show_banner = true -%}{%- endif -%}
+{%- endif -%}
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="color-scheme" content="dark">
+  <title>{{ t.meta.title }}</title>
+{% include head-meta.html %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/brand/quizvibe-mark.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/quizvibe.css' | relative_url }}?v=4">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "QuizVibe",
+    "operatingSystem": "iOS",
+    "applicationCategory": "GameApplication",
+    "description": {{ t.meta.description | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/assets/og/quizvibe-og.png' | absolute_url | jsonify }},
+    "installUrl": {{ qv.app_store_url | jsonify }},
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SEK" },
+    "publisher": { "@type": "Organization", "name": {{ qv.company | jsonify }}, "email": {{ qv.contact_email | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+  }
+  </script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">{{ t.nav.skip }}</a>
+
+  {%- if show_banner %}
+  <div class="promo-banner" id="promo-banner" role="region" aria-label="Announcement">
+    <p class="promo-banner__text">{{ banner.text }}{% if banner.link != "" %} <a href="{{ banner.link }}">{{ banner.link_label | default: 'Learn more' }}</a>{% endif %}</p>
+    <button class="promo-banner__close" type="button" aria-label="{{ t.banner.dismiss }}" data-dismiss="promo-banner">{% include icon.html name="close" %}</button>
+  </div>
+  {%- endif %}
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="QuizVibe">
+        <img class="brand__mark" src="{{ '/assets/brand/quizvibe-mark.svg' | relative_url }}" alt="" width="26" height="27">
+        <img class="brand__wordmark" src="{{ '/assets/brand/quizvibe-wordmark.svg' | relative_url }}" alt="QuizVibe" width="118" height="28">
+      </a>
+      <nav class="topbar__nav" aria-label="Sections">
+        <a href="#discover">{{ t.nav.discover }}</a>
+        <a href="#app">{{ t.nav.app }}</a>
+        <a href="#premium">{{ t.nav.premium }}</a>
+        <a href="#partners">{{ t.nav.partners }}</a>
+      </nav>
+      <a class="btn btn--gold btn--small" href="{{ qv.app_store_url }}" rel="noopener">{{ t.nav.download }}</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- A · Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <img class="hero__logo" src="{{ '/assets/brand/quizvibe-logo.svg' | relative_url }}" alt="QuizVibe" width="176" height="134">
+          <h1 id="hero-title" class="display">
+            <span>{{ t.hero.title_1 }}</span>
+            <span class="gold">{{ t.hero.title_2 }}</span>
+          </h1>
+          <p class="lead">{{ t.hero.lead }}</p>
+          <div class="cta-row">
+            {% include app-store-badge.html size="large" %}
+            <p class="free-pill">{{ t.hero.free }}</p>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <img class="poster poster--hero"
+               src="{{ store }}01-hero-960.webp"
+               srcset="{{ store }}01-hero-480.webp 480w, {{ store }}01-hero-720.webp 720w, {{ store }}01-hero-960.webp 960w"
+               sizes="(min-width: 900px) 340px, 72vw"
+               width="1206" height="2622" fetchpriority="high"
+               alt="{{ t.hero.image_alt | escape }}">
+        </div>
+      </div>
+    </section>
+
+    {%- if qv.promo_video != nil and qv.promo_video != "" %}
+    <!-- B · Promotional video (rendered only when quizvibe.promo_video is set) -->
+    <section class="section video" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 id="video-title" class="h2">{{ t.video.title }}</h2>
+          <p class="section__lead">{{ t.video.lead }}</p>
+        </header>
+        <div class="video__frame">
+          <video controls playsinline preload="none"{% if qv.promo_poster != "" %} poster="{{ qv.promo_poster | relative_url }}"{% endif %}>
+            <source src="{{ qv.promo_video | relative_url }}" type="video/mp4">
+            {{ t.video.fallback }}
+          </video>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <!-- C · Discover -->
+    <section class="section" id="discover" aria-labelledby="discover-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">{{ t.discover.eyebrow }}</p>
+          <h2 id="discover-title" class="h2">{{ t.discover.title }}</h2>
+          <p class="section__lead gold-text">{{ t.discover.lead }}</p>
+        </header>
+        <ul class="features" role="list">
+          {%- for f in t.discover.items %}
+          <li class="feature">
+            <span class="feature__icon">{% include icon.html name=f.icon %}</span>
+            <h3 class="feature__title">{{ f.title }}</h3>
+            <p class="feature__text">{{ f.text }}</p>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- D · Explore the app (all nine App Store images) -->
+    <section class="section section--tint" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">{{ t.gallery.eyebrow }}</p>
+            <h2 id="app-title" class="h2">{{ t.gallery.title }}</h2>
+          </div>
+          <div class="gallery__arrows" hidden>
+            <button class="round-btn" type="button" data-gallery="prev" aria-label="{{ t.gallery.prev }}">{% include icon.html name="chevron-left" %}</button>
+            <button class="round-btn" type="button" data-gallery="next" aria-label="{{ t.gallery.next }}">{% include icon.html name="chevron-right" %}</button>
+          </div>
+        </header>
+      </div>
+      <div class="gallery" tabindex="0" role="region" aria-label="{{ t.gallery.label }}">
+        <ul class="gallery__track" role="list">
+          {%- for g in t.gallery.items %}
+          <li class="gallery__item">
+            <figure>
+              <img class="poster"
+                   src="{{ store }}{{ g.slug }}-960.webp"
+                   srcset="{{ store }}{{ g.slug }}-480.webp 480w, {{ store }}{{ g.slug }}-720.webp 720w, {{ store }}{{ g.slug }}-960.webp 960w"
+                   sizes="(min-width: 900px) 300px, 64vw"
+                   width="1206" height="2622" loading="lazy" decoding="async"
+                   alt="{{ g.alt | escape }}">
+              <figcaption>{{ g.caption }}</figcaption>
+            </figure>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- E · Play your way, anywhere -->
+    <section class="section" id="anywhere" aria-labelledby="anywhere-title">
+      <div class="wrap split">
+        <div class="split__copy">
+          <p class="eyebrow">{{ t.anywhere.eyebrow }}</p>
+          <h2 id="anywhere-title" class="h2">{{ t.anywhere.title }}</h2>
+          <p class="section__lead">{{ t.anywhere.lead }}</p>
+          <ul class="chips" role="list">
+            {%- for c in t.anywhere.items %}
+            <li class="chip">{% include icon.html name=c.icon %}<span>{{ c.text }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="split__visual">
+          <img class="poster" src="{{ store }}03-on-the-go-960.webp"
+               srcset="{{ store }}03-on-the-go-480.webp 480w, {{ store }}03-on-the-go-720.webp 720w, {{ store }}03-on-the-go-960.webp 960w"
+               sizes="(min-width: 900px) 320px, 70vw" width="1206" height="2622" loading="lazy" decoding="async"
+               alt="{{ t.anywhere.image_alt | escape }}">
+        </div>
+      </div>
+    </section>
+
+    <!-- F · Head-to-head -->
+    <section class="section section--tint" id="remote" aria-labelledby="remote-title">
+      <div class="wrap split split--reverse">
+        <div class="split__copy">
+          <p class="eyebrow">{{ t.remote.eyebrow }}</p>
+          <h2 id="remote-title" class="h2">{{ t.remote.title }}</h2>
+          <p class="section__lead">{{ t.remote.text }}</p>
+          <ul class="ticks" role="list">
+            {%- for p in t.remote.points %}<li>{% include icon.html name="check" %}<span>{{ p }}</span></li>{%- endfor %}
+          </ul>
+          <p class="note">{{ t.remote.note }}</p>
+        </div>
+        <div class="split__visual">
+          <img class="poster" src="{{ store }}05-remote-960.webp"
+               srcset="{{ store }}05-remote-480.webp 480w, {{ store }}05-remote-720.webp 720w, {{ store }}05-remote-960.webp 960w"
+               sizes="(min-width: 900px) 320px, 70vw" width="1206" height="2622" loading="lazy" decoding="async"
+               alt="{{ t.remote.image_alt | escape }}">
+        </div>
+      </div>
+    </section>
+
+    <!-- G · Game Era -->
+    <section class="section" id="era" aria-labelledby="era-title">
+      <div class="wrap split">
+        <div class="split__copy">
+          <p class="eyebrow">{{ t.era.eyebrow }}</p>
+          <h2 id="era-title" class="h2">{{ t.era.title }}</h2>
+          <p class="section__lead">{{ t.era.text }}</p>
+          <ul class="ticks" role="list">
+            {%- for p in t.era.points %}<li>{% include icon.html name="check" %}<span>{{ p }}</span></li>{%- endfor %}
+          </ul>
+        </div>
+        <div class="split__visual">
+          <img class="poster" src="{{ store }}08-customization-960.webp"
+               srcset="{{ store }}08-customization-480.webp 480w, {{ store }}08-customization-720.webp 720w, {{ store }}08-customization-960.webp 960w"
+               sizes="(min-width: 900px) 320px, 70vw" width="1206" height="2622" loading="lazy" decoding="async"
+               alt="{{ t.era.image_alt | escape }}">
+        </div>
+      </div>
+    </section>
+
+    <!-- H · Basic vs Premium -->
+    <section class="section section--tint" id="premium" aria-labelledby="premium-title">
+      <div class="wrap">
+        <header class="section__head section__head--center">
+          <p class="eyebrow">{{ t.plans.eyebrow }}</p>
+          <h2 id="premium-title" class="h2">{{ t.plans.title }}</h2>
+          <p class="section__lead">{{ t.plans.lead }}</p>
+        </header>
+        <div class="plans">
+          <table class="plans__table">
+            <caption class="visually-hidden">{{ t.plans.basic }} / {{ t.plans.premium }}</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">{{ t.plans.feature }}</span></th>
+                <th scope="col" class="plans__basic">{{ t.plans.basic }}<span class="tag tag--green">{{ t.plans.basic_tag }}</span></th>
+                <th scope="col" class="plans__premium">{{ t.plans.premium }}{% if qv.premium_price != nil and qv.premium_price != "" %}<span class="plans__price">{{ qv.premium_price }}</span>{% endif %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for r in t.plans.rows %}
+              <tr>
+                <th scope="row">{{ r.feature }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th>
+                <td>{{ r.basic }}</td>
+                <td class="plans__premium">{{ r.premium }}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+          <p class="note note--center">{{ t.plans.footnote }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- I · Download -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="wrap download__card">
+        <div class="download__copy">
+          <h2 id="download-title" class="display display--md">{{ t.download.title }}</h2>
+          <p class="section__lead">{{ t.download.text }}</p>
+          <div class="cta-row">
+            {% include app-store-badge.html size="large" %}
+            <p class="free-pill">{{ t.hero.free }}</p>
+          </div>
+        </div>
+        <div class="download__visual">
+          <img class="poster" src="{{ store }}09-rematch-960.webp"
+               srcset="{{ store }}09-rematch-480.webp 480w, {{ store }}09-rematch-720.webp 720w, {{ store }}09-rematch-960.webp 960w"
+               sizes="(min-width: 900px) 280px, 64vw" width="1206" height="2622" loading="lazy" decoding="async"
+               alt="{{ t.download.image_alt | escape }}">
+        </div>
+      </div>
+    </section>
+
+    <!-- J · Instagram -->
+    <section class="section section--slim" aria-labelledby="social-title">
+      <div class="wrap social">
+        <span class="social__icon">{% include icon.html name="camera" %}</span>
+        <div class="social__copy">
+          <h2 id="social-title" class="h3">{{ t.social.title }}</h2>
+          <p>{{ t.social.text }}</p>
+        </div>
+        <a class="btn btn--outline" href="{{ qv.instagram_url }}" rel="noopener">{{ t.social.cta }} {{ qv.instagram_handle }}</a>
+      </div>
+    </section>
+
+    <!-- K · Partnerships -->
+    <section class="section section--tint" id="partners" aria-labelledby="partners-title">
+      <div class="wrap">
+        <header class="section__head section__head--center">
+          <p class="eyebrow">{{ t.partners.eyebrow }}</p>
+          <h2 id="partners-title" class="h2">{{ t.partners.title }}</h2>
+          <p class="section__lead">{{ t.partners.text }}</p>
+        </header>
+        <ul class="partners" role="list">
+          {%- for p in t.partners.items %}
+          {%- capture subject %}QuizVibe – {{ p.subject }}{% endcapture %}
+          <li>
+            <a class="partner" href="mailto:{{ qv.contact_email }}?subject={{ subject | uri_escape }}">
+              <span class="feature__icon">{% include icon.html name=p.icon %}</span>
+              <span class="partner__title">{{ p.title }}</span>
+              <span class="partner__text">{{ p.text }}</span>
+              <span class="partner__cta">{{ t.partners.cta }} {% include icon.html name="arrow-right" %}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="note note--center"><a href="mailto:{{ qv.contact_email }}">{{ qv.contact_email }}</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  {% include site-footer.html %}
+
+  <script>
+    // Progressive enhancement only — everything works without JS.
+    (function () {
+      // Campaign banner: hide for this visit (no cookies, no storage).
+      var close = document.querySelector('[data-dismiss="promo-banner"]');
+      if (close) close.addEventListener('click', function () {
+        var b = document.getElementById('promo-banner');
+        if (b) b.hidden = true;
+      });
+      // Gallery arrows (swipe / scroll works without them).
+      var g = document.querySelector('.gallery');
+      var arrows = document.querySelector('.gallery__arrows');
+      if (!g || !arrows) return;
+      arrows.hidden = false;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function step(dir) {
+        var item = g.querySelector('.gallery__item');
+        var w = item ? item.getBoundingClientRect().width + 20 : 300;
+        g.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      arrows.querySelector('[data-gallery="prev"]').addEventListener('click', function () { step(-1); });
+      arrows.querySelector('[data-gallery="next"]').addEventListener('click', function () { step(1); });
+    })();
+  </script>
+</body>
+</html>

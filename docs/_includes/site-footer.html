@@ -1,0 +1,25 @@
+{%- assign qv = site.quizvibe -%}
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="{{ '/' | relative_url }}" aria-label="QuizVibe — {{ t.footer.home }}">
+      <img src="{{ '/assets/brand/quizvibe-mark.svg' | relative_url }}" alt="" width="28" height="29" loading="lazy">
+      <img src="{{ '/assets/brand/quizvibe-wordmark.svg' | relative_url }}" alt="QuizVibe" width="118" height="28" loading="lazy">
+    </a>
+    <p class="site-footer__tagline">{{ t.footer.tagline }}</p>
+    <nav class="site-footer__links" aria-label="Site">
+      <a href="{{ '/' | relative_url }}">{{ t.footer.home }}</a>
+      <a href="{{ '/support/' | relative_url }}">{{ t.footer.support }}</a>
+      <a href="{{ '/about/' | relative_url }}">{{ t.footer.about }}</a>
+      <a href="{{ '/contact/' | relative_url }}">{{ t.footer.contact }}</a>
+      <a href="{{ '/legal/privacy/' | relative_url }}">{{ t.footer.privacy }}</a>
+      <a href="{{ '/legal/terms/' | relative_url }}">{{ t.footer.terms }}</a>
+      <a href="{{ qv.instagram_url }}" rel="noopener">Instagram</a>
+    </nav>
+    <p class="site-footer__contact">
+      <a href="mailto:{{ qv.contact_email }}">{{ qv.contact_email }}</a>
+    </p>
+    <p class="site-footer__legal">© {{ site.time | date: '%Y' }} {{ qv.company }} ({{ qv.company_reg_no }}). {{ t.footer.company }}</p>
+    <p class="site-footer__legal site-footer__tm">{{ t.footer.trademarks }}</p>
+  </div>
+</footer>

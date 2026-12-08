@@ -1,0 +1,9 @@
+{%- comment -%}
+  Apple's official "Download on the App Store" badge, used unmodified
+  (source: developer.apple.com/assets/elements/badges/). Apple guidelines:
+  min. 40 px tall on screen, clear space of at least ¼ of the badge height.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<a class="store-badge{% if include.size == 'large' %} store-badge--large{% endif %}" href="{{ site.quizvibe.app_store_url }}" rel="noopener">
+  <img src="{{ '/assets/badges/app-store-badge-en.svg' | relative_url }}" alt="{{ t.hero.badge_alt }}" width="120" height="40">
+</a>

@@ -1,0 +1,103 @@
+# quizvibe.se landing page — verification report
+
+Branch `site/marketing-v1`, based on master `05b7e27`. Checked 2026-12-08 against a local GitHub Pages build (Docker image `jekyll/jekyll:pages`, github-pages 232, Jekyll 3.10.0). Not merged, not published.
+
+## 1. Scope
+
+- Only `docs/` changed. No app code, backend, Supabase, OTA or master changes.
+- `docs/index.md` was replaced by `docs/index.html` (same URL `/`).
+- Legal and info page text is untouched.
+
+## 2. URLs that must keep working
+
+All return 200 in the local build:
+
+`/`, `/support/`, `/legal/`, `/legal/privacy/`, `/legal/terms/`, `/about/`, `/contact/`, `/email-confirmed.html`, `/assets/brand/quizvibe-logo-email.png` (email template), `/quizvibe-logo.png`, `/assets/brand/quizvibe-mark.svg`, `/assets/brand/quizvibe-logo.svg`, `/assets/brand/quizvibe-wordmark.svg`, `/assets/css/quizvibe.css`, `/CNAME`.
+
+New: `/sitemap.xml`, `/robots.txt`, `/assets/og/quizvibe-og.png`.
+
+## 3. Legal and info pages compared with live quizvibe.se
+
+The `<main>` content of each page was compared with the live site (whitespace normalised):
+
+| Page | Result |
+|---|---|
+| `/legal/` | identical |
+| `/legal/privacy/` | identical |
+| `/legal/terms/` | identical |
+| `/support/` | identical |
+| `/about/` | identical |
+| `/contact/` | identical |
+| `/email-confirmed.html` | byte-identical (only Windows line endings differ in the checkout) |
+
+Only the shared footer (more links, Instagram, trademark note) and the `<head>` metadata changed on these pages.
+
+## 4. Links
+
+- 31 internal links and image sources crawled from the home, legal and info pages: all resolve. A few image requests were reset by the local dev server under parallel load and returned 200 on retry.
+- App Store: `https://apps.apple.com/se/app/quizvibe/id6772559846` → 200. The generic `https://apps.apple.com/app/id6772559846` returns **404**, because the app is only in the Swedish storefront. The site uses the Swedish link.
+- Instagram `https://www.instagram.com/quizvibeapp/` → 200.
+- The production build contains no `localhost` or `0.0.0.0` URLs; canonical, Open Graph and sitemap URLs all use `https://quizvibe.se/`.
+
+## 5. Switches
+
+| Build | Video | Price | Banner |
+|---|---|---|---|
+| Default config | absent | absent | absent |
+| Test config with all three on | shown | shown | shown |
+| Banner with `until: 2020-01-01` | — | — | absent |
+
+`docs/_tools/` and the internal docs (FIFA, licence audits, App Store listing) are not in the build output.
+
+## 6. Responsive check
+
+Checked in the in-app browser at 375 × 812 (mobile), 768 × 1024 (tablet) and 1280 × 800 (desktop):
+
+- No horizontal scrolling at any width.
+- The gallery swipes on touch and scrolls with the arrows on desktop; arrows are hidden on mobile and without JavaScript.
+- The plans table fits at 375 px.
+
+## 7. Lighthouse (local server, no gzip/CDN)
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Home, mobile | 71–99 | 96 | 100 | 100 |
+| Home, desktop | 79 | 100 | 100 | 100 |
+| Privacy, mobile | 100 | 100 | 100 | 100 |
+
+- Home on mobile: LCP 1.8 s, CLS 0, 168 KB loaded before scrolling.
+- Performance varies between runs on this PC because of the dev server and headless browser. The page has almost no JavaScript; remaining blocking time is paint work, not script. GitHub Pages adds gzip and a CDN, so expect the same or better there. Re-measure after publishing.
+- Accessibility 96: one flag that the footer Instagram link is "partially obscured". Checked in the browser: nothing covers it, and it is 62 × 30 px. The flag comes from the sticky header overlapping during Lighthouse's own scroll position.
+
+## 8. Feature claims and where they were checked
+
+| Claim on the site | Checked against |
+|---|---|
+| 1,000+ music and film/TV questions | Release commit `d12318a` (1.0.1/45) export: 1,015 playable base-pool items (884 songs + 131 film/TV), 1,259 including package-only songs. Sport events and Hints items are not counted. |
+| New questions added regularly | Content commits after release (`b801a34`, `40f8227`) |
+| Solo, 1 by 1 (one phone), All at Once (own phones) | Modes in 1.0.1; Multiplayer v2 live in PROD since 2026-12-01 |
+| Era, rounds, answer time, mix | Lobby Quiz Tuning + Quiz Mixer |
+| Assistance level + personal HCP | Profile settings; HCP is per player |
+| YouTube clips play in the app; Spotify DJ mode plays the track in the player's own Spotify app | YouTube player in quiz; Spotify via deep link only (no Spotify API, no partnership) |
+| Results, re-match, marathon tables | Final Leaderboard + Player history (registered users) |
+| Head-to-head: same questions, own pace, in one go or a few at a time, 48 hours, best score wins, account needed | `remote_matches` deadline 48 h; Save & Exit resumes at the first unanswered question; winner by points, then average time; users-only |
+| Start as a guest, no account needed | Home "Start Game as Guest" |
+| Basic vs Premium table | `FREE_CREDITS_DAILY_CAP = 4`; 20 rounds in All at Once and H2H with Premium; 12 players only in All at Once with Premium; Extra Host packages included in Premium |
+| Free to download, free to play | App Store listing (free) |
+
+Not stated on the site: any price, testimonials, ratings, download numbers, partnership with Spotify or YouTube, or per-player age-adjusted questions in every mode.
+
+## 9. Images
+
+- All nine App Store images from `…\App store\Skärmbilder\LIVE` (1206 × 2622): `01_Hero_v1`, `02_Party_v1`, `03_ASC`, `04_ASC`, `05_Remote_v3`, `06_ASC`, `07_ASC`, `08_Customization_v1`, `09_Rematch_v1`.
+- Scaled only (480/720/960 px wide WebP, 43–178 KB each), never cropped or edited. Shown with rounded corners and a thin gold edge, with full content visible.
+- Image 07 shows Rock, Soft Love and Dansband tiles. The artwork is unchanged; the page text doesn't name packages.
+
+## 10. Before publishing
+
+1. Peter's review and approval of the preview.
+2. Merge `site/marketing-v1` into master (only `docs/` changes, so `git diff v1.0.1 master -- . ':!docs'` stays empty).
+3. After GitHub Pages has built, check:
+   - quizvibe.se and the must-keep URLs return 200;
+   - the share preview of `https://quizvibe.se/` shows the image (e.g. paste the link in a chat);
+   - Lighthouse on the live URL.
