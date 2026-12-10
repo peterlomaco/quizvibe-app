@@ -10044,7 +10044,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "mediaType": "series",
     "youtubeClips": [
       {
-        "videoId": "MapBJJvjhoI",
+        "videoId": "IHvzw4Ibuho",
         "startSec": 0,
         "endSec": 30,
         "channelTitle": "Dalton Barron",
