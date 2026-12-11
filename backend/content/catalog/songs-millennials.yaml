@@ -1114,12 +1114,7 @@ items:
     wikimediaSearchHints: ["Björn Skifs Fångad i en dröm Melodifestivalen 1981"]
     answerMethods: ["timeline"]
     spotifyTrackId: "5Vu25xkAIliFJTMpkXHPGh"
-    youtubeClips:
-      - videoId: "LvbW7lWZbVo"
-        startSec: 30
-        endSec: 45
-        channelTitle: "SchlagerArchive"
-        notes: "Melodifestivalen 1981 vinnare."
+    # youtubeClips borttaget 2026-12-11 (LvbW7lWZbVo visar året i titeln, Peter). Spotify-only tills nytt klipp.
     genrePackages: ["100% in swedish", "Melodifestivalen"]
   - id: chips-dag-efter-dag
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3788,11 +3783,7 @@ items:
     wikimediaSearchHints: ["Se på mig - Jan Johansen 1995"]
     answerMethods: ["timeline"]
     spotifyTrackId: "5E0DPn2m1oAigfof05lKmJ"
-    youtubeClips:
-      - videoId: "yiaPi7rvwQE"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1389)."
+    # youtubeClips borttaget 2026-12-11 (yiaPi7rvwQE visar året i titeln, Peter). Spotify-only tills nytt klipp.
   - id: magnus-uggla-jag-mar-illa
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Jag mår illa — Magnus Uggla"

@@ -6198,16 +6198,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen"
     ],
     "spotifyTrackId": "5Vu25xkAIliFJTMpkXHPGh",
-    "youtubeClips": [
-      {
-        "videoId": "LvbW7lWZbVo",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "SchlagerArchive",
-        "license": "standard",
-        "notes": "Melodifestivalen 1981 vinnare."
-      }
-    ]
+    "youtubeClips": []
   },
   {
     "id": "bucks-fizz-making-your-mind-up",
@@ -16778,15 +16769,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "5E0DPn2m1oAigfof05lKmJ",
-    "youtubeClips": [
-      {
-        "videoId": "yiaPi7rvwQE",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1389)."
-      }
-    ]
+    "youtubeClips": []
   },
   {
     "id": "luniz-i-got-5-on-it",
