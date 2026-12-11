@@ -263,7 +263,6 @@ items:
     correctYear: 1966
     probability: 85
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Rolling Stones Paint It Black 1966"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
@@ -800,17 +799,21 @@ items:
     correctYear: 1979
     probability: 86
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["AC/DC Highway to Hell 1979"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
     spotifyTrackId: "2zYzyRzz6pRmhPzyfMEC8s"
     youtubeClips:
-      - videoId: "ikFFVfObwss"
-        startSec: 30
-        endSec: 45
-        channelTitle: "AC/DC - Topic"
-        notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+      - videoId: "l482T0yNkeo"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      - videoId: "kJWh4bHqsFU"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: dolly-parton-jolene
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Jolene — Dolly Parton"
@@ -952,7 +955,7 @@ items:
         endSec: 20
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1970 vinnare — Irland."
-    region: ["europe"]
+    region: ["unknown-region"]
     inBaseCatalog: false
   - id: severine-un-banc-un-arbre
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1020,7 +1023,6 @@ items:
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1975 vinnare — Nederländerna."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
   - id: brotherhood-of-man-save-your-kisses
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Save Your Kisses for Me — Brotherhood of Man"
@@ -1036,7 +1038,6 @@ items:
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1976 vinnare — Storbritannien."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: marie-myriam-loiseau-et-lenfant
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1070,7 +1071,6 @@ items:
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1978 vinnare — Israel."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
   - id: milk-and-honey-hallelujah
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Hallelujah — Milk & Honey"
@@ -1298,7 +1298,6 @@ items:
     correctYear: 1971
     probability: 80
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["The Who Behind Blue Eyes 1971 Whos Next"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]

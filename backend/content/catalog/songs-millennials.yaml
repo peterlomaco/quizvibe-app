@@ -132,7 +132,6 @@ items:
     correctYear: 1984
     probability: 84
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Van Halen Jump 1984 album"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6Fba9RZtC6vTY814JToDtP"
@@ -150,7 +149,6 @@ items:
     correctYear: 1983
     probability: 78
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Billy Idol Rebel Yell 1983 album"]
     answerMethods: ["timeline"]
     spotifyTrackId: "4TIJ7zSBNejpoIPaWpWRKc"
@@ -363,12 +361,10 @@ items:
     correctYear: 1990
     probability: 84
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["MC Hammer U Can't Touch This 1990"]
     answerMethods: ["timeline"]
     spotifyTrackId: "1B75hgRqe7A4fwee3g3Wmu"
     genrePackages: ["Hip Hop"]
-    parentControlled: true
     youtubeClips:
       - videoId: "q8WSdypJ4WA"
         startSec: 15
@@ -788,7 +784,6 @@ items:
     wikimediaSearchHints: ["Wham Last Christmas 1984"]
     answerMethods: ["timeline"]
     spotifyTrackId: "2FRnf9qhLbvw8fu4IBXx78"
-    inBaseCatalog: false
     genrePackages: ["Christmas edition"]
     youtubeClips:
       - videoId: "E8gmARGvPlI"
@@ -1313,12 +1308,11 @@ items:
     spotifyTrackId: "2eK478aJN3hUiJodJYCmbv"
     youtubeClips:
       - videoId: "gl2yKH5zbyo"
-        startSec: 5
-        endSec: 20
+        startSec: 10
+        endSec: 40
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1987 vinnare — Irland."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: celine-dion-ne-partez-pas
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1335,7 +1329,6 @@ items:
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1988 vinnare — Schweiz."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["global"]
   - id: riva-rock-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1352,7 +1345,7 @@ items:
         endSec: 20
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1989 vinnare — Jugoslavien."
-    region: ["europe"]
+    region: ["unknown-region"]
     inBaseCatalog: false
   - id: toto-cutugno-insieme
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1404,7 +1397,7 @@ items:
         notes: "ESC 1994 vinnare — Irland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
-    region: ["global"]
+    region: ["unknown-region"]
   - id: secret-garden-nocturne
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Nocturne — Secret Garden"
@@ -1416,8 +1409,8 @@ items:
     spotifyTrackId: "3pXPZ7dloJxTdBQmClNHiU"
     youtubeClips:
       - videoId: "u-gA0aU-d88"
-        startSec: 5
-        endSec: 20
+        startSec: 8
+        endSec: 38
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1995 vinnare — Norge."
     genrePackages: ["Eurovision"]
@@ -1478,7 +1471,6 @@ items:
     answerMethods: ["timeline"]
     region: ["sweden"]
     genrePackages: ["Summer"]
-    inBaseCatalog: false
     spotifyTrackId: "7s8EmGKCWKHsKXhhEZBdaM"
     youtubeClips:
       - videoId: "PQuDXSXGkAg"
@@ -1665,7 +1657,6 @@ items:
     correctYear: 1987
     probability: 90
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Guns N Roses Sweet Child o Mine Appetite for Destruction"]
     answerMethods: ["timeline"]
     spotifyTrackId: "7snQQk1zcKl8gZ92AnueZW"
@@ -1833,15 +1824,14 @@ items:
     correctYear: 1983
     probability: 78
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["ZZ Top Gimme All Your Lovin 1983 Eliminator"]
     answerMethods: ["timeline"]
     spotifyTrackId: "29uKzagduhFDTWPCjqaGOg"
     genrePackages: ["Rock"]
     youtubeClips:
       - videoId: "Ae829mFAGGE"
-        startSec: 0
-        endSec: 30
+        startSec: 35
+        endSec: 65
         notes: "Peter-kurerad 2026-08-14. Kanal ej verifierad."
     notes: "correctYear = 1983 (albumet Eliminator 23 mars 1983, ledande singel samma var) — bada vagarna ger 1983. Paket-exklusiv per Peters beslut 2026-08-14, samma monster som def-leppard-pour-some-sugar-on-me och guns-n-roses-sweet-child-o-mine (genrePackages + inBaseCatalog: false)."
   # --- 1984 ---
@@ -1978,7 +1968,6 @@ items:
     wikimediaSearchHints: ["Eddie Murphy Party All the Time 1985 How Could It Be"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6N5DRCQUSXT1qQqmqsO92B"
-    inBaseCatalog: false
     genrePackages: ["Disco & Pop"]
     youtubeClips:
       - videoId: "loFlGLLWdp8"
@@ -2059,14 +2048,13 @@ items:
     spotifyTrackId: "1eyq8cjUQ2daFthW2PC2GM"
     youtubeClips:
       - videoId: "wktJg27TXx4"
-        startSec: 0
-        endSec: 30
+        startSec: 12
+        endSec: 42
         channelTitle: "Truett Turk"
         notes: "Peter-kurerad 2026-08-27. Ersatte yQHhqDRn4_c. VERIFIERA I SPELAREN: titeln ar 78 tecken med 1986 vid tecken 57 - bor kapas bort, men aret ar svaret."
     notes: "correctYear = singeln (maj 1986), fore albumet Solitude/Solitaire (juli 1986)."
     region: ["global"]
     genrePackages: ["Film edition", "Soft & Love"]
-    inBaseCatalog: false
   - id: peter-gabriel-sledgehammer
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sledgehammer — Peter Gabriel"
@@ -3145,7 +3133,6 @@ items:
         channelTitle: "Radiohead"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1992 = singeln (21 sep 1992); albumet Pablo Honey kom 1993."
     genrePackages: ["Rock"]
-    inBaseCatalog: false
   - id: all-4-one-i-swear
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "I Swear — All-4-One"
@@ -3162,7 +3149,6 @@ items:
         channelTitle: "RHINO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love", "RnB"]
-    inBaseCatalog: false
   - id: alanis-morissette-ironic
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ironic — Alanis Morissette"
@@ -3227,7 +3213,6 @@ items:
         channelTitle: "BonJoviVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: fugees-ready-or-not
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ready or Not — Fugees"
@@ -3276,7 +3261,6 @@ items:
         channelTitle: "MariahCareyVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). OBS: detta ar Vevo-kanalens LIVE-version, inte studioinspelningen."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: blackstreet-no-diggity
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "No Diggity — Blackstreet feat. Dr. Dre"
@@ -3381,7 +3365,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["2Pac Dr. Dre California Love 1995"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     spotifyTrackId: "3ia3dJETSOllPsv3LJkE35"
     genrePackages: ["Hip Hop"]
     youtubeClips:
@@ -3890,21 +3873,6 @@ items:
         startSec: 18
         endSec: 48
         notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1408)."
-  - id: eva-dahlgren-vem-tander-stjarnorna
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Vem tänder stjärnorna — Eva Dahlgren"
-    correctYear: 1991
-    probability: 75
-    region: ["sweden"]
-    wikimediaSearchHints: ["Vem tänder stjärnorna — Eva Dahlgren 1991"]
-    answerMethods: ["timeline"]
-    genrePackages: ["100% in swedish", "Soft & Love"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "-02uHyU-rjs"
-        startSec: 25
-        endSec: 55
-        notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1410)."
   - id: marie-fredriksson-tro
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Tro — Marie Fredriksson"
@@ -3915,7 +3883,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5pkO17U6riaIaaTvT7GwCn"
     genrePackages: ["100% in swedish", "Soft & Love"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "ARvSDkcm0k8"
         startSec: 20
@@ -3931,7 +3898,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "09o8YE3Ta7YRXh5NI9HPZQ"
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "L8EKDeSbLXk"
         startSec: 18
@@ -3946,7 +3912,6 @@ items:
     wikimediaSearchHints: ["Det är ju dej jag går och väntar på — Stefan Borsch 1984"]
     answerMethods: ["timeline"]
     genrePackages: ["Dansband"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "G-YfEn-m-fE"
         startSec: 0
@@ -3961,7 +3926,6 @@ items:
     wikimediaSearchHints: ["Vill du bli min fru — Drängarna 1995"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     spotifyTrackId: "4ZJNkwzMJJLB7RpLzPcQtn"
     youtubeClips:
       - videoId: "OTZxtUxdoSc"
@@ -4092,7 +4056,7 @@ items:
         startSec: 0
         endSec: 15
   - id: ewa-dahlgren-vem-tander-stjarnorna
-    displayName: "Vem tänder stjärnorna — Ewa Dahlgren"
+    displayName: "Vem tänder stjärnorna — Eva Dahlgren"
     correctYear: 1991
     probability: 80
     wikimediaSearchHints: ["Ewa Dahlgren Vem tänder stjärnorna"]
@@ -4112,7 +4076,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "21Xskbq9DzT26y2oxvBumL"
     genrePackages: ["Summer"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "mIQNpPzCPTg"
         startSec: 0

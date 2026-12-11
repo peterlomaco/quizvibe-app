@@ -2016,7 +2016,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "63T7DJ1AFDD6Bn8VzG6JE8",
     "youtubeClips": [
       {
@@ -2721,7 +2720,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "europe"
+      "unknown-region"
     ],
     "genrePackages": [
       "Eurovision"
@@ -2882,7 +2881,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2uzlv8PjqsVvF1DhEahyhy",
     "youtubeClips": [
       {
@@ -3239,7 +3237,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0cKk8BKEi7zXbdrYdyqBP5",
     "youtubeClips": [
       {
@@ -4429,7 +4426,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3ML1JVicjXbdsyYrPdfr5E",
     "youtubeClips": [
       {
@@ -4489,7 +4485,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7EPCjGrDFizkZUkCgxZJPt",
     "youtubeClips": [
       {
@@ -5413,7 +5408,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6iPPMcTdZF4GaCtxOP39p8",
     "youtubeClips": [
       {
@@ -5635,16 +5629,21 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2zYzyRzz6pRmhPzyfMEC8s",
     "youtubeClips": [
       {
-        "videoId": "ikFFVfObwss",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "AC/DC - Topic",
+        "videoId": "l482T0yNkeo",
+        "startSec": 0,
+        "endSec": 30,
         "license": "standard",
-        "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      },
+      {
+        "videoId": "kJWh4bHqsFU",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
       }
     ]
   },
@@ -7121,7 +7120,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2EGaDf0cPX789H3LNeB03D",
     "youtubeClips": [
       {
@@ -7153,7 +7151,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4TIJ7zSBNejpoIPaWpWRKc",
     "youtubeClips": [
       {
@@ -7597,7 +7594,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0VTH9aztFu5fhpCgFY2YhK",
     "youtubeClips": [
       {
@@ -7660,13 +7656,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "29uKzagduhFDTWPCjqaGOg",
     "youtubeClips": [
       {
         "videoId": "Ae829mFAGGE",
-        "startSec": 0,
-        "endSec": 30,
+        "startSec": 35,
+        "endSec": 65,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Kanal ej verifierad."
       }
@@ -8257,7 +8252,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dansband"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "G-YfEn-m-fE",
@@ -8468,7 +8462,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6Fba9RZtC6vTY814JToDtP",
     "youtubeClips": [
       {
@@ -8501,7 +8494,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Christmas edition"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2FRnf9qhLbvw8fu4IBXx78",
     "youtubeClips": [
       {
@@ -8751,7 +8743,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6N5DRCQUSXT1qQqmqsO92B",
     "youtubeClips": [
       {
@@ -9264,13 +9255,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Film edition",
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1eyq8cjUQ2daFthW2PC2GM",
     "youtubeClips": [
       {
         "videoId": "wktJg27TXx4",
-        "startSec": 0,
-        "endSec": 30,
+        "startSec": 12,
+        "endSec": 42,
         "channelTitle": "Truett Turk",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte yQHhqDRn4_c. VERIFIERA I SPELAREN: titeln ar 78 tecken med 1986 vid tecken 57 - bor kapas bort, men aret ar svaret."
@@ -9500,7 +9490,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Summer",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5lRvBRQJFVWZGRqDm7YkL4",
     "youtubeClips": [
       {
@@ -9710,7 +9699,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7snQQk1zcKl8gZ92AnueZW",
     "youtubeClips": [
       {
@@ -9772,13 +9760,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2eK478aJN3hUiJodJYCmbv",
     "youtubeClips": [
       {
         "videoId": "gl2yKH5zbyo",
-        "startSec": 5,
-        "endSec": 20,
+        "startSec": 10,
+        "endSec": 40,
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1987 vinnare — Irland."
@@ -10300,7 +10287,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "70Qp58JxQ2AoQlPStVBPcy",
     "youtubeClips": [
       {
@@ -10741,13 +10727,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3S3dZXxNGghLtOqehzHtii",
     "youtubeClips": [
       {
         "videoId": "4Yp2eZ-TMuI",
-        "startSec": 30,
-        "endSec": 45,
+        "startSec": 29,
+        "endSec": 59,
         "channelTitle": "Whitney Houston - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
@@ -11243,13 +11228,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4mkdS0Ff5EFJPn692PNuAt",
     "youtubeClips": [
       {
         "videoId": "eToFpwpVJ1k",
-        "startSec": 30,
-        "endSec": 45,
+        "startSec": 22,
+        "endSec": 52,
         "channelTitle": "Håkan Södergren - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
@@ -11711,7 +11695,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "europe"
+      "unknown-region"
     ],
     "genrePackages": [
       "Eurovision"
@@ -12419,8 +12403,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
-    "parentControlled": true,
     "spotifyTrackId": "1B75hgRqe7A4fwee3g3Wmu",
     "youtubeClips": [
       {
@@ -12642,7 +12624,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "21Xskbq9DzT26y2oxvBumL",
     "youtubeClips": [
       {
@@ -12881,40 +12862,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": []
   },
   {
-    "id": "eva-dahlgren-vem-tander-stjarnorna",
-    "displayName": "Vem tänder stjärnorna — Eva Dahlgren",
-    "correctYear": 1991,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 75,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "100% in swedish",
-      "Soft & Love"
-    ],
-    "inBaseCatalog": false,
-    "youtubeClips": [
-      {
-        "videoId": "-02uHyU-rjs",
-        "startSec": 25,
-        "endSec": 55,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1410)."
-      }
-    ]
-  },
-  {
     "id": "ewa-dahlgren-vem-tander-stjarnorna",
-    "displayName": "Vem tänder stjärnorna — Ewa Dahlgren",
+    "displayName": "Vem tänder stjärnorna — Eva Dahlgren",
     "correctYear": 1991,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -12965,8 +12914,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Summer",
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
-    "parentControlled": true,
     "spotifyTrackId": "20XdEFyaUR9C7aDIdq2OAd",
     "youtubeClips": [
       {
@@ -14231,7 +14178,22 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "24Si0Kw3pu2RxX1jrbBg5A",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "uc2UEfWjvo8",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      },
+      {
+        "videoId": "-3Dhb13X_Ms",
+        "startSec": 7,
+        "endSec": 37,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "jimmy-nail-aint-no-doubt",
@@ -14510,7 +14472,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "70LcF31zb1H0PyJoS1Sx1r",
     "youtubeClips": [
       {
@@ -15573,7 +15534,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5mgCMlxQW7fmHbrdJuowbB",
     "youtubeClips": [
       {
@@ -15606,7 +15566,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "09o8YE3Ta7YRXh5NI9HPZQ",
     "youtubeClips": [
       {
@@ -15777,7 +15736,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Soft & Love",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3V0PeMg2mhbYRtk9bioAwF",
     "youtubeClips": [
       {
@@ -15810,7 +15768,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2RChe0r2cMoyOvuKobZy44",
     "youtubeClips": [
       {
@@ -16217,7 +16174,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3iAJRvvn8pywXZtvBNNP71",
     "youtubeClips": [
       {
@@ -16327,7 +16283,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "global"
+      "unknown-region"
     ],
     "genrePackages": [
       "Eurovision"
@@ -16554,7 +16510,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7s8EmGKCWKHsKXhhEZBdaM",
     "youtubeClips": [
       {
@@ -16710,7 +16665,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3ia3dJETSOllPsv3LJkE35",
     "youtubeClips": [
       {
@@ -16893,7 +16847,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4ZJNkwzMJJLB7RpLzPcQtn",
     "youtubeClips": [
       {
@@ -17060,7 +17013,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1vbaVUGd4mAwJRYZZC5IPS",
     "youtubeClips": [
       {
@@ -17255,8 +17207,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "u-gA0aU-d88",
-        "startSec": 5,
-        "endSec": 20,
+        "startSec": 8,
+        "endSec": 38,
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1995 vinnare — Norge."
@@ -17877,7 +17829,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5pkO17U6riaIaaTvT7GwCn",
     "youtubeClips": [
       {
@@ -18415,7 +18366,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3GfOAdcoc3X5GPiiXmpBjK",
     "youtubeClips": [
       {
@@ -18561,7 +18511,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1t2Hq2WIBcZINOEnK6mdJG",
     "youtubeClips": [
       {
@@ -18594,7 +18543,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5UWwZ5lm5PKu6eKsHAGxOk",
     "youtubeClips": [
       {
@@ -18751,13 +18699,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7jxGRU3EH0QveYx4bD32i7",
     "youtubeClips": [
       {
         "videoId": "KwLBCKA5-ls",
-        "startSec": 5,
-        "endSec": 20,
+        "startSec": 8,
+        "endSec": 38,
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1997 vinnare — Storbritannien."
@@ -19060,7 +19007,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "013AWvizllIUEC2FOBzOnh",
     "youtubeClips": [
       {
@@ -19125,7 +19071,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1wb4P4F0sxAQ2KXrRvsx6n",
     "youtubeClips": [
       {
@@ -19391,7 +19336,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "parentControlled": true,
     "youtubeClips": [
       {
         "videoId": "eXvBjCO19QY",
@@ -19428,7 +19372,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4AxVXHgv0clBuS4dl4S7Gw",
     "youtubeClips": [
       {
@@ -19653,7 +19596,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1rqPSD8vhtf6jvw3uFTAsz",
     "youtubeClips": [
       {
@@ -19687,13 +19629,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "59mdyQniSaNFeXaKMGu9RB",
     "youtubeClips": [
       {
         "videoId": "dLB56lFYlBI",
-        "startSec": 5,
-        "endSec": 35,
+        "startSec": 27,
+        "endSec": 57,
         "channelTitle": "Dario G",
         "license": "standard",
         "notes": "Official music video. FIFA World Cup France 1998 anthem."
@@ -20618,7 +20559,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "28nEArUuaUk4tYkdQfQ4Ov",
     "youtubeClips": [
       {
@@ -20836,7 +20776,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6JIwvW8ioos5KFp0Q0mS3Y",
     "youtubeClips": [
       {
@@ -21214,7 +21153,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3x4yV0hW5Ve3TKhFkXSqFn",
     "youtubeClips": [
       {
@@ -21586,7 +21524,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3cfOd4CMv2snFaKAnMdnvK",
     "youtubeClips": [
       {
@@ -22454,13 +22391,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "08oSaHoJ7jrFv1kd74ZRT2",
     "youtubeClips": [
       {
         "videoId": "iqMDJSZMDQY",
-        "startSec": 0,
-        "endSec": 30,
+        "startSec": 56,
+        "endSec": 86,
         "channelTitle": "Markoolio",
         "license": "standard"
       }
@@ -22996,7 +22932,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0x33TsFwcpAZBxePZmokvu",
     "youtubeClips": [
       {
@@ -23048,7 +22983,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7f1Dmr246cJ9uQYdbplTbh",
     "youtubeClips": [
       {
@@ -23218,7 +23152,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2byZAXWOqDx3w8suK3btui",
     "youtubeClips": [
       {
@@ -23640,7 +23573,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6b37xrsNCWYIUphFBazqD6",
     "youtubeClips": [
       {
@@ -23966,7 +23898,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6KN2Yb9kxJBoJ1qiMgusYy",
     "youtubeClips": [
       {
@@ -24025,7 +23956,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "spotifyTrackId": "7rEzGBZtkLMWEV91aKt4v1",
     "youtubeClips": [
@@ -25178,7 +25108,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "spotifyTrackId": "1As4KC3YYpu89aBt7EqL2m",
     "youtubeClips": [
@@ -25407,7 +25336,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "08e3oeRV88CYNxDhwvH1lJ",
     "youtubeClips": [
       {
@@ -25987,7 +25915,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "VDvr08sCPOc",
@@ -26053,8 +25980,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "rcOwvZ26KFQ",
-        "startSec": 5,
-        "endSec": 20,
+        "startSec": 10,
+        "endSec": 40,
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2005 vinnare — Grekland."
@@ -26744,9 +26671,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7APCZKToklXyRgdt7CccgP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "mKrA2-48fhk",
+        "startSec": 8,
+        "endSec": 38,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "nelly-furtado-maneater",
@@ -27166,7 +27100,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5YuLlTsWYK9uslUdGM83dJ",
     "youtubeClips": [
       {
@@ -27443,7 +27376,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Disco & Pop",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5sp1KDCNEm1Eoeqxsep01L",
     "youtubeClips": [
       {
@@ -27967,7 +27899,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7yIGRf80h3Kwi4GfwJUiQl",
     "youtubeClips": [
       {
@@ -28067,7 +27998,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "59scqF8FynVEV5kJtoj4yj",
     "youtubeClips": [
       {
@@ -28524,7 +28454,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Disco & Pop",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1pjKiLKbdaqXfurRhOyy7f",
     "youtubeClips": [
       {
@@ -28806,7 +28735,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "08bjJuoHJwfTnjNcuENOFz",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "m7BxQfuNfms",
+        "startSec": 1,
+        "endSec": 31,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "david-guetta-gettin-over-you",
@@ -29294,7 +29231,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Christmas edition"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "63pw3bp6Nf4uxXrcGZT9c9",
     "youtubeClips": [
       {
@@ -29729,7 +29665,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "d_iz6e3ETPg",
@@ -29788,9 +29723,10 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "genrePackages": [
-      "Hip Hop"
+      "Hip Hop",
+      "100% in swedish"
     ],
-    "inBaseCatalog": false,
+    "spotifyTrackId": "7tp6kUwoTCmWzkH21hXulO",
     "youtubeClips": [
       {
         "videoId": "jI2EcRXR7RU",
@@ -29855,7 +29791,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6qOZqzzmFBu8nyAA7qOVWZ",
     "youtubeClips": [
       {
@@ -30077,7 +30012,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1ve0SgTZkv3wdggJLqtBYU",
     "youtubeClips": [
       {
@@ -30289,38 +30223,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "svenska-bjornstammen-vart-jag-mig-an-i-varlden-vander",
-    "displayName": "Vart jag mig än i världen vänder — Svenska björnstammen",
-    "correctYear": 2011,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "Hip Hop",
-      "100% in swedish"
-    ],
-    "inBaseCatalog": false,
-    "spotifyTrackId": "7tp6kUwoTCmWzkH21hXulO",
-    "youtubeClips": [
-      {
-        "videoId": "jI2EcRXR7RU",
-        "startSec": 15,
-        "endSec": 30,
-        "license": "standard"
-      }
-    ]
-  },
-  {
     "id": "swedish-house-mafia-save-the-world",
     "displayName": "Save the World — Swedish House Mafia",
     "correctYear": 2011,
@@ -30473,7 +30375,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "25qYWpPZeaHvx41GLi0vpV",
     "youtubeClips": [
       {
@@ -30505,7 +30406,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "93ASUImTedo",
@@ -30895,7 +30795,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "S8jhXmfdRFY",
@@ -31036,7 +30935,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5J2UfqBylH8jDQZJnxby81",
     "youtubeClips": [
       {
@@ -31855,7 +31753,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "ooKmEPXaEFs",
@@ -31978,7 +31875,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4IZy2nI5mAxLtlLPbcErqc",
     "youtubeClips": [
       {
@@ -32542,7 +32438,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2dh07zmyCMoY64rQdJrXLe",
     "youtubeClips": [
       {
@@ -32881,7 +32776,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "t6GekWxcZvo",
@@ -33122,7 +33016,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "oyEuk8j8imI",
@@ -33154,7 +33047,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "4iZPNYqzI2L0uwuUKun7Aa",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "BgfcToAjfdc",
+        "startSec": 70,
+        "endSec": 100,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "major-lazer-lean-on",
@@ -33298,7 +33199,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "25V8NDi9if73rYvHwDKKw5",
     "youtubeClips": [
       {
@@ -33587,7 +33487,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "UqyT8IEBkvY",
@@ -33903,7 +33802,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "46NBoIAHrmR7qcUGCIFEjR",
     "youtubeClips": [
       {
@@ -34123,6 +34021,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen"
     ],
     "inBaseCatalog": false,
+    "spotifyTrackId": "1iDf4IMFtfMQOYNtiRzoJu",
     "youtubeClips": [
       {
         "videoId": "U2HPDlVdSyk",
@@ -34130,37 +34029,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 50,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1392)."
-      }
-    ]
-  },
-  {
-    "id": "robin-bengtsson-constellaztion-prize",
-    "displayName": "Constellaztion Prize — Robin Bengtsson",
-    "correctYear": 2016,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "Melodifestivalen"
-    ],
-    "inBaseCatalog": false,
-    "spotifyTrackId": "1iDf4IMFtfMQOYNtiRzoJu",
-    "youtubeClips": [
-      {
-        "videoId": "U2HPDlVdSyk",
-        "startSec": 0,
-        "endSec": 15,
-        "license": "standard"
       }
     ]
   },
@@ -34513,7 +34381,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "53HCk0K40gzfdHnz0yMNE0",
     "youtubeClips": [
       {
@@ -34546,7 +34413,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Hip Hop",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "weeI1G46q0o",
@@ -34640,13 +34506,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Christmas edition"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0tgVpDi06FyKpA1z0VMD4v",
     "youtubeClips": [
       {
         "videoId": "2Vv-BfVoq4g",
-        "startSec": 5,
-        "endSec": 60,
+        "startSec": 20,
+        "endSec": 50,
         "channelTitle": "Ed Sheeran",
         "license": "standard",
         "notes": "Officiell musikvideo (Ed Sheeran-kanalen)."
@@ -34880,7 +34745,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3fiKmyDr615KZDrL51VZDu",
     "youtubeClips": [
       {
@@ -35187,7 +35051,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "DkeiKbqa02g",
@@ -35410,21 +35273,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7qEHsqek33rTcFNT9PFqLf",
     "youtubeClips": [
       {
         "videoId": "zABLecsR5UE",
-        "startSec": 2,
-        "endSec": 32,
+        "startSec": 5,
+        "endSec": 35,
         "channelTitle": "LewisCapaldiVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-stillbilden pRIZohFFOMo. Officiella musikvideon. startSec 2 angiven av Peter."
       },
       {
         "videoId": "JotQ4LtmkuU",
-        "startSec": 3,
-        "endSec": 33,
+        "startSec": 5,
+        "endSec": 35,
         "channelTitle": "7clouds",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-stillbilden pRIZohFFOMo. Lyrics-version. startSec 3 angiven av Peter."
@@ -35546,7 +35408,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6n2eIfLj0wOOUkUfNmYzlh",
     "youtubeClips": [
       {
@@ -35579,7 +35440,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "IPXIgEAGe4U",
@@ -35916,13 +35776,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6kIdjk3D8XxA2UafE0THGK",
     "youtubeClips": [
       {
         "videoId": "iEEuG5XML-A",
-        "startSec": 5,
-        "endSec": 20,
+        "startSec": 6,
+        "endSec": 36,
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2019 vinnare. ESC 2019 official video."
@@ -36036,7 +35895,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2ZyaNqLNxfJcCacEb9jVoT",
     "youtubeClips": [
       {
@@ -36134,7 +35992,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7B7O5jgFpWfc9orZw6FN4K",
     "youtubeClips": [
       {
@@ -36167,7 +36024,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "Ehmd71OS8Q0",
@@ -36261,7 +36117,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "GrAchTdepsU",
@@ -36286,12 +36141,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "nordic"
+      "sweden"
     ],
     "genrePackages": [
       "Party & Dunk"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "youtubeClips": [
       {
@@ -36798,7 +36652,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "yMJswjcD8Fg",
@@ -36911,13 +36764,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "776AftMmFFAWUIEAb3lHhw",
     "youtubeClips": [
       {
         "videoId": "RVH5dn1cxAQ",
-        "startSec": 5,
-        "endSec": 20,
+        "startSec": 13,
+        "endSec": 43,
         "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2021 vinnare — Italien."
@@ -37125,7 +36977,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5zxZ7M4RgWZUHlMEwac8vt",
     "youtubeClips": [
       {
@@ -37575,7 +37426,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1DmW5Ep6ywYwxc2HMT5BG6",
     "youtubeClips": [
       {
@@ -37809,7 +37659,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2kwqblYAbloVXhyBVcxEw5",
     "youtubeClips": [
       {
@@ -37960,7 +37809,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Party & Dunk"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "youtubeClips": [
       {
@@ -37993,7 +37841,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2ArX0SzCSHXytmAg36BIev",
     "youtubeClips": [
       {
@@ -38441,7 +38288,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "15yQazGEMEw",
@@ -38570,7 +38416,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "bL8eGhCWBXY",
@@ -38701,15 +38546,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Party & Dunk"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "youtubeClips": [
       {
-        "videoId": "GOE9VfKAaeI",
-        "startSec": 0,
-        "endSec": 30,
+        "videoId": "l1ggWzqo1K8",
+        "startSec": 5,
+        "endSec": 35,
         "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 ur YT-lista (xlsx)."
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
       }
     ]
   },
@@ -38845,7 +38689,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "zox7UYTdBic",
@@ -38878,7 +38721,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4okV0gcEkY1BlqQNDvaQCw",
     "youtubeClips": [
       {
@@ -38911,7 +38753,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3AGFGLUAhu0Cwv1Mkea3d4",
     "youtubeClips": [
       {
@@ -38976,7 +38817,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5AGNs0W1DKuYWzGa9ilP1K",
     "youtubeClips": [
       {
@@ -39122,7 +38962,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "30xAneAHxuzOE7MPZ1mssU",
     "youtubeClips": [
       {
@@ -39277,7 +39116,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "O4BGzrPYgIw",

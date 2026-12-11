@@ -25,7 +25,6 @@ items:
     displayName: "När vi gräver guld i USA — GES"
     correctYear: 1994
     probability: 88
-    inBaseCatalog: false
     wikimediaSearchHints: ["Glenmark Eriksson Strömstedt När vi gräver guld i USA 1994"]
     answerMethods: ["timeline"]
     spotifyTrackId: "3iAJRvvn8pywXZtvBNNP71"
@@ -41,7 +40,6 @@ items:
     displayName: "Den glider in — Nick Borgen"
     correctYear: 1995
     probability: 88
-    inBaseCatalog: false
     wikimediaSearchHints: ["Nick Borgen Den glider in 1995"]
     answerMethods: ["timeline"]
     spotifyTrackId: "1vbaVUGd4mAwJRYZZC5IPS"
@@ -58,14 +56,13 @@ items:
     correctYear: 2000
     probability: 80
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Markoolio Mera mål EM 2000"]
     answerMethods: ["timeline"]
     spotifyTrackId: "08oSaHoJ7jrFv1kd74ZRT2"
     youtubeClips:
       - videoId: "iqMDJSZMDQY"
-        startSec: 0
-        endSec: 30
+        startSec: 56
+        endSec: 86
         channelTitle: "Markoolio"
     genrePackages: ["sport", "football"]
   - id: markoolio-in-med-bollen
@@ -73,7 +70,6 @@ items:
     displayName: "In med bollen — Markoolio"
     correctYear: 2004
     probability: 80
-    inBaseCatalog: false
     wikimediaSearchHints: ["Markoolio In med bollen EM 2004"]
     answerMethods: ["timeline"]
     spotifyTrackId: "08e3oeRV88CYNxDhwvH1lJ"
@@ -89,7 +85,6 @@ items:
     displayName: "Vi är på gång — Tomas Ledin"
     correctYear: 1983
     probability: 78
-    inBaseCatalog: false
     wikimediaSearchHints: ["Tomas Ledin Vi är på gång 1983 Melodifestivalen"]
     answerMethods: ["timeline"]
     spotifyTrackId: "0VTH9aztFu5fhpCgFY2YhK"
@@ -137,7 +132,6 @@ items:
     correctYear: 2026
     probability: 76
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Edivibz Gul och blå Sverige fotboll"]
     answerMethods: ["timeline"]
     genrePackages: ["sport", "football"]
@@ -185,7 +179,6 @@ items:
     correctYear: 2026
     probability: 78
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Bolaget Det ligger nåt i luften Sverige fotboll"]
     answerMethods: ["timeline"]
     genrePackages: ["sport", "football"]
@@ -201,7 +194,6 @@ items:
     correctYear: 2026
     probability: 74
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Brandsta All in för Sverige fotboll"]
     answerMethods: ["timeline"]
     genrePackages: ["sport", "football"]
@@ -217,14 +209,13 @@ items:
     correctYear: 1989
     probability: 84
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Håkan Södergren Nu tar vi dom hockey-VM 1989"]
     answerMethods: ["timeline"]
     spotifyTrackId: "4mkdS0Ff5EFJPn692PNuAt"
     youtubeClips:
       - videoId: "eToFpwpVJ1k"
-        startSec: 30
-        endSec: 45
+        startSec: 22
+        endSec: 52
         channelTitle: "Håkan Södergren - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     genrePackages: ["sport"]
@@ -300,14 +291,13 @@ items:
     displayName: "One Moment in Time — Whitney Houston"
     correctYear: 1988
     probability: 80
-    inBaseCatalog: false
     wikimediaSearchHints: ["Whitney Houston One Moment in Time 1988 Olympics"]
     answerMethods: ["timeline"]
     spotifyTrackId: "3S3dZXxNGghLtOqehzHtii"
     youtubeClips:
       - videoId: "4Yp2eZ-TMuI"
-        startSec: 30
-        endSec: 45
+        startSec: 29
+        endSec: 59
         channelTitle: "Whitney Houston - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     genrePackages: ["sport"]
@@ -317,7 +307,6 @@ items:
     displayName: "This One's for You — David Guetta ft. Zara Larsson"
     correctYear: 2016
     probability: 82
-    inBaseCatalog: false
     wikimediaSearchHints: ["David Guetta Zara Larsson This One's for You UEFA Euro 2016"]
     answerMethods: ["timeline"]
     spotifyTrackId: "46NBoIAHrmR7qcUGCIFEjR"
@@ -349,7 +338,6 @@ items:
     displayName: "Song 2 — Blur"
     correctYear: 1997
     probability: 88
-    inBaseCatalog: false
     wikimediaSearchHints: ["Blur Song 2 1997 British rock"]
     answerMethods: ["timeline"]
     spotifyTrackId: "3GfOAdcoc3X5GPiiXmpBjK"
@@ -383,15 +371,14 @@ items:
     displayName: "Carnaval de Paris — Dario G"
     correctYear: 1998
     probability: 84
-    inBaseCatalog: false
     wikimediaSearchHints: ["Dario G Carnaval de Paris 1998 France World Cup anthem"]
     answerMethods: ["timeline"]
     genrePackages: ["sport", "football"]
     spotifyTrackId: "59mdyQniSaNFeXaKMGu9RB"
     youtubeClips:
       - videoId: "dLB56lFYlBI"
-        startSec: 5
-        endSec: 35
+        startSec: 27
+        endSec: 57
         channelTitle: "Dario G"
         notes: "Official music video. FIFA World Cup France 1998 anthem."
     region: ["global"]

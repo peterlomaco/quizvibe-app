@@ -21,7 +21,6 @@ items:
     correctYear: 1987
     probability: 80
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Cornelis Vreeswijk Sommarkort En stund på jorden"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer", "100% in swedish"]
@@ -36,7 +35,6 @@ items:
     correctYear: 1998
     probability: 82
     region: ["europe"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Ace of Base Cruel Summer 1998"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer"]
@@ -52,7 +50,6 @@ items:
     correctYear: 1970
     probability: 84
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Mungo Jerry In the Summertime 1970"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer"]
@@ -70,11 +67,9 @@ items:
     correctYear: 1991
     probability: 82
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["DJ Jazzy Jeff Fresh Prince Summertime 1991"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer", "Hip Hop"]
-    parentControlled: true
     spotifyTrackId: "20XdEFyaUR9C7aDIdq2OAd"
     youtubeClips:
       - videoId: "Kr0tTbTbmVA"
@@ -94,14 +89,23 @@ items:
     answerMethods: ["timeline"]
     genrePackages: ["Summer"]
     spotifyTrackId: "24Si0Kw3pu2RxX1jrbBg5A"
-    youtubeClips: []
+    youtubeClips:
+      - videoId: "uc2UEfWjvo8"
+        startSec: 20
+        endSec: 50
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      - videoId: "-3Dhb13X_Ms"
+        startSec: 7
+        endSec: 37
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: rio-shine-on
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Shine On — R.I.O."
     correctYear: 2008
     probability: 76
     region: ["europe"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["R.I.O. Shine On 2008 eurodance"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer"]
@@ -118,7 +122,6 @@ items:
     correctYear: 1983
     probability: 82
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Bananarama Cruel Summer 1983"]
     answerMethods: ["timeline"]
     spotifyTrackId: "2EGaDf0cPX789H3LNeB03D"

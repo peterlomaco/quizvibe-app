@@ -617,7 +617,6 @@ items:
     wikimediaSearchHints: ["LMFAO Party Rock Anthem 2011"]
     answerMethods: ["timeline"]
     spotifyTrackId: "1ve0SgTZkv3wdggJLqtBYU"
-    inBaseCatalog: false
     genrePackages: ["Disco & Pop"]
     youtubeClips:
       - videoId: "XD96scj1kd8"
@@ -700,7 +699,6 @@ items:
     spotifyTrackId: "1As4KC3YYpu89aBt7EqL2m"
     region: ["europe"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     parentControlled: true
     youtubeClips:
       - videoId: "qetW6R9Jxs4"
@@ -939,7 +937,6 @@ items:
     wikimediaSearchHints: ["Charlotte Nilsson Take Me To Your Heaven Eurovision 1999"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6JIwvW8ioos5KFp0Q0mS3Y"
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "a0cERXG3m90"
         startSec: 5
@@ -1078,7 +1075,6 @@ items:
     wikimediaSearchHints: ["Eric Saade Popular Eurovision 2011"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6qOZqzzmFBu8nyAA7qOVWZ"
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "g_67DS2j9hs"
         startSec: 35
@@ -1098,12 +1094,11 @@ items:
     spotifyTrackId: "7jxGRU3EH0QveYx4bD32i7"
     youtubeClips:
       - videoId: "KwLBCKA5-ls"
-        startSec: 5
-        endSec: 20
+        startSec: 8
+        endSec: 38
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1997 vinnare — Storbritannien."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: dana-international-diva
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1120,7 +1115,6 @@ items:
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 1998 vinnare — Israel."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: olsen-brothers-fly-on-wings-of-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1211,8 +1205,8 @@ items:
     spotifyTrackId: "6LkCvCc9oFoLDv4DLhzTox"
     youtubeClips:
       - videoId: "rcOwvZ26KFQ"
-        startSec: 5
-        endSec: 20
+        startSec: 10
+        endSec: 40
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 2005 vinnare — Grekland."
     genrePackages: ["Eurovision"]
@@ -1441,7 +1435,6 @@ items:
       - videoId: "VVLfuW3KiLY"
         startSec: 0
         endSec: 15
-    inBaseCatalog: false
   - id: eminem-my-name-is
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "My Name Is — Eminem"
@@ -1773,7 +1766,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7rEzGBZtkLMWEV91aKt4v1"
     parentControlled: true
-    inBaseCatalog: false
     genrePackages: ["Dance Music"]
     youtubeClips:
       - videoId: "y4gm5MdWg3M"
@@ -2645,7 +2637,6 @@ items:
         channelTitle: "JenniferLopezVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: goo-goo-dolls-iris
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Iris — Goo Goo Dolls"
@@ -2678,7 +2669,6 @@ items:
         channelTitle: "SavageGardenVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: eagle-eye-cherry-save-tonight
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Save Tonight — Eagle-Eye Cherry"
@@ -2695,7 +2685,6 @@ items:
         channelTitle: "EagleEyeCherryVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). xlsx hade artist och lat i omvand ordning."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: shania-twain-youre-still-the-one
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "You’re Still the One — Shania Twain"
@@ -2712,7 +2701,6 @@ items:
         channelTitle: "ShaniaTwainVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1997 = albumet Come On Over (nov 1997); singeln kom 1998."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: smash-mouth-all-star
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "All Star — Smash Mouth"
@@ -2729,7 +2717,6 @@ items:
         channelTitle: "SmashMouthVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1999 = albumet Astro Lounge (MusicBrainz gav felaktigt 1997)."
     genrePackages: ["Rock"]
-    inBaseCatalog: false
   - id: hanson-mmmbop
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "MMMBop — Hanson"
@@ -2782,7 +2769,6 @@ items:
     correctYear: 1999
     probability: 70
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Antique Dinata Dinata"]
     answerMethods: ["timeline"]
     spotifyTrackId: "28nEArUuaUk4tYkdQfQ4Ov"
@@ -2797,7 +2783,6 @@ items:
     correctYear: 2002
     probability: 70
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Antique Follow Me"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6KN2Yb9kxJBoJ1qiMgusYy"
@@ -2816,7 +2801,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5UWwZ5lm5PKu6eKsHAGxOk"
     genrePackages: ["Rock"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "eBG7P-K-r1Y"
         startSec: 3
@@ -2848,7 +2832,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "0x33TsFwcpAZBxePZmokvu"
     genrePackages: ["Hip Hop"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "Jvf7I7ypTIc"
         startSec: 0
@@ -2876,7 +2859,6 @@ items:
     region: ["sweden"]
     wikimediaSearchHints: ["Manu Chao Me Gustas Tu 2001"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     spotifyTrackId: "6b37xrsNCWYIUphFBazqD6"
     genrePackages: ["Soft & Love"]
     youtubeClips:
@@ -2981,7 +2963,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Timbaland Scream Keri Hilson 2007"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     genrePackages: ["Dance Music", "Disco & Pop", "RnB"]
     spotifyTrackId: "5sp1KDCNEm1Eoeqxsep01L"
     youtubeClips:
@@ -3014,7 +2995,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Timbaland Morning After Dark 2009"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     genrePackages: ["Dance Music", "Disco & Pop", "RnB"]
     spotifyTrackId: "1pjKiLKbdaqXfurRhOyy7f"
     youtubeClips:
@@ -3105,7 +3085,6 @@ items:
     wikimediaSearchHints: ["2Pac Changes 1998"]
     answerMethods: ["timeline"]
     genrePackages: ["Hip Hop"]
-    parentControlled: true
     youtubeClips:
       - videoId: "eXvBjCO19QY"
         startSec: 13
@@ -3150,7 +3129,6 @@ items:
     correctYear: 2000
     probability: 78
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Toni Braxton He Wasnt Man Enough 2000"]
     answerMethods: ["timeline"]
     genrePackages: ["Soft & Love"]
@@ -3319,7 +3297,6 @@ items:
     probability: 60
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Shout It Out - David Lindgren 2012"]
     answerMethods: ["timeline"]
     spotifyTrackId: "25qYWpPZeaHvx41GLi0vpV"
@@ -3335,7 +3312,6 @@ items:
     probability: 62
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Stay the Night - Alcazar 2009"]
     answerMethods: ["timeline"]
     spotifyTrackId: "59scqF8FynVEV5kJtoj4yj"
@@ -3428,8 +3404,8 @@ items:
     region: ["sweden"]
     wikimediaSearchHints: ["Vart jag mig i världen vänder — Den Svenska Björnstammen 2011"]
     answerMethods: ["timeline"]
-    genrePackages: ["Hip Hop"]
-    inBaseCatalog: false
+    spotifyTrackId: "7tp6kUwoTCmWzkH21hXulO"
+    genrePackages: ["Hip Hop", "100% in swedish"]
     youtubeClips:
       - videoId: "jI2EcRXR7RU"
         startSec: 15
@@ -3444,7 +3420,6 @@ items:
     wikimediaSearchHints: ["Ingen sommar utan reggae — Markoolio 2007"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer"]
-    inBaseCatalog: false
     spotifyTrackId: "5YuLlTsWYK9uslUdGM83dJ"
     youtubeClips:
       - videoId: "TznMe5Ev8Dg"
@@ -3475,7 +3450,6 @@ items:
     wikimediaSearchHints: ["In the Club — Danny Saucedo 2011"]
     answerMethods: ["timeline"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "d_iz6e3ETPg"
         startSec: 42
@@ -3490,7 +3464,6 @@ items:
     wikimediaSearchHints: ["Sean den förste banan — Sean Banan 2012"]
     answerMethods: ["timeline"]
     genrePackages: ["Melodifestivalen", "100% in swedish"]
-    inBaseCatalog: false
     spotifyTrackId: "5J2UfqBylH8jDQZJnxby81"
     youtubeClips:
       - videoId: "a5fceiuy6Po"
@@ -3511,25 +3484,11 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "63pw3bp6Nf4uxXrcGZT9c9"
     genrePackages: ["Christmas edition"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "nMcEuS2-CuY"
         startSec: 20
         endSec: 50
         notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1429)."
-  - id: svenska-bjornstammen-vart-jag-mig-an-i-varlden-vander
-    displayName: "Vart jag mig än i världen vänder — Svenska björnstammen"
-    correctYear: 2011
-    probability: 80
-    wikimediaSearchHints: ["Svenska björnstammen Vart jag mig än i världen vänder"]
-    answerMethods: ["timeline"]
-    spotifyTrackId: "7tp6kUwoTCmWzkH21hXulO"
-    genrePackages: ["Hip Hop", "100% in swedish"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "jI2EcRXR7RU"
-        startSec: 15
-        endSec: 30
   - id: all-saints-pure-shores
     displayName: "Pure Shores — All Saints"
     correctYear: 2000
@@ -4861,7 +4820,6 @@ items:
     wikimediaSearchHints: ["Disclosure Sam Smith Latch"]
     answerMethods: ["timeline"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "93ASUImTedo"
@@ -4876,7 +4834,6 @@ items:
     wikimediaSearchHints: ["Otto Knows Million Voices"]
     answerMethods: ["timeline"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "S8jhXmfdRFY"
@@ -5023,6 +4980,12 @@ items:
     spotifyTrackId: "08bjJuoHJwfTnjNcuENOFz"
     genrePackages: ["100% in swedish"]
     inBaseCatalog: false
+    youtubeClips:
+      - videoId: "m7BxQfuNfms"
+        startSec: 1
+        endSec: 31
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: daniel-adams-ray-dum-av-dig
     displayName: "Dum av dig — Daniel Adams-Ray"
     correctYear: 2010
@@ -5048,7 +5011,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7APCZKToklXyRgdt7CccgP"
     genrePackages: ["100% in swedish", "Hip Hop"]
-    inBaseCatalog: false
+    youtubeClips:
+      - videoId: "mKrA2-48fhk"
+        startSec: 8
+        endSec: 38
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: afasi-filthy-1990-nanting
     displayName: "1990-nånting — Afasi & Filthy ft. Snook"
     correctYear: 2011
@@ -5282,7 +5250,6 @@ items:
     wikimediaSearchHints: ["Fort Minor Remember the Name"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "VDvr08sCPOc"

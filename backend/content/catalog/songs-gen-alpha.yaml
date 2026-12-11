@@ -631,13 +631,12 @@ items:
     answerMethods: ["timeline"]
     youtubeClips:
       - videoId: "2Vv-BfVoq4g"
-        startSec: 5
-        endSec: 60
+        startSec: 20
+        endSec: 50
         channelTitle: "Ed Sheeran"
         notes: "Officiell musikvideo (Ed Sheeran-kanalen)."
     spotifyTrackId: "0tgVpDi06FyKpA1z0VMD4v"
     genrePackages: ["Christmas edition"]
-    inBaseCatalog: false
     region: ["global"]
   - id: dua-lipa-dont-start-now
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -665,17 +664,16 @@ items:
     spotifyTrackId: "7qEHsqek33rTcFNT9PFqLf"
     youtubeClips:
       - videoId: "zABLecsR5UE"
-        startSec: 2
-        endSec: 32
+        startSec: 5
+        endSec: 35
         channelTitle: "LewisCapaldiVEVO"
         notes: "Peter-kurerad 2026-08-27. Ersatte Topic-stillbilden pRIZohFFOMo. Officiella musikvideon. startSec 2 angiven av Peter."
       - videoId: "JotQ4LtmkuU"
-        startSec: 3
-        endSec: 33
+        startSec: 5
+        endSec: 35
         channelTitle: "7clouds"
         notes: "Peter-kurerad 2026-08-27. Ersatte Topic-stillbilden pRIZohFFOMo. Lyrics-version. startSec 3 angiven av Peter."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
     region: ["global"]
   - id: glass-animals-heat-waves
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -823,11 +821,10 @@ items:
     wikimediaSearchHints: ["John Lundvik Too Late For Love Eurovision 2019"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6kIdjk3D8XxA2UafE0THGK"
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "iEEuG5XML-A"
-        startSec: 5
-        endSec: 20
+        startSec: 6
+        endSec: 36
         channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 2019 vinnare. ESC 2019 official video."
     genrePackages: ["Eurovision", "Melodifestivalen"]
@@ -855,7 +852,6 @@ items:
     wikimediaSearchHints: ["Tusse Voices Eurovision 2021"]
     answerMethods: ["timeline"]
     spotifyTrackId: "5zxZ7M4RgWZUHlMEwac8vt"
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "5P1ueI9j6gk"
         startSec: 5
@@ -886,7 +882,6 @@ items:
     probability: 90
     wikimediaSearchHints: ["Loreen Tattoo Eurovision 2023"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     spotifyTrackId: "1DmW5Ep6ywYwxc2HMT5BG6"
     youtubeClips:
       - videoId: "b3vJfR81xO0"
@@ -1009,7 +1004,6 @@ items:
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 2018 vinnare — Israel. Officiell music video."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: duncan-laurence-arcade
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1038,12 +1032,11 @@ items:
     spotifyTrackId: "776AftMmFFAWUIEAb3lHhw"
     youtubeClips:
       - videoId: "RVH5dn1cxAQ"
-        startSec: 5
-        endSec: 20
+        startSec: 13
+        endSec: 43
         channelTitle: "Eurovision Song Contest"
         notes: "ESC 2021 vinnare — Italien."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: kalush-orchestra-stefania
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1120,7 +1113,6 @@ items:
     probability: 72
     wikimediaSearchHints: ["Albin Lee Meldau Per Gessle Nyper mig i armen Swedish"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "2ZyaNqLNxfJcCacEb9jVoT"
     youtubeClips:
@@ -1176,7 +1168,6 @@ items:
     correctYear: 2019
     probability: 78
     region: ["europe"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["KEiiNO Spirit in the Sky Norway Eurovision 2019"]
     answerMethods: ["timeline"]
     genrePackages: ["Eurovision"]
@@ -2252,7 +2243,6 @@ items:
     probability: 60
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Blame It on the Disco - Alcazar 2014"]
     answerMethods: ["timeline"]
     spotifyTrackId: "4IZy2nI5mAxLtlLPbcErqc"
@@ -2316,7 +2306,6 @@ items:
     probability: 56
     region: ["sweden"]
     genrePackages: ["Melodifestivalen", "100% in swedish"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Road Trip - De Vet Du 2017"]
     answerMethods: ["timeline"]
     spotifyTrackId: "53HCk0K40gzfdHnz0yMNE0"
@@ -2396,6 +2385,7 @@ items:
     inBaseCatalog: false
     wikimediaSearchHints: ["Constellation Prize - Robin Bengtsson 2016"]
     answerMethods: ["timeline"]
+    spotifyTrackId: "1iDf4IMFtfMQOYNtiRzoJu"
     youtubeClips:
       - videoId: "U2HPDlVdSyk"
         startSec: 20
@@ -2408,7 +2398,6 @@ items:
     probability: 56
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Efter solsken - Panetoz 2014"]
     answerMethods: ["timeline"]
     spotifyTrackId: "2dh07zmyCMoY64rQdJrXLe"
@@ -2473,7 +2462,6 @@ items:
     probability: 56
     region: ["sweden"]
     genrePackages: ["Melodifestivalen", "100% in swedish"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Unga & fria - Fröken Snusk 2024"]
     answerMethods: ["timeline"]
     spotifyTrackId: "2ArX0SzCSHXytmAg36BIev"
@@ -2537,7 +2525,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "30xAneAHxuzOE7MPZ1mssU"
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "DRiL2wizEEk"
         startSec: 8
@@ -2578,7 +2565,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2kwqblYAbloVXhyBVcxEw5"
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "e0NdpEYpcJY"
         startSec: 14
@@ -2593,7 +2579,6 @@ items:
     wikimediaSearchHints: ["Brinner i bröstet — Danny Saucedo 2015"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "t6GekWxcZvo"
         startSec: 20
@@ -2608,7 +2593,6 @@ items:
     wikimediaSearchHints: ["Utan dig — Molly Sandén 2017"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish", "Soft & Love"]
-    inBaseCatalog: false
     spotifyTrackId: "3fiKmyDr615KZDrL51VZDu"
     youtubeClips:
       - videoId: "FyO_4OOY8cA"
@@ -2624,7 +2608,6 @@ items:
     wikimediaSearchHints: ["Ingen annan rör mig som du — Norlie & KKV 2015"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     spotifyTrackId: "25V8NDi9if73rYvHwDKKw5"
     youtubeClips:
       - videoId: "URbjo_9ABfs"
@@ -2645,19 +2628,6 @@ items:
     # DEAD CLIP borttagen 2026-09-20 — HPKBW_Bfqto: video not found (raderad/privat;
     # bekraftat av Data API + real-embed-audit). Lever vidare som Spotify-only
     # (spotifyTrackId ovan). Ersattningsklipp kravs for YouTube-uppspelning.
-  - id: robin-bengtsson-constellaztion-prize
-    displayName: "Constellaztion Prize — Robin Bengtsson"
-    correctYear: 2016
-    probability: 80
-    wikimediaSearchHints: ["Robin Bengtsson Constellaztion Prize"]
-    answerMethods: ["timeline"]
-    spotifyTrackId: "1iDf4IMFtfMQOYNtiRzoJu"
-    genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "U2HPDlVdSyk"
-        startSec: 0
-        endSec: 15
   - id: markus-och-martinus-elektrisk
     displayName: "Elektrisk — Markus och Martinus"
     correctYear: 2015
@@ -2842,7 +2812,6 @@ items:
     wikimediaSearchHints: ["Fred again Marea We've Lost Dancing"]
     answerMethods: ["timeline"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "yMJswjcD8Fg"
@@ -2857,7 +2826,6 @@ items:
     wikimediaSearchHints: ["Fjellrev Jeg vil ha"]
     answerMethods: ["timeline"]
     genrePackages: ["Party & Dunk"]
-    inBaseCatalog: false
     parentControlled: true
     region: ["nordic"]
     youtubeClips:
@@ -2905,14 +2873,14 @@ items:
     wikimediaSearchHints: ["Søte og rare gutter Bender"]
     answerMethods: ["timeline"]
     genrePackages: ["Party & Dunk"]
-    inBaseCatalog: false
     parentControlled: true
     region: ["nordic"]
     youtubeClips:
-      - videoId: "GOE9VfKAaeI"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-09-21 ur YT-lista (xlsx)."
+      - videoId: "l1ggWzqo1K8"
+        startSec: 5
+        endSec: 35
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: soppgirobygget-afterski
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Afterski — Soppgirobygget"
@@ -3049,9 +3017,8 @@ items:
     wikimediaSearchHints: ["Albatraoz Raggarbil"]
     answerMethods: ["timeline"]
     genrePackages: ["Party & Dunk"]
-    inBaseCatalog: false
     parentControlled: true
-    region: ["nordic"]
+    region: ["sweden"]
     youtubeClips:
       - videoId: "g2IMHyHHJbw"
         startSec: 8
@@ -3065,7 +3032,6 @@ items:
     wikimediaSearchHints: ["Golf Olivia Lobato Ekko"]
     answerMethods: ["timeline"]
     genrePackages: ["Disco & Pop"]
-    inBaseCatalog: false
     region: ["nordic"]
     youtubeClips:
       - videoId: "15yQazGEMEw"
@@ -3097,7 +3063,6 @@ items:
     wikimediaSearchHints: ["Lady Gaga Abracadabra"]
     answerMethods: ["timeline"]
     genrePackages: ["Disco & Pop"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "bL8eGhCWBXY"
@@ -3236,7 +3201,6 @@ items:
     wikimediaSearchHints: ["DJ Khaled I'm the One"]
     answerMethods: ["timeline"]
     genrePackages: ["Hip Hop", "RnB"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "weeI1G46q0o"
@@ -3249,7 +3213,6 @@ items:
     wikimediaSearchHints: ["Justin Bieber Love Yourself"]
     answerMethods: ["timeline"]
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "oyEuk8j8imI"
@@ -3323,7 +3286,6 @@ items:
     wikimediaSearchHints: ["Panic! at the Disco High Hopes"]
     answerMethods: ["timeline"]
     genrePackages: ["Disco & Pop"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "IPXIgEAGe4U"
@@ -3336,7 +3298,6 @@ items:
     wikimediaSearchHints: ["Calvin Harris & Dua Lipa One Kiss"]
     answerMethods: ["timeline"]
     genrePackages: ["Disco & Pop"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "DkeiKbqa02g"
@@ -3349,7 +3310,6 @@ items:
     wikimediaSearchHints: ["Bruno Mars 24K Magic"]
     answerMethods: ["timeline"]
     genrePackages: ["Disco & Pop"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "UqyT8IEBkvY"
@@ -3373,7 +3333,6 @@ items:
     wikimediaSearchHints: ["Tjuvjakt Tandtråd"]
     answerMethods: ["timeline"]
     genrePackages: ["Disco & Pop"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "ooKmEPXaEFs"
         startSec: 16
@@ -3385,7 +3344,6 @@ items:
     wikimediaSearchHints: ["Tjuvjakt När vi gräver guld i USA"]
     answerMethods: ["timeline"]
     genrePackages: ["sport"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "O4BGzrPYgIw"
         startSec: 15
@@ -3397,7 +3355,6 @@ items:
     wikimediaSearchHints: ["Tjuvjakt Vårt år"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "Ehmd71OS8Q0"
         startSec: 16
@@ -3453,6 +3410,12 @@ items:
     genrePackages: ["Dance Music"]
     inBaseCatalog: false
     region: ["global"]
+    youtubeClips:
+      - videoId: "BgfcToAjfdc"
+        startSec: 70
+        endSec: 100
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: robin-thicke-blurred-lines
     displayName: "Blurred Lines — Robin Thicke ft. T.I. & Pharrell"
     correctYear: 2013
@@ -3497,7 +3460,6 @@ items:
     wikimediaSearchHints: ["24kGoldn ft. Iann Dior Mood"]
     answerMethods: ["timeline"]
     genrePackages: ["Hip Hop"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "GrAchTdepsU"
@@ -3543,7 +3505,6 @@ items:
     wikimediaSearchHints: ["Anis Don Demina Superman Pontus 2026"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish", "Dance Music"]
-    inBaseCatalog: false
     region: ["sweden"]
     youtubeClips:
       - videoId: "zox7UYTdBic"
