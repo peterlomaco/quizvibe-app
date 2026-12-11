@@ -1162,6 +1162,12 @@ items:
     answerMethods: ["timeline"]
     genrePackages: ["Eurovision"]
     spotifyTrackId: "22ppznuzVF9LKamaaqMMqu"
+    youtubeClips:
+      - videoId: "vyDTbJ4wenY"
+        startSec: 20
+        endSec: 50
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: spirit-in-the-sky-keiino
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Spirit in the Sky — KEiiNO"
@@ -1219,6 +1225,12 @@ items:
     answerMethods: ["timeline"]
     genrePackages: ["Eurovision"]
     spotifyTrackId: "0uHrMbMv3c78398pIANDqR"
+    youtubeClips:
+      - videoId: "gT2wY0DjYGo"
+        startSec: 4
+        endSec: 34
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: laleh-bara-fa-va-mig-sjalv
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bara Få Va Mig Själv — Laleh"
@@ -1357,7 +1369,12 @@ items:
     answerMethods: ["timeline"]
     genrePackages: ["Dance Music"]
     spotifyTrackId: "5TbzAWWc5eJaANpA9kfGCd"
-    youtubeClips: []
+    youtubeClips:
+      - videoId: "CfihYWRWRTQ"
+        startSec: 12
+        endSec: 42
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   # === Tillagg 2026-08-25 (Peters YT-lista, omgang 2) ===
   - id: taylor-swift-blank-space
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2368,13 +2385,18 @@ items:
     probability: 62
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Sting - Eric Saade 2015"]
     answerMethods: ["timeline"]
     spotifyTrackId: "1bCrjqABEklwllefPAzWbZ"
     # DEAD CLIP borttagen 2026-09-20 — wD4mwilTocw: privacy=unlisted (spelas inte i
     # embed; bekraftat av Data API + real-embed-audit). Lever vidare som Spotify-only
     # (spotifyTrackId ovan). Ersattningsklipp kravs for YouTube-uppspelning.
+    youtubeClips:
+      - videoId: "Pw4Z8hME_kA"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: robin-bengtsson-constellation-prize
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Constellation Prize — Robin Bengtsson"
@@ -2555,6 +2577,12 @@ items:
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "6HJasLoTKvxglAMQH8nPcD"
+    youtubeClips:
+      - videoId: "3pFFTAGYVhM"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: danny-saucedo-happy-that-you-found-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Happy That You Found Me — Danny Saucedo"
@@ -2624,10 +2652,15 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5cgISlMMIShxqkGhK9bTFY"
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     # DEAD CLIP borttagen 2026-09-20 — HPKBW_Bfqto: video not found (raderad/privat;
     # bekraftat av Data API + real-embed-audit). Lever vidare som Spotify-only
     # (spotifyTrackId ovan). Ersattningsklipp kravs for YouTube-uppspelning.
+    youtubeClips:
+      - videoId: "HPKBW_BFqto"
+        startSec: 76
+        endSec: 106
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: markus-och-martinus-elektrisk
     displayName: "Elektrisk — Markus och Martinus"
     correctYear: 2015
@@ -2700,6 +2733,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5oyoSYc1CKzx9Bz5SHQhdo"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "u1y-Atbu1S4"
+        startSec: 6
+        endSec: 36
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: khaliffa-helt-seriost
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Helt seriöst — Khaliffa"
@@ -2709,6 +2748,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7shcnBgfWJ6AT7jmvAw4xO"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "vt9NOsD3alo"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: danny-saucedo-sa-som-i-himlen
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Så som i himlen — Danny Saucedo"
@@ -2718,6 +2763,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "66J13KTyLKy0nNygx1CKU4"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "04lpIGpgyG8"
+        startSec: 2
+        endSec: 32
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: alesso-under-control
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Under control — Alesso"
@@ -2725,8 +2776,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Alesso Under control"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "4J7CKHCF3mdL4diUsmW8lq"
     region: ["global"]
+    youtubeClips:
+      - videoId: "yZqmarGShxg"
+        startSec: 30
+        endSec: 60
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: calvin-harris-summer
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Summer — Calvin Harris"
@@ -2734,8 +2792,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Calvin Harris Summer"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "6YUTL4dYpB9xZO5qExPf05"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ebXbLfLACGM"
+        startSec: 14
+        endSec: 44
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: swedish-house-mafia-moth-to-flame
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Moth to Flame — Swedish House Mafia"
@@ -2745,6 +2810,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2gpWyfu7eZ01zzncHpxOtA"
     region: ["global"]
+    youtubeClips:
+      - videoId: "u9n7Cw-4_HQ"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: lov1-kan-inte-sitta-still
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Kan inte sitta still — Lov1"
@@ -2754,6 +2825,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "64z4huyo5fZHG7gD2g7GJA"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "QPLpPkNnoiw"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: tjuvjakt-tusen-spann
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Tusen spänn — Tjuvjakt"
@@ -2763,6 +2840,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "01RdEXps15f3VmQMV6OuTM"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "CqLc4R_SCdI"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: tjuvjakt-bara-vi-bara-jag-bara-du
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bara vi, bara jag, bara du — Tjuvjakt"
@@ -2785,6 +2868,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "0hel3UahHwK9SfUF85M1WK"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "GP0mB6btU3I"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: calvin-harris-blessings
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Blessings — Calvin Harris & Clementine Douglas"
@@ -3400,6 +3489,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2g5kPQh1EexoG8kGZH2nOZ"
     region: ["global"]
+    youtubeClips:
+      - videoId: "KllnaNOxe0I"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: kygo-stole-the-show
     displayName: "Stole the Show — Kygo ft. Parson James"
     correctYear: 2015

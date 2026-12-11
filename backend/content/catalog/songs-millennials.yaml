@@ -1674,12 +1674,16 @@ items:
     correctYear: 1989
     probability: 82
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Orup Då står pojkarna på rad 1989 Orup 2"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "0fN96hLpE08LmXFfS5VmdE"
-    youtubeClips: []
+    youtubeClips:
+      - videoId: "-CYHDYdjao0"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: orup-magaluf
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Magaluf — Orup"
@@ -4095,6 +4099,12 @@ items:
     wikimediaSearchHints: ["Jerry Williams Did I Tell You"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6OjTQyRybsRv9GUmKKbAvp"
+    youtubeClips:
+      - videoId: "7OxwhClCx0o"
+        startSec: 18
+        endSec: 48
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ebba-gron-800-grader
     displayName: "800 grader — Ebba Grön"
     correctYear: 1989
@@ -4103,6 +4113,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "3zgJHNEorjbLLThp6TiMhz"
     genrePackages: ["Rock"]
+    youtubeClips:
+      - videoId: "a3UC7dWBDvg"
+        startSec: 29
+        endSec: 59
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: christer-sandelin-det-hon-vill-ha
     displayName: "Det hon vill ha — Christer Sandelin"
     correctYear: 1989
@@ -4111,6 +4127,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5gyPbAixchH4iPhqKWthfB"
     genrePackages: ["100% in swedish"]
+    youtubeClips:
+      - videoId: "6VhFFRw9iE8"
+        startSec: 3
+        endSec: 33
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: lisa-nilsson-himlen-runt-hornet
     displayName: "Himlen runt hörnet — Lisa Nilsson"
     correctYear: 1992
@@ -4594,6 +4616,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6fXzdWgyZhDeLmlzC7Mvco"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "di18hTFTwIw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: stakka-bo-here-we-go-again
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Here we go again — Stakka Bo"

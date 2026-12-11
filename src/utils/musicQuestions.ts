@@ -11009,7 +11009,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "5gyPbAixchH4iPhqKWthfB",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "6VhFFRw9iE8",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "depeche-mode-personal-jesus",
@@ -11060,7 +11068,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Rock"
     ],
     "spotifyTrackId": "3zgJHNEorjbLLThp6TiMhz",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "a3UC7dWBDvg",
+        "startSec": 29,
+        "endSec": 59,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "field-of-dreams-1989",
@@ -11287,7 +11303,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "6OjTQyRybsRv9GUmKKbAvp",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "7OxwhClCx0o",
+        "startSec": 18,
+        "endSec": 48,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "kaoma-lambada",
@@ -11583,9 +11607,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0fN96hLpE08LmXFfS5VmdE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "-CYHDYdjao0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "phil-collins-another-day-in-paradise",
@@ -12716,7 +12747,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "6fXzdWgyZhDeLmlzC7Mvco",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "di18hTFTwIw",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "army-of-lovers-obsession",
@@ -21666,8 +21705,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "6ZOBP3NvffbU4SZcrnt1k6",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "xPU8OAjjS4k",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "98-degrees-give-me-just-one-night",
@@ -21687,7 +21738,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1OvjOVieEsYqGiK1T3mUv9",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "PYb2IdrN-ns",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "aaliyah-try-again",
@@ -21706,8 +21765,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "1sajFP2jfMC8itMG29Fivg",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "qTA0RuZoIxM",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "alcazar-crying-at-the-discoteque",
@@ -21755,7 +21825,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6e0LjNPkRqxIAlmmdjWSV8",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "QpbHdIrtpNo",
+        "startSec": 80,
+        "endSec": 110,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "all-saints-pure-shores",
@@ -21805,7 +21883,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "77vCn7iUHH8KAOqdOe1XjY",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "TnOy6HEf7HU",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "atc-around-the-world",
@@ -21825,7 +21911,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7CvOnbFdnIoXMQ4eFCo5lB",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Se237UXFKlQ",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "baha-men-who-let-the-dogs-out",
@@ -21845,7 +21939,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1H5tvpoApNDxvxDexoaAUo",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ojULkWEUsPs",
+        "startSec": 17,
+        "endSec": 47,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "barbados-kom-hem",
@@ -21960,7 +22062,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7iYcgFwBk2nm7xopJGs56E",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "AJWtLf4-WWs",
+        "startSec": 15,
+        "endSec": 45,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "coldplay-trouble",
@@ -21980,7 +22090,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "4mxOn4jDMNQT0ufoG9ykEF",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "kcASPx3-HuI",
+        "startSec": 15,
+        "endSec": 45,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "coldplay-yellow",
@@ -22031,7 +22149,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "0gPQTLaqHDgdupKEok7J2x",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "P5lmb5-tnM0",
+        "startSec": 52,
+        "endSec": 82,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "crouching-tiger-hidden-dragon-2000",
@@ -22078,8 +22204,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "0DiWol3AO6WpXZgp0goxAV",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FGBhQbmPwH8",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "dude-wheres-my-car-2000",
@@ -22125,8 +22262,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "parentControlled": true,
     "spotifyTrackId": "3UmaczJpikHgJFyBTAJVoz",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "aSLZFdqwh7E",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "eminem-the-real-slim-shady",
@@ -22145,8 +22294,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "3yfqSUWxFvZELEM4PmlwIR",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "eJO5HU_7_1w",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "gigi-dagostino-la-passion",
@@ -22165,8 +22325,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "0XlRv74jaOmgID3p5X5wUD",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "4GggQD_VgIY",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "gladiator-2000",
@@ -22288,7 +22460,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "10FP9hm2aFfAIKEopqaG9D",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ghdT6gfGUOI",
+        "startSec": 8,
+        "endSec": 38,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "lenny-kravitz-again",
@@ -22308,7 +22488,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "16gvJsVyauI16RqmOrwJJk",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "eW2qlKa6oHw",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "limp-bizkit-take-a-look-around",
@@ -22327,8 +22515,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "2avKuMN2QXkaG9vvHa2JLt",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "_4b3XGMdpD0",
+        "startSec": 52,
+        "endSec": 82,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "madonna-dont-tell-me",
@@ -22348,7 +22548,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "23EhTCPRTlLVM6VQUyh8bH",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "gLFWRDsx5AI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "madonna-music",
@@ -22368,7 +22576,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2fzykVsO2Di5jnofUNX3YE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Sdz2oW0NMFk",
+        "startSec": 70,
+        "endSec": 100,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "markoolio-mera-mal",
@@ -22420,7 +22636,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2f5N826udWfjT9iomeaBJt",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "clKAdQnwJ7A",
+        "startSec": 70,
+        "endSec": 100,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "modjo-lady",
@@ -22502,7 +22726,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "62bOmKYxYg7dhrC6gH9vFn",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Eo-KmOd3i7s",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "olsen-brothers-fly-on-wings-of-love",
@@ -22586,8 +22818,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "5eek2X5459T1HoYJk2CKXv",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "j0lSpNtjPM8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rednex-spirit-of-the-hawk",
@@ -22607,7 +22851,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7xXSaVgEvUrV1GCc3oO8HC",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Yau8nHOXhug",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "ricky-martin-she-bangs",
@@ -22627,7 +22879,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1uPrIHgYztXSkkcts9jet8",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "5ihtX86JzmA",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "robbie-williams-rock-dj",
@@ -22647,7 +22907,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7oQSevUCbYs4QawXTHQVV1",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "BnO3nijfYmU",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "robbie-williams-supreme",
@@ -22667,7 +22935,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "4dZ3V71vsqSn9MJ18y8YaJ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ULTtWUZhD9c",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "roger-pontare-vindarna-viskar",
@@ -22720,7 +22996,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1vlTMKVV0FxG6CxGTmSY3t",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "MlC7m7wPZp8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "samantha-mumba-gotta-tell-you",
@@ -22740,7 +23024,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1rj0XawWJNisX7SGYexowJ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Qnynn_O71f0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "snatch-2000",
@@ -22802,8 +23094,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "4Y8q64VnhD0vFYy9g2WFpi",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "G28dz7JOjQM",
+        "startSec": 8,
+        "endSec": 38,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "sonique-sky",
@@ -22822,8 +23125,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "5Dw2ZtZJRDDJpFgDkgNBUi",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "_0QUSSRA4Rc",
+        "startSec": 28,
+        "endSec": 58,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "spiller-groovejet",
@@ -22842,8 +23157,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "1o2QXBJvkXTgDDM6EvjU9I",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FI3gn4APNXc",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-beach-2000",
@@ -22890,7 +23216,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "5OQGeJ1ceykovrykZsGhqL",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "-e_IuYgvdf8",
+        "startSec": 11,
+        "endSec": 41,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-hives-hate-to-say",
@@ -22910,7 +23244,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "nordic"
     ],
     "spotifyTrackId": "6xxXrNJnnsQNLdgNk8S4y8",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Uz1Jwyxd4tE",
+        "startSec": 6,
+        "endSec": 36,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "thomas-rusiak-hiphopper",
@@ -22961,7 +23303,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6ZpN2cfccVIHR4dWp9xq3t",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "WZ32gSLNHfA",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "toni-braxton-he-wasnt-man-enough",
@@ -23012,7 +23362,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3Fzlg5r1IjhLk2qRw667od",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "0yBnIUX0QAE",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "u2-beautiful-day",
@@ -23032,7 +23390,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3neaDAFxNDKOsXPKVXkftP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "co6WMzDOh1o",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "vanessa-amorosi-absolutely-everybody",
@@ -23051,8 +23417,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "0DaOFUhUEc416QdUaW9paE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "h4nwdPj-v9A",
+        "startSec": 13,
+        "endSec": 43,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "wu-tang-clan-gravel-pit",
@@ -23071,8 +23448,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "3p7xsZoUYnissvpBpCVZXm",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Of-lpfsBR8U",
+        "startSec": 27,
+        "endSec": 57,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "alicia-keys-fallin",
@@ -23188,7 +23577,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3lfLAToNl2Ibcuo9U6UTSd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ggiUMDccO0Y",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "darude-sandstorm",
@@ -23207,8 +23604,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "6Sy9BUbgFse0n0LPA5lwy5",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "y6120QOlsfU",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "destinys-child-bootylicious",
@@ -23260,7 +23668,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "69XUpOpjzDKcfdxqZebGiI",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "0lPQZni7I18",
+        "startSec": 19,
+        "endSec": 49,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "destinys-child-survivor",
@@ -23378,7 +23794,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "4BhEDrbVxPgu13SQFwoDCV",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FDZ0aeXoH00",
+        "startSec": 1,
+        "endSec": 31,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "harry-potter-philosophers-stone-2001",
@@ -23738,8 +24162,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "7uuo02BIR76qZ6ZXQhz7Ys",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "IksRDCMYnn8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "shrek-2001",
@@ -23797,7 +24233,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "673OnqT7JuOTkxyfa0BT0t",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "3AJ7W-HRa8g",
+        "startSec": 17,
+        "endSec": 47,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "tanel-padar-everybody",
@@ -23846,10 +24290,18 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "sweden"
+      "global"
     ],
     "spotifyTrackId": "7GmHOAdriOnI9s5S79GAUr",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "yLsVGwNWOA4",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "zoolander-2001",
@@ -24502,7 +24954,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2MT14ol7fzsnlyYQ7g1NMG",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "y08pFwmgKz8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "beyonce-crazy-in-love",
@@ -25575,7 +26035,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "1AfdWCYXaJHzHWsgGVkjhe",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "sDRdo7VN9i0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "snoop-dogg-drop-it-like-it-s-hot",
@@ -25624,8 +26092,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "4HSAJpNocVNJbwbQvtCMdO",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "seBqMu8CCtg",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-chemical-brothers-galvanize",
@@ -26828,7 +27307,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6uJaUDRi5W6qwAbUEFRArK",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "vnuhOxHUHfE",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "britney-spears-piece-of-me",
@@ -27161,7 +27648,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "66Bzmhj4cOinK5bxjx5DAK",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "xYfsJ6rXgoc",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rihanna-dont-stop-the-music",
@@ -27877,7 +28372,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "19qn6oU2t0E72ENA0aWNsX",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FJfFZqTlWrQ",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rio-shine-on",
@@ -28711,7 +29214,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "29bOAzAR0Ev2UVSa9rkyts",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "9HYmWQJPoF0",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "daniel-adams-ray-gubben-i-ladan",
@@ -29114,7 +29625,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "6sjGsKuInpaK3uoaWGe22W",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "irpeIpRaVVo",
+        "startSec": 2,
+        "endSec": 32,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rihanna-only-girl",
@@ -29643,7 +30162,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "3GbgOBpbw71zpy7lCnU6N6",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "d_iz6e3ETPg",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "danny-saucedo-in-the-club",
@@ -30750,7 +31277,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "2Sl83ewoJgUBQCb3dvSTma",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "pzi-zQxqmp8",
+        "startSec": 14,
+        "endSec": 44,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "norlie-kkv-trojan-du-hatar",
@@ -30773,7 +31308,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "17qZsun9q3L8ceIa3kPz4A",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "17rZv2h_NMU",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "otto-knows-million-voices",
@@ -30853,7 +31396,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1qHaLcG3LOeh6ZB8vii5ZZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "OpQFFLBMEPI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "psy-gangnam-style",
@@ -31350,7 +31901,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Dance Music"
     ],
     "spotifyTrackId": "5TbzAWWc5eJaANpA9kfGCd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "CfihYWRWRTQ",
+        "startSec": 12,
+        "endSec": 42,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "kann-ingen-sorg-2013",
@@ -31701,9 +32260,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5cgISlMMIShxqkGhK9bTFY",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "HPKBW_BFqto",
+        "startSec": 76,
+        "endSec": 106,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-wolf-of-wall-street-2013",
@@ -31932,8 +32498,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "4J7CKHCF3mdL4diUsmW8lq",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "yZqmarGShxg",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "ariana-grande-break-free",
@@ -32078,8 +32655,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "6YUTL4dYpB9xZO5qExPf05",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ebXbLfLACGM",
+        "startSec": 14,
+        "endSec": 44,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "conchita-wurst-rise-like-a-phoenix",
@@ -32318,7 +32906,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "5oyoSYc1CKzx9Bz5SHQhdo",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "u1y-Atbu1S4",
+        "startSec": 6,
+        "endSec": 36,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "linus-svenning-broder",
@@ -32804,7 +33400,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "66J13KTyLKy0nNygx1CKU4",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "04lpIGpgyG8",
+        "startSec": 2,
+        "endSec": 32,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "dnce-cake-by-the-ocean",
@@ -32925,9 +33529,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1bCrjqABEklwllefPAzWbZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Pw4Z8hME_kA",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "flo-rida-my-house",
@@ -34621,7 +35232,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "7shcnBgfWJ6AT7jmvAw4xO",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "vt9NOsD3alo",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "kygo-for-life",
@@ -35182,7 +35801,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "22ppznuzVF9LKamaaqMMqu",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "vyDTbJ4wenY",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "grans-2018",
@@ -35873,7 +36500,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "6HJasLoTKvxglAMQH8nPcD",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "3pFFTAGYVhM",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "nyper-mig-i-armen",
@@ -36680,7 +37315,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "0hel3UahHwK9SfUF85M1WK",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "GP0mB6btU3I",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "jag-ar-zlatan-2021",
@@ -36922,7 +37565,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2gpWyfu7eZ01zzncHpxOtA",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "u9n7Cw-4_HQ",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-weeknd-take-my-breath",
@@ -37456,7 +38107,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "64z4huyo5fZHG7gD2g7GJA",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "QPLpPkNnoiw",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "miley-cyrus-flowers",
@@ -37787,7 +38446,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "0uHrMbMv3c78398pIANDqR",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "gT2wY0DjYGo",
+        "startSec": 4,
+        "endSec": 34,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "fjellrev-jeg-vil-ha",
@@ -38634,7 +39301,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "01RdEXps15f3VmQMV6OuTM",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "CqLc4R_SCdI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "zara-larsson-midnight-sun",
@@ -39094,7 +39769,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2g5kPQh1EexoG8kGZH2nOZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "KllnaNOxe0I",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "tjuvjakt-nar-vi-graver-guld-i-usa",
