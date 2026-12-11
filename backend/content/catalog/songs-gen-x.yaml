@@ -1483,10 +1483,11 @@ items:
     spotifyTrackId: "2aoo2jlRnM3A0NyLQqMN2f"
     notes: "Peter-kurerad 2026-09-08 ur Music.xlsx (rad 1300)."
     youtubeClips:
-      - videoId: "vBjzAdpZzf0"
+      - videoId: "TLV4_xaYynY"
         startSec: 0
         endSec: 30
-        notes: "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1298)."
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: bob-marley-could-you-be-loved
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Could You Be Loved — Bob Marley"
@@ -1519,19 +1520,6 @@ items:
         endSec: 31
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1361) - YouTube-kalla tillagd (var Spotify-only)."
   # 1969-1976 klassiker — tillagda 2026-09-09 ur Music.xlsx (rad 1346-1350).
-  - id: bellamy-brothers-let-your-love-flow
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Let Your Love Flow — Bellamy Brothers"
-    correctYear: 1976
-    probability: 72
-    region: ["global"]
-    wikimediaSearchHints: ["Bellamy Brothers Let Your Love Flow 1976"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "FQQj2rQBFvA"
-        startSec: 13
-        endSec: 43
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1346)."
   - id: billy-joel-piano-man
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Piano Man — Billy Joel"
@@ -1748,20 +1736,6 @@ items:
         startSec: 18
         endSec: 48
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1366)."
-  - id: jackson-5-ill-be-there
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "I'll Be There — The Jackson 5"
-    correctYear: 1970
-    probability: 80
-    region: ["global"]
-    wikimediaSearchHints: ["I'll Be There - The Jackson 5 1970"]
-    answerMethods: ["timeline"]
-    genrePackages: ["Soft & Love"]
-    youtubeClips:
-      - videoId: "Xg2vMrDzoXM"
-        startSec: 10
-        endSec: 40
-        notes: "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1368)."
   - id: four-seasons-december-1963
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "December, 1963 (Oh, What a Night) — The Four Seasons"
@@ -1775,19 +1749,6 @@ items:
         startSec: 6
         endSec: 36
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1369)."
-  - id: bto-you-aint-seen-nothing-yet
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "You Ain't Seen Nothing Yet — Bachman-Turner Overdrive"
-    correctYear: 1974
-    probability: 78
-    region: ["global"]
-    wikimediaSearchHints: ["You Ain't Seen Nothing Yet - Bachman-Turner Overdrive 1974"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "4cia_v4vxfE"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1370)."
   - id: t-rex-bang-a-gong
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bang a Gong (Get It On) — T. Rex"
@@ -1897,7 +1858,7 @@ items:
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "3No0idjeViPyWDP4gh1YGo"
   - id: the-bellamy-brothers-let-your-love-flow
-    displayName: "Let Your Love flow — The bellamy brothers"
+    displayName: "Let Your Love Flow — Bellamy Brothers"
     correctYear: 1976
     probability: 80
     wikimediaSearchHints: ["The bellamy brothers Let Your Love flow"]
@@ -1909,7 +1870,7 @@ items:
         startSec: 13
         endSec: 28
   - id: jackson-5-i-ll-be-there
-    displayName: "I´ll be there — Jackson 5"
+    displayName: "I'll Be There — The Jackson 5"
     correctYear: 1970
     probability: 80
     wikimediaSearchHints: ["Jackson 5 I´ll be there"]
@@ -1922,7 +1883,7 @@ items:
         startSec: 10
         endSec: 25
   - id: bachman-you-aint-seen-nothin-yet
-    displayName: "You Aint seen nothin yet — Bachman"
+    displayName: "You Ain't Seen Nothing Yet — Bachman-Turner Overdrive"
     correctYear: 1974
     probability: 80
     wikimediaSearchHints: ["Bachman You Aint seen nothin yet"]
@@ -1931,8 +1892,8 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "4cia_v4vxfE"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: harpo-moviestar
     displayName: "Moviestar — Harpo"
     correctYear: 1975

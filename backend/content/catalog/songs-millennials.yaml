@@ -3455,19 +3455,6 @@ items:
         endSec: 50
         channelTitle: "Soul II Soul - Topic"
         notes: "Ersatte dött klipp (deleted/private) 2026-09-12 — official Topic audio."
-  - id: neneh-cherry-buffalo-stance
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Buffalo Stance — Neneh Cherry"
-    correctYear: 1988
-    probability: 74
-    region: ["global"]
-    wikimediaSearchHints: ["Neneh Cherry Buffalo Stance 1988"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "JWsRz3TJDEY"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1307)."
   - id: madonna-cherish
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Cherish — Madonna"
@@ -3702,19 +3689,6 @@ items:
         startSec: 20
         endSec: 50
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1324)."
-  - id: black-box-ride-on-time
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Ride on Time — Black Box"
-    correctYear: 1989
-    probability: 72
-    region: ["global"]
-    wikimediaSearchHints: ["Black Box Ride on Time 1989"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "M0quXl_od3g"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1325)."
   - id: richard-marx-right-here-waiting
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Right Here Waiting — Richard Marx"
@@ -3745,19 +3719,6 @@ items:
         startSec: 20
         endSec: 50
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1327)."
-  - id: marc-almond-somethings-gotten-hold-of-my-heart
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Something's Gotten Hold of My Heart — Marc Almond & Gene Pitney"
-    correctYear: 1989
-    probability: 68
-    region: ["global"]
-    wikimediaSearchHints: ["Marc Almond Gene Pitney Something's Gotten Hold of My Heart 1989"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "LZ8Yn9QJi_o"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1328)."
   - id: tears-for-fears-sowing-the-seeds-of-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sowing the Seeds of Love — Tears for Fears"
@@ -3984,7 +3945,7 @@ items:
         channelTitle: "Lena Philipsson - Topic"
         notes: "2026-09-23: ersatte raderade 273doG7GYiA med officiell Topic-uppladdning."
   - id: neneh-cherry-buffalo-stands
-    displayName: "Buffalo Stands — Neneh Cherry"
+    displayName: "Buffalo Stance — Neneh Cherry"
     correctYear: 1988
     probability: 80
     wikimediaSearchHints: ["Neneh Cherry Buffalo Stands"]
@@ -3994,20 +3955,8 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "JWsRz3TJDEY"
-        startSec: 0
-        endSec: 15
-  - id: imply-red-if-iyou-dont-know-me-by-now
-    displayName: "If Iyou dont know me by now — imply red"
-    correctYear: 1989
-    probability: 80
-    wikimediaSearchHints: ["imply red If Iyou dont know me by now"]
-    answerMethods: ["timeline"]
-    genrePackages: ["Soft & Love"]
-    region: ["global"]
-    youtubeClips:
-      - videoId: "zTcu7MCtuTs"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: alice-cooper-posion
     displayName: "Posion — Alice Cooper"
     correctYear: 1989
@@ -4022,7 +3971,7 @@ items:
         startSec: 0
         endSec: 15
   - id: back-box-ride-on-time
-    displayName: "Ride on time — Back box"
+    displayName: "Ride on Time — Black Box"
     correctYear: 1989
     probability: 80
     wikimediaSearchHints: ["Back box Ride on time"]
@@ -4032,10 +3981,10 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "M0quXl_od3g"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: marc-almond-something-gotten-hold-of-my-heart
-    displayName: "Something Gotten Hold of my heart — Marc Almond"
+    displayName: "Something's Gotten Hold of My Heart — Marc Almond & Gene Pitney"
     correctYear: 1989
     probability: 80
     wikimediaSearchHints: ["Marc Almond Something Gotten Hold of my heart"]
@@ -4044,8 +3993,8 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "LZ8Yn9QJi_o"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: white-liuon-when-the-children-cry
     displayName: "when the children cry — White liuon"
     correctYear: 1987
@@ -4605,8 +4554,20 @@ items:
     probability: 80
     wikimediaSearchHints: ["Rob n raz Take a ride"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "2SlGqfqrW8yfRldGtS4flf"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "ESJ5TMvDrVU"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      - videoId: "0QbGzdK18CY"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: army-of-lovers-crucified
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Crucified — Army of lovers"
@@ -4643,12 +4604,20 @@ items:
   - id: faithless-insomnia
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Insomnia — Faithless"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["Faithless Insomnia"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "5cadBZgqus7zm7WxLBerOb"
     region: ["global"]
+    youtubeClips:
+      - videoId: "P8JEm4d6Wu4"
+        startSec: 120
+        endSec: 150
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-connels-74-75
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "74-75 — The connels"
@@ -4665,8 +4634,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Take that Back for good"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "48e4AJwKOQCTK4Erzt31G1"
     region: ["global"]
+    youtubeClips:
+      - videoId: "N2ICtCO8TCw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-outhere-brothers-boom-boom-boom
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Boom boom boom — The Outhere Brothers"
@@ -4685,6 +4661,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "4fxF8ljwryMZX5c9EKrLFE"
     region: ["global"]
+    youtubeClips:
+      - videoId: "81Gqux3ulRQ"
+        startSec: 2
+        endSec: 32
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: deep-blue-something-breakfast-at-tiffanys
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Breakfast at tiffanys — Deep Blue Something"
@@ -4694,24 +4676,46 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1uzWOoJdADfstQuFtQFTUn"
     region: ["global"]
+    youtubeClips:
+      - videoId: "1ClCpfeIELw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-smashing-pumpkins-bullet-with-butterfly-wings
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bullet with butterfly wings — The smashing pumpkins"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["The smashing pumpkins Bullet with butterfly wings"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "1EzeXGaZdqsA4Nst1AIAL2"
     region: ["global"]
+    youtubeClips:
+      - videoId: "8-r-V0uK4u0"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: 2pac-dear-mama
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Dear Mama — 2Pac"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["2Pac Dear Mama"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "6tDxrq4FxEL2q15y37tXT9"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Mb1ZvUDvLDY"
+        startSec: 12
+        endSec: 42
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: alex-party-dont-give-me-your-life
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Dont Give me Your life — Alex Party"
@@ -4733,12 +4737,20 @@ items:
   - id: mariah-carey-fantasy
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Fantasy — Mariah Carey"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["Mariah Carey Fantasy"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "6xkryXuiZU360Lngd4sx13"
     region: ["global"]
+    youtubeClips:
+      - videoId: "qq09UkPRdFY"
+        startSec: 25
+        endSec: 55
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: just-d-tre-gringos
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Tre gringos — Just D"

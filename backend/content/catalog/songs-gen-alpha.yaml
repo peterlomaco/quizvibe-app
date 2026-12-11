@@ -2250,8 +2250,8 @@ items:
         endSec: 60
         notes: "Peter-kurerad 2026-09-08 ur Music.xlsx (rad 1291)."
       - videoId: "WJT5SGS6qkY"
-        startSec: 0
-        endSec: 30
+        startSec: 6
+        endSec: 36
   # Tillagda 2026-09-09 ur Music.xlsx (rad 1351-1400).
   - id: alcazar-blame-it-on-the-disco
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2509,19 +2509,6 @@ items:
         endSec: 50
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1400)."
   # Tillagda 2026-09-11 ur Music.xlsx.
-  - id: marcus-martinus-elektrisk
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Elektrisk — Marcus & Martinus"
-    correctYear: 2015
-    probability: 58
-    region: ["nordic"]
-    wikimediaSearchHints: ["Elektrisk - Marcus & Martinus 2015"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "ri5_fzndMBg"
-        startSec: 13
-        endSec: 43
-        notes: "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1404)."
   - id: bolaget-ikvall-igen
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ikväll igen — Bolaget"
@@ -2662,7 +2649,7 @@ items:
         license: "standard"
         notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: markus-och-martinus-elektrisk
-    displayName: "Elektrisk — Markus och Martinus"
+    displayName: "Elektrisk — Marcus & Martinus"
     correctYear: 2015
     probability: 80
     wikimediaSearchHints: ["Markus och Martinus Elektrisk"]
@@ -2957,6 +2944,7 @@ items:
   - id: sote-rare-gutter-bender
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bender — Søte & rare gutter"
+    inBaseCatalog: false
     correctYear: 2025
     probability: 55
     wikimediaSearchHints: ["Søte og rare gutter Bender"]
@@ -2965,11 +2953,11 @@ items:
     parentControlled: true
     region: ["nordic"]
     youtubeClips:
-      - videoId: "l1ggWzqo1K8"
-        startSec: 5
-        endSec: 35
+      - videoId: "GOE9VfKAaeI"
+        startSec: 0
+        endSec: 30
         license: "standard"
-        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: soppgirobygget-afterski
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Afterski — Soppgirobygget"
