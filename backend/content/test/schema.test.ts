@@ -438,12 +438,22 @@ describe('YoutubeClipSchema', () => {
     }
   });
 
-  it('accepts a fully populated clip with creative-commons license', () => {
+  it('rejects a stored channelTitle (P5, YouTube compliance)', () => {
     const result = YoutubeClipSchema.safeParse({
       videoId: 'abcDEF12345',
       startSec: 0,
       endSec: 15,
       channelTitle: 'Vevo',
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) expect(result.error.issues[0].message).toMatch(/channelTitle must not be stored/);
+  });
+
+  it('accepts a fully populated clip with creative-commons license', () => {
+    const result = YoutubeClipSchema.safeParse({
+      videoId: 'abcDEF12345',
+      startSec: 0,
+      endSec: 15,
       license: 'creative-commons',
       notes: 'Official upload',
     });
@@ -550,7 +560,7 @@ describe('ContentItem with youtubeClips', () => {
       answerMethods: ['timeline'],
       youtubeClips: [
         { videoId: 'dQw4w9WgXcQ', startSec: 30, endSec: 45 },
-        { videoId: 'oHg5SJYRHA0', startSec: 0, endSec: 20, channelTitle: 'Vevo' },
+        { videoId: 'oHg5SJYRHA0', startSec: 0, endSec: 20 },
       ],
     });
     expect(result.success).toBe(true);

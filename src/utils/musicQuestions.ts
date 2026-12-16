@@ -73,7 +73,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "I5pG1wbRKOg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Did You Catch This?",
         "license": "standard",
         "notes": "4K-remaster av Steamboat Willie (public domain sedan jan 2024). Ikononisk öppning med Mickey som visslar på ångbåten."
       }
@@ -155,7 +154,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "h02OmcR-be4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Music Video Vault",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -184,7 +182,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dyo77R5ShTM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "American Musical Theater Archives",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -212,7 +209,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "o-7BF7f5lZA",
         "startSec": 90,
         "endSec": 120,
-        "channelTitle": "Slim Shady",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Titel 'King Kong original trailer' — inget ar. Privat kanal, takedown-risk."
       }
@@ -241,7 +237,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3zFBAEj7kdA",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Cole Porter - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (2)."
       }
@@ -332,7 +327,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nSgngZ9CpTM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Ika1rutan",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Svensk scen 'The Silly Song (Swedish)'. Ingen ar-spoiler i titeln. Privat kanal — hog takedown-/embed-block-risk, kontrollera nightly-validate."
       }
@@ -381,7 +375,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7vMTZBVBkPU",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Glenn Miller Orchestra - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Iconic swing-intro."
       }
@@ -449,7 +442,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "FfpF8UUVTeM",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Warner On Demand",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Officiell WB-trailer, titeln avslöjar varken skådespelare eller år."
       }
@@ -487,7 +479,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fXf2LGhW66M",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Mackenzie Parker",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. OBS: fan-gjord 'modern trailer' på privat kanal — ej rättsinnehavare. Takedown-risk, byt till officiellt klipp när sådant hittas."
       }
@@ -535,7 +526,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YgNx5J0SROE",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Disney UK",
         "license": "standard",
         "notes": "Disney UK officiell Diamond Edition-trailer — Bambi i skogen, klassisk Disney-estetik."
       }
@@ -568,7 +558,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "w7mz91nTF40",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bing Crosby - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Refrängområde."
       }
@@ -607,7 +596,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0V1eoBH0Zcw",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "thecoolidge",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Original-trailer i HD, titeln avslöjar varken skådespelare eller år."
       }
@@ -656,7 +644,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "BEnBcm3QIfs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Classic Mood Experience",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -685,7 +672,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "IpQCROAHoU4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Doris Day - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -717,7 +703,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "1Jp3XIqTR2w",
         "startSec": 20,
         "endSec": 35,
-        "channelTitle": "Nat King Cole - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. 'Chestnuts roasting'-vers."
       }
@@ -749,7 +734,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-0KvBnIvTFs",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Edith Piaf Officiel",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters rzeLynj1GYM ar SD OCH live; bytt till officiella studio-audion (HD) fran samma kanal. correctYear 1947 = singel-release (skriven 1945, inspelad 1946) per Wikipedia."
       }
@@ -778,7 +762,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zMRoByJI43Q",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Micah Gwinn",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -807,7 +790,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "D6NOJZpYp8c",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "시공초월노래 번역자 기뮤",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -836,7 +818,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bltUKtRFdfY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Perry Como - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (2)."
       }
@@ -938,7 +919,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "D-NJHUasYVA",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Park Circus",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Officiell Park Circus-trailer (rättighetsdistributör), ren titel."
       }
@@ -987,7 +967,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "VsAlSuEG26A",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "OLD TAPES",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -1035,7 +1014,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "SAoLpLXvGN0",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Disney UK",
         "license": "standard",
         "notes": "Disney UK officiell Blu-ray-trailer — spagetti-scen + hundar etablerade."
       }
@@ -1064,7 +1042,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "eQ-U2kGDHSI",
         "startSec": 28,
         "endSec": 43,
-        "channelTitle": "OLD TAPES",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -1126,7 +1103,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LGwO2BaDJQc",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Elvis Presley - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Refrängområde."
       }
@@ -1155,7 +1131,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "M4TfFTmITLo",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Buddy Holly - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1184,7 +1159,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ppMZxuZ1lLg",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "Elvis Presley - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Refrängområde."
       }
@@ -1213,7 +1187,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aKCt8ssC7cs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "VisageClub80s",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -1245,7 +1218,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "BycLmWI97Nc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Ritchie Valens - Topic",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell single-version via YouTube Topic (1958 original, ej Los Lobos/film)."
       }
@@ -1274,7 +1246,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EPLZL4s_jtI",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Classic Mood Experience",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -1306,7 +1277,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cZag0E32is0",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Etta James - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1335,7 +1305,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "K8fcGgmUv_w",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Everly Brothers - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1367,7 +1336,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JJoRBtz1fHg",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Ray Charles - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1399,7 +1367,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dTd2ylacYNU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "PRIMITIV RECORD",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -1427,7 +1394,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "IakulTGwc0U",
         "startSec": 13,
         "endSec": 43,
-        "channelTitle": "wormontheweb",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Titel 'West Side Story HD Trailer' — inget ar. ANTAGET 1961 (klassikern). Om klippet ar 2021 (Spielberg): andra correctYear till 2021. Privat kanal, takedown-risk."
       }
@@ -1456,7 +1422,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tMnqV26Njxo",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Beach Boys - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (2)."
       }
@@ -1488,7 +1453,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nGbWU8S3vzs",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic (Remastered 2009). 'Yeah yeah yeah'-hook."
       }
@@ -1517,7 +1481,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "CL7t22rypew",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "themotownboy1",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -1577,7 +1540,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zx2TFk0vh1I",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1606,7 +1568,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZEcqHA7dbwM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Frank Sinatra - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1634,7 +1595,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "KdQoSK9wibU",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "acool3k2010",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Titel 'Goldfinger Trailer' — inget ar. Privat kanal, takedown-risk."
       }
@@ -1666,7 +1626,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "eMiA3xHLXVo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Lill-Babs - Topic",
         "license": "standard",
         "notes": "Officiell Topic-kanal. Studio 1964. Ersatte fan-upladdning (79kFl6Fe2fc)."
       }
@@ -1695,7 +1654,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3KFvoDDs0XM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Roy Orbison - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1724,7 +1682,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Z5zDRtEC0x0",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Sam Cooke - Topic",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (Sam Cooke-originalet, ej Brian Owens-cover)."
       }
@@ -1753,7 +1710,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MKUex3fci5c",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1785,7 +1741,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NrgmdOz227I",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1814,7 +1769,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZAigkYd0ipE",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bob Dylan - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1846,7 +1800,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MSSxnv1_J2g",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "The Rolling Stones - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1875,7 +1828,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9O9DaZUS_EU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Simon & Garfunkel - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1903,7 +1855,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ygyK0HStjwg",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "Park Circus",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Park Circus (rattighetsdistributor) 4K-restaurering, ingen ar-spoiler."
       }
@@ -1932,7 +1883,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qIYuXJYaZWw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Who - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -1961,7 +1911,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "mdt0SOqPJcg",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "PhilGoodFactor1",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -1990,7 +1939,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9Qp_SrTgBBs",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "NancySinatraVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\". correctYear 1966 enligt MusicBrainz tidigaste release + albumet Boots (mars 1966)."
       }
@@ -2016,14 +1964,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "63T7DJ1AFDD6Bn8VzG6JE8",
     "youtubeClips": [
       {
         "videoId": "170sceOWWXc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Rolling Stones - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2062,7 +2008,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "WCN5JJY_wiA",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Rotten Tomatoes Classic Trailers",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Videotiteln lyder '... Official Trailer #1 - Clint Eastwood Movie (1966) HD'. Peter bedömde 2026-08-13 att slutet av titelraden inte hinner läsas i spelaren och BEHÖLL klippet medvetet — flagga inte om som spoiler. OBS att det som står där är rätt SKÅDESPELARE (frågan är actor-select, svaret = Clint Eastwood), inte bara årtalet. Vill man ta bort risken utan att byta klipp: sätt correctNames till Eli Wallach / Lee Van Cleef (också huvudroller, står inte i titeln)."
       }
@@ -2091,7 +2036,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9iayJ8u4Qew",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Aretha Franklin - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2159,7 +2103,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cbG7HEEPE1o",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Jimi Hendrix - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2191,7 +2134,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cJ1-WZQvBSM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Lennart Ljung Music",
         "license": "standard",
         "notes": "Studio-inspelning 1967. Ersatte dead UMG-klipp (T1FKf-JZ-eM)."
       }
@@ -2223,7 +2165,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "IC5PL0XImjw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Doc Rudy | Soul Studios",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -2252,7 +2193,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qGvMjgLXBi0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Neil Diamond",
         "license": "standard",
         "notes": "Neil Diamond - Girl You'll Be a Woman Soon (1967)."
       }
@@ -2285,7 +2225,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fxG0Gu9stiI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Sven Ingvars - Topic",
         "license": "standard",
         "notes": "Officiell Topic-kanal. Studio 1967. Ersatte fan-uppladdning (z0CDj6vwQ5s)."
       }
@@ -2314,7 +2253,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qoX6AKuYWL8",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "The Doors - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2343,7 +2281,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "mQER0A0ej0M",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic (Remastered 2015). Opening 'Hey Jude'-hook."
       }
@@ -2372,7 +2309,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "b4pYANUAJAI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "The Ed Sullivan Show",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -2398,11 +2334,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "2aoo2jlRnM3A0NyLQqMN2f",
     "youtubeClips": [
       {
-        "videoId": "vBjzAdpZzf0",
+        "videoId": "TLV4_xaYynY",
         "startSec": 0,
         "endSec": 30,
         "license": "standard",
-        "notes": "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1298)."
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
       }
     ]
   },
@@ -2429,7 +2365,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zJ_C0hk_pkE",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Simon & Garfunkel - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2458,7 +2393,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "igvP806798U",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Steppenwolf - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2487,7 +2421,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "C7T4aQMxTTM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Archies - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2516,7 +2449,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oolpPmuK2I8",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2548,7 +2480,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xt8XQLvKBUs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Elvis Presley - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2577,7 +2508,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oaSk5vnAVJ8",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Led Zeppelin - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2637,7 +2567,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "QDYfEBY9NM4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Beatles - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2721,7 +2650,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "europe"
+      "unknown-region"
     ],
     "genrePackages": [
       "Eurovision"
@@ -2733,7 +2662,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "sZ8W9oOgjM4",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1970 vinnare — Irland."
       }
@@ -2765,7 +2693,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "FT3D1Cu6g10",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Elton John - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -2804,7 +2731,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
   },
   {
     "id": "jackson-5-i-ll-be-there",
-    "displayName": "I´ll be there — Jackson 5",
+    "displayName": "I'll Be There — The Jackson 5",
     "correctYear": 1970,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -2833,36 +2760,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "jackson-5-ill-be-there",
-    "displayName": "I'll Be There — The Jackson 5",
-    "correctYear": 1970,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "genrePackages": [
-      "Soft & Love"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "Xg2vMrDzoXM",
-        "startSec": 10,
-        "endSec": 40,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1368)."
-      }
-    ]
-  },
-  {
     "id": "mungo-jerry-in-the-summertime",
     "displayName": "In the Summertime — Mungo Jerry",
     "correctYear": 1970,
@@ -2882,7 +2779,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2uzlv8PjqsVvF1DhEahyhy",
     "youtubeClips": [
       {
@@ -2922,7 +2818,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nvF5imxSaLI",
         "startSec": 60,
         "endSec": 75,
-        "channelTitle": "Simon & Garfunkel - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Chorus area."
       }
@@ -3001,7 +2896,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iX_TFkut1PM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Don McLean - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -3030,7 +2924,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "uu7j_xljCRY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "7clouds",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -3062,7 +2955,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zHxobd1WLno",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "John Lennon - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic (Ultimate Mix). Mid-song."
       }
@@ -3094,7 +2986,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "X791IzOwt3Q",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Led Zeppelin - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -3126,7 +3017,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ApthDWoPMFQ",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Marvin Gaye - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (2)."
       }
@@ -3159,7 +3049,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JQUC9TycGWU",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1971 vinnare — Monaco."
       }
@@ -3239,7 +3128,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0cKk8BKEi7zXbdrYdyqBP5",
     "youtubeClips": [
       {
@@ -3307,7 +3195,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qK7j_EERgT4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Deep Purple - Topic",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (2024 remaster av 1972-originalet, ej Rock Aid Armenia-versionen)."
       }
@@ -3339,7 +3226,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7_tmeHCO1IM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Weedy Weed Smoker",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -3378,7 +3264,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "UaVTIH8mujA",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Paramount Pictures",
         "license": "standard",
         "notes": "Paramount Pictures 50th Anniversary trailer — Nino Rota theme + iconic scener. OBS: parat med 'the-godfather-1972' (Year/global, annat klipp) som lades till 2026-09-11 — detta ar Name/sweden."
       }
@@ -3407,7 +3292,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "UJU7IoXmZ9s",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Christian J Romero",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Andra Godfather-item: detta ar Year/global, samexisterar med det befintliga 'the-godfather' (Name/sweden). Titel 'The Godfather | Modern Trailer | 4k' — inget ar. OBS: fan-gjord 'Modern Trailer' pa privat kanal (ej rattsinnehavare), takedown-risk — samma klass som citizen-kane-1941. parentControlled=true per Film.xlsx."
       }
@@ -3440,7 +3324,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "52W1665yI1Y",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1972 vinnare — Luxemburg."
       }
@@ -3472,7 +3355,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TL0EoXdpOqg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ABBA",
         "license": "standard",
         "notes": "Officiell music video ℗ 1973 Polar Music International AB."
       }
@@ -3505,7 +3387,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vfgR0sXxVWA",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1973 vinnare — Luxemburg."
       }
@@ -3562,7 +3443,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "SFTEfOIJkPg",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Dolly Parton - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -3591,7 +3471,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "75r0nQu-hMs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Elton John - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -3624,7 +3503,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nSRoORVsr-Q",
         "startSec": 6,
         "endSec": 36,
-        "channelTitle": "Lasse Berghagen - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. startSec 6 angiven av Peter. Ersatte uhYOEoQyqT4 vars titel 'Lasse Berghagen - Ding Dong (1973)' ar 34 tecken med aret vid 29 = spoiler."
       }
@@ -3687,7 +3565,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "t1CvS7aOMa4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Rolling Stones - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -3720,7 +3597,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LdZuxKYJW3I",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "WM Sweden",
         "license": "standard",
         "notes": "Officiell Warner Music Sweden ℗ 1973."
       }
@@ -3806,7 +3682,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NcqSPjcFlXc",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Ted Gärdestad - Topic",
         "license": "standard",
         "notes": "Studio-audio från officiell Topic-kanal."
       }
@@ -3867,7 +3742,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Sj_9CiNkkn4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "AbbaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Officiell musikvideo; ersatte Topic-audion 9y-8ZiAJiQo. Titeln namner inte Eurovision/artal."
       }
@@ -3875,7 +3749,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
   },
   {
     "id": "bachman-you-aint-seen-nothin-yet",
-    "displayName": "You Aint seen nothin yet — Bachman",
+    "displayName": "You Ain't Seen Nothing Yet — Bachman-Turner Overdrive",
     "correctYear": 1974,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -3894,8 +3768,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "4cia_v4vxfE",
-        "startSec": 0,
-        "endSec": 15,
+        "startSec": 20,
+        "endSec": 50,
         "license": "standard"
       }
     ]
@@ -3962,33 +3836,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "bto-you-aint-seen-nothing-yet",
-    "displayName": "You Ain't Seen Nothing Yet — Bachman-Turner Overdrive",
-    "correctYear": 1974,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 78,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "4cia_v4vxfE",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1370)."
-      }
-    ]
-  },
-  {
     "id": "harry-chapin-cats-in-the-cradle",
     "displayName": "Cat's in the Cradle — Harry Chapin",
     "correctYear": 1974,
@@ -4041,7 +3888,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iL-jC7XyLeo",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Lynyrd Skynyrd - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -4103,7 +3949,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "KMViJKmAV4M",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "ABBA - Topic",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (ABBA studio-version, ej film-soundtrack)."
       }
@@ -4136,7 +3981,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hxvDmlsjjyU",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Björn Skifs - Topic",
         "license": "standard",
         "notes": "Officiell Topic-kanal. Studio 1975. Ersatte TV-klipp (EOhBIaOt1oU)."
       }
@@ -4165,7 +4009,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Wu4_zVxmufY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bruce Springsteen - Topic",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (1975 studio-version)."
       }
@@ -4261,7 +4104,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qCzncv0ISaE",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Universal Pictures",
         "license": "standard",
         "notes": "Official Universal Pictures-klipp — 'Bigger Boat'-scenen i 4K HDR."
       }
@@ -4293,7 +4135,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2UB8P0UImzw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "KC and the Sunshine Band - Topic",
         "license": "standard",
         "notes": "Ersatte Peters lank O0_H3F84Yjk 2026-08-14: den hade '1975' i videotiteln (= svaret), var SD och embed-blockerad i 2 regioner utan servad region. Detta ar officiell Topic-audio, HD, ren titel utan arsangivelse. OBS statisk albumkonst — byt garna till en officiell video om en oblockerad hittas."
       }
@@ -4326,7 +4167,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RS1P0GhjmnQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Lasse Berghagen - Topic",
         "license": "standard",
         "notes": "Studio-inspelning. WM Sweden (Warner Music Sweden) officiell upload."
       }
@@ -4355,7 +4195,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "QGIyFpFhFII",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Led Zeppelin - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -4383,7 +4222,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "67yCrKqAPQk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "HD Retro Trailers",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx), bytt actor-select->timeline 2026-09-15 per uppdaterad Film.xlsx + Peters bekraftelse. ⚠ SPOILER-RISK: titeln 'Monty Python and the Holy Grail (1975) Original Trailer' innehaller aret (1975) som nu AR svaret — verifiera i spelaren om '(1975)' syns (kort titel = farlig) och byt annars till ett klipp utan aret i titeln. Fan/aggregator-kanal, takedown-risk."
       }
@@ -4429,43 +4267,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3ML1JVicjXbdsyYrPdfr5E",
     "youtubeClips": [
       {
         "videoId": "jqqJvMTNeq4",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1975 vinnare — Nederländerna."
-      }
-    ]
-  },
-  {
-    "id": "bellamy-brothers-let-your-love-flow",
-    "displayName": "Let Your Love Flow — Bellamy Brothers",
-    "correctYear": 1976,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 72,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "FQQj2rQBFvA",
-        "startSec": 13,
-        "endSec": 43,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1346)."
       }
     ]
   },
@@ -4489,14 +4298,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7EPCjGrDFizkZUkCgxZJPt",
     "youtubeClips": [
       {
         "videoId": "5yJUi6ke71I",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1976 vinnare — Storbritannien."
       }
@@ -4559,7 +4366,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xFrGuyw1V8s",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "AbbaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Officiell Vevo-upload, HD, spelbar i SE - ersatter den region-blockerade re-uploaden."
       }
@@ -4627,7 +4433,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oiosqtFLBBA",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Fleetwood Mac",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (3)."
       }
@@ -4669,7 +4474,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-Hk-LYcavrw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Amazon MGM Studios",
         "license": "standard",
         "notes": "MGM Official trailer — Bill Conti's Gonna Fly Now-tema + training-montage."
       }
@@ -4697,7 +4501,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oTbYR-ETFBQ",
         "startSec": 38,
         "endSec": 68,
-        "channelTitle": "Wiziwiz",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Titel 'TAXI DRIVER in 4K Trailer - Robert De Niro' — inget ar (namner skadespelare, ok for Year-fraga). Taxi Driver ar en R-vald valdsfilm; overvag parentControlled (ej markt av Peter). Privat kanal, takedown-risk."
       }
@@ -4705,7 +4508,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
   },
   {
     "id": "the-bellamy-brothers-let-your-love-flow",
-    "displayName": "Let Your Love flow — The bellamy brothers",
+    "displayName": "Let Your Love Flow — Bellamy Brothers",
     "correctYear": 1976,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -4787,7 +4590,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-crgQGdpZR0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "AbbaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1977 = albumet ABBA: The Album (12 dec 1977), verifierat mot MusicBrainz. Singeln kom 14 jan 1978 - GRANSFALL, manga spelare gissar 1978."
       }
@@ -4850,7 +4652,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "I_izvAbhExY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "beegees",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -4882,7 +4683,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Czhn1ZuhsMg",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Harry22",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. OBS: privat re-upload av musikvideon — ej rättsinnehavare. Spelbar i SE 2026-08-12; takedown-risk kvarstår."
       }
@@ -5034,7 +4834,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5oWyMakvQew",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "FLEETWOOD MAC - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       },
@@ -5074,7 +4873,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bybdhTg_g20",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1977 vinnare — Frankrike."
       }
@@ -5106,7 +4904,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "04854XqcfCY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Queen Official",
         "license": "standard",
         "notes": "Bytt 2026-08-10: gamla klippet (lxHuY6DgSJQ, Queen - Topic) hade allow-list utan SE → 'Video unavailable' i Sverige. Officiell remaster från rättsinnehavarens kanal, HD, blockerad enbart i RU."
       }
@@ -5138,7 +4935,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-tJYN-eG1zk",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Queen Official",
         "license": "standard",
         "notes": "Bytt 2026-08-10: gamla klippet (vDRVTnbuGec, Queen - Topic) hade allow-list utan SE → 'Video unavailable' i Sverige. Officiell video. SD valdes MEDVETET framför HD-remastern (ipDEXJHEfTI) vars titel lyder '1978 Edit' — årtal i titelraden spoilar/vilseleder en Year-fråga (rätt svar är 1977)."
       }
@@ -5177,7 +4973,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vZ734NWnAHA",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Star Wars",
         "license": "standard",
         "notes": "Official Star Wars channel — A New Hope trailer. John Williams theme."
       }
@@ -5237,7 +5032,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aXgSHL7efKg",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "RHINO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Officiella musikvideon (RHINO = rattsinnehavare). startSec 2 angiven av Peter."
       },
@@ -5245,7 +5039,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4jEgM53SRbI",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "Justified Melody",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Lyrics. startSec 4 angiven av Peter. Peters egna 3Mdh3IrLV0c gick INTE att badda in (embeddable=false)."
       }
@@ -5285,7 +5078,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8sKX3tWaOew",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "TeeVees Greatest",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -5317,7 +5109,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aqZxIL4YE2I",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "7clouds",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. 7clouds lyric-video — katalogens standard-lyric-kanal (samma som Toto/Africa och GNR)."
       }
@@ -5387,7 +5178,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZW0DfsCzfq4",
         "startSec": 0,
         "endSec": 20,
-        "channelTitle": "Kurt Harmsworth",
         "license": "standard",
         "notes": "Summer Nights-scen med Travolta + Newton-John — ikonisk strandbild."
       }
@@ -5413,14 +5203,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6iPPMcTdZF4GaCtxOP39p8",
     "youtubeClips": [
       {
         "videoId": "uFd5nk2sXow",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1978 vinnare — Israel."
       }
@@ -5452,7 +5240,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Cdu3a2arXdw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Police - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -5545,7 +5332,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vcseNcBgH5I",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Miguel Aching",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 20. Videotitel verifierad: 'You're The One That I Want (From \"Grease\") · John Travolta · Olivia Newton (REAL 4K)' — inget ar i titeln. Filmscenen dar artisterna framfor sin EGEN lat, godkant per R1-policyn for pre-MTV-era."
       }
@@ -5577,7 +5363,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "CS9OO0S5w2k",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "Village People",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-30 (ersatte fvzs2ozG-mc)."
       }
@@ -5609,7 +5394,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "XEjLoHdbVeE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "AbbaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -5635,16 +5419,21 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2zYzyRzz6pRmhPzyfMEC8s",
     "youtubeClips": [
       {
-        "videoId": "ikFFVfObwss",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "AC/DC - Topic",
+        "videoId": "l482T0yNkeo",
+        "startSec": 0,
+        "endSec": 30,
         "license": "standard",
-        "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      },
+      {
+        "videoId": "kJWh4bHqsFU",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
       }
     ]
   },
@@ -5736,7 +5525,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vvmHIhhlzOA",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1979 vinnare — Israel."
       }
@@ -5883,7 +5671,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JPpB1iaDmaw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Vikinger - Topic",
         "license": "standard",
         "notes": "Officiell Topic-kanal. Studio 1979. Ersatte blockerat klipp (HRn0KKd03uk)."
       }
@@ -6063,7 +5850,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "R7k1DH71bO8",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1980 vinnare — Irland."
       }
@@ -6095,7 +5881,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "rY0WxgSXdEE",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Queen Official",
         "license": "standard",
         "notes": "Bytt 2026-08-10: gamla klippet (Y09uL2qbYCg, Queen - Topic) hade allow-list utan SE → 'Video unavailable' i Sverige. Officiell remaster från rättsinnehavarens kanal, HD, blockerad enbart i RU."
       }
@@ -6136,7 +5921,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "F2UKuKxCJqc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Amazon MGM Studios",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (13)."
       }
@@ -6175,7 +5959,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3WD7f7pvoSY",
         "startSec": 10,
         "endSec": 45,
-        "channelTitle": "HD Retro Trailers",
         "license": "standard",
         "notes": "HD originaltrailer. Uno Svenningsson + Lasse Åberg ikonisk öppning."
       }
@@ -6214,7 +5997,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JNwNXF9Y6kY",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Star Wars",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Officiella Star Wars-kanalen, ren titel utan skådespelar- eller års-spoiler."
       }
@@ -6247,7 +6029,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dhR1ZR0r-kw",
         "startSec": 0,
         "endSec": 20,
-        "channelTitle": "Tomas Ledin - Topic",
         "license": "standard",
         "notes": "Officiell studio-audio (Topic). Titeln avslöjar inte årtalet."
       },
@@ -6255,7 +6036,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "BK1FPU797_E",
         "startSec": 0,
         "endSec": 20,
-        "channelTitle": "Tomas Ledin - Topic",
         "license": "standard",
         "notes": "Officiell studio-audio (Topic). Titeln avslöjar inte årtalet."
       }
@@ -6283,16 +6063,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen"
     ],
     "spotifyTrackId": "5Vu25xkAIliFJTMpkXHPGh",
-    "youtubeClips": [
-      {
-        "videoId": "LvbW7lWZbVo",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "SchlagerArchive",
-        "license": "standard",
-        "notes": "Melodifestivalen 1981 vinnare."
-      }
-    ]
+    "youtubeClips": []
   },
   {
     "id": "bucks-fizz-making-your-mind-up",
@@ -6317,7 +6088,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "DszqGGSY4oo",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1981 vinnare — Storbritannien."
       }
@@ -6357,7 +6127,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MijaRcVaRK0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Canuck21",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -6396,7 +6165,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ypZT4lQHoK8",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Tito Teixeira",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -6434,7 +6202,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qx7zpGYSm0s",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "NjutafilmsStudioS",
         "license": "standard",
         "notes": "Officiell NjutaFilms-trailer. Karaktärerna + kanalscenerna väl representerade."
       }
@@ -6490,7 +6257,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0xQSIdSRlAk",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Paramount Movies",
         "license": "standard",
         "notes": "Official Paramount Movies trailer. Raiders March-theme + boulder-scen."
       }
@@ -6519,7 +6285,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "PIFUWHvSixw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Journey - Topic",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (1981 studio)."
       }
@@ -6548,7 +6313,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jIG9whz2oxY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Enhanced Music Videos",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -6577,7 +6341,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "XfR9iY5y94s",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MenAtWorkVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1981 = Columbia-inspelningen (albumet Business as Usual). RATTA INTE till 1980: bandet sjalvslappte en ANNAN inspelning 1980 som B-sida (langsammare tempo, annat arr) - klippet ar 1981-versionen, och itemet ar inspelningen."
       }
@@ -6604,8 +6367,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "YkADj0TPrJA",
-        "startSec": 5,
-        "endSec": 35,
+        "startSec": 35,
+        "endSec": 65,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14, startSec angiven av Peter. Kanal ej verifierad."
       }
@@ -6637,7 +6400,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "u4ucz96rbMA",
         "startSec": 55,
         "endSec": 85,
-        "channelTitle": "Ted Gärdestad - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). xlsx saknade YT-lank; officiell Topic-audio uppsokt. correctYear 1981 enligt MusicBrainz."
       }
@@ -6665,7 +6427,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kTaewJomjAo",
         "startSec": 60,
         "endSec": 90,
-        "channelTitle": "GameSpot Universe Trailers",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Klippet ar 'The Final Cut' (2007 restaurering) men correctYear=1982 = originalfilmen per ar-policy. Titeln namner skadespelare men inte aret (Year-fraga)."
       }
@@ -6697,7 +6458,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tUE0zbkmv0Q",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Zoinks Scoob",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-29. Ersatte d-ghe23_uwI. Titeln avslöjar inte årtalet."
       }
@@ -6725,7 +6485,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2tK7AMgLvv0",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "IMAX",
         "license": "standard",
         "notes": "IMAX official trailer — John Williams theme + iconic bicycle/moon-scen."
       }
@@ -6784,7 +6543,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nBOh9HH1ocs",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Classic TV Zone",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -6816,7 +6574,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9LxPoJ4QoSk",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Marvin Gaye - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -6847,7 +6604,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "WlTlUseVt7E",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Michael Jackson - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -6879,7 +6635,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Kr4EQDVETuA",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Michael Jackson - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -6908,7 +6663,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hp_b-095yPc",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1982 vinnare — Tyskland."
       }
@@ -7002,7 +6756,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YKXTSOf5SA0",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Survivor - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Iconic Rocky-tema intro."
       }
@@ -7034,7 +6787,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fK6tf6opIg0",
         "startSec": 60,
         "endSec": 75,
-        "channelTitle": "prod. ovr",
         "license": "standard",
         "notes": "Official Shortened 4K Video — rörlig MV (zombiedans). Mid-song."
       }
@@ -7066,7 +6818,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "wlhY1WEAH8U",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "apelsiiinen12",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. startSec 3 angiven av Peter. correctYear 1982 enligt MusicBrainz."
       }
@@ -7095,7 +6846,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "U1LB_OerHCE",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "7clouds",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — 7clouds lyric-video (katalogens standard-lyric-kanal); ingen officiell Toto-upload tillgänglig i SE."
       }
@@ -7121,7 +6871,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2EGaDf0cPX789H3LNeB03D",
     "youtubeClips": [
       {
@@ -7153,14 +6902,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4TIJ7zSBNejpoIPaWpWRKc",
     "youtubeClips": [
       {
         "videoId": "zkTqiuNj6xI",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Austech",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Videotiteln innehåller '1983' men först långt in i raden ('Billy Idol - Rebel Yell - Official Video 1983 - 4K Remaster') — Peter bedömde 2026-08-13 att den delen inte hinner läsas i spelaren. Klippet BEHÅLLS medvetet; flagga inte om som spoiler. Privat re-upload (ej rättsinnehavare) — takedown-risk kvarstår."
       }
@@ -7253,7 +7000,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "VbD_kBJc_gI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "David Bowie",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Videotitel verifierad: 'David Bowie - Let's Dance (Official Video) [HD]' pa artistens egen kanal — inget ar i titeln. Ersatte Topic-audion (statisk albumkonst)."
       }
@@ -7285,7 +7031,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jRr5EasAq84",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Cyndi Lauper - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100). BEHÅLLET 2026-08-12: Peters förslag Q2ahfQoB9EY är en privat re-upload; Topic är rättsinnehavarens kanal."
       }
@@ -7348,7 +7093,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MJ_aPtt4U8M",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Elton John",
         "license": "standard",
         "notes": "Official music video."
       }
@@ -7380,7 +7124,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "6KR52lEWLEM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Enhanced Music Videos",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -7412,7 +7155,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ILWSp0m9G2U",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "UnidiscMusic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -7474,7 +7216,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LPr3N4AMXNQ",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "ThePoliceVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Officiella musikvideon — ersatte Topic-audion (statisk albumkonst)."
       }
@@ -7570,7 +7311,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Cn6kEsloMdE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "romleydavies",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -7597,14 +7337,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0VTH9aztFu5fhpCgFY2YhK",
     "youtubeClips": [
       {
         "videoId": "z-tEuBTbobc",
         "startSec": 5,
         "endSec": 50,
-        "channelTitle": "uutiiset",
         "license": "standard"
       }
     ]
@@ -7660,13 +7398,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "29uKzagduhFDTWPCjqaGOg",
     "youtubeClips": [
       {
         "videoId": "Ae829mFAGGE",
-        "startSec": 0,
-        "endSec": 30,
+        "startSec": 35,
+        "endSec": 65,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Kanal ej verifierad."
       }
@@ -7695,7 +7432,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3eT464L1YRA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Bryan Adams",
         "license": "standard",
         "notes": "Officiell musikvideo, artistens egen kanal. Peter-kurerad 2026-08-11."
       }
@@ -7724,7 +7460,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9f06QZCVUHg",
         "startSec": 10,
         "endSec": 55,
-        "channelTitle": "Bryan Adams",
         "license": "standard"
       }
     ]
@@ -7786,7 +7521,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "gTwn_LoH7ig",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "George Michael - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -7825,7 +7559,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "710w9M1n2KM",
         "startSec": 25,
         "endSec": 55,
-        "channelTitle": "Cine Trailer",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Titeln 'Ghostbusters 1984 Trailer 4K' innehaller aret men INTE nagon skadespelare — fr33gan ar Name (svaret = Bill Murray/Dan Aykroyd), sa aret spoilar inte. Aggregator-kanal, takedown-risk."
       }
@@ -7859,7 +7592,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ySOCalwr6Yo",
         "startSec": 20,
         "endSec": 40,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1984 vinnare, ESC-vinnare 1984."
       }
@@ -7927,7 +7659,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "FD3jK0gWbPc",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "ZorbaMovies",
         "license": "standard",
         "notes": "Trailer. Jönssonligan-gänget tydliga."
       }
@@ -7987,7 +7718,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4u6UkngBufI",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Enhanced Music Videos",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -8027,7 +7757,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "PJu07uYJWx4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Miami Vice",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -8059,7 +7788,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4kHl4FoK1Ys",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ModernTalkingVEVO",
         "license": "standard",
         "notes": "Ersatte Peters lank 8ikFTY8fbwo 2026-08-14: den var '98-nyinspelningen (Ft. Eric Singleton) med \"'98\" i titeln — fel inspelning for ett 1984-svar. Detta ar originalvideon fran artistens VEVO-kanal, ingen arsangivelse i titeln."
       }
@@ -8091,7 +7819,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TvnYmWpD_T8",
         "startSec": 80,
         "endSec": 110,
-        "channelTitle": "Prince",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 70. Videotitel verifierad: 'Prince - Purple Rain (Official Video)' — ersatte Topic-audion (statisk albumkonst)."
       }
@@ -8202,7 +7929,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tRx212PUa4g",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bruce Springsteen - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -8231,7 +7957,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nCFTL4IO6t4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bruce Springsteen - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -8257,7 +7982,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dansband"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "G-YfEn-m-fE",
@@ -8314,7 +8038,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "58RgLQ_0Ars",
         "startSec": 10,
         "endSec": 55,
-        "channelTitle": "Stevie Wonder - Topic",
         "license": "standard"
       }
     ]
@@ -8410,7 +8133,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nGrW-OR2uDk",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "Amazon MGM Studios",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell 1984-trailer (MGM)."
       }
@@ -8442,7 +8164,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oGpFcHTxjZs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Tina Turner",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Officiella musikvideon — ersatte Topic-audion (statisk albumkonst)."
       }
@@ -8468,14 +8189,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6Fba9RZtC6vTY814JToDtP",
     "youtubeClips": [
       {
         "videoId": "SwYN7mTi6HM",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Van Halen",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Officiella musikvideon på bandets egen kanal."
       }
@@ -8501,14 +8220,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Christmas edition"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2FRnf9qhLbvw8fu4IBXx78",
     "youtubeClips": [
       {
         "videoId": "E8gmARGvPlI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Wham!",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-30 (ersatte T0T9GyM28tg)."
       },
@@ -8516,7 +8233,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "KhqNTjbQ71A",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Wham!",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-30 (ersatte T0T9GyM28tg)."
       }
@@ -8548,7 +8264,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pIgZ7gMze7A",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "WhamVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Videotitel verifierad: 'Wham! - Wake Me Up Before You Go-Go [Official Music Video]' — inget ar i titeln. Ersatte LatinHype-uppladdningen (score 10)."
       }
@@ -8580,7 +8295,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "djV11Xbc914",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "a-ha",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Officiella rotoscope-musikvideon på bandets egen kanal — ersatte Topic-audion (statisk albumkonst)."
       }
@@ -8608,7 +8322,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "T_WSXXPQYeY",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Universal Pictures",
         "license": "standard",
         "notes": "Official Universal Pictures-klipp — Johnny B. Goode-scenen. BEHÅLLET 2026-08-12: Peters förslag 2LnShmQ_hLc är en privat re-upload av teaser-trailern; rättsinnehavarens klipp är stabilare."
       }
@@ -8641,7 +8354,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "U94_AErNBZU",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1985 vinnare — Norge."
       }
@@ -8751,7 +8463,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6N5DRCQUSXT1qQqmqsO92B",
     "youtubeClips": [
       {
@@ -8821,7 +8532,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "OfVcmnxKfqc",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1985 vinnare. ESC 1985 performance."
       }
@@ -8860,7 +8570,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yOEe1uzurKo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Jan Schmelter",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -8954,7 +8663,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "HLBXAs2LO8k",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "#NVU Music",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -8986,7 +8694,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "_cDNhqNv2HY",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "CaptainCarlossi",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -9018,7 +8725,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TO-Tk84ATjw",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Accelerate",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Lyric-video på privat kanal — ej rättsinnehavare. Spelbar i SE 2026-08-12; takedown-risk kvarstår."
       }
@@ -9081,7 +8787,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "lDK9QqIzhwk",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "BonJoviVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12 — ersatte Topic-audion (YBdyc1WDlBQ) med officiella musikvideon på BonJoviVEVO."
       }
@@ -9174,7 +8879,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Lfgf9HatIHI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Miami Vice",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -9264,14 +8968,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Film edition",
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1eyq8cjUQ2daFthW2PC2GM",
     "youtubeClips": [
       {
         "videoId": "wktJg27TXx4",
-        "startSec": 0,
-        "endSec": 30,
-        "channelTitle": "Truett Turk",
+        "startSec": 12,
+        "endSec": 42,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte yQHhqDRn4_c. VERIFIERA I SPELAREN: titeln ar 78 tecken med 1986 vid tecken 57 - bor kapas bort, men aret ar svaret."
       }
@@ -9434,7 +9136,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "AT3c41gi3B4",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1986 vinnare — Belgien."
       }
@@ -9473,7 +9174,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xa_z57UatDY",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "Rotten Tomatoes Classic Trailers",
         "license": "standard",
         "notes": "Official 1986-trailer — Danger Zone-tema + jet-action."
       }
@@ -9500,7 +9200,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Summer",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5lRvBRQJFVWZGRqDm7YkL4",
     "youtubeClips": [
       {
@@ -9538,7 +9237,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0UIB9Y4OFPs",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "DEF LEPPARD",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Officiella musikvideon på bandets egen kanal."
       }
@@ -9710,14 +9408,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7snQQk1zcKl8gZ92AnueZW",
     "youtubeClips": [
       {
         "videoId": "qoflJn7zkFM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "7clouds Rock",
         "license": "standard",
         "notes": "Lyric-video, katalogens standard-lyric-kanal. Peter-kurerad 2026-08-11."
       }
@@ -9746,7 +9442,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yVBB2upbVys",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Inner Circle",
         "license": "standard",
         "notes": "Peter-tillagd 2026-08-29. correctYear 1987 = Inner Circles originalrelease på albumet One Way (INTE 1993 års COPS-tema-hit). startSec ej finjusterad — verifiera i spelaren."
       }
@@ -9772,14 +9467,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2eK478aJN3hUiJodJYCmbv",
     "youtubeClips": [
       {
         "videoId": "gl2yKH5zbyo",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
+        "startSec": 10,
+        "endSec": 40,
         "license": "standard",
         "notes": "ESC 1987 vinnare — Irland."
       }
@@ -9811,7 +9504,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-whylI5YukA",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "Lena Philipsson - Topic",
         "license": "standard",
         "notes": "2026-09-23: ersatte raderade 273doG7GYiA med officiell Topic-uppladdning."
       }
@@ -9875,7 +9567,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "U7hLR82zSE0",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1987 vinnare."
       }
@@ -9907,7 +9598,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cPsj6_U0dkc",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Fan upload",
         "license": "standard",
         "notes": "Fan-uppladdning av studio-inspelning 1987. Inget officiellt Topic-klipp."
       }
@@ -9939,7 +9629,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dQw4w9WgXcQ",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Rick Astley",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12 — ersatte Topic-audion (3BFTio5296w) med officiella musikvideon (4K Remaster) på artistens egen kanal."
       }
@@ -10007,7 +9696,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "c46TRYVBGkg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Weliketvthemes",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -10047,7 +9735,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MapBJJvjhoI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Dalton Barron",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -10079,7 +9766,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oNvWDP_GkiY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "U2 - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -10119,7 +9805,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "v8gWLC9C_8k",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Weliketvthemes",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -10242,7 +9927,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2dzf4T3RbEc",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Whitney Houston - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100). BEHÅLLET 2026-08-12: Peters förslag QzZ-mtE1EHc är en privat re-upload; Topic är rättsinnehavarens kanal."
       }
@@ -10274,7 +9958,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qTuntvl6oLQ",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Bobby McFerrin - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -10300,14 +9983,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "70Qp58JxQ2AoQlPStVBPcy",
     "youtubeClips": [
       {
         "videoId": "VXLWfXmlXPc",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1988 vinnare — Schweiz."
       }
@@ -10401,42 +10082,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0ZV9FyngchQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "musicvideorestorations",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
     ]
   },
   {
-    "id": "neneh-cherry-buffalo-stance",
-    "displayName": "Buffalo Stance — Neneh Cherry",
-    "correctYear": 1988,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 74,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "JWsRz3TJDEY",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1307)."
-      }
-    ]
-  },
-  {
     "id": "neneh-cherry-buffalo-stands",
-    "displayName": "Buffalo Stands — Neneh Cherry",
+    "displayName": "Buffalo Stance — Neneh Cherry",
     "correctYear": 1988,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -10458,8 +10111,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "JWsRz3TJDEY",
-        "startSec": 0,
-        "endSec": 15,
+        "startSec": 20,
+        "endSec": 50,
         "license": "standard"
       }
     ]
@@ -10490,7 +10143,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8yFwvifjuf4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MVIDEO4K",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -10552,7 +10204,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jhTFCxvHVYY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Roxette - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -10584,7 +10235,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "--8mvZzZIcU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Enhanced Music Videos",
         "license": "standard",
         "notes": "Remastered Full HD musikvideo. Officiell MV-innehåll, ersätter Topic-versionen (statisk albumkonst)."
       }
@@ -10612,7 +10262,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ocxp2kns6jw",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "TrailerHome",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx), bytt actor-select->timeline 2026-09-15 per uppdaterad Film.xlsx + Peters bekraftelse. ⚠ SPOILER-RISK: aret 1988 star i titeln och AR nu svaret — verifiera i spelaren om '1988' syns och byt annars till ett klipp utan aret i titeln. TrailerHome, takedown-risk."
       }
@@ -10645,7 +10294,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "KH_kDfdwf8A",
         "startSec": 6,
         "endSec": 30,
-        "channelTitle": "Thomas Di Leva",
         "license": "standard",
         "notes": "Official video. startSec 0->6 (Peter 2026-08-29)."
       }
@@ -10678,7 +10326,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "GO9VUhn1TXk",
         "startSec": 1,
         "endSec": 31,
-        "channelTitle": "Tommy Körberg - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. startSec 1 angiven av Peter. Peters egna G9iUTMXF0tw SPOILAR (1988 vid tecken 46 av 51); officiell Topic-audio anvand istallet."
       },
@@ -10686,7 +10333,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "DxLlgLY2xEo",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "Py Bäckman",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Lyric video. startSec 2 angiven av Peter."
       }
@@ -10715,7 +10361,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "AIOAlaACuv4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Tracy Chapman",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -10741,14 +10386,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3S3dZXxNGghLtOqehzHtii",
     "youtubeClips": [
       {
         "videoId": "4Yp2eZ-TMuI",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "Whitney Houston - Topic",
+        "startSec": 29,
+        "endSec": 59,
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -10847,7 +10490,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
   },
   {
     "id": "back-box-ride-on-time",
-    "displayName": "Ride on time — Back box",
+    "displayName": "Ride on Time — Black Box",
     "correctYear": 1989,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -10869,8 +10512,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "M0quXl_od3g",
-        "startSec": 0,
-        "endSec": 15,
+        "startSec": 20,
+        "endSec": 50,
         "license": "standard"
       }
     ]
@@ -10908,7 +10551,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "O0nqwgu_Us4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Baywatch",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -10942,33 +10584,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 50,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1317)."
-      }
-    ]
-  },
-  {
-    "id": "black-box-ride-on-time",
-    "displayName": "Ride on Time — Black Box",
-    "correctYear": 1989,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 72,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "M0quXl_od3g",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1325)."
       }
     ]
   },
@@ -11024,7 +10639,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "5gyPbAixchH4iPhqKWthfB",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "6VhFFRw9iE8",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "depeche-mode-personal-jesus",
@@ -11075,7 +10698,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Rock"
     ],
     "spotifyTrackId": "3zgJHNEorjbLLThp6TiMhz",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "a3UC7dWBDvg",
+        "startSec": 29,
+        "endSec": 59,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "field-of-dreams-1989",
@@ -11109,7 +10740,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Ut06d4dptWo",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Movieclips",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (13)."
       }
@@ -11166,8 +10796,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "v6Mzz9mLcsg",
-        "startSec": 20,
-        "endSec": 50,
+        "startSec": 75,
+        "endSec": 105,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1318)."
       }
@@ -11243,45 +10873,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4mkdS0Ff5EFJPn692PNuAt",
     "youtubeClips": [
       {
         "videoId": "eToFpwpVJ1k",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "Håkan Södergren - Topic",
+        "startSec": 22,
+        "endSec": 52,
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
-      }
-    ]
-  },
-  {
-    "id": "imply-red-if-iyou-dont-know-me-by-now",
-    "displayName": "If Iyou dont know me by now — imply red",
-    "correctYear": 1989,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "genrePackages": [
-      "Soft & Love"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "zTcu7MCtuTs",
-        "startSec": 0,
-        "endSec": 15,
-        "license": "standard"
       }
     ]
   },
@@ -11303,7 +10902,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "6OjTQyRybsRv9GUmKKbAvp",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "7OxwhClCx0o",
+        "startSec": 18,
+        "endSec": 48,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "kaoma-lambada",
@@ -11331,7 +10938,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iyLdoQGBchQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Club Music 80",
         "license": "standard",
         "notes": "Officiell musikvideo-re-upload — stabil sedan 2014."
       }
@@ -11425,7 +11031,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "79fzeNUqQbQ",
         "startSec": 12,
         "endSec": 42,
-        "channelTitle": "Madonna",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 12 — ersatte den privata re-uploaden 'Enhanced Music Videos'. AVVÄGNING: detta officiella klipp är SD och region-blockat i 2 länder (dock EJ Sverige), vilket var skälet att det valdes bort 2026-08-11. Peter begärde det igen 2026-08-14; rättsinnehavarens kanal väger tyngre än takedown-risken i en privat re-upload."
       }
@@ -11464,7 +11069,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
   },
   {
     "id": "marc-almond-something-gotten-hold-of-my-heart",
-    "displayName": "Something Gotten Hold of my heart — Marc Almond",
+    "displayName": "Something's Gotten Hold of My Heart — Marc Almond & Gene Pitney",
     "correctYear": 1989,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -11483,36 +11088,9 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "LZ8Yn9QJi_o",
-        "startSec": 0,
-        "endSec": 15,
-        "license": "standard"
-      }
-    ]
-  },
-  {
-    "id": "marc-almond-somethings-gotten-hold-of-my-heart",
-    "displayName": "Something's Gotten Hold of My Heart — Marc Almond & Gene Pitney",
-    "correctYear": 1989,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 68,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "LZ8Yn9QJi_o",
         "startSec": 20,
         "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1328)."
+        "license": "standard"
       }
     ]
   },
@@ -11542,7 +11120,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "OD1jb7Hgwk8",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "NatalieColeMusic",
         "license": "standard",
         "notes": "Ersatte dött klipp (deleted/private) 2026-09-12 — official audio."
       }
@@ -11599,9 +11176,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0fN96hLpE08LmXFfS5VmdE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "-CYHDYdjao0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "phil-collins-another-day-in-paradise",
@@ -11711,7 +11295,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "europe"
+      "unknown-region"
     ],
     "genrePackages": [
       "Eurovision"
@@ -11723,7 +11307,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZWwmCT7P3VE",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1989 vinnare — Jugoslavien."
       }
@@ -11756,7 +11339,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "K9KiSm1fyMk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Ronny & Ragge",
         "license": "standard",
         "notes": "Official video."
       }
@@ -11824,7 +11406,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YlFA-36f4CI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "TVTunes Quiz",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -11886,7 +11467,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LC3Zu4puC1w",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Soul II Soul - Topic",
         "license": "standard",
         "notes": "Ersatte dött klipp (deleted/private) 2026-09-12 — official Topic audio."
       }
@@ -12012,7 +11592,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "X7qu-JZxwBo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "PCCRAFT",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -12133,7 +11712,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LO0Oe-sdG4g",
         "startSec": 7,
         "endSec": 37,
-        "channelTitle": "Billy Barnell",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). VARNING: titeln 'When Harry Met Sally... | New Trailer 2020' visar '2020' (aterutgivningsar) men RATT SVAR ar 1989 — en spelare som laser titeln kan svara fel. VERIFIERA i spelaren; byt klipp om '2020' syns. parentControlled borttaget 2026-09-15 (ej langre flaggad i uppdaterad Film.xlsx). Privat kanal, takedown-risk."
       }
@@ -12203,7 +11781,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JDOrOMuo-9o",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Jan Schmelter",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -12264,7 +11841,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4uPDfuC3Jck",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Dr. Alban",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Videotitel verifierad: 'Dr. Alban - No Coke (Official 4K Video)' — inget ar i titeln."
       }
@@ -12302,7 +11878,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NOIgZYlYvyk",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "NOW PLAYING",
         "license": "standard",
         "notes": "Home Alone (1990) officiell trailer — Kevin McCallister + booby traps etableras."
       }
@@ -12334,7 +11909,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "06k-lO4vuic",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Enhanced Music Videos",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -12393,7 +11967,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "GuJQSAiODqI",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Madonna",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Officiella musikvideon på artistens egen kanal — ersatte den privata re-uploaden 'MVIDEO4K' (takedown-risk)."
       }
@@ -12419,15 +11992,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
-    "parentControlled": true,
     "spotifyTrackId": "1B75hgRqe7A4fwee3g3Wmu",
     "youtubeClips": [
       {
         "videoId": "q8WSdypJ4WA",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Petter Oliveira",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Privat re-upload av musikvideon — ej rättsinnehavare. Spelbar i SE 2026-08-12; takedown-risk kvarstår."
       }
@@ -12460,7 +12030,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "T8T1a45HX4o",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "New Order - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -12520,7 +12089,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "k2C5TjS2sh4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Roxette",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -12552,7 +12120,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "F_-ZuVy76yg",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Scorpions - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -12584,7 +12151,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Ouf9-bOqJVk",
         "startSec": 8,
         "endSec": 15,
-        "channelTitle": "Sinéad O'Connor - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -12616,7 +12182,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nm6DO_7px1I",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "SNAP!",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 10. Videotitel verifierad: 'SNAP! - The Power (Official 4K Music Video)' pa gruppens egen kanal — inget ar i titeln."
       }
@@ -12642,7 +12207,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "21Xskbq9DzT26y2oxvBumL",
     "youtubeClips": [
       {
@@ -12679,7 +12243,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "epuLWrb6AUA",
         "startSec": 5,
         "endSec": 50,
-        "channelTitle": "Tomas Ledin - Topic",
         "license": "standard"
       }
     ]
@@ -12711,7 +12274,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JiRppGSF-tI",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1990 vinnare — Italien."
       }
@@ -12735,7 +12297,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "6fXzdWgyZhDeLmlzC7Mvco",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "di18hTFTwIw",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "army-of-lovers-obsession",
@@ -12789,7 +12359,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "gz4iE2kzgyg",
         "startSec": 21,
         "endSec": 51,
-        "channelTitle": "Bella Y Bestia Son",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). VARNING: titeln 'Skönheten och odjuret: Trailer (2010)' visar '2010' (svensk aterutgivning) men RATT SVAR ar 1991 (originalfilmen, animerad) per ar-policy — en spelare som laser titeln kan svara fel. VERIFIERA i spelaren; byt klipp om '2010' syns."
       }
@@ -12821,7 +12390,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Y0pdQU87dc8",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bryan Adams",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -12854,7 +12422,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4Ml6pJqc_bw",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1991 vinnare, ESC-vinnare 1991."
       }
@@ -12881,40 +12448,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": []
   },
   {
-    "id": "eva-dahlgren-vem-tander-stjarnorna",
-    "displayName": "Vem tänder stjärnorna — Eva Dahlgren",
-    "correctYear": 1991,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 75,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "100% in swedish",
-      "Soft & Love"
-    ],
-    "inBaseCatalog": false,
-    "youtubeClips": [
-      {
-        "videoId": "-02uHyU-rjs",
-        "startSec": 25,
-        "endSec": 55,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1410)."
-      }
-    ]
-  },
-  {
     "id": "ewa-dahlgren-vem-tander-stjarnorna",
-    "displayName": "Vem tänder stjärnorna — Ewa Dahlgren",
+    "displayName": "Vem tänder stjärnorna — Eva Dahlgren",
     "correctYear": 1991,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -12965,8 +12500,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Summer",
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
-    "parentControlled": true,
     "spotifyTrackId": "20XdEFyaUR9C7aDIdq2OAd",
     "youtubeClips": [
       {
@@ -13069,7 +12602,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "XZuM4zFg-60",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Metallica - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -13121,7 +12653,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "m-y_IxPcx8U",
         "startSec": 58,
         "endSec": 73,
-        "channelTitle": "Michael Jackson - Topic",
         "license": "standard",
         "notes": "Officiell album-audio via YouTube Topic. Iconic guitar-riff."
       }
@@ -13173,7 +12704,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LeiFF0gvqcc",
         "startSec": 210,
         "endSec": 240,
-        "channelTitle": "michaeljacksonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13205,7 +12735,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3ksOBNd0SWo",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "2MinusTVHD",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13237,7 +12766,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vabnZ9-ex7o",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "NirvanaVEVO",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -13340,7 +12868,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "t99KH0TR-J4",
         "startSec": 6,
         "endSec": 36,
-        "channelTitle": "Queen Official",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13372,7 +12899,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "GLvohMXgcBo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Red Hot Chili Peppers",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -13404,7 +12930,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xwtdhWltSIg",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "remhq",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (15)."
       }
@@ -13436,7 +12961,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YYOKMUTTDdA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "remhq",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13497,7 +13021,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4Fc67yQsPqQ",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Warner Records Vault",
         "license": "standard",
         "notes": "Officiellt musikvideo via Warner Records Vault. HD. Tillagd 2026-06-04."
       }
@@ -13549,7 +13072,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "V7f03mfxN4I",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "SLAYERO MUSIC",
         "license": "standard",
         "notes": "4K Remastered 60FPS — rörlig MV (cheerleaders/gymnastiksal). Ikonisk riff-intro."
       }
@@ -13581,7 +13103,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "wsdy_rct6uo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "SpinDoctorsVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13649,7 +13170,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EW66cjw-3xI",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "Trailer World",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx), bytt actor-select->timeline 2026-09-15 per uppdaterad Film.xlsx + Peters bekraftelse. ⚠ SPOILER-RISK: aret 1991 star i titeln och AR nu svaret — verifiera i spelaren om '1991' syns och byt annars till ett klipp utan aret i titeln. Trailer World, takedown-risk."
       }
@@ -13701,7 +13221,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "V69vs8JmXYM",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Zucchero",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13750,7 +13269,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "B6GdsRIbTSk",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "4 Non Blondes - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -13782,7 +13300,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8JqCWX-MXuk",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Ace of Base - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -13810,7 +13327,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "GacgWYqL-Bc",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "Marcus R",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte XBrfbWtmvWs vars titel hade 1992 vid tecken 9 av 53 = spoiler. Svenskt tal."
       }
@@ -13882,7 +13398,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NvR60Wg9R7Q",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BonJoviVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -13935,7 +13450,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "CmeriHkAF5c",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Boyz II Men - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -14007,7 +13521,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oW0VovnyjPY",
         "startSec": 50,
         "endSec": 80,
-        "channelTitle": "Dr. Alban",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 50. Videotitel verifierad: 'Dr.Alban - It's My Life (Official 4K Video)' pa artistens egen kanal — inget ar i titeln. Ersatte Topic-audion (statisk albumkonst)."
       }
@@ -14039,7 +13552,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pKxJca7LLNM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Dr. Alban",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Videotitel verifierad: 'Dr. Alban - Sing Hallelujah (Official 4K Video)' — inget ar i titeln."
       }
@@ -14172,7 +13684,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "y6lfK3bH4z8",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Guns N' Roses - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -14231,7 +13742,22 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "24Si0Kw3pu2RxX1jrbBg5A",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "uc2UEfWjvo8",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      },
+      {
+        "videoId": "-3Dhb13X_Ms",
+        "startSec": 7,
+        "endSec": 37,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "jimmy-nail-aint-no-doubt",
@@ -14279,7 +13805,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "G0pDyyooUJE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "moonfloated",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -14312,7 +13837,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "DKd50924Qxs",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1992 vinnare — Irland."
       }
@@ -14427,7 +13951,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-VQEyu96s0Y",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ShowPony",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -14459,7 +13982,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0XCZUg-4iiA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "WM Sweden",
         "license": "standard",
         "notes": "Officiell WM Sweden. Album Halvvägs till framtiden (1992)."
       }
@@ -14510,14 +14032,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "70LcF31zb1H0PyJoS1Sx1r",
     "youtubeClips": [
       {
         "videoId": "XFkzRNyygfk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Radiohead",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1992 = singeln (21 sep 1992); albumet Pablo Honey kom 1993."
       }
@@ -14557,7 +14077,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zTfKcRcibyg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Hattemakeren",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -14685,7 +14204,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YCYaALgW80c",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "London Records",
         "license": "standard",
         "notes": "Officiell musikvideo, label-kanal. Peter-kurerad 2026-08-11."
       }
@@ -14718,7 +14236,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-TsEFYY95mE",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "Sir Mix-A-Lot - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). Peters rad hade RHCP-klippet inklistrat av misstag; officiell Topic-audio uppsokt."
       }
@@ -14750,7 +14267,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JYIaWeVL1JM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "SNAP!",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -14782,7 +14298,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TSffz_bl6zo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "RHINO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -14836,7 +14351,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "l7jul-JdOJE",
         "startSec": 10,
         "endSec": 50,
-        "channelTitle": "Svenne Rubins - Topic",
         "license": "standard"
       }
     ]
@@ -15075,7 +14589,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "FxYw0XPEoKE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "whitneyhoustonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15107,7 +14620,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tP0zj220CbQ",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Whitney Houston - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -15139,7 +14651,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7kmEEkECFQw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "2 Unlimited Official",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15171,7 +14682,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iqu132vTl5Y",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Ace of Base",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -15205,7 +14715,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "a6MCRuE6tx8",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1993 vinnare. ESC 1993 performance."
       }
@@ -15237,7 +14746,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Qy4zFJmE-1E",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "Bryan Adams - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). Peters lank (Bryan Adams egen kanal) gick inte att badda in; officiell Topic-audio anvand."
       }
@@ -15269,7 +14777,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Y8HOfcYWZoo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "CelineDionVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15310,7 +14817,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3mS-l1F5Xvs",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "DVDizzydotcom",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — original 1993-trailer (1080p HD-upscale)."
       }
@@ -15343,7 +14849,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RijB8wnJCN0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "CypressHillVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -15412,7 +14917,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "HEXWRTEbj1I",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "DECADR",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\" med explicit startSec 3. Videotitel verifierad: 'Haddaway - What Is Love (Official 4K Video)' — inget ar i titeln."
       }
@@ -15444,7 +14948,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2b_KfAGiglc",
         "startSec": 120,
         "endSec": 150,
-        "channelTitle": "JanetJacksonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15484,7 +14987,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "VzZN9AVBS1I",
         "startSec": 60,
         "endSec": 75,
-        "channelTitle": "Universal Pictures At Home",
         "license": "standard",
         "notes": "Official Universal Pictures-klipp 4K — iconic theme + dinosaur-reveal."
       }
@@ -15516,7 +15018,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "i5PZQMwL7iE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Lenny Kravitz",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -15573,49 +15074,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5mgCMlxQW7fmHbrdJuowbB",
     "youtubeClips": [
       {
         "videoId": "0IA3ZvCkRkQ",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "MariahCareyVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). OBS: detta ar Vevo-kanalens LIVE-version, inte studioinspelningen."
-      }
-    ]
-  },
-  {
-    "id": "niamh-kavanagh-in-your-eyes",
-    "displayName": "In Your Eyes — Niamh Kavanagh",
-    "correctYear": 1993,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 68,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "europe"
-    ],
-    "genrePackages": [
-      "Eurovision"
-    ],
-    "inBaseCatalog": false,
-    "spotifyTrackId": "7LBBL20GLOtjBJwxgVmzPK",
-    "youtubeClips": [
-      {
-        "videoId": "pysQioMtrAU",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
-        "license": "standard",
-        "notes": "ESC 1993 vinnare — Irland."
       }
     ]
   },
@@ -15639,7 +15105,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "09o8YE3Ta7YRXh5NI9HPZQ",
     "youtubeClips": [
       {
@@ -15678,7 +15143,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2soGJXQAQec",
         "startSec": 50,
         "endSec": 80,
-        "channelTitle": "SnoopDoggVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -15736,7 +15200,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "88B9JxorPcI",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "ZorbaMovies",
         "license": "standard",
         "notes": "Trailer. Familjefilm, stark igenkänning hos millennials som barn."
       }
@@ -15810,14 +15273,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Soft & Love",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3V0PeMg2mhbYRtk9bioAwF",
     "youtubeClips": [
       {
         "videoId": "cVpvlaKfLQc",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "RHINO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15843,14 +15304,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2RChe0r2cMoyOvuKobZy44",
     "youtubeClips": [
       {
         "videoId": "9BMwcO6_hyA",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "BonJoviVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15936,7 +15395,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "OnT58cIJSpw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "RHINO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -15965,7 +15423,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "lRrC_d6dRZw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "RockHype",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -15997,7 +15454,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oKs25yuV3_A",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Dr. Alban",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 20. Videotitel verifierad: 'Dr Alban - Let The Beat Go On (Official HD Video)' — inget ar i titeln."
       }
@@ -16029,7 +15485,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "n1dk78L0XzI",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Dr. Alban",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14 med explicit startSec 5. Videotitel verifierad: 'Dr. Alban - Look Who's Talking (Official 4K Video)' — inget ar i titeln."
       }
@@ -16081,7 +15536,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "K9Tw8baMPpM",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "ETypeVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\" med explicit startSec 10. Videotitel verifierad: 'E-Type - Set The World On Fire' — inget ar i titeln."
       }
@@ -16113,7 +15567,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7w1HeDqYCU4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ETypeVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Videotitel verifierad: 'E-Type - This Is The Way' — inget ar i titeln."
       }
@@ -16145,7 +15598,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "U56Ns66Qrb8",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "EBTGVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -16183,7 +15635,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bSMxl1V8FSg",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Movieclips",
         "license": "standard",
         "notes": "Movieclips 'Run, Forrest, Run!'-scenen — iconic moment + theme."
       }
@@ -16223,7 +15674,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "s2TyVQGoCYo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Friends",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -16250,14 +15700,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3iAJRvvn8pywXZtvBNNP71",
     "youtubeClips": [
       {
         "videoId": "7YOzs-dD8qU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Glenmark Eriksson Strömstedt - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -16288,7 +15736,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NUTGr5t3MoY",
         "startSec": 16,
         "endSec": 46,
-        "channelTitle": "Green Day",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -16319,7 +15766,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ViP87WipSm0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "LaBoucheVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -16360,7 +15806,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "global"
+      "unknown-region"
     ],
     "genrePackages": [
       "Eurovision"
@@ -16372,7 +15818,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ohBO8OxQbv8",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1994 vinnare — Irland."
       }
@@ -16441,7 +15886,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "s7EdQ4FqbhY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Movieclips",
         "license": "standard",
         "notes": "Official trailer (Movieclips) — iconic surf-rock soundtrack + ensemble-shots. BEHÅLLET 2026-08-12: Peters förslag tGpTpVyI_OQ (Miramax) har titeln 'John Travolta, Uma Thurman, Samuel L. Jackson' = direkt spoiler för actor-select."
       }
@@ -16473,7 +15917,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "mOYZaiDZ7BM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Rednex Videos",
         "license": "standard",
         "notes": "Officiell musikvideo, Rednex Videos-kanalen. HD. Ersätter Topic-versionen."
       }
@@ -16528,7 +15971,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Hy8kmNEo1i8",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Scatman John",
         "license": "standard",
         "notes": "Official music video."
       }
@@ -16561,7 +16003,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hDd2G_V1rzc",
         "startSec": 6,
         "endSec": 36,
-        "channelTitle": "Seal",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -16587,14 +16028,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7s8EmGKCWKHsKXhhEZBdaM",
     "youtubeClips": [
       {
         "videoId": "PQuDXSXGkAg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Parlophone Sweden",
         "license": "standard",
         "notes": "Officiell Parlophone/WM Group. Album Byns enda blondin (1994)."
       }
@@ -16678,7 +16117,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8WEtxJ4-sh4",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "TLCVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -16717,7 +16155,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aFxYhFzoDbo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Jimbop Camouflage",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -16743,7 +16180,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3ia3dJETSOllPsv3LJkE35",
     "youtubeClips": [
       {
@@ -16772,8 +16208,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "6tDxrq4FxEL2q15y37tXT9",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Mb1ZvUDvLDY",
+        "startSec": 12,
+        "endSec": 42,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "alanis-morissette-ironic",
@@ -16798,7 +16246,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Jne9t8sHpUc",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Alanis Morissette",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1995 = albumet Jagged Little Pill; singeln kom feb 1996."
       }
@@ -16880,7 +16327,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7DXlY8LhWnI",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Coolio - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -16904,7 +16350,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1uzWOoJdADfstQuFtQFTUn",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "1ClCpfeIELw",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "drangarna-vill-du-bli-min-fru",
@@ -16926,7 +16380,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4ZJNkwzMJJLB7RpLzPcQtn",
     "youtubeClips": [
       {
@@ -16955,8 +16408,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "5cadBZgqus7zm7WxLBerOb",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "P8JEm4d6Wu4",
+        "startSec": 120,
+        "endSec": 150,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "jan-johansen-se-pa-mig",
@@ -16981,15 +16446,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "5E0DPn2m1oAigfof05lKmJ",
-    "youtubeClips": [
-      {
-        "videoId": "yiaPi7rvwQE",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1389)."
-      }
-    ]
+    "youtubeClips": []
   },
   {
     "id": "luniz-i-got-5-on-it",
@@ -17038,8 +16495,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "6xkryXuiZU360Lngd4sx13",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "qq09UkPRdFY",
+        "startSec": 25,
+        "endSec": 55,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "michael-jackson-you-are-not-alone",
@@ -17067,7 +16536,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pAyKJAtDNCw",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "michaeljacksonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -17093,14 +16561,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1vbaVUGd4mAwJRYZZC5IPS",
     "youtubeClips": [
       {
         "videoId": "QgppLdY0QjU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Tre Kronor - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -17132,7 +16598,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TR3Vdo5etCQ",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "NoDoubtVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 30 angiven av Peter. correctYear 1995 = albumet Tragic Kingdom (okt 1995). GRANSFALL: singeln kom april 1996 och laten minns oftast som 1996."
       }
@@ -17161,7 +16626,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "73NY_bSbgqE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "NoMercyVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -17193,7 +16657,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bx1Bh8ZvH84",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "OasisVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). startSec 15 angiven av Peter. Officiella musikvideon; ersatte Topic-audion FVdjZYfDuLE. SD ar bara en note i youtube-validate."
       }
@@ -17225,7 +16688,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "DvyCbevQbtI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "RobertMilesVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Officiella Vevo-videon (SD, bara en note). Ersatte RIGOq8MEyH0 ur xlsx som var en 14 min lang 90-tals-topplista. correctYear 1995 = EP:n Soundtracks (jan 1995, Italien); slog igenom internationellt 1996."
       }
@@ -17257,7 +16719,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bhWEI6-_w9E",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "RobynVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -17288,9 +16749,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "u-gA0aU-d88",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
+        "startSec": 8,
+        "endSec": 38,
         "license": "standard",
         "notes": "ESC 1995 vinnare — Norge."
       }
@@ -17314,7 +16774,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "4fxF8ljwryMZX5c9EKrLFE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "81Gqux3ulRQ",
+        "startSec": 2,
+        "endSec": 32,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "take-that-back-for-good",
@@ -17333,8 +16801,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "48e4AJwKOQCTK4Erzt31G1",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "N2ICtCO8TCw",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "the-smashing-pumpkins-bullet-with-butterfly-wings",
@@ -17353,8 +16832,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "1EzeXGaZdqsA4Nst1AIAL2",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "8-r-V0uK4u0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "toy-story-1995",
@@ -17378,7 +16869,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "CxwTLktovTU",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Disney Plus",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Disney+ 'Toy Story | Original Trailer' — ingen ar-spoiler."
       }
@@ -17473,7 +16963,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3KL9mRus19o",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BlackstreetVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1996 = albumet Another Level (MusicBrainz gav 1997)."
       }
@@ -17505,7 +16994,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "c0fHs7THj4k",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Cardigans - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -17538,7 +17026,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "S1GitKiAHNs",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Drömhus",
         "license": "standard",
         "notes": "Officiell musikvideo. Peter-kurerad 2026-08-29. Titeln avslöjar inte årtalet."
       }
@@ -17571,7 +17058,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0KiE1byYXtA",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1996 vinnare — Irland."
       }
@@ -17603,7 +17089,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "UojBaKX5Vz4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ErosRamazzottiVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -17631,7 +17116,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "h2tY82z3xXU",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "Rotten Tomatoes Classic Trailers",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx), bytt actor-select->timeline 2026-09-15 per uppdaterad Film.xlsx + Peters bekraftelse. ⚠ SPOILER-RISK: aret 1996 star i titeln och AR nu svaret — verifiera i spelaren om '1996' syns och byt annars till ett klipp utan aret i titeln. Fargo ar en R-vald valdsfilm; overvag parentControlled (ej markt av Peter)."
       }
@@ -17663,7 +17147,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oKOtzIo-uYw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "TheFugeesVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Egen inspelning - separat item fran roberta-flack-killing-me-softly (1973) per ar-policyn: itemet ar artistens inspelning, inte kompositionen."
       }
@@ -17696,7 +17179,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aIXyKmElvv8",
         "startSec": 36,
         "endSec": 66,
-        "channelTitle": "TheFugeesVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -17728,7 +17210,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LksWsiCKqSQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Gyllene Tider - Topic",
         "license": "standard",
         "notes": "Studio-audio från officiell Topic-kanal."
       }
@@ -17787,7 +17268,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9mNIz1qHJ3Y",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "peek646",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 362). Kjell Sundvall-originalet 1996 (inte Jagarna 2, 2011). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -17851,7 +17331,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xm7et8ecVjM",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Baddiel - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -17883,7 +17362,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Z7EsuR5I8SE",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Los Del Río - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100). BEHÅLLET 2026-08-12: Peters förslag gwWRjvwlLKg är en privat re-upload; Topic är rättsinnehavarens kanal."
       }
@@ -17910,7 +17388,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5pkO17U6riaIaaTvT7GwCn",
     "youtubeClips": [
       {
@@ -17948,7 +17425,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "uB1D9wWxd2w",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Mark Morrison",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -18013,7 +17489,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "o2gwGy1ZIMg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Nas",
         "license": "standard"
       }
     ]
@@ -18044,7 +17519,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ElAFJopotgw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Greatest Hits",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -18073,7 +17547,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oplra1FJxWI",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Oasis - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -18126,8 +17599,26 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "sweden"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "2SlGqfqrW8yfRldGtS4flf",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ESJ5TMvDrVU",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      },
+      {
+        "videoId": "0QbGzdK18CY",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "spice-girls-wannabe",
@@ -18155,7 +17646,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Orz_bA80Ut0",
         "startSec": 48,
         "endSec": 78,
-        "channelTitle": "Spice Girls Mania",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -18218,7 +17708,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "p2Rch6WvPJE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ToniBraxtonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -18250,7 +17739,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "alFj9cBDWH0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "SuperGhostkiller",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -18309,7 +17797,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "twW5slEK8wY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MusicVideoHero",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -18369,7 +17856,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iUfaW-Utn8Y",
         "startSec": 46,
         "endSec": 76,
-        "channelTitle": "MASTER RJ",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. ⚠ MASTER RJ är SAMMA re-upload-kanal vars klipp (TJLAJWSEd6U, Thriller) blev region-blockerat i 249 länder inkl. SE 2026-08-10. Spelbar i SE 2026-08-12, men kanalen har redan fallerat en gång — prioritera officiellt ersättningsklipp."
       }
@@ -18401,7 +17887,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oKx1NuRqpeM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Bellini_Music_Official",
         "license": "standard",
         "notes": "Officiell artist-kanal Bellini_Music_Official."
       }
@@ -18424,8 +17909,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "4wtHbIS26FOtpjMkaQQ8Zk",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Kq-r4ZUpels",
+        "startSec": 12,
+        "endSec": 42,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "blur-song-2",
@@ -18448,14 +17944,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3GfOAdcoc3X5GPiiXmpBjK",
     "youtubeClips": [
       {
         "videoId": "SSbBvKaM6sk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Blur",
         "license": "standard",
         "notes": "Official music video."
       }
@@ -18476,10 +17970,22 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "global"
+      "unknown-region"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "1ibPpge87Im23po76yNGRO",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "3lXGbR58bcc",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "celine-dion-my-heart-will-go-on",
@@ -18507,7 +18013,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "CUmOFqQRkco",
         "startSec": 60,
         "endSec": 75,
-        "channelTitle": "CelineDionOfficialTV",
         "license": "standard",
         "notes": "Official Music Video — Titanic-soundtrack. Chorus area."
       }
@@ -18568,7 +18073,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "K0HSD_i2DvA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Daft Punk",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Remastrad officiell musikvideo."
       }
@@ -18594,14 +18098,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1t2Hq2WIBcZINOEnK6mdJG",
     "youtubeClips": [
       {
         "videoId": "Nntd2fgMUYw",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "EagleEyeCherryVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). xlsx hade artist och lat i omvand ordning."
       }
@@ -18627,7 +18129,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5UWwZ5lm5PKu6eKsHAGxOk",
     "youtubeClips": [
       {
@@ -18656,8 +18157,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "sport",
+      "Dance Music"
+    ],
     "spotifyTrackId": "3Ucr6hQQuY8cZ0UqXV8uO2",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "p3l7fgvrEKM",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "green-day-good-riddance",
@@ -18676,8 +18189,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
     "spotifyTrackId": "6ORqU0bHbVCRjXm9AjyHyZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "CnQ8N1KacJc",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "hanson-mmmbop",
@@ -18705,7 +18229,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NHozn0YXAeE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "HansonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1997 = Mercury-singeln/Middle of Nowhere. RATTA INTE till 1996: bandet sjalvslappte en ANNAN inspelning pa indie-albumet MMMBop 1996 - itemet ar 1997-inspelningen."
       }
@@ -18728,8 +18251,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "7EaJPOC3TRnZSciTK7X9HI",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "7SXKHiPQPhk",
+        "startSec": 35,
+        "endSec": 65,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "k-ci-and-jojo-all-my-life",
@@ -18758,7 +18292,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "DXvMT_mVbqw",
         "startSec": 7,
         "endSec": 37,
-        "channelTitle": "KCiAndJoJoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -18784,14 +18317,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7jxGRU3EH0QveYx4bD32i7",
     "youtubeClips": [
       {
         "videoId": "KwLBCKA5-ls",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
+        "startSec": 8,
+        "endSec": 38,
         "license": "standard",
         "notes": "ESC 1997 vinnare — Storbritannien."
       }
@@ -18823,7 +18354,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "gicVQ52huT0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "kentchannel",
         "license": "standard",
         "notes": "Bandets egen kanal. Peter-kurerad 2026-08-11."
       }
@@ -18856,7 +18386,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Q-qnIk9Oxlg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "7clouds Sweden",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -18936,8 +18465,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "00ovV8FIZewk6NmLd8kZhi",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "rIvEiTrq9kk",
+        "startSec": 14,
+        "endSec": 44,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "natalie-imbruglia-torn",
@@ -18965,7 +18506,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "VV1XWJN3nJo",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "natalieimbrugliaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1997 = Imbruglias egen release. Ednaswap/Lis Sorensen spelade in laten 1993 men annan artists inspelning raknas INTE per ar-policyn."
       }
@@ -18989,7 +18529,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "221LRlPHPuevgE1tuUlof9",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "is6gtilerPk",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "robbie-williams-let-me-entertain-you",
@@ -19008,8 +18556,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
     "spotifyTrackId": "0SLtqCrXBRrnkxSOMA3X4W",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ymPu2PdLW3I",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "sash-ecuador",
@@ -19093,14 +18652,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "013AWvizllIUEC2FOBzOnh",
     "youtubeClips": [
       {
         "videoId": "WQnAxOQxQIU",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "SavageGardenVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -19132,7 +18689,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZJL4UGSbeFg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ShaniaTwainVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1997 = albumet Come On Over (nov 1997). GRANSFALL: singeln kom forst mars 1999, sa manga spelare gissar 1999."
       }
@@ -19158,14 +18714,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1wb4P4F0sxAQ2KXrRvsx6n",
     "youtubeClips": [
       {
         "videoId": "KNZH-emehxA",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "ShaniaTwainVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1997 = albumet Come On Over (nov 1997); singeln kom 1998."
       }
@@ -19189,7 +18743,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3FteycP8CaXS1MhjcXekVT",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "5JD6ejmlpa8",
+        "startSec": 5,
+        "endSec": 35,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "spice-girls-viva-forever",
@@ -19209,7 +18771,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6BPDPcnbDMDf58srVzbfX9",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "3wkuqRFXNvI",
+        "startSec": 23,
+        "endSec": 53,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "steps-5-6-7-8",
@@ -19264,7 +18834,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "F2fGReDlQa0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Frank Rovers",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-11. OBS: re-upload, inte officiell VEVO-kanal - hogre takedown-risk, nightly autofix-cron plockar upp om den forsvinner."
       }
@@ -19292,7 +18861,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "I7c1etV7D7g",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "20th Century Studios",
         "license": "standard",
         "notes": "Official 25th Anniversary trailer — Celine Dion theme + iconic scenes."
       }
@@ -19381,8 +18949,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Film edition"
+    ],
     "spotifyTrackId": "3Dq2FHZ73hBUG815MoapQu",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "fiBLgEx6svA",
+        "startSec": 13,
+        "endSec": 43,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "will-smith-miami",
@@ -19402,7 +18981,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "5n276uEKrEFohrt42pP8Tf",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "IwBS6QGsH_4",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "2pac-changes",
@@ -19424,7 +19011,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "parentControlled": true,
     "youtubeClips": [
       {
         "videoId": "eXvBjCO19QY",
@@ -19461,7 +19047,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4AxVXHgv0clBuS4dl4S7Gw",
     "youtubeClips": [
       {
@@ -19490,8 +19075,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "225xvV8r1yKMHErSWivnow",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "JkK8g6FMEXE",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "alice-deejay-better-of-alone",
@@ -19510,8 +19106,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "6Dn5iKJnMEEIxdJkTIc9uB",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Lgs9QUtWc3M",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "baby-one-more-time",
@@ -19539,7 +19147,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "1dfhNimhwNM",
         "startSec": 16,
         "endSec": 31,
-        "channelTitle": "thelanoz video Comeback",
         "license": "standard",
         "notes": "Official 4K 60FPS Video — rörlig MV (skoluniform-scen). 'Oh baby baby' + första vers."
       }
@@ -19571,7 +19178,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qSIOp_K5GMw",
         "startSec": 19,
         "endSec": 49,
-        "channelTitle": "Brandy Videos",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -19661,7 +19267,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nZXRV4MezEw",
         "startSec": 0,
         "endSec": 237,
-        "channelTitle": "Cher",
         "license": "standard"
       }
     ]
@@ -19686,14 +19291,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1rqPSD8vhtf6jvw3uFTAsz",
     "youtubeClips": [
       {
         "videoId": "4No1oClTp_E",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 1998 vinnare — Israel."
       }
@@ -19720,14 +19323,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "59mdyQniSaNFeXaKMGu9RB",
     "youtubeClips": [
       {
         "videoId": "dLB56lFYlBI",
-        "startSec": 5,
-        "endSec": 35,
-        "channelTitle": "Dario G",
+        "startSec": 27,
+        "endSec": 57,
         "license": "standard",
         "notes": "Official music video. FIFA World Cup France 1998 anthem."
       }
@@ -19750,8 +19351,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "1sEDn0QkcjWGVoti0Da4kA",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "zI_SBAkdKzc",
+        "startSec": 18,
+        "endSec": 48,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "desree-life",
@@ -19771,11 +19384,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "5ygz3AQbEpt94QeaoCYpPI",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "BKtrWU4zaaI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "destinys-child-no-no-no",
-    "displayName": "No, no, no — Destinys Child",
+    "displayName": "No, No, No — Destiny's Child feat. Wyclef Jean",
     "correctYear": 1998,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -19791,7 +19412,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "5kHgrRO3hMDPehtH9VhYQc",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "-0wbtk6_vpE",
+        "startSec": 11,
+        "endSec": 41,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "dru-hill-how-deep-is-your-love",
@@ -19810,8 +19439,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "60NvAO9lx0KmBNAVHIlWN6",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "43XWafBLJIM",
+        "startSec": 28,
+        "endSec": 58,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "faith-hill-this-kiss",
@@ -19830,8 +19471,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "5EYWGM3Ns3iYew8ws0FatB",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "dls_cBmUt7Q",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "five-everybody-get-up",
@@ -19887,7 +19539,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NdYWuo9OFAw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Goo Goo Dolls",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -19910,8 +19561,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "0nnwn7LWHCAu09jfuH1xTA",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "yP4qdefD2To",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "jay-z-hard-knock-life",
@@ -19930,8 +19592,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "5Tl0HJvynZtKdSUMKbFVVX",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "rN5OVPcyJ4Q",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "jennifer-paige-crush",
@@ -20017,7 +19691,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nMrluZPFMZs",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1998 vinnare."
       }
@@ -20077,7 +19750,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EvuL5jyCHOw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "LennyKravitzVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -20101,7 +19773,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "0OHnH83nuRxZzGWtWROOdy",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "qt4sLfpnf7g",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "madonna-frozen",
@@ -20129,7 +19809,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "XS088Opj9o0",
         "startSec": 0,
         "endSec": 329,
-        "channelTitle": "Madonna",
         "license": "standard"
       }
     ]
@@ -20152,7 +19831,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "01VFDkHBNJcCNUjzD3flWg",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "NHydngA5C4E",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "markoolio-sommar-och-sol",
@@ -20217,7 +19904,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "sRtZaSkBp58",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Allen Theatres Inc",
         "license": "standard",
         "notes": "Original 1998 teatral trailer — Mulan som krigare + Make a Man Out of You-känsla."
       }
@@ -20249,7 +19935,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "QtTR-_Klcq8",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "OffspringVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -20330,8 +20015,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "3w6BcLgFqVSOK8RnV4k7Cd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "y1T1dS-bh4s",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "sasha-if-you-believe",
@@ -20350,8 +20047,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "3Nr7RPHiDQ01tAXVcufeUW",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "WE8-49VC0YY",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "scooter-how-much-is-the-fish",
@@ -20380,7 +20088,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0IDOUiQj5hY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Scooter - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters cbB3iGRHtqA (Scooters egen upload) ar SD; bytt till Topic-kanalens HD-audio."
       }
@@ -20441,7 +20148,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "FOfXUmOiUDg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Southside Spinners",
         "license": "standard",
         "notes": "Official video 2000."
       }
@@ -20525,7 +20231,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "5SnIsMOvADksUAcM8XReYs",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "PCUvf0pCm3k",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "tq-westside",
@@ -20544,8 +20258,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "6I3LsZncKrJG9mwv12FCEg",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "AEJQADXrLOw",
+        "startSec": 13,
+        "endSec": 43,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "u2-sweetest-thing",
@@ -20565,7 +20290,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "43HrhMlI1t3PTlgRipISqq",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "5WybiA263bw",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "vengaboys-boom-boom-boom-boom",
@@ -20593,7 +20326,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "llyiQ4I-mcQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Vengaboys",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -20625,7 +20357,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LKaXY4IdZ40",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "whitneyhoustonVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -20651,7 +20382,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "28nEArUuaUk4tYkdQfQ4Ov",
     "youtubeClips": [
       {
@@ -20718,7 +20448,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4fndeDfaWCg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BackstreetBoysVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -20741,8 +20470,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "3BsaRV5QIulYz2lV9WWa8T",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "aBt8fN7mJNg",
+        "startSec": 24,
+        "endSec": 54,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "blink-182-all-the-small-things",
@@ -20770,7 +20510,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9Ht5RZpzPqw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "blink182VEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -20824,8 +20563,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "2vlgOAH3M8Fmo19wOjeRyw",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ymNFyxvIdaM",
+        "startSec": 36,
+        "endSec": 66,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "britney-spears-born-to-make-you-happy",
@@ -20844,8 +20594,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "4l1MNtoCiTxBwf6yxD7kFd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Yy5cKX4jBkQ",
+        "startSec": 5,
+        "endSec": 35,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "charlotte-nilsson-tusen-och-en-natt",
@@ -20869,14 +20630,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6JIwvW8ioos5KFp0Q0mS3Y",
     "youtubeClips": [
       {
         "videoId": "a0cERXG3m90",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 1999 vinnare, ESC-vinnare 1999. ESC-version på engelska (Take Me To Your Heaven)."
       }
@@ -20899,8 +20658,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "11mwFrKvLXCbcVGNxffGyP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "kIDWgqDBNXA",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "christina-aguilera-i-turn-to-you",
@@ -20919,8 +20689,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "4Do68W4FWO2hRAJCzG1lus",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "z4q05resEvc",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "creed-higher",
@@ -20939,8 +20721,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
     "spotifyTrackId": "2xUhsJBiN3uLr8jH5hc0zW",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "J16lInLZRms",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "destinys-child-jumpin-jumpin",
@@ -20960,7 +20753,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "4pmc2AxSEq6g7hPVlJCPyP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Vjw92oUduEM",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "destinys-child-say-my-name",
@@ -20988,7 +20789,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "sQgd6MccwZc",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "DestinysChildVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1999 = albumet The Writing's on the Wall (MusicBrainz gav felaktigt 1998)."
       }
@@ -21081,7 +20881,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "parentControlled": true,
     "spotifyTrackId": "4LwU4Vp6od3Sb08CsP99GC",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "QZXc39hT8t4",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "eiffel-65-blue",
@@ -21109,7 +20917,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kyzIQKuSqBs",
         "startSec": 0,
         "endSec": 220,
-        "channelTitle": "Eiffel 65 - Topic",
         "license": "standard"
       }
     ]
@@ -21170,7 +20977,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bJE308E1gTk",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Enrique Iglesias",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -21193,8 +20999,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "1lZ4j5WBURBwZ0M5TT46wP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "yYedTpODkx8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "enrique-iglesias-could-i-have-this-kiss-forever",
@@ -21247,14 +21064,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3x4yV0hW5Ve3TKhFkXSqFn",
     "youtubeClips": [
       {
         "videoId": "lYfkl-HXfuU",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "JenniferLopezVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -21286,7 +21101,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "HJXsv1UIDmQ",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Kent - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -21307,10 +21121,21 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "global"
+      "nordic"
+    ],
+    "genrePackages": [
+      "Soft & Love"
     ],
     "spotifyTrackId": "2NwXOuYLEbyhlQzDtoANul",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ClSVzlObxSc",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "lou-bega-mambo-no-5",
@@ -21338,7 +21163,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bZlwFBnog7Q",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MVIDEO4K",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-14. Videotitel verifierad: '[4K] Lou Bega - Mambo No. 5 (A Little Bit Of...) (Music Video)' — inget ar i titeln."
       }
@@ -21361,8 +21185,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "2dwhMQsFeHr2S787WxqAqW",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "MY4YJxn-9Og",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "martin-du-ar-sa-yeah-yeah-wow-wow",
@@ -21413,8 +21249,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "79EAVfOpzgfHx3IE2BVFQv",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "2nEzfa43VF8",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "melanie-c-i-turn-to-you",
@@ -21433,8 +21280,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "1Le4SDanBrX8OtmnnyTNrh",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "lsjKK_s_nyY",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "red-hot-chili-peppers-californication",
@@ -21453,8 +21311,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
     "spotifyTrackId": "48UPSzbZjgc449aqz8bxox",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "YlUKcNNmywk",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "red-hot-chili-peppers-otherside",
@@ -21473,8 +21342,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
     "spotifyTrackId": "3CeYdUfGPCjKMDYyI1PpCh",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "rn_YodiJO6k",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "ricky-martin-livin-la-vida-loca",
@@ -21502,7 +21382,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ikDPvDInr00",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MVIDEO4K",
         "license": "standard",
         "notes": "Ersatte Peters lank UxQ7PAerVdE 2026-08-14: samma officiella video men SD (HD-gaten flaggade den). Detta ar 4K-uppladdningen, titel '[4K] Ricky Martin - Livin' La Vida Loca (Music Video)' — inget ar i titeln. Samma kanal som lou-bega-mambo-no-5."
       }
@@ -21526,7 +21405,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "567UAkWoLBqZ709s3Qcbze",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "nPLV7lGbmT4",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "sash-adelante",
@@ -21576,8 +21463,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Soft & Love"
+    ],
     "spotifyTrackId": "60g4sp8i3gXSb1EkphMl1g",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "W60IPexop30",
+        "startSec": 5,
+        "endSec": 35,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "sisqo-thong-song",
@@ -21596,8 +21494,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "4GgBpJYckh7S5Hr0OEmupd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Oai1V7kaFBk",
+        "startSec": 45,
+        "endSec": 75,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "smash-mouth-all-star",
@@ -21619,14 +21529,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3cfOd4CMv2snFaKAnMdnvK",
     "youtubeClips": [
       {
         "videoId": "L_jWHffIx5E",
         "startSec": 37,
         "endSec": 67,
-        "channelTitle": "SmashMouthVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1999 = albumet Astro Lounge (MusicBrainz gav felaktigt 1997)."
       }
@@ -21665,7 +21573,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vKQi3bBA1y8",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Rotten Tomatoes Classic Trailers",
         "license": "standard",
         "notes": "Official 1999-trailer — bullet-time + Neo/Trinity-scener."
       }
@@ -21688,8 +21595,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "3uyJrbOnK7fMunoFjRfsew",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "hlv672jqbtE",
+        "startSec": 14,
+        "endSec": 44,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "vengaboys-we-like-to-party",
@@ -21708,8 +21627,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "73ljrkSg4A0q3ByU0Cu7mw",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "6Zbi0XmGtMw",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      }
+    ]
   },
   {
     "id": "zombie-nation-kernkraft-400",
@@ -21739,7 +21669,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "SxhwbXYe1XE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Zombie Nation",
         "license": "standard",
         "notes": "Official video 1999."
       }
@@ -21762,8 +21691,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "6ZOBP3NvffbU4SZcrnt1k6",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "xPU8OAjjS4k",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "98-degrees-give-me-just-one-night",
@@ -21783,7 +21724,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1OvjOVieEsYqGiK1T3mUv9",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "PYb2IdrN-ns",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "aaliyah-try-again",
@@ -21802,8 +21751,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "1sajFP2jfMC8itMG29Fivg",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "qTA0RuZoIxM",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "alcazar-crying-at-the-discoteque",
@@ -21851,7 +21811,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6e0LjNPkRqxIAlmmdjWSV8",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "QpbHdIrtpNo",
+        "startSec": 80,
+        "endSec": 110,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "all-saints-pure-shores",
@@ -21901,7 +21869,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "77vCn7iUHH8KAOqdOe1XjY",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "TnOy6HEf7HU",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "atc-around-the-world",
@@ -21921,7 +21897,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7CvOnbFdnIoXMQ4eFCo5lB",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Se237UXFKlQ",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "baha-men-who-let-the-dogs-out",
@@ -21941,7 +21925,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1H5tvpoApNDxvxDexoaAUo",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ojULkWEUsPs",
+        "startSec": 17,
+        "endSec": 47,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "barbados-kom-hem",
@@ -21969,7 +21961,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Bc-qN5hO8OM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Barbados - Topic",
         "license": "standard",
         "notes": "Officiell Topic-kanal. Studio 2000. Ersatte fan-uppladdning (7ZYGyCPVwo4)."
       }
@@ -22001,7 +21992,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bY3vXr7fm8k",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Jon Bon Jovi - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -22033,7 +22023,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "gmWlNI4Zl2s",
         "startSec": 0,
         "endSec": 211,
-        "channelTitle": "Unique Sound",
         "license": "standard"
       }
     ]
@@ -22056,7 +22045,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7iYcgFwBk2nm7xopJGs56E",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "AJWtLf4-WWs",
+        "startSec": 15,
+        "endSec": 45,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "coldplay-trouble",
@@ -22076,7 +22073,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "4mxOn4jDMNQT0ufoG9ykEF",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "kcASPx3-HuI",
+        "startSec": 15,
+        "endSec": 45,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "coldplay-yellow",
@@ -22104,7 +22109,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yKNxeF4KMsY",
         "startSec": 0,
         "endSec": 273,
-        "channelTitle": "Coldplay",
         "license": "standard"
       }
     ]
@@ -22127,7 +22131,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "0gPQTLaqHDgdupKEok7J2x",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "P5lmb5-tnM0",
+        "startSec": 52,
+        "endSec": 82,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "crouching-tiger-hidden-dragon-2000",
@@ -22151,7 +22163,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "q-HrIQLdaNE",
         "startSec": 46,
         "endSec": 76,
-        "channelTitle": "Sony Pictures Classics",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Sony Pictures Classics-trailer, ingen ar-spoiler i titeln."
       }
@@ -22174,8 +22185,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "0DiWol3AO6WpXZgp0goxAV",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FGBhQbmPwH8",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "dude-wheres-my-car-2000",
@@ -22221,8 +22243,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "parentControlled": true,
     "spotifyTrackId": "3UmaczJpikHgJFyBTAJVoz",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "aSLZFdqwh7E",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "eminem-the-real-slim-shady",
@@ -22241,8 +22275,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "3yfqSUWxFvZELEM4PmlwIR",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "eJO5HU_7_1w",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "gigi-dagostino-la-passion",
@@ -22261,8 +22306,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "0XlRv74jaOmgID3p5X5wUD",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "4GggQD_VgIY",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "gladiator-2000",
@@ -22297,7 +22354,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "gDbltV8z7dQ",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Paramount Movies",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell Paramount-klipp 'My name is Maximus' (2000-filmen, ej Gladiator II)."
       }
@@ -22329,7 +22385,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4kGvlESGvbs",
         "startSec": 35,
         "endSec": 65,
-        "channelTitle": "JenniferLopezVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -22384,7 +22439,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "10FP9hm2aFfAIKEopqaG9D",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ghdT6gfGUOI",
+        "startSec": 8,
+        "endSec": 38,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "lenny-kravitz-again",
@@ -22404,7 +22467,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "16gvJsVyauI16RqmOrwJJk",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "eW2qlKa6oHw",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "limp-bizkit-take-a-look-around",
@@ -22423,8 +22494,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "2avKuMN2QXkaG9vvHa2JLt",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "_4b3XGMdpD0",
+        "startSec": 52,
+        "endSec": 82,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "madonna-dont-tell-me",
@@ -22444,7 +22527,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "23EhTCPRTlLVM6VQUyh8bH",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "gLFWRDsx5AI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "madonna-music",
@@ -22464,7 +22555,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2fzykVsO2Di5jnofUNX3YE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Sdz2oW0NMFk",
+        "startSec": 70,
+        "endSec": 100,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "markoolio-mera-mal",
@@ -22487,14 +22586,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "08oSaHoJ7jrFv1kd74ZRT2",
     "youtubeClips": [
       {
         "videoId": "iqMDJSZMDQY",
-        "startSec": 0,
-        "endSec": 30,
-        "channelTitle": "Markoolio",
+        "startSec": 56,
+        "endSec": 86,
         "license": "standard"
       }
     ]
@@ -22517,7 +22614,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2f5N826udWfjT9iomeaBJt",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "clKAdQnwJ7A",
+        "startSec": 70,
+        "endSec": 100,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "modjo-lady",
@@ -22599,7 +22704,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "62bOmKYxYg7dhrC6gH9vFn",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Eo-KmOd3i7s",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "olsen-brothers-fly-on-wings-of-love",
@@ -22627,7 +22740,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JF8fkHK0AWs",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2000 vinnare — Danmark."
       }
@@ -22660,7 +22772,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EUVo8epKwv0",
         "startSec": 10,
         "endSec": 30,
-        "channelTitle": "OutKast",
         "license": "standard",
         "notes": "Official music video."
       }
@@ -22683,8 +22794,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Rock"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "5eek2X5459T1HoYJk2CKXv",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "j0lSpNtjPM8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rednex-spirit-of-the-hawk",
@@ -22704,7 +22827,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7xXSaVgEvUrV1GCc3oO8HC",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Yau8nHOXhug",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "ricky-martin-she-bangs",
@@ -22724,7 +22855,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1uPrIHgYztXSkkcts9jet8",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "5ihtX86JzmA",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "robbie-williams-rock-dj",
@@ -22744,7 +22883,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "7oQSevUCbYs4QawXTHQVV1",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "BnO3nijfYmU",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "robbie-williams-supreme",
@@ -22764,7 +22911,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "4dZ3V71vsqSn9MJ18y8YaJ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ULTtWUZhD9c",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "roger-pontare-vindarna-viskar",
@@ -22793,7 +22948,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZgPzU2Nlonw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Melodifestivalen",
         "license": "standard",
         "notes": "Melodifestivalen 2000 vinnare."
       }
@@ -22817,7 +22971,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1vlTMKVV0FxG6CxGTmSY3t",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "MlC7m7wPZp8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "samantha-mumba-gotta-tell-you",
@@ -22837,7 +22999,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1rj0XawWJNisX7SGYexowJ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Qnynn_O71f0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "snatch-2000",
@@ -22876,7 +23046,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9Jar2XkBboo",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "Movieclips Classic Trailers",
         "license": "standard",
         "notes": "Snatch (2000) — officiell trailer. Vinnie Jones (f.d. Wimbledon FC) som Bullet Tooth Tony. genrePackages:sport → surfar under Athletes/Sport-filtret trots Film-nativ-kategori."
       }
@@ -22899,8 +23068,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "4Y8q64VnhD0vFYy9g2WFpi",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "G28dz7JOjQM",
+        "startSec": 8,
+        "endSec": 38,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "sonique-sky",
@@ -22919,8 +23099,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "5Dw2ZtZJRDDJpFgDkgNBUi",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "_0QUSSRA4Rc",
+        "startSec": 28,
+        "endSec": 58,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "spiller-groovejet",
@@ -22939,8 +23131,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "1o2QXBJvkXTgDDM6EvjU9I",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FI3gn4APNXc",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-beach-2000",
@@ -22987,7 +23190,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "5OQGeJ1ceykovrykZsGhqL",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "-e_IuYgvdf8",
+        "startSec": 11,
+        "endSec": 41,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-hives-hate-to-say",
@@ -23007,7 +23218,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "nordic"
     ],
     "spotifyTrackId": "6xxXrNJnnsQNLdgNk8S4y8",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Uz1Jwyxd4tE",
+        "startSec": 6,
+        "endSec": 36,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "thomas-rusiak-hiphopper",
@@ -23029,7 +23248,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0x33TsFwcpAZBxePZmokvu",
     "youtubeClips": [
       {
@@ -23059,7 +23277,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6ZpN2cfccVIHR4dWp9xq3t",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "WZ32gSLNHfA",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "toni-braxton-he-wasnt-man-enough",
@@ -23081,7 +23307,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7f1Dmr246cJ9uQYdbplTbh",
     "youtubeClips": [
       {
@@ -23111,7 +23336,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3Fzlg5r1IjhLk2qRw667od",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "0yBnIUX0QAE",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "u2-beautiful-day",
@@ -23131,7 +23364,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3neaDAFxNDKOsXPKVXkftP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "co6WMzDOh1o",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "vanessa-amorosi-absolutely-everybody",
@@ -23150,8 +23391,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "0DaOFUhUEc416QdUaW9paE",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "h4nwdPj-v9A",
+        "startSec": 13,
+        "endSec": 43,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "wu-tang-clan-gravel-pit",
@@ -23170,8 +23422,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "3p7xsZoUYnissvpBpCVZXm",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Of-lpfsBR8U",
+        "startSec": 27,
+        "endSec": 57,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "alicia-keys-fallin",
@@ -23199,7 +23463,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "abcZMQASXF8",
         "startSec": 0,
         "endSec": 211,
-        "channelTitle": "Bussin",
         "license": "standard"
       }
     ]
@@ -23251,14 +23514,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2byZAXWOqDx3w8suK3btui",
     "youtubeClips": [
       {
         "videoId": "VVLfuW3KiLY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Antique",
         "license": "standard",
         "notes": "Official music video. ESC 2001 Greece entry (3rd place)."
       },
@@ -23288,7 +23549,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "3lfLAToNl2Ibcuo9U6UTSd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ggiUMDccO0Y",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "darude-sandstorm",
@@ -23307,8 +23576,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "6Sy9BUbgFse0n0LPA5lwy5",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "y6120QOlsfU",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "destinys-child-bootylicious",
@@ -23336,7 +23616,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "IyYnnUcgeMc",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "DestinysChildVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -23360,7 +23639,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "69XUpOpjzDKcfdxqZebGiI",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "0lPQZni7I18",
+        "startSec": 19,
+        "endSec": 49,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "destinys-child-survivor",
@@ -23388,9 +23675,39 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Wmc8bQoL-J0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "DestinysChildVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
+      }
+    ]
+  },
+  {
+    "id": "enrique-iglesias-hero",
+    "displayName": "Hero — Enrique Iglesias",
+    "correctYear": 2001,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 82,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Peace & Love"
+    ],
+    "inBaseCatalog": false,
+    "youtubeClips": [
+      {
+        "videoId": "koJlIGDImiU",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -23446,7 +23763,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "4BhEDrbVxPgu13SQFwoDCV",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FDZ0aeXoH00",
+        "startSec": 1,
+        "endSec": 31,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "harry-potter-philosophers-stone-2001",
@@ -23481,7 +23806,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iSItf2y7hgs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "ClipZone: Heroes & Villains",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — scen ur 2001-filmen (ej 2026 HBO-reboot-teaser)."
       }
@@ -23544,7 +23868,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YMv3EGB9Uaw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "MUSIC EVOLUTION",
         "license": "standard",
         "notes": "Official Video 4K 60fps remaster — HD-fix av tidigare SD-klipp 2026-05-22. Refrängområde."
       }
@@ -23583,7 +23906,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "_nZdmwHrcnw",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Warner Bros. Entertainment",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12 — ersatte Movieclips-trailern (V75dMMIW2B4) med rättsinnehavarens 4K Ultra HD-klipp."
       }
@@ -23641,7 +23963,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6b37xrsNCWYIUphFBazqD6",
     "youtubeClips": [
       {
@@ -23679,7 +24000,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "znlFu_lemsU",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MaryJBligeVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -23711,7 +24031,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "1cQh1ccqu8M",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Nickelback",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". OBS: Peters lank pekade pa Sophie Ellis-Bextor - Murder On The Dancefloor (fel rad i radiospellistan); officiella Nickelback-klippet uppsokt istallet."
       }
@@ -23750,7 +24069,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "imm6OR605UI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MovieStation",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 376). Name/actor-select (svar = Clooney/Pitt). Titeln visar '2001' men det ar en Name-fraga sa aret spoilar inte. VERIFIERA i spelaren att titeln inte visar skadespelarnamnet."
       }
@@ -23784,7 +24102,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2ZlJLzKzRGA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Planet Funk",
         "license": "standard",
         "notes": "Official video 2001."
       }
@@ -23807,8 +24124,20 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "inBaseCatalog": false,
     "spotifyTrackId": "7uuo02BIR76qZ6ZXQhz7Ys",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "IksRDCMYnn8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "shrek-2001",
@@ -23842,7 +24171,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "s9nVUOP3Oik",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Dreamworks",
         "license": "standard",
         "notes": "DreamWorks officiell trailer (1:48) — Shrek + Åsnon i träsket. Allsvars DreamWorks-kanal."
       }
@@ -23866,7 +24194,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "673OnqT7JuOTkxyfa0BT0t",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "3AJ7W-HRa8g",
+        "startSec": 17,
+        "endSec": 47,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "tanel-padar-everybody",
@@ -23894,7 +24230,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "92TSUlqzFi8",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2001 vinnare — Estland."
       }
@@ -23915,10 +24250,18 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "sweden"
+      "global"
     ],
     "spotifyTrackId": "7GmHOAdriOnI9s5S79GAUr",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "yLsVGwNWOA4",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "zoolander-2001",
@@ -23967,7 +24310,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6KN2Yb9kxJBoJ1qiMgusYy",
     "youtubeClips": [
       {
@@ -24001,7 +24343,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5eGbnVlRcRg",
         "startSec": 0,
         "endSec": 244,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -24026,7 +24367,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "spotifyTrackId": "7rEzGBZtkLMWEV91aKt4v1",
     "youtubeClips": [
@@ -24034,7 +24374,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "y4gm5MdWg3M",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ollmake",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -24096,7 +24435,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RB-RcX5DS5A",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Coldplay",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (13)."
       }
@@ -24167,7 +24505,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "N9KSvSBfFYA",
         "startSec": 0,
         "endSec": 291,
-        "channelTitle": "Solitude Songs",
         "license": "standard"
       }
     ]
@@ -24194,7 +24531,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "wjdqn9r4thg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "TrailersPlaygroundHD",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 373). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -24220,15 +24556,14 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6W2Ef5Ph6ILTUAedoQ3QIv",
     "youtubeClips": [
       {
-        "videoId": "HMqgVXSvwGo",
+        "videoId": "FQ3slUz7Jo8",
         "startSec": 0,
         "endSec": 30,
         "license": "standard",
-        "notes": "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1291)."
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
       }
     ]
   },
@@ -24295,7 +24630,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "f_vyYpNDXkI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Tuga93",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -24411,7 +24745,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8WYHDfJDPDc",
         "startSec": 23,
         "endSec": 53,
-        "channelTitle": "NellyVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -24479,7 +24812,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "t06RUxPbp_c",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Sony Pictures Entertainment",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Sony-trailer 'SPIDER-MAN [2002] Official Trailer' — titeln avslojar ar men INTE skadespelare (svaret = Tobey Maguire). Distraktorerna Garfield/Holland ar andra Spider-Man-skadespelare = klurigt."
       }
@@ -24517,7 +24849,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xDn0Wno3Lss",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "4K Cinema Trailer",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 377). Name/actor-select (svar = Matt Damon). Titeln visar '2002' men det ar en Name-fraga sa aret spoilar inte. VERIFIERA i spelaren att titeln inte visar skadespelarnamnet."
       }
@@ -24550,7 +24881,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "_VXUiAJi5KY",
         "startSec": 0,
         "endSec": 194,
-        "channelTitle": "50 Cent - Topic",
         "license": "standard"
       }
     ]
@@ -24573,7 +24903,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2MT14ol7fzsnlyYQ7g1NMG",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "y08pFwmgKz8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "beyonce-crazy-in-love",
@@ -24602,7 +24940,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ViwtNLUqkMY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BeyoncéVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -24664,9 +25001,39 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "clwLKJ294u4",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "BritneySpearsVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
+      }
+    ]
+  },
+  {
+    "id": "chingy-one-call-away",
+    "displayName": "One Call Away — Chingy ft. J. Weav",
+    "correctYear": 2003,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 75,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
+    "inBaseCatalog": false,
+    "youtubeClips": [
+      {
+        "videoId": "zhPiBZLun5k",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video. correctYear = albumet Jackpot (2003), före singeln."
       }
     ]
   },
@@ -24702,7 +25069,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "6fHR58bSwpg",
         "startSec": 20,
         "endSec": 35,
-        "channelTitle": "Saskia Rice",
         "license": "standard",
         "notes": "Teatral 2003-trailer — Nemo + Marlin + undervattensvärlden etableras."
       }
@@ -24761,7 +25127,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "g_maEh38ZTw",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "Ondreia Pedraza",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Titel 'Lost In Translation - Official Trailer HD' — inget ar. Privat kanal, takedown-risk."
       }
@@ -24839,7 +25204,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "_pYHJWd_yto",
         "startSec": 68,
         "endSec": 83,
-        "channelTitle": "MASTER RJ",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -24902,7 +25266,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ky3bbNq818w",
         "startSec": 12,
         "endSec": 27,
-        "channelTitle": "Melodifestivalen Arkiv",
         "license": "standard",
         "notes": "Finalen Melodifestivalen 2003. Inget officiellt MV finns. Tillagd 2026-06-04."
       }
@@ -24935,7 +25298,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "j0_QrKnqd5E",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2003 vinnare — Turkiet."
       }
@@ -24964,7 +25326,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yVLRhZiZ5Wc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Rock Preservation Society",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -25026,7 +25387,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7gwO8-oqwFw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "The Rasmus",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 2003 = albumet Dead Letters (mars 2003)."
       }
@@ -25058,7 +25418,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0J2QdDbelmY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The White Stripes",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -25121,7 +25480,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "C-M_ufrvbro",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Anastacia - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters uzR5jM9UeJA (AnastaciaVEVO) ar SD; ingen officiell HD-video finns. Topic-radioversionen anvand. OBS: undvik Symphonic Revolution-klippet - det ar en 2023 nyinspelning, fel version for en arsfraga."
       }
@@ -25147,7 +25505,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "spotifyTrackId": "1As4KC3YYpu89aBt7EqL2m",
     "youtubeClips": [
@@ -25155,7 +25512,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qetW6R9Jxs4",
         "startSec": 6,
         "endSec": 45,
-        "channelTitle": "Eric Prydz",
         "license": "standard",
         "notes": "Peter-bytt 2026-08-28 (officiella musikvideon). parentControlled pga aerobics-motivet."
       }
@@ -25194,7 +25550,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "86NjzbHhZOE",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Max Caulfield",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. OBS: privat kanal-uppladdning av trailern — ej rättsinnehavare. Takedown-risk, byt till officiellt klipp när sådant hittas."
       }
@@ -25376,14 +25731,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "08e3oeRV88CYNxDhwvH1lJ",
     "youtubeClips": [
       {
         "videoId": "miPLp_U0sMU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Markoolio - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -25425,7 +25778,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5_RsHRmIRBY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Rotten Tomatoes Classic Trailers",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell 2004-trailer (Swank/Eastwood). Ej Ava Max-låten."
       }
@@ -25488,7 +25840,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3xx0s147Xj4",
         "startSec": 0,
         "endSec": 224,
-        "channelTitle": "Lyrixa",
         "license": "standard"
       }
     ]
@@ -25520,7 +25871,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MTLmoV0E_6c",
         "startSec": 50,
         "endSec": 65,
-        "channelTitle": "Ruslana",
         "license": "standard",
         "notes": "ESC 2004 vinnare — Ukraina. Officiell remastered MV."
       }
@@ -25558,7 +25908,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "FT5A0rYUSVE",
         "startSec": 10,
         "endSec": 45,
-        "channelTitle": "NuovoCinemaGiornico",
         "license": "standard",
         "notes": "Originaltrailer. Oscar-nominerad svensk film. Mikael Nyqvist."
       }
@@ -25616,7 +25965,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "1AfdWCYXaJHzHWsgGVkjhe",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "sDRdo7VN9i0",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "snoop-dogg-drop-it-like-it-s-hot",
@@ -25665,8 +26022,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Hip Hop"
+    ],
     "spotifyTrackId": "4HSAJpNocVNJbwbQvtCMdO",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "seBqMu8CCtg",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-chemical-brothers-galvanize",
@@ -25779,7 +26147,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iCL04cxeMOE",
         "startSec": 0,
         "endSec": 251,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -25956,7 +26323,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Rock"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "VDvr08sCPOc",
@@ -25992,7 +26358,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "HyHNuVaZJ-k",
         "startSec": 15,
         "endSec": 255,
-        "channelTitle": "Gorillaz",
         "license": "standard"
       }
     ]
@@ -26022,11 +26387,37 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "rcOwvZ26KFQ",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
+        "startSec": 10,
+        "endSec": 40,
         "license": "standard",
         "notes": "ESC 2005 vinnare — Grekland."
+      }
+    ]
+  },
+  {
+    "id": "jennifer-lopez-get-right",
+    "displayName": "Get Right — Jennifer Lopez",
+    "correctYear": 2005,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 80,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "1WIsnC-h1d0",
+        "startSec": 103,
+        "endSec": 133,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -26086,7 +26477,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EDwb9jOVRtU",
         "startSec": 63,
         "endSec": 93,
-        "channelTitle": "Madonna",
         "license": "standard"
       }
     ]
@@ -26117,7 +26507,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YbZjSdSNCiw",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2005 vinnare. ESC 2005 performance."
       }
@@ -26179,7 +26568,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "VCLxJd1d84s",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ThePussycatDollsVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 2005 = debutalbumet PCD (sep 2005), verifierat via Wikipedia. GRANSFALL: singeln kom mars 2006."
       }
@@ -26211,7 +26599,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YNSxNsr4wmA",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "ThePussycatDollsVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -26371,7 +26758,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "6cdxVmMFN-E",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Timbuktu - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -26403,7 +26789,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NDHlDb9AOsU",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "Timbuktu",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. startSec 4 angiven av Peter. NYTT item - katalogen hade bara artist-itemet timbuktu (hints), ingen lat. correctYear 2005 = albumet med samma namn (23 feb 2005)."
       }
@@ -26435,7 +26820,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Kq4OtRsdXls",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Time Records",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -26505,7 +26889,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "m9ghEC3wiIc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Melodifestivalen",
         "license": "standard",
         "notes": "Melodifestivalen 2006 vinnare."
       }
@@ -26537,7 +26920,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hs2M85CqZVQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "rdsmusiclabel",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -26596,7 +26978,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-N4jf6rtyuw",
         "startSec": 0,
         "endSec": 181,
-        "channelTitle": "Gnarls Barkley Official",
         "license": "standard"
       }
     ]
@@ -26658,7 +27039,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "gAh9NRGNhUU",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2006 vinnare — Finland."
       }
@@ -26685,9 +27065,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7APCZKToklXyRgdt7CccgP",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "mKrA2-48fhk",
+        "startSec": 8,
+        "endSec": 38,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "nelly-furtado-maneater",
@@ -26715,7 +27102,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "PLolag3YSYU",
         "startSec": 87,
         "endSec": 117,
-        "channelTitle": "NellyFurtadoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -26747,7 +27133,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "0J3vgcE5i2o",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "NellyFurtadoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -26779,7 +27164,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "6JnGBs88sL0",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "NellyFurtadoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 10 angiven av Peter. correctYear 2006 = albumet Loose (juni 2006); singeln kom nov 2006."
       }
@@ -26811,7 +27195,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "X8k1FVqtojU",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Mix Sabrosura",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -26835,7 +27218,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "6uJaUDRi5W6qwAbUEFRArK",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "vnuhOxHUHfE",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "britney-spears-piece-of-me",
@@ -26894,7 +27285,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nmjdaBaZe8Y",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ChrisBrownVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -27048,7 +27438,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "XT9IDo-vF5k",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Kate Ryan",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -27081,7 +27470,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Kbi08wfT7mA",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Marija Šerifović",
         "license": "standard",
         "notes": "ESC 2007 vinnare — Serbien. Officiell music video."
       }
@@ -27107,7 +27495,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5YuLlTsWYK9uslUdGM83dJ",
     "youtubeClips": [
       {
@@ -27145,7 +27532,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "atz_aZA3rf0",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "NeYoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -27169,7 +27555,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "66Bzmhj4cOinK5bxjx5DAK",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "xYfsJ6rXgoc",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rihanna-dont-stop-the-music",
@@ -27197,7 +27591,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yd8jh9QYfEs",
         "startSec": 11,
         "endSec": 41,
-        "channelTitle": "RihannaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -27229,7 +27622,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "KMOOr7GEkj8",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "RihannaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -27263,7 +27655,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "HuQ0ni6AlrU",
         "startSec": 6,
         "endSec": 265,
-        "channelTitle": "Pillow",
         "license": "standard"
       }
     ]
@@ -27325,7 +27716,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "r02Lg8JIco0",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2007 vinnare. ESC 2007 performance."
       }
@@ -27357,7 +27747,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xTjwTbnX_EA",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Lost Panda",
         "license": "standard"
       }
     ]
@@ -27384,7 +27773,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Disco & Pop",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5sp1KDCNEm1Eoeqxsep01L",
     "youtubeClips": [
       {
@@ -27422,7 +27810,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "U5rLz5AZBIA",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "TimbalandVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -27454,7 +27841,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zwcmZ0mGQno",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Energy TV",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -27542,7 +27928,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4m1EFMoRFvY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BeyoncéVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Officiella videon. Ingen startSec angiven av Peter."
       },
@@ -27550,7 +27935,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9WBCFGJM6no",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "GlyphoricVibes",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Lyrics. startSec 5 angiven av Peter."
       }
@@ -27583,7 +27967,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "x_iSoluR53U",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2008 vinnare. ESC 2008 performance."
       }
@@ -27615,7 +27998,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dvgZkm1xWPE",
         "startSec": 0,
         "endSec": 243,
-        "channelTitle": "Coldplay",
         "license": "standard"
       }
     ]
@@ -27646,7 +28028,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hdJN0ss7jA0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Kate Ryan",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -27709,7 +28090,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "usvTbqTHwyw",
         "startSec": 0,
         "endSec": 180,
-        "channelTitle": "Katy Perry - Topic",
         "license": "standard"
       }
     ]
@@ -27736,7 +28116,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NRc-ze7Wrxw",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "Universal Kids",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 372). startSec 8 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -27835,7 +28214,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bESGLojNYSo",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "LadyGagaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Ersatte Topic-audion oG-4Uvhm4lI med officiella musikvideon."
       }
@@ -27886,7 +28264,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "19qn6oU2t0E72ENA0aWNsX",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "FJfFZqTlWrQ",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rio-shine-on",
@@ -27908,14 +28294,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Summer"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7yIGRf80h3Kwi4GfwJUiQl",
     "youtubeClips": [
       {
         "videoId": "OhLOOdI23bE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Kontor.TV",
         "license": "standard",
         "notes": "Officiell label-kanal. Peter-kurerad 2026-08-11."
       }
@@ -27982,7 +28366,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EXeTwQWrcwY",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "Rotten Tomatoes Classic Trailers",
         "license": "standard",
         "notes": "Curerad 2026-05-29 — officiell 2008-trailer #1 (Nolan)."
       }
@@ -28008,7 +28391,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "59scqF8FynVEV5kJtoj4yj",
     "youtubeClips": [
       {
@@ -28046,7 +28428,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "WXwgZL4zx9o",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2009 vinnare — Norge."
       }
@@ -28085,7 +28466,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5PSNL1qE6VY",
         "startSec": 60,
         "endSec": 75,
-        "channelTitle": "20th Century Studios",
         "license": "standard",
         "notes": "20th Century Studios official 2009-trailer — Pandora-värld, Na'vi-action."
       }
@@ -28117,7 +28497,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "uSD4vsh1zDA",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "BlackEyedPeasVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-klippet OIPmhkzN2ug. Officiella musikvideon. startSec 30 angiven av Peter."
       },
@@ -28125,7 +28504,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ipii7KbbJLY",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Popular Music",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-klippet OIPmhkzN2ug. Lyrics-version. startSec 15 angiven av Peter."
       }
@@ -28158,7 +28536,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "w74lkrIWebs",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "virginrecords",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters ID zudbz4hOcbc (Guettas egen 2009-upload) ar SD; bytt till skivbolagets HD-upload."
       }
@@ -28191,7 +28568,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TzKgojZqO5Y",
         "startSec": 50,
         "endSec": 65,
-        "channelTitle": "Hadise",
         "license": "standard",
         "notes": "Official music video. ESC 2009 Turkey entry."
       }
@@ -28255,7 +28631,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cUmX8n_4W-Y",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Jay-Z",
         "license": "standard",
         "notes": "Official music video."
       }
@@ -28287,7 +28662,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iP6XpLQM2Cs",
         "startSec": 9,
         "endSec": 39,
-        "channelTitle": "keshaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -28318,7 +28692,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TTOPBQhrvtQ",
         "startSec": 0,
         "endSec": 293,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -28350,7 +28723,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xE9Pl3mqRbo",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2009 vinnare. ESC 2009 performance."
       }
@@ -28379,12 +28751,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "28qkNp9shSV8AQrBwxZf48",
     "youtubeClips": [
       {
-        "videoId": "B3SSPURxGJ0",
-        "startSec": 30,
-        "endSec": 45,
-        "channelTitle": "Mando Diao - Topic",
+        "videoId": "qkyRHRIvoGo",
+        "startSec": 3,
+        "endSec": 33,
         "license": "standard",
-        "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+        "notes": "Peter-kurerad 2026-12-07. Officiell video (ersatte Topic-klippet B3SSPURxGJ0)."
       }
     ]
   },
@@ -28410,7 +28781,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iwVdSPFliBw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 367). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -28465,7 +28835,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Disco & Pop",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1pjKiLKbdaqXfurRhOyy7f",
     "youtubeClips": [
       {
@@ -28509,7 +28878,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "rYEDA3JcQqw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Adele",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -28576,7 +28944,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "OTRcAg6VxU4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Anakina_Skywalker",
         "license": "standard",
         "notes": "Melodifestivalen 2010 vinnare."
       }
@@ -28634,7 +29001,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LjhCEhWiKXk",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Bruno Mars",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -28666,7 +29032,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fLexgOxsZu0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Bruno Mars",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear = albumet Doo-Wops & Hooligans (okt 2010), inte singeln feb 2011."
       }
@@ -28695,7 +29060,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "GpxDrF2Nlmg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "sockerdricka",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 360). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -28723,7 +29087,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "29bOAzAR0Ev2UVSa9rkyts",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "9HYmWQJPoF0",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "daniel-adams-ray-gubben-i-ladan",
@@ -28747,7 +29119,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "08bjJuoHJwfTnjNcuENOFz",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "m7BxQfuNfms",
+        "startSec": 1,
+        "endSec": 31,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "david-guetta-gettin-over-you",
@@ -28775,7 +29155,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hWjrMTWXH28",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "David Guetta",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -28835,7 +29214,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RnkShwdXfyc",
         "startSec": 0,
         "endSec": 264,
-        "channelTitle": "Eminem - Topic",
         "license": "standard"
       }
     ]
@@ -28928,7 +29306,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "F57P9C4SAW4",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "KatyPerryVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -28960,9 +29337,38 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "QGJuMBdaqIw",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "KatyPerryVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 10 angiven av Peter."
+      }
+    ]
+  },
+  {
+    "id": "kesha-we-r-who-we-r",
+    "displayName": "We R Who We R — Kesha",
+    "correctYear": 2010,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 80,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "mXvmSaE0JXA",
+        "startSec": 5,
+        "endSec": 35,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -28994,7 +29400,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "NENQMda7Mbs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "K'NAAN - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -29027,7 +29432,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8QSgNM9yNjo",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2010 vinnare — Tyskland. Officiell music video."
       }
@@ -29087,7 +29491,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "6sjGsKuInpaK3uoaWGe22W",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "irpeIpRaVVo",
+        "startSec": 2,
+        "endSec": 32,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "rihanna-only-girl",
@@ -29115,7 +29527,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pa14VNsdSYM",
         "startSec": 16,
         "endSec": 46,
-        "channelTitle": "RihannaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -29147,7 +29558,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "J294A-R1Cjk",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Embassy One",
         "license": "standard",
         "notes": "Officiell MV via Embassy One (Robyns label). Ersätter Topic-versionen (statisk albumkonst)."
       }
@@ -29204,7 +29614,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Christmas edition"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "63pw3bp6Nf4uxXrcGZT9c9",
     "youtubeClips": [
       {
@@ -29243,7 +29652,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Ntn1-SocNiY",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "shakiraVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Officiella Vevo-videon, startSec 5 angiven av Peter. Ligger FORST for att pickMediaSource alltid valjer youtubeClips[0]; lyrics-klippet czWcyZRAMtk behalls som andra post pa Peters begaran men spelas inte."
       },
@@ -29251,7 +29659,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "czWcyZRAMtk",
         "startSec": 0,
         "endSec": 202,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -29314,7 +29721,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RVnsoTsG1Rg",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "MrWeiird",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -29384,7 +29790,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "rBCNU0XT9GY",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Sony Pictures Releasing UK",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-12. Officiell Sony-trailer. Titeln innehåller '15 October 2010' men frågan är actor-select, så året är inte svaret — får INTE bytas till timeline utan nytt klipp."
       }
@@ -29416,7 +29821,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "wy2NXJHCFao",
         "startSec": 8,
         "endSec": 23,
-        "channelTitle": "Uaum",
         "license": "standard",
         "notes": "Musikvideo. Inget officiellt MV finns. Tillagd 2026-06-04."
       }
@@ -29478,7 +29882,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hLQl3WQQoQ0",
         "startSec": 60,
         "endSec": 75,
-        "channelTitle": "Adele",
         "license": "standard",
         "notes": "Official Music Video — signature ballad. Chorus area."
       }
@@ -29530,7 +29933,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Xb2HkBZ9shQ",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "MultiMoviesmedia",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 370). Russell Brand-komedin 2011 (remake av 1981-filmen), bekraftad av Peter. startSec 5 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -29562,7 +29964,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yMsKK0zNT_4",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Kontor.TV",
         "license": "standard"
       }
     ]
@@ -29593,31 +29994,10 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Ob7vObnFUJc",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BeyoncéVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
     ]
-  },
-  {
-    "id": "danny-saucedo-in-da-club",
-    "displayName": "In da club — Danny Saucedo",
-    "correctYear": 2011,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "spotifyTrackId": "3GbgOBpbw71zpy7lCnU6N6",
-    "youtubeClips": []
   },
   {
     "id": "danny-saucedo-in-the-club",
@@ -29639,7 +30019,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "d_iz6e3ETPg",
@@ -29698,9 +30077,10 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "genrePackages": [
-      "Hip Hop"
+      "Hip Hop",
+      "100% in swedish"
     ],
-    "inBaseCatalog": false,
+    "spotifyTrackId": "7tp6kUwoTCmWzkH21hXulO",
     "youtubeClips": [
       {
         "videoId": "jI2EcRXR7RU",
@@ -29738,7 +30118,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3Vk4HYUatv8",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2011 vinnare — Azerbajdzjan. Officiell music video."
       }
@@ -29765,14 +30144,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6qOZqzzmFBu8nyAA7qOVWZ",
     "youtubeClips": [
       {
         "videoId": "g_67DS2j9hs",
         "startSec": 35,
         "endSec": 50,
-        "channelTitle": "Eric Saade",
         "license": "standard",
         "notes": "Melodifestivalen 2011 vinnare. Officiell music video (Director's Cut)."
       }
@@ -29865,7 +30242,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8UVNT4wvIGY",
         "startSec": 90,
         "endSec": 105,
-        "channelTitle": "Gotye",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -29897,7 +30273,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "t4H_Zoh7G5A",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "JenniferLopezVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 5 angiven av Peter."
       }
@@ -29929,7 +30304,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "UJtB55MaoD0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "JessieJVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -29961,7 +30335,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "qMxX-QOV9tI",
         "startSec": 17,
         "endSec": 47,
-        "channelTitle": "JessieJVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -29987,14 +30360,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1ve0SgTZkv3wdggJLqtBYU",
     "youtubeClips": [
       {
         "videoId": "XD96scj1kd8",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Musikmix Germany",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -30056,7 +30427,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iEPTlhBmwRg",
         "startSec": 60,
         "endSec": 90,
-        "channelTitle": "Maroon5VEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 60 angiven av Peter - videon ar 4:39 mot latens 3:21 och oppnar med intervjuklipp."
       }
@@ -30097,7 +30467,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-4QPVo0UIzc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Rotten Tomatoes Trailers",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
       }
@@ -30130,7 +30499,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tg00YEETFzg",
         "startSec": 52,
         "endSec": 82,
-        "channelTitle": "RihannaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -30162,7 +30530,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EgT_us6AsDg",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "SelenaGomezVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -30194,38 +30561,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Wa5B22KAkEk",
         "startSec": 48,
         "endSec": 63,
-        "license": "standard"
-      }
-    ]
-  },
-  {
-    "id": "svenska-bjornstammen-vart-jag-mig-an-i-varlden-vander",
-    "displayName": "Vart jag mig än i världen vänder — Svenska björnstammen",
-    "correctYear": 2011,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "Hip Hop",
-      "100% in swedish"
-    ],
-    "inBaseCatalog": false,
-    "spotifyTrackId": "7tp6kUwoTCmWzkH21hXulO",
-    "youtubeClips": [
-      {
-        "videoId": "jI2EcRXR7RU",
-        "startSec": 15,
-        "endSec": 30,
         "license": "standard"
       }
     ]
@@ -30325,7 +30660,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "VjZwz3yxS9I",
         "startSec": 40,
         "endSec": 55,
-        "channelTitle": "Veronica Maggio - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -30357,7 +30691,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fWNaR-rxAic",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "CarlyRaeJepsenVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Ersatte reuploaden 47EG91_XHic (Unique Vibes) med officiella Vevo-klippet."
       }
@@ -30383,7 +30716,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "25qYWpPZeaHvx41GLi0vpV",
     "youtubeClips": [
       {
@@ -30415,7 +30747,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "93ASUImTedo",
@@ -30448,7 +30779,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bC28yZZqX48",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 366). startSec 2 fran xlsx. correctYear = svensk biopremiar 2012 (produktion 2011). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -30480,7 +30810,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nPWrX9PJAOs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "First Aid Kit",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -30512,7 +30841,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "UxxajLWwzqY",
         "startSec": 19,
         "endSec": 49,
-        "channelTitle": "Icona Pop",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Officiella videon. startSec 19 angiven av Peter."
       },
@@ -30520,7 +30848,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RGlo-GuCKFg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "GIRLS FOR MUSIC",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Lyrics. startSec 0 angiven av Peter. Ersatte JKko13wVxE8 (min ersattning for Peters MZm-vC9CBe4 som inte gick att badda in)."
       }
@@ -30552,7 +30879,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "l8hIx9AceOw",
         "startSec": 40,
         "endSec": 70,
-        "channelTitle": "TopMusicVidsWeekly",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -30609,7 +30935,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Pfo-8z86x80",
         "startSec": 7,
         "endSec": 37,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-klippet chK8XTtqEJI. ESC-finalen. startSec 7 angiven av Peter. Titeln har '2012' vid tecken 76 av 80 - bor kapas bort i spelaren, men VERIFIERA."
       },
@@ -30617,7 +30942,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bGVldEkd06o",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "Lovemusic187",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-klippet chK8XTtqEJI. Lyrics-version. startSec 2 angiven av Peter. Peters egna _v9iT4SZPT8 SPOILAR: titeln ar 49 tecken med '2012' vid tecken 45 = fullt synligt. Detta klipp har ren titel."
       }
@@ -30760,7 +31084,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "2Sl83ewoJgUBQCb3dvSTma",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "pzi-zQxqmp8",
+        "startSec": 14,
+        "endSec": 44,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "norlie-kkv-trojan-du-hatar",
@@ -30783,7 +31115,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "17qZsun9q3L8ceIa3kPz4A",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "17rZv2h_NMU",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "otto-knows-million-voices",
@@ -30805,7 +31145,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "S8jhXmfdRFY",
@@ -30864,7 +31203,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "1qHaLcG3LOeh6ZB8vii5ZZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "OpQFFLBMEPI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "psy-gangnam-style",
@@ -30889,7 +31236,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9bZkp7q19f0",
         "startSec": 0,
         "endSec": 253,
-        "channelTitle": "officialpsy",
         "license": "standard"
       }
     ]
@@ -30920,7 +31266,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LyKYV_7vs6k",
         "startSec": 48,
         "endSec": 68,
-        "channelTitle": "PremiunMusicHD",
         "license": "standard"
       }
     ]
@@ -30946,7 +31291,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5J2UfqBylH8jDQZJnxby81",
     "youtubeClips": [
       {
@@ -30987,7 +31331,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TWTUV4i32m4",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 364). startSec 2 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -31019,7 +31362,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "02Qa5PH0tZY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Aernoron",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       }
@@ -31048,9 +31390,38 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "eOrNdBpGMv8",
         "startSec": 7,
         "endSec": 37,
-        "channelTitle": "Marvel Entertainment",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Marvel-trailer, ingen ar-spoiler. parentControlled=true per Film.xlsx."
+      }
+    ]
+  },
+  {
+    "id": "will-i-am-scream-and-shout",
+    "displayName": "Scream & Shout — will.i.am ft. Britney Spears",
+    "correctYear": 2012,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 82,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "genrePackages": [
+      "Dance Music"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "kYtGl1dX5qI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video."
       }
     ]
   },
@@ -31106,7 +31477,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "OjpX8ILe2N4",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Avicii - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -31138,7 +31508,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "2NiyrtYegso",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Avicii - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -31202,7 +31571,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5glDAaCaazc",
         "startSec": 0,
         "endSec": 246,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -31234,7 +31602,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "k59E7T0H-Us",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2013 vinnare — Danmark. Officiell music video."
       }
@@ -31266,7 +31633,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "z0hiC9rCG1c",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Håkan Hellström - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -31304,7 +31670,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pjiJ1cL3Uss",
         "startSec": 10,
         "endSec": 45,
-        "channelTitle": "Buena Vista Sverige",
         "license": "standard",
         "notes": "Officiell svensk trailer. Buena Vista Sverige. Robert Gustafsson."
       }
@@ -31331,7 +31696,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Dance Music"
     ],
     "spotifyTrackId": "5TbzAWWc5eJaANpA9kfGCd",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "CfihYWRWRTQ",
+        "startSec": 12,
+        "endSec": 42,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "kann-ingen-sorg-2013",
@@ -31356,7 +31729,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5FqkRSAbkFQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "SF Studios",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 359). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -31388,7 +31760,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7RMQksXpQSk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "KatyPerryVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -31473,7 +31844,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "W-TE_Ys4iwM",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "OneDirectionVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters ID Fe39sYmOxzk var SD-reupload; bytt till officiella Vevo-klippet (HD)."
       }
@@ -31531,7 +31901,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZbZSe6N_BXs",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "PharrellWilliamsVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -31563,7 +31932,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hHUbLv4ThOo",
         "startSec": 1,
         "endSec": 31,
-        "channelTitle": "PitbullVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -31626,7 +31994,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vtjdTPnCcu0",
         "startSec": 13,
         "endSec": 38,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2013 vinnare. ESC 2013 performance."
       }
@@ -31682,9 +32049,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5cgISlMMIShxqkGhK9bTFY",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "HPKBW_BFqto",
+        "startSec": 76,
+        "endSec": 106,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-wolf-of-wall-street-2013",
@@ -31734,7 +32108,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "ooKmEPXaEFs",
@@ -31770,7 +32143,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fG-EIvEiSHs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Tove Lo",
         "license": "standard",
         "notes": "Officiell OG Independent Video från Tove Lo:s egen kanal. Ersätter Topic-versionen."
       }
@@ -31831,7 +32203,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jofNR_WkoCE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Ylvis",
         "license": "standard",
         "notes": "Official music video. Viral hit 2013."
       }
@@ -31857,7 +32228,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4IZy2nI5mAxLtlLPbcErqc",
     "youtubeClips": [
       {
@@ -31915,8 +32285,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "4J7CKHCF3mdL4diUsmW8lq",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "yZqmarGShxg",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "ariana-grande-break-free",
@@ -31945,7 +32326,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pcRKNslSS5g",
         "startSec": 28,
         "endSec": 58,
-        "channelTitle": "Ariana Grande Official",
         "license": "standard",
         "notes": "Ersatte dött klipp (deleted/private) 2026-09-12 — official audio."
       }
@@ -31977,7 +32357,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "g5qU7p7yOY8",
         "startSec": 12,
         "endSec": 30,
-        "channelTitle": "ArianaGrandeVevo",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 0->12 (Peter 2026-08-29)."
       }
@@ -32010,7 +32389,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "BPgEgaPk62M",
         "startSec": 46,
         "endSec": 76,
-        "channelTitle": "ArianaGrandeVevo",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -32038,7 +32416,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "lMbcy7NirqA",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 363). startSec 4 fran xlsx. Animerad. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -32061,8 +32438,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "region": [
       "global"
     ],
+    "genrePackages": [
+      "Dance Music"
+    ],
     "spotifyTrackId": "6YUTL4dYpB9xZO5qExPf05",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "ebXbLfLACGM",
+        "startSec": 14,
+        "endSec": 44,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "conchita-wurst-rise-like-a-phoenix",
@@ -32091,7 +32479,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ToqNa0rqUtY",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2014 vinnare — Österrike. Officiell music video."
       }
@@ -32123,7 +32510,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "lp-EO5I60KA",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Ed Sheeran",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -32301,7 +32687,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "5oyoSYc1CKzx9Bz5SHQhdo",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "u1y-Atbu1S4",
+        "startSec": 6,
+        "endSec": 36,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "linus-svenning-broder",
@@ -32362,7 +32756,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fmsv4gPe9bg",
         "startSec": 0,
         "endSec": 15,
-        "channelTitle": "Mark Ronson - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100). Behallet medvetet 2026-08-25: officiell Topic-upload slar reupload-alternativet ZUOuiPBWNLM."
       }
@@ -32395,7 +32788,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7PCkvCPvDXk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "MeghanTrainorVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -32421,7 +32813,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2dh07zmyCMoY64rQdJrXLe",
     "youtubeClips": [
       {
@@ -32465,8 +32856,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       },
       {
         "videoId": "WJT5SGS6qkY",
-        "startSec": 0,
-        "endSec": 30,
+        "startSec": 6,
+        "endSec": 36,
         "license": "standard"
       }
     ]
@@ -32523,7 +32914,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "N_hmzLU1_cc",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Sanna Nielsen",
         "license": "standard",
         "notes": "Melodifestivalen 2014 vinnare. Officiell music video."
       }
@@ -32554,7 +32944,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dKEobCuR6Ho",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 365). startSec 3 fran xlsx. genrePackages:['Winter'] (Paket 1 i xlsx; paketet saljs inte an). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -32612,7 +33001,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "e-ORhEE9VVg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Taylor Swift",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -32644,7 +33032,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nfWlot6h_JM",
         "startSec": 0,
         "endSec": 242,
-        "channelTitle": "Taylor Swift",
         "license": "standard"
       }
     ]
@@ -32671,7 +33058,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zru-1DbbcsA",
         "startSec": 6,
         "endSec": 36,
-        "channelTitle": "FilmIsNow Movies",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-11 (Film.xlsx), bytt actor-select->timeline 2026-09-15 per uppdaterad Film.xlsx + Peters bekraftelse. ⚠ SPOILER-RISK: aret 2014 star i titeln och AR nu svaret — verifiera i spelaren om '2014' syns och byt annars till ett klipp utan aret i titeln. OBS: RED BAND-trailer (moget innehall) — Peter markerade INTE parentControlled i Film.xlsx, men overvag det."
       }
@@ -32703,7 +33089,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YQHsXMglC9A",
         "startSec": 70,
         "endSec": 85,
-        "channelTitle": "Adele",
         "license": "standard"
       }
     ]
@@ -32734,7 +33119,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YykjpeuMNEk",
         "startSec": 34,
         "endSec": 64,
-        "channelTitle": "Coldplay",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 34 angiven av Peter. correctYear = albumet A Head Full of Dreams (dec 2015), inte singeln jan 2016."
       }
@@ -32760,7 +33144,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "t6GekWxcZvo",
@@ -32789,7 +33172,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "66J13KTyLKy0nNygx1CKU4",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "04lpIGpgyG8",
+        "startSec": 2,
+        "endSec": 32,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "dnce-cake-by-the-ocean",
@@ -32814,7 +33205,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vWaRiD5ym74",
         "startSec": 37,
         "endSec": 67,
-        "channelTitle": "DNCEVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -32846,7 +33236,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "AJtDXIazrMo",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "EllieGouldingVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 20 angiven av Peter."
       }
@@ -32884,7 +33273,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "q84plEEyGZY",
         "startSec": 12,
         "endSec": 47,
-        "channelTitle": "MovieZine",
         "license": "standard",
         "notes": "Officiell svensk trailer. Rolf Lassgård. SF Studios-produktion."
       }
@@ -32910,9 +33298,16 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1bCrjqABEklwllefPAzWbZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "Pw4Z8hME_kA",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "flo-rida-my-house",
@@ -33001,7 +33396,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "oyEuk8j8imI",
@@ -33033,7 +33427,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "4iZPNYqzI2L0uwuUKun7Aa",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "BgfcToAjfdc",
+        "startSec": 70,
+        "endSec": 100,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      }
+    ]
   },
   {
     "id": "major-lazer-lean-on",
@@ -33061,7 +33463,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YqeW9_5kURI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Major Lazer Official",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -33101,35 +33502,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "marcus-martinus-elektrisk",
-    "displayName": "Elektrisk — Marcus & Martinus",
-    "correctYear": 2015,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 58,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "nordic"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "ri5_fzndMBg",
-        "startSec": 13,
-        "endSec": 43,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1404)."
-      }
-    ]
-  },
-  {
     "id": "markus-och-martinus-elektrisk",
-    "displayName": "Elektrisk — Markus och Martinus",
+    "displayName": "Elektrisk — Marcus & Martinus",
     "correctYear": 2015,
     "contentSubject": "song",
     "questionText": "Which Year was this song released?",
@@ -33177,7 +33551,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "25V8NDi9if73rYvHwDKKw5",
     "youtubeClips": [
       {
@@ -33245,7 +33618,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kalsoK9K3mI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "krsxel",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -33277,7 +33649,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Lguev0C0F-g",
         "startSec": 25,
         "endSec": 55,
-        "channelTitle": "Shawn Mendes Official",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -33309,7 +33680,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nYh-n7EOtMA",
         "startSec": 21,
         "endSec": 51,
-        "channelTitle": "SiaVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 21 angiven av Peter. Ersatte Topic-klippet HbzZPpWr4MI (solo-versionen); detta ar officiella lyric-videon ft. Sean Paul."
       },
@@ -33317,7 +33687,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "mY9fNwGE7YA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "7clouds",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-29. Lyrics-klipp (7clouds) ft. Sean Paul. Titeln avslöjar inte årtalet."
       }
@@ -33349,7 +33718,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "RgKAFK5djSk",
         "startSec": 7,
         "endSec": 238,
-        "channelTitle": "Wiz Khalifa Music",
         "license": "standard"
       }
     ]
@@ -33380,7 +33748,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tD4HCZe-tew",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "ZaraLarssonMusicVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Ersatte Topic-klippet 8BmMB3i--FM med officiella musikvideon (samma langd 3:22, sa startSec 30 traffar samma parti)."
       }
@@ -33408,7 +33775,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "e4sdQBmqnuA",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Sony Pictures Releasing UK",
         "license": "standard",
         "notes": "Sony Pictures UK — officiell 2016-trailer. Red + Bomb + Chuck i fokus. Ej embed-blockerad."
       }
@@ -33440,7 +33806,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "SXiSVQZLje8",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ArianaGrandeVevo",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters ID gN3heDvl_OQ var dott; officiella Vevo-klippet anvant istallet."
       }
@@ -33466,7 +33831,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "UqyT8IEBkvY",
@@ -33503,7 +33867,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kOkQ4T5WO9E",
         "startSec": 16,
         "endSec": 46,
-        "channelTitle": "CalvinHarrisVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 16 angiven av Peter."
       }
@@ -33532,7 +33895,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "OGP499ko5EQ",
         "startSec": 0,
         "endSec": 244,
-        "channelTitle": "7clouds Rock",
         "license": "standard"
       }
     ]
@@ -33589,7 +33951,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "papuvlVeZg8",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Clean Bandit",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -33621,7 +33982,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "euCqAq6BRa4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "DJSnakeVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -33682,12 +34042,18 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "1zi7xx7UVEFkmKfv06H8x0",
     "youtubeClips": [
       {
-        "videoId": "4IbRT6Vfl_U",
-        "startSec": 0,
-        "endSec": 175,
-        "channelTitle": "Drake - Topic",
+        "videoId": "u4RFOL9lKUI",
+        "startSec": 3,
+        "endSec": 33,
         "license": "standard",
-        "notes": "2026-09-23: ersatte re-upload ki0Ocze98U8 (Billion Stars) som gav Video unavailable i TestFlight (SE)."
+        "notes": "Peter-kurerad 2026-12-07. Inofficiell re-upload (TRAPHUB); ersatte 4IbRT6Vfl_U (Drake - Topic) och reservklippet jCuN2iWFul4."
+      },
+      {
+        "videoId": "ki0Ocze98U8",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07, reservklipp. OBS: gav Video unavailable i TestFlight (SE) 2026-09-23."
       }
     ]
   },
@@ -33717,7 +34083,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jLkHNqQS1fw",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Frans - Topic",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26. startSec 5 satt av Peter. Bytt fran nANXQA9JEMY: den lag pa reupload-kanalen Bad Boy Edd trots att noten pastod officiell video. Detta ar Frans egen Topic-kanal (officiell studio-audio)."
       }
@@ -33774,14 +34139,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "46NBoIAHrmR7qcUGCIFEjR",
     "youtubeClips": [
       {
         "videoId": "MoHnffhBwqs",
         "startSec": 15,
         "endSec": 30,
-        "channelTitle": "David Guetta",
         "license": "standard",
         "notes": "Officiell MV från David Guettas kanal. UEFA EURO 2016 Official Song. Ersätter Topic-versionen."
       }
@@ -33814,7 +34177,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "wNECV2h-y58",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Jamala",
         "license": "standard",
         "notes": "ESC 2016 vinnare — Ukraina. Officiell music video."
       }
@@ -33846,7 +34208,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ru0K8uYEZWw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "justintimberlakeVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 0 verifierad av Peter 2026-08-26: videons extratid (4:46 mot latens 3:56) ligger i SLUTET, inte som intro."
       }
@@ -33878,7 +34239,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tzln6GO4yHY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Laleh",
         "license": "standard",
         "notes": "Official music video. 85M+ streams."
       }
@@ -33910,7 +34270,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "nBtDsQ4fhXY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Major Lazer Official",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Official Dance Video."
       }
@@ -33938,7 +34297,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "XqZsoesa55w",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Baby Shark - Pinkfong Kids' Songs & Stories",
         "license": "standard",
         "notes": "Baby Shark Dance - Pinkfongs officiella klipp."
       }
@@ -33967,7 +34325,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "L3wKzyIN1yk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "RagnBoneManVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 2016 = singel + Human-EP:n (juli 2016); albumet kom feb 2017."
       }
@@ -33994,6 +34351,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen"
     ],
     "inBaseCatalog": false,
+    "spotifyTrackId": "1iDf4IMFtfMQOYNtiRzoJu",
     "youtubeClips": [
       {
         "videoId": "U2HPDlVdSyk",
@@ -34001,37 +34359,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 50,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1392)."
-      }
-    ]
-  },
-  {
-    "id": "robin-bengtsson-constellaztion-prize",
-    "displayName": "Constellaztion Prize — Robin Bengtsson",
-    "correctYear": 2016,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "Melodifestivalen"
-    ],
-    "inBaseCatalog": false,
-    "spotifyTrackId": "1iDf4IMFtfMQOYNtiRzoJu",
-    "youtubeClips": [
-      {
-        "videoId": "U2HPDlVdSyk",
-        "startSec": 0,
-        "endSec": 15,
-        "license": "standard"
       }
     ]
   },
@@ -34061,7 +34388,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "GzU8KqOY8YA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "SeanPaulVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -34089,7 +34415,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "SH5N44b5Rrw",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "Universal Pictures At Home",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 375). startSec 5 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -34117,7 +34442,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xyjm5VQ11TQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Universal Kids",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 374). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -34180,7 +34504,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "3_g2un5M350",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "The Weeknd - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -34212,7 +34535,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "eC-F_VZ2T1c",
         "startSec": 2,
         "endSec": 32,
-        "channelTitle": "ZaraLarssonMusicVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -34245,7 +34567,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "C_3d6GntKbk",
         "startSec": 14,
         "endSec": 30,
-        "channelTitle": "ZaynVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -34283,7 +34604,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "CzvH6_e2a-U",
         "startSec": 10,
         "endSec": 25,
-        "channelTitle": "Zero Media",
         "license": "standard",
         "notes": "Scen: Judy Hopps anländer till Zootopia — Try Everything (Shakira) i bakgrunden. HD trailer."
       }
@@ -34325,7 +34645,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yQgWMs0TBKU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "SF Studios",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (13)."
       }
@@ -34357,7 +34676,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aatr_2MstrI",
         "startSec": 32,
         "endSec": 62,
-        "channelTitle": "Clean Bandit",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -34384,7 +34702,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "53HCk0K40gzfdHnz0yMNE0",
     "youtubeClips": [
       {
@@ -34417,7 +34734,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Hip Hop",
       "RnB"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "weeI1G46q0o",
@@ -34453,7 +34769,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Mgfe5tIwOj0",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear = albumet Dua Lipa (juni 2017), inte singeln jan 2018."
       }
@@ -34485,7 +34800,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "k2qgadSvNyU",
         "startSec": 8,
         "endSec": 30,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear = albumet Dua Lipa (juni 2017), inte singeln juli 2017. startSec 0→8 (2026-08-31, Peter — senarelagd start på inofficiella videon)."
       }
@@ -34511,14 +34825,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Christmas edition"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "0tgVpDi06FyKpA1z0VMD4v",
     "youtubeClips": [
       {
         "videoId": "2Vv-BfVoq4g",
-        "startSec": 5,
-        "endSec": 60,
-        "channelTitle": "Ed Sheeran",
+        "startSec": 20,
+        "endSec": 50,
         "license": "standard",
         "notes": "Officiell musikvideo (Ed Sheeran-kanalen)."
       }
@@ -34627,7 +34939,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "7shcnBgfWJ6AT7jmvAw4xO",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "vt9NOsD3alo",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "kygo-for-life",
@@ -34655,7 +34975,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "L_BU-xUPnXU",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "bemu",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -34696,7 +35015,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "_InqQJRqGW4",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Netflix",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -34725,7 +35043,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TfkP5ubz1z4",
         "startSec": 0,
         "endSec": 231,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -34751,7 +35068,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish",
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3fiKmyDr615KZDrL51VZDu",
     "youtubeClips": [
       {
@@ -34789,7 +35105,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4GFAZBKZVJY",
         "startSec": 0,
         "endSec": 218,
-        "channelTitle": "Republic Records",
         "license": "standard"
       }
     ]
@@ -34821,7 +35136,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "1jSrBdN4b5c",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2017 vinnare. ESC 2017 official music video."
       }
@@ -34853,7 +35167,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "JGwWNGJdvx8",
         "startSec": 25,
         "endSec": 40,
-        "channelTitle": "Ed Sheeran",
         "license": "standard",
         "notes": "Dropp vid refräng"
       }
@@ -34885,7 +35198,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dT2owtxkU8k",
         "startSec": 27,
         "endSec": 57,
-        "channelTitle": "ShawnMendesVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 27 angiven av Peter - hoppar over videons intro."
       }
@@ -34917,7 +35229,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "tt2k8PGm-TI",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "ZaynVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 20 satt av Peter 2026-08-26 (ersatte min gissning 100 - videons extratid mot latens 3:59 ligger inte som lang intro)."
       }
@@ -35001,7 +35312,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "W5kM5wAwRug",
         "startSec": 18,
         "endSec": 48,
-        "channelTitle": "BackstreetBoysVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 2018 = singeln (9 nov 2018); albumet DNA kom jan 2019."
       }
@@ -35058,7 +35368,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "DkeiKbqa02g",
@@ -35120,7 +35429,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "8JnfIa84TnU",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Clean Bandit",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -35154,7 +35462,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "xpVfcZ0ZcFM",
         "startSec": 48,
         "endSec": 78,
-        "channelTitle": "DrakeVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Officiella musikvideon. startSec 48 angiven av Peter."
       },
@@ -35162,7 +35469,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "bChS476h-T8",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "BEST ARTIST ALIVE OVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Lyric video. startSec 3 angiven av Peter."
       }
@@ -35190,7 +35496,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "22ppznuzVF9LKamaaqMMqu",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "vyDTbJ4wenY",
+        "startSec": 20,
+        "endSec": 50,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "grans-2018",
@@ -35215,7 +35529,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "y6NljX3X3XQ",
         "startSec": 5,
         "endSec": 35,
-        "channelTitle": "TriArt Film",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 361). startSec 5 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -35247,7 +35560,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7hiVIixor_Q",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "A Star Is Born 2018",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
       },
@@ -35255,7 +35567,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "aU_bj9SxvdU",
         "startSec": 4,
         "endSec": 34,
-        "channelTitle": "7clouds",
         "license": "standard",
         "notes": "Lyric video over officiell inspelning, tillagd 2026-08-27."
       }
@@ -35281,22 +35592,19 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Soft & Love"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7qEHsqek33rTcFNT9PFqLf",
     "youtubeClips": [
       {
         "videoId": "zABLecsR5UE",
-        "startSec": 2,
-        "endSec": 32,
-        "channelTitle": "LewisCapaldiVEVO",
+        "startSec": 5,
+        "endSec": 35,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-stillbilden pRIZohFFOMo. Officiella musikvideon. startSec 2 angiven av Peter."
       },
       {
         "videoId": "JotQ4LtmkuU",
-        "startSec": 3,
-        "endSec": 33,
-        "channelTitle": "7clouds",
+        "startSec": 5,
+        "endSec": 35,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-27. Ersatte Topic-stillbilden pRIZohFFOMo. Lyrics-version. startSec 3 angiven av Peter."
       }
@@ -35328,7 +35636,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7UGOIMoJtB4",
         "startSec": 0,
         "endSec": 155,
-        "channelTitle": "Golden Network",
         "license": "standard"
       },
       {
@@ -35417,14 +35724,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6n2eIfLj0wOOUkUfNmYzlh",
     "youtubeClips": [
       {
         "videoId": "CziHrYYSyPc",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2018 vinnare — Israel. Officiell music video."
       }
@@ -35450,7 +35755,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "IPXIgEAGe4U",
@@ -35573,9 +35877,8 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "XcXNVsNgdwg",
-        "startSec": 0,
+        "startSec": 3,
         "endSec": 30,
-        "channelTitle": "Arvingarna",
         "license": "standard",
         "notes": "Officiell video från Arvingarna-kanalen 2019."
       }
@@ -35606,7 +35909,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4-TbQnONe_w",
         "startSec": 0,
         "endSec": 195,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -35639,7 +35941,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "LVrlbGIIgbw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "DJ Ötzi",
         "license": "standard"
       }
     ]
@@ -35670,7 +35971,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oygrmJFKYZY",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -35703,7 +36003,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Eztx7Wr8PtE",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2019 vinnare — Nederländerna. Officiell music video."
       }
@@ -35761,7 +36060,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "dZwffaluIgg",
         "startSec": 0,
         "endSec": 178,
-        "channelTitle": "Dan Music",
         "license": "standard"
       }
     ]
@@ -35787,14 +36085,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "6kIdjk3D8XxA2UafE0THGK",
     "youtubeClips": [
       {
         "videoId": "iEEuG5XML-A",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
+        "startSec": 6,
+        "endSec": 36,
         "license": "standard",
         "notes": "Melodifestivalen 2019 vinnare. ESC 2019 official video."
       }
@@ -35858,7 +36154,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9TQKyDD9Yig",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "MabelVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -35885,7 +36180,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "6HJasLoTKvxglAMQH8nPcD",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "3pFFTAGYVhM",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "nyper-mig-i-armen",
@@ -35907,14 +36210,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2ZyaNqLNxfJcCacEb9jVoT",
     "youtubeClips": [
       {
         "videoId": "vKRY_npZdNg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "WM Sweden",
         "license": "standard",
         "notes": "Officiell WM Sweden. Per Gessle & Albin Lee Meldau."
       }
@@ -35947,7 +36248,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Pkh8UtuejGw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ShawnMendesVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -35979,7 +36279,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "oTJ-oqwxdZY",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "ShawnMendesVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 2019 verifierat mot Wikipedia (MusicBrainz gav 2006 = annan artist)."
       }
@@ -36005,14 +36304,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "7B7O5jgFpWfc9orZw6FN4K",
     "youtubeClips": [
       {
         "videoId": "Ovt7YGHAj8I",
         "startSec": 40,
         "endSec": 55,
-        "channelTitle": "KEiiNO",
         "license": "standard",
         "notes": "Official music video. ESC 2019 Norway entry."
       }
@@ -36038,7 +36335,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "Ehmd71OS8Q0",
@@ -36074,7 +36370,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "q0hyYWKXF0Q",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Tones And I",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -36106,7 +36401,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "4NRXx6U8ABQ",
         "startSec": 48,
         "endSec": 63,
-        "channelTitle": "TheWeekndVEVO",
         "license": "standard",
         "notes": "Officiell VEVO-musikvideo. Neon retro 80s-känsla."
       }
@@ -36132,7 +36426,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Hip Hop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "GrAchTdepsU",
@@ -36157,12 +36450,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "gen-alpha"
     ],
     "region": [
-      "nordic"
+      "sweden"
     ],
     "genrePackages": [
       "Party & Dunk"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "youtubeClips": [
       {
@@ -36171,6 +36463,37 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 38,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 ur YT-lista (xlsx)."
+      }
+    ]
+  },
+  {
+    "id": "anis-don-demina-vem-e-som-oss",
+    "displayName": "Vem e som oss — Anis Don Demina",
+    "correctYear": 2020,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 78,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "sweden"
+    ],
+    "genrePackages": [
+      "Melodifestivalen",
+      "100% in swedish"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "9rlWQsPQQWc",
+        "startSec": 3,
+        "endSec": 33,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Melodifestivalen 2020 (5:a i finalen)."
       }
     ]
   },
@@ -36200,7 +36523,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jH1RNk8954Q",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Ava Max",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -36232,7 +36554,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kK29Q_LpVUw",
         "startSec": 0,
         "endSec": 206,
-        "channelTitle": "7clouds K-pop",
         "license": "standard"
       }
     ]
@@ -36325,7 +36646,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Nj2U6rhnucI",
         "startSec": 10,
         "endSec": 40,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -36357,7 +36677,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "TUVcZfQe-Kw",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
       }
@@ -36389,7 +36708,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "BC19kwABFwc",
         "startSec": 30,
         "endSec": 60,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -36454,7 +36772,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "vC8qJfVYxZY",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Jason Derulo",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -36513,7 +36830,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "7EpSBDPlZn4",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2020 vinnare. ESC 2020 official video."
       }
@@ -36547,7 +36863,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ajZxDhowQ8g",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Anis Don Demina",
         "license": "standard"
       }
     ]
@@ -36611,7 +36926,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ZHeydRCBPNs",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Elena Tsagkrinou",
         "license": "standard",
         "notes": "Official music video. ESC 2021 Cyprus entry."
       }
@@ -36637,7 +36951,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Dance Music"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "yMJswjcD8Fg",
@@ -36666,7 +36979,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "0hel3UahHwK9SfUF85M1WK",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "GP0mB6btU3I",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "jag-ar-zlatan-2021",
@@ -36693,7 +37014,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "MYXNGINlpVU",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 368). genrePackages:['sport'] (Sport Edition i xlsx) -> surfar aven under Sport-filtret. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -36725,7 +37045,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yWHrYNP6j4k",
         "startSec": 0,
         "endSec": 140,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -36750,14 +37069,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Eurovision"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "776AftMmFFAWUIEAb3lHhw",
     "youtubeClips": [
       {
         "videoId": "RVH5dn1cxAQ",
-        "startSec": 5,
-        "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
+        "startSec": 13,
+        "endSec": 43,
         "license": "standard",
         "notes": "ESC 2021 vinnare — Italien."
       }
@@ -36786,7 +37103,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ttRz03c208g",
         "startSec": 0,
         "endSec": 248,
-        "channelTitle": "Rap Samurai",
         "license": "standard"
       }
     ]
@@ -36814,7 +37130,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Bc9ijogGmtU",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Olivia Rodrigo - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -36885,7 +37200,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "5fIeqH_wizI",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "BrosShowsTV",
         "license": "standard",
         "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
       }
@@ -36909,7 +37223,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2gpWyfu7eZ01zzncHpxOtA",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "u9n7Cw-4_HQ",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "the-weeknd-take-my-breath",
@@ -36937,7 +37259,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "rhTl_OyehF8",
         "startSec": 29,
         "endSec": 59,
-        "channelTitle": "TheWeekndVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -36964,14 +37285,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5zxZ7M4RgWZUHlMEwac8vt",
     "youtubeClips": [
       {
         "videoId": "5P1ueI9j6gk",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2021 vinnare. ESC 2021 official video."
       }
@@ -37003,7 +37322,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "zIJEOEZdLzE",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Alesso",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 2022 verifierad mot MusicBrainz (tidigaste release 2022-04-22)."
       }
@@ -37036,7 +37354,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "wWDThAfryW4",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2022 vinnare. ESC 2022 official music video."
       }
@@ -37068,7 +37385,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kXhBKjDKF84",
         "startSec": 14,
         "endSec": 44,
-        "channelTitle": "David Guetta",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). MEDVETET UNDANTAG fran studio-only-policyn: detta ar Live Performance-versionen. Peter valde den 2026-08-26 for kvalitet + stamningshojare. BYT INTE till musikvideon 90RLzVUuXe4."
       }
@@ -37100,7 +37416,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EsY5kRIBM8Y",
         "startSec": 0,
         "endSec": 165,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -37132,7 +37447,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "UiEGVYOruLk",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2022 vinnare — Ukraina. Officiell music video."
       }
@@ -37164,7 +37478,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "hGaWJ5IMf0k",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Sony Music Sweden",
         "license": "standard",
         "notes": "Officiell Sony Music Sweden 2022."
       }
@@ -37196,7 +37509,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "mNEUkkoUoIA",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "OneRepublicVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -37260,7 +37572,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "pXpbKU24cMo",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Taylor Swift - Topic",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
       }
@@ -37356,7 +37667,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "EiAMmYbr3vA",
         "startSec": 0,
         "endSec": 232,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -37387,7 +37697,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "suAR1PYFNYA",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -37414,14 +37723,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Eurovision",
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "1DmW5Ep6ywYwxc2HMT5BG6",
     "youtubeClips": [
       {
         "videoId": "b3vJfR81xO0",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2023 vinnare, ESC-vinnare 2023. ESC 2023 official music video."
       }
@@ -37445,7 +37752,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "64z4huyo5fZHG7gD2g7GJA",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "QPLpPkNnoiw",
+        "startSec": 10,
+        "endSec": 40,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "miley-cyrus-flowers",
@@ -37473,7 +37788,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "iawgB2CDCrw",
         "startSec": 7,
         "endSec": 198,
-        "channelTitle": "7clouds",
         "license": "standard"
       }
     ]
@@ -37526,7 +37840,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "X8LHNaCHYsg",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Netflix",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 369). 'sport'-taggen borttagen av Peter 2026-09-21 (Avicii ar musiker). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -37558,7 +37871,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "Fq1zL29jg9U",
         "startSec": 16,
         "endSec": 46,
-        "channelTitle": "BenjaminIngrossoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -37590,7 +37902,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "I35BbuZgDb0",
         "startSec": 16,
         "endSec": 46,
-        "channelTitle": "BenjaminIngrossoVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -37622,7 +37933,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cz_lZAPlEAE",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "Vibe Music",
         "license": "standard",
         "notes": "Lyric video over officiell inspelning, Peter-kurerad 2026-08-27. Ersatte tidigare klipp WKZO-CWeOVA (blockerat i SE/EU)."
       }
@@ -37648,7 +37958,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2kwqblYAbloVXhyBVcxEw5",
     "youtubeClips": [
       {
@@ -37683,6 +37992,13 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "startSec": 15,
         "endSec": 30,
         "license": "standard"
+      },
+      {
+        "videoId": "FyjnbSsZ2tc",
+        "startSec": 0,
+        "endSec": 15,
+        "license": "standard",
+        "notes": "Officiell musikvideo, Peter-kurerad 2026-12-07."
       }
     ]
   },
@@ -37709,7 +38025,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "AA_3Bn_AECk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Nordisk Film Sverige",
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 358). Filip & Fredriks dokumentar. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
@@ -37741,7 +38056,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "a9cyG_yfh1k",
         "startSec": 3,
         "endSec": 33,
-        "channelTitle": "Dua Lipa",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -37769,7 +38083,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "inBaseCatalog": false,
     "spotifyTrackId": "0uHrMbMv3c78398pIANDqR",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "gT2wY0DjYGo",
+        "startSec": 4,
+        "endSec": 34,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "fjellrev-jeg-vil-ha",
@@ -37791,7 +38113,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Party & Dunk"
     ],
-    "inBaseCatalog": false,
     "parentControlled": true,
     "youtubeClips": [
       {
@@ -37824,7 +38145,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Melodifestivalen",
       "100% in swedish"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "2ArX0SzCSHXytmAg36BIev",
     "youtubeClips": [
       {
@@ -37921,7 +38241,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "sQtWPcAyL6g",
         "startSec": 0,
         "endSec": 248,
-        "channelTitle": "7cloudsnation",
         "license": "standard"
       }
     ]
@@ -37952,7 +38271,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "yekc8t0rJqA",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2024 vinnare. ESC 2024 official music video."
       }
@@ -37985,7 +38303,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "kiGDvM14Kwg",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2024 vinnare — Schweiz. Officiell music video."
       }
@@ -38017,7 +38334,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ekr2nIex040",
         "startSec": 30,
         "endSec": 45,
-        "channelTitle": "ROSÉ",
         "license": "standard",
         "notes": "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (-82)."
       }
@@ -38049,7 +38365,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "YnguM4ED3bw",
         "startSec": 0,
         "endSec": 171,
-        "channelTitle": "7cloudsnation",
         "license": "standard"
       }
     ]
@@ -38112,7 +38427,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "jXqf3uqLkkU",
         "startSec": 15,
         "endSec": 45,
-        "channelTitle": "Alex Warren",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -38144,7 +38458,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "u2ah9tWTkmk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Alex Warren",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
       }
@@ -38272,7 +38585,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "15yQazGEMEw",
@@ -38310,7 +38622,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "-ieSTNpxvio",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2025 vinnare — Österrike. Officiell music video."
       }
@@ -38342,7 +38653,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "WK3HOMhAeQY",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2025 vinnare. ESC 2025 official music video."
       }
@@ -38375,7 +38685,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "9dySigA-CqM",
         "startSec": 20,
         "endSec": 50,
-        "channelTitle": "Klara Hammarström - Topic",
         "license": "standard",
         "notes": "Ersatte dött klipp (deleted/private) 2026-09-12 — official Topic audio."
       }
@@ -38401,7 +38710,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Disco & Pop"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "bL8eGhCWBXY",
@@ -38437,7 +38745,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "cZgUiR31m-Y",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "sombr",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -38540,7 +38847,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "startSec": 0,
         "endSec": 30,
         "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 ur YT-lista (xlsx)."
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
       }
     ]
   },
@@ -38570,7 +38877,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ko70cExuzZM",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "Taylor Swift",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -38621,7 +38927,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sweden"
     ],
     "spotifyTrackId": "01RdEXps15f3VmQMV6OuTM",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "CqLc4R_SCdI",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "zara-larsson-midnight-sun",
@@ -38649,9 +38963,39 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "uvY8fdgezLQ",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "ZaraLarssonMusicVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
+      }
+    ]
+  },
+  {
+    "id": "anis-don-demina-superman",
+    "displayName": "Superman — Anis Don Demina feat. Pontus",
+    "correctYear": 2026,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 75,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "sweden"
+    ],
+    "genrePackages": [
+      "100% in swedish",
+      "Dance Music"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "zox7UYTdBic",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell musikvideo. Singel 25 sep 2026."
       }
     ]
   },
@@ -38676,14 +39020,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "4okV0gcEkY1BlqQNDvaQCw",
     "youtubeClips": [
       {
         "videoId": "81EOq-abbOw",
         "startSec": 8,
         "endSec": 30,
-        "channelTitle": "Bolaget",
         "license": "standard"
       }
     ]
@@ -38709,7 +39051,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "3AGFGLUAhu0Cwv1Mkea3d4",
     "youtubeClips": [
       {
@@ -38747,7 +39088,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "J3oGYo_mekw",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "ESC 2026 vinnare — Bulgarien. Officiell music video."
       }
@@ -38774,14 +39114,12 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "sport",
       "football"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "5AGNs0W1DKuYWzGa9ilP1K",
     "youtubeClips": [
       {
         "videoId": "qbSOPAk3KCw",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "Edivibz",
         "license": "standard"
       }
     ]
@@ -38813,7 +39151,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "ibbfS8iG450",
         "startSec": 5,
         "endSec": 20,
-        "channelTitle": "Eurovision Song Contest",
         "license": "standard",
         "notes": "Melodifestivalen 2026 vinnare. ESC 2026 official music video."
       }
@@ -38865,6 +39202,40 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
+    "id": "justice-flower-in-a-hurricane",
+    "displayName": "Flower in a Hurricane — Justice ft. Tame Impala, SZA & King Gizzard & the Lizard Wizard",
+    "correctYear": 2026,
+    "contentSubject": "song",
+    "questionText": "Which Year was this song released?",
+    "itemHcp": 75,
+    "audiences": [
+      "elder",
+      "gen-x",
+      "millennials",
+      "gen-z",
+      "gen-alpha"
+    ],
+    "region": [
+      "global"
+    ],
+    "youtubeClips": [
+      {
+        "videoId": "5dPwBWvmcbQ",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07. Officiell video. Singel 15 okt 2026 (GTA VI-soundtracket)."
+      },
+      {
+        "videoId": "UIRwXOqHNXU",
+        "startSec": 30,
+        "endSec": 60,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-07, reservklipp."
+      }
+    ]
+  },
+  {
     "id": "lilla-al-fadji-delulu",
     "displayName": "Delulu — Lilla Al-Fadji",
     "correctYear": 2026,
@@ -38884,7 +39255,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "Melodifestivalen"
     ],
-    "inBaseCatalog": false,
     "spotifyTrackId": "30xAneAHxuzOE7MPZ1mssU",
     "youtubeClips": [
       {
@@ -38922,7 +39292,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "lIxQe1R5hs0",
         "startSec": 8,
         "endSec": 38,
-        "channelTitle": "Pinkpantheress",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 8 angiven av Peter. Slappt jan 2026 - fars igenkanning ar annu oprovad."
       }
@@ -38954,7 +39323,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "videoId": "fcnDmrtj6Sk",
         "startSec": 0,
         "endSec": 30,
-        "channelTitle": "shakiraVEVO",
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
       }
@@ -39017,7 +39385,15 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "global"
     ],
     "spotifyTrackId": "2g5kPQh1EexoG8kGZH2nOZ",
-    "youtubeClips": []
+    "youtubeClips": [
+      {
+        "videoId": "KllnaNOxe0I",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Peter-kurerad 2026-12-11 (Excel v1.1)."
+      }
+    ]
   },
   {
     "id": "tjuvjakt-nar-vi-graver-guld-i-usa",
@@ -39039,7 +39415,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "genrePackages": [
       "sport"
     ],
-    "inBaseCatalog": false,
     "youtubeClips": [
       {
         "videoId": "O4BGzrPYgIw",

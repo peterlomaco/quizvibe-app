@@ -17,8 +17,16 @@
 // Se getClipIssues i ./client för severity-reglerna.
 //
 // CI: körs nightly via .github/workflows/youtube-validate-nightly.yml.
+//
+// P6: `--caption-report <path>` skriver en kurerings-rapport över vilka klipp
+// som har undertexter (contentDetails.caption från SAMMA videos.list-anrop —
+// ingen extra kvot). Rapporten är rådgivande och påverkar varken exit-koden
+// eller katalogen.
 
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { buildCaptionReport, CaptionRow } from './captionReport';
 import { loadCatalog, findItemsById } from '../content/registry';
 import { ContentItem, YoutubeClip } from '../content/schema';
 import {
@@ -27,14 +35,14 @@ import {
   YoutubeVideoDetails,
 } from './client';
 
-interface ClipReference {
+export interface ClipReference {
   filename: string;
   itemId: string;
   displayName: string;
   clip: YoutubeClip;
 }
 
-interface ClipReport {
+export interface ClipReport {
   ref: ClipReference;
   /**
    * 'missing'/'broken' = hårt fel, klippet spelas inte för våra spelare →
@@ -301,6 +309,29 @@ interface ParsedArgs {
   itemIds: string[];
   filename?: string;
   all: boolean;
+  captionReport?: string;
+}
+
+/** P6: clip reports -> caption rows. Missing/unverified clips are 'unknown'. */
+export function toCaptionRows(reports: ClipReport[]): CaptionRow[] {
+  return reports.map((r) => {
+    const base = {
+      filename: r.ref.filename,
+      itemId: r.ref.itemId,
+      displayName: r.ref.displayName,
+      videoId: r.ref.clip.videoId,
+    };
+    if (r.status === 'unverified') {
+      return { ...base, captions: 'unknown', unknownReason: 'API error' };
+    }
+    if (!r.details) {
+      return { ...base, captions: 'unknown', unknownReason: 'video not found' };
+    }
+    if (r.details.captions === 'unknown') {
+      return { ...base, captions: 'unknown', unknownReason: 'field missing' };
+    }
+    return { ...base, captions: r.details.captions };
+  });
 }
 
 function parseArgs(argv: string[]): ParsedArgs {
@@ -308,9 +339,13 @@ function parseArgs(argv: string[]): ParsedArgs {
   const itemIds: string[] = [];
   let filename: string | undefined;
   let all = false;
+  let captionReport: string | undefined;
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
-    if (a === '--file') {
+    if (a === '--caption-report') {
+      captionReport = args[++i];
+      if (!captionReport) throw new Error('--caption-report needs a path');
+    } else if (a === '--file') {
       filename = args[++i];
     } else if (a === '--all' || a === '-a') {
       all = true;
@@ -322,11 +357,11 @@ function parseArgs(argv: string[]): ParsedArgs {
   }
   // Default = --all om inga args anges (CI-vänligt: bara kör npm run youtube-validate)
   if (!itemIds.length && !filename) all = true;
-  return { itemIds, filename, all };
+  return { itemIds, filename, all, captionReport };
 }
 
 async function main(): Promise<void> {
-  const { itemIds, filename, all } = parseArgs(process.argv);
+  const { itemIds, filename, all, captionReport } = parseArgs(process.argv);
   const catalog = loadCatalog();
 
   const items: Array<{ filename: string; item: ContentItem }> = [];
@@ -368,6 +403,17 @@ async function main(): Promise<void> {
   );
   const reports = await validateBatch(refs);
   printReport(reports);
+
+  if (captionReport) {
+    const rows = toCaptionRows(reports);
+    mkdirSync(dirname(captionReport), { recursive: true });
+    writeFileSync(captionReport, buildCaptionReport(rows, new Date()), 'utf8');
+    const n = (s: string) => rows.filter((r) => r.captions === s).length;
+    console.log(
+      `Caption report: ${n('available')} with captions, ${n('not-available')} without, ` +
+        `${n('unknown')} unknown -> ${captionReport}`,
+    );
+  }
 
   // Exit 1 BARA när ett ITEM är dött, dvs. saknar spelbart klipp helt.
   //

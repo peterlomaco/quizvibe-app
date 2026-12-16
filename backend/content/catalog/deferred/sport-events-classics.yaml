@@ -35,7 +35,6 @@ items:
       - videoId: "qfU54_O6cXI"
         startSec: 0
         endSec: 30
-        channelTitle: "FRIZALZ"
         notes: "Peter-curerat + validerat i in-app-spelaren 2026-08-05. YouTube Short (vertikalt format, svarta kanter i 16:9-spelaren OK). Ingen årtals-spoiler i titeln."
   - id: spitz-1972-munich-olympics
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -48,7 +47,6 @@ items:
       - videoId: "1Q-tBLGGSkc"
         startSec: 0
         endSec: 30
-        channelTitle: "Olympic Games"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1972' vid tecken 34. Officiella IOC-kanalen, ren titel."
   - id: salming-canada-cup-ovation-1976
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -61,7 +59,6 @@ items:
       - videoId: "lKIVRfCN9jA"
         startSec: 0
         endSec: 30
-        channelTitle: "Jeff The Leafs Fan"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1976' vid tecken 49. VERIFIERA I SPELAREN: har star '1976' vid tecken 63 av 95 - bor kapas bort."
   - id: miracle-on-ice-1980
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -74,7 +71,6 @@ items:
       - videoId: "aJ6itnbs7Yg"
         startSec: 0
         endSec: 30
-        channelTitle: "ESPN Throwback"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln inleddes med '1980'. ESPN, sista minuten av matchen, ren titel. SD = bara note."
   # maradona-hand-of-god BORTTAGET 2026-08-13 (Peter): årtalet i videotiteln
   # spoilar Year-svaret. Detta RIVER det tidigare godkännandet 2026-08-05
@@ -101,7 +97,6 @@ items:
       - videoId: "nFeLpTjH2pk"
         startSec: 0
         endSec: 30
-        channelTitle: "Wimbledon"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1980' vid tecken 33. Officiella Wimbledon-kanalen, ren titel."
   - id: federer-nadal-wimbledon-2008
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -114,7 +109,6 @@ items:
       - videoId: "k6k3TDXbmGM"
         startSec: 0
         endSec: 30
-        channelTitle: "Secret Base"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '2008' vid tecken 42. VERIFIERA I SPELAREN: har star '2008' vid tecken 72 av 76 - bor kapas bort. Enda ratt-event-klippet utan tidigt artal."
   - id: iniesta-world-cup-final-goal-2010
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -136,7 +130,6 @@ items:
       - videoId: "DiJKCQSkjOw"
         startSec: 60
         endSec: 75
-        channelTitle: "World Athletics"
         notes: "World Athletics official channel — Berlin 2009 100m WR 9.58s."
   # === Sportbatch v2 (2026-05-27) — svenska iconic + OS-bredd ===
   # Decennie-viktad: 60% post-1990, tunnare ju längre tillbaka.
@@ -169,7 +162,6 @@ items:
       - videoId: "5OCVWRFQbss"
         startSec: 0
         endSec: 30
-        channelTitle: "Olympics Gymnastics"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1976' vid tecken 45. Officiella IOC-kanalen, ren titel."
   - id: stenmark-os-guld-slalom-1980
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -198,7 +190,6 @@ items:
       - videoId: "U4FVIDWttIs"
         startSec: 30
         endSec: 45
-        channelTitle: "GundeWassberg"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: tre-kronor-vm-1987-vien
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -211,7 +202,6 @@ items:
       - videoId: "dUQg2eu6lf4"
         startSec: 30
         endSec: 45
-        channelTitle: "HockeySverige"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: ben-johnson-disqualification-1988
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -254,7 +244,6 @@ items:
       - videoId: "8LkwRue9aK4"
         startSec: 30
         endSec: 45
-        channelTitle: "hejatysklanduuups"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: forsberg-foppa-flick-lillehammer-1994
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -267,7 +256,6 @@ items:
       - videoId: "Fsc7CqCG8Jc"
         startSec: 0
         endSec: 30
-        channelTitle: "Spittin' Chiclets"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1994' vid tecken 17. Ren titel, visar sjalva straffen."
   - id: sverige-vm-94-brons-bulgarien
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -320,7 +308,6 @@ items:
       - videoId: "2ubAsMWGoBI"
         startSec: 0
         endSec: 14
-        channelTitle: "Olympic Games"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '2004' vid tecken 33. Officiella IOC-kanalen; '#Athens2004' star vid tecken 96 av 100 = kapas bort."
   - id: christian-olsson-em-tresteg-2006
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -343,7 +330,6 @@ items:
       - videoId: "Z8iQiYSMXi4"
         startSec: 0
         endSec: 30
-        channelTitle: "TV4 Sport"
         notes: "Peter-kurerad 2026-08-25. Rattsinnehavarens egen kanal. SD (bara en note i youtube-validate). Titeln ar 69 tecken med '2004' vid tecken 53 - bor kapas bort i spelaren; Peters egen matning 2026-08-13 visade att tecken 54 inte syns."
     genrePackages: ["sport", "football"]
   - id: tre-kronor-os-turin-2006
@@ -357,7 +343,6 @@ items:
       - videoId: "StClSX9cNVY"
         startSec: 0
         endSec: 30
-        channelTitle: "simmerpuck"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '2006' vid tecken 41. Ren titel."
   - id: anja-parson-vm-slalom-are-2007
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -379,7 +364,6 @@ items:
       - videoId: "sftrI-e8nHg"
         startSec: 15
         endSec: 30
-        channelTitle: "Bao Highlights"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: zlatan-bicycle-kick-england-2012
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -392,7 +376,6 @@ items:
       - videoId: "RM_5tJncHww"
         startSec: 0
         endSec: 25
-        channelTitle: "GOAL"
         notes: "GOAL-kanal. Zlatans bicycle kick mot England 14/11-2012. Ersatte blockerat klipp."
   - id: johan-olsson-vm-50km-2013
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -413,7 +396,6 @@ items:
       - videoId: "mlLqT65ADys"
         startSec: 0
         endSec: 30
-        channelTitle: "Olympic Games"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '2014' vid tecken 32. Officiella IOC-kanalen, ren titel - Kallas comeback pa sista strackan."
   - id: tre-kronor-os-silver-sochi-2014
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -436,7 +418,6 @@ items:
       - videoId: "aBrmCgCuwno"
         startSec: 30
         endSec: 45
-        channelTitle: "TNT Sports"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: tre-kronor-vm-2017-koln
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -449,7 +430,6 @@ items:
       - videoId: "EjxAdkmx3vs"
         startSec: 30
         endSec: 45
-        channelTitle: "IIHF"
         notes: "IIHF official channel — Canada-Sweden 2017 World Championship final highlights. Curerad 2026-05-27 via refined query."
   - id: federer-australian-open-2017
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -462,7 +442,6 @@ items:
       - videoId: "TzA0pe2DQ_s"
         startSec: 30
         endSec: 45
-        channelTitle: "Australian Open"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: emil-forsberg-vs-schweiz-vm-2018
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -475,7 +454,6 @@ items:
       - videoId: "6jvU9naWHV0"
         startSec: 5
         endSec: 20
-        channelTitle: "Sports Heroes"
         notes: "Auto-curerad 2026-05-27 via batch-pick-clips. Top-scored kandidat (10)."
   - id: duplantis-stavhopp-vr-2020
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -488,7 +466,6 @@ items:
       - videoId: "aeKnFJS8orA"
         startSec: 30
         endSec: 45
-        channelTitle: "World Athletics"
         notes: "World Athletics official channel — Duplantis 6.17m world record Toruń 2020. Curerad 2026-05-27 via refined query."
   - id: frida-karlsson-vm-planica-2023
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -511,7 +488,6 @@ items:
       - videoId: "M22nWSzyccE"
         startSec: 30
         endSec: 45
-        channelTitle: "ElTerribleProduction"
         notes: "Curerad 2026-05-29 — Ali vs Foreman highlights HD (1974)."
   - id: maradona-goal-of-century-1986
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -534,7 +510,6 @@ items:
       - videoId: "MlzL6bT1C2U"
         startSec: 0
         endSec: 30
-        channelTitle: "Coach Brock"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1998' vid tecken 41. Ren titel."
   - id: leicester-premier-league-2016
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -547,7 +522,6 @@ items:
       - videoId: "7MHy3eS43FE"
         startSec: 30
         endSec: 45
-        channelTitle: "Sky Sports Retro"
         notes: "Curerad 2026-05-29 — ögonblicket Leicester blev mästare 2016 (Sky Sports)."
   - id: vinnie-jones-gascoigne-grab
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -561,7 +535,6 @@ items:
       - videoId: "FyCw5RLDyYw"
         startSec: 0
         endSec: 30
-        channelTitle: "Deadball Diaries"
         notes: "Ikonisk fotbollsmoment — Vinnie Jones (Wimbledon) griper Gascoigne (Newcastle) 1988. Sport-kategori via contentSubject: sport-event."
   - id: hamrin-semi-vm-1958
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -583,7 +556,6 @@ items:
       - videoId: "ZtaY0UckhVI"
         startSec: 30
         endSec: 55
-        channelTitle: "Jari Isometsä"
         notes: "HD documentary om Wassberg — inkl. OS-guld 1980 med 0.01s marginal. Ersatte SD-klipp (qj-CaxQ6bMM)."
   - id: ali-olympic-torch-atlanta-1996
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -596,7 +568,6 @@ items:
       - videoId: "JOYJA3B4_TA"
         startSec: 0
         endSec: 19
-        channelTitle: "Fight Greats"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1996' vid tecken 45. Ren titel."
   - id: moregard-os-brons-paris-2024
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -609,7 +580,6 @@ items:
       - videoId: "npkVrfT11zQ"
         startSec: 80
         endSec: 110
-        channelTitle: "Kanal 5 Sverige"
         notes: "Kanal 5 Sverige — Truls Möregårds OS-brons i bordtennis Paris 2024."
   - id: cantona-kungfu-kick-1995
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -623,7 +593,6 @@ items:
       - videoId: "C7PSY7KYThk"
         startSec: 0
         endSec: 30
-        channelTitle: "Cinematheque Universelle"
         notes: "Bytt 2026-08-26 (spoiler-pass): gamla titeln hade '1995' vid tecken 42. Ren titel. Detta ar samma klipp som byttes BORT 2026-05 for att vara SD - SD ar bara en note i youtube-validate, en spoilad titel gor fragan trasig. HD-alternativet -qV6bp5cZMU ar aldersbegransat (blockerat)."
   - id: edstrom-vm-74-vasttyskland
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -636,7 +605,6 @@ items:
       - videoId: "53PhRbbH1QY"
         startSec: 2
         endSec: 22
-        channelTitle: "NickDangah"
         notes: "Peter-kurerad 2026-08-25. startSec 2 angiven av Peter. SD men REN TITEL - Peters egna LgEmL37z6H0 har '1974' vid tecken 31 av 35 = fullt synligt i spelaren. SD ar bara en note i youtube-validate, en spoilad titel gor fragan trasig; 1974-material ar SD i kallan anda."
   - id: brolin-vm-94-rumanien
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -649,5 +617,4 @@ items:
       - videoId: "M5QLO0z0K0A"
         startSec: 8
         endSec: 27
-        channelTitle: "Retro Calcio"
         notes: "Peter-kurerad 2026-08-25. HD. VERIFIERA I SPELAREN: titeln ar 77 tecken och '94' star vid tecken 65 - bor kapas bort, men kolla. Peters egna 48x5dX-x7r4 har '1994' vid tecken 25 av 29 = garanterat synligt."

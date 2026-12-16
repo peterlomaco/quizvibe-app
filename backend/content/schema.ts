@@ -184,6 +184,15 @@ export type AnswerMethod = z.infer<typeof AnswerMethodSchema>;
 // (t.ex. "dQw4w9WgXcQ"). startSec/endSec definierar utdraget som spelas
 // — typiskt 10–20s för låt-frågor. Klipp curera-väljs offline via
 // `npm run youtube-search <item-id>` och valideras med `npm run youtube-validate`.
+// P5: channelTitle may not be stored (see YoutubeClipSchema).
+const NO_CHANNEL_TITLE = z
+  .undefined({
+    errorMap: () => ({
+      message: 'channelTitle must not be stored in the catalogue (YouTube compliance P5)',
+    }),
+  })
+  .optional();
+
 export const YoutubeClipSchema = z
   .object({
     videoId: z
@@ -194,8 +203,10 @@ export const YoutubeClipSchema = z
       ),
     startSec: z.number().int().min(0),
     endSec: z.number().int().min(1),
-    // Kanalnamn för audit ("Vevo", "BBC", verifierad artist-kanal).
-    channelTitle: z.string().optional(),
+    // P5 (YouTube compliance, 2026-12-10): channelTitle is YouTube API data and
+    // must NOT be stored in the catalogue. Curation scripts may read it live
+    // from the API (temporary use); any stored value fails validation.
+    channelTitle: NO_CHANNEL_TITLE,
     license: z.enum(['standard', 'creative-commons']).default('standard'),
     notes: z.string().optional(),
   })
@@ -215,7 +226,7 @@ const YoutubeMediaSchema = z.object({
     ),
   startSec: z.number().int().min(0),
   endSec: z.number().int().min(1),
-  channelTitle: z.string().optional(),
+  channelTitle: NO_CHANNEL_TITLE,
   license: z.enum(['standard', 'creative-commons']).default('standard'),
   notes: z.string().optional(),
 });

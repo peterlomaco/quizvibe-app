@@ -213,7 +213,7 @@ function printReport(items: ItemReport[], results: ClipResult[]): void {
     for (const i of dead) {
       console.log(`  [DEAD] ${i.itemId} (${i.filename}) — ${i.displayName}`);
       for (const r of i.dead) {
-        console.log(`    ✗ ${r.ref.clip.videoId} (ch: ${r.ref.clip.channelTitle ?? '?'}): ${r.detail}`);
+        console.log(`    ✗ ${r.ref.clip.videoId}: ${r.detail}`);
       }
     }
   }

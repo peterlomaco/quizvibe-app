@@ -12,6 +12,7 @@
     "wikimedia-process": "tsx wikimedia/process.ts",
     "youtube-search": "tsx --env-file=.env.local youtube/suggest.ts",
     "youtube-validate": "tsx --env-file=.env.local youtube/validate.ts",
+    "purge-curation-output": "tsx youtube/curationOutput.ts",
     "youtube-autofix": "tsx --env-file=.env.local youtube/autofix.ts",
     "youtube-embed-audit": "tsx youtube/embed-audit.ts",
     "spotify-identity-audit": "tsx scripts/audit-spotify-track-identity.ts",

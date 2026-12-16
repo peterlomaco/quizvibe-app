@@ -23,7 +23,6 @@ items:
       - videoId: "MSSxnv1_J2g"
         startSec: 0
         endSec: 15
-        channelTitle: "The Rolling Stones - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
   - id: beach-boys-good-vibrations
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -37,7 +36,6 @@ items:
       - videoId: "mdt0SOqPJcg"
         startSec: 30
         endSec: 45
-        channelTitle: "PhilGoodFactor1"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["global"]
   - id: beatles-all-you-need-is-love
@@ -71,7 +69,6 @@ items:
       - videoId: "mQER0A0ej0M"
         startSec: 15
         endSec: 30
-        channelTitle: "The Beatles - Topic"
         notes: "Officiell album-audio via YouTube Topic (Remastered 2015). Opening 'Hey Jude'-hook."
     region: ["global"]
   - id: elvis-presley-suspicious-minds
@@ -87,7 +84,6 @@ items:
       - videoId: "xt8XQLvKBUs"
         startSec: 30
         endSec: 45
-        channelTitle: "Elvis Presley - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: simon-garfunkel-bridge-over-troubled-water
@@ -102,7 +98,6 @@ items:
       - videoId: "nvF5imxSaLI"
         startSec: 60
         endSec: 75
-        channelTitle: "Simon & Garfunkel - Topic"
         notes: "Officiell album-audio via YouTube Topic. Chorus area."
     region: ["global"]
   - id: creedence-wholl-stop-the-rain
@@ -136,7 +131,6 @@ items:
       - videoId: "zHxobd1WLno"
         startSec: 30
         endSec: 45
-        channelTitle: "John Lennon - Topic"
         notes: "Officiell album-audio via YouTube Topic (Ultimate Mix). Mid-song."
     region: ["global"]
   - id: bill-withers-lean-on-me
@@ -181,7 +175,6 @@ items:
       - videoId: "Sj_9CiNkkn4"
         startSec: 0
         endSec: 30
-        channelTitle: "AbbaVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Officiell musikvideo; ersatte Topic-audion 9y-8ZiAJiQo. Titeln namner inte Eurovision/artal."
     genrePackages: ["Eurovision", "Melodifestivalen"]
     region: ["global"]
@@ -200,7 +193,6 @@ items:
       - videoId: "I_izvAbhExY"
         startSec: 30
         endSec: 45
-        channelTitle: "beegees"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: chic-le-freak
@@ -216,12 +208,10 @@ items:
       - videoId: "aXgSHL7efKg"
         startSec: 2
         endSec: 32
-        channelTitle: "RHINO"
         notes: "Peter-kurerad 2026-08-27. Officiella musikvideon (RHINO = rattsinnehavare). startSec 2 angiven av Peter."
       - videoId: "4jEgM53SRbI"
         startSec: 4
         endSec: 34
-        channelTitle: "Justified Melody"
         notes: "Peter-kurerad 2026-08-27. Lyrics. startSec 4 angiven av Peter. Peters egna 3Mdh3IrLV0c gick INTE att badda in (embeddable=false)."
     region: ["global"]
   - id: queen-another-one-bites-the-dust
@@ -237,7 +227,6 @@ items:
       - videoId: "rY0WxgSXdEE"
         startSec: 0
         endSec: 15
-        channelTitle: "Queen Official"
         notes: "Bytt 2026-08-10: gamla klippet (Y09uL2qbYCg, Queen - Topic) hade allow-list utan SE → 'Video unavailable' i Sverige. Officiell remaster från rättsinnehavarens kanal, HD, blockerad enbart i RU."
   # Expansion 2026-05-26: 16 nya iconic items för 1965-1978 så density blir
   # 2/år (matchar songs-millennials/gen-z/gen-alpha). Bohemian Rhapsody +
@@ -255,7 +244,6 @@ items:
       - videoId: "qIYuXJYaZWw"
         startSec: 30
         endSec: 45
-        channelTitle: "The Who - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
   - id: rolling-stones-paint-it-black
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -263,7 +251,6 @@ items:
     correctYear: 1966
     probability: 85
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Rolling Stones Paint It Black 1966"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
@@ -272,7 +259,6 @@ items:
       - videoId: "170sceOWWXc"
         startSec: 30
         endSec: 45
-        channelTitle: "The Rolling Stones - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
   - id: jimi-hendrix-purple-haze
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -287,7 +273,6 @@ items:
       - videoId: "cbG7HEEPE1o"
         startSec: 30
         endSec: 45
-        channelTitle: "Jimi Hendrix - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: aretha-franklin-respect
@@ -302,7 +287,6 @@ items:
       - videoId: "9iayJ8u4Qew"
         startSec: 30
         endSec: 45
-        channelTitle: "Aretha Franklin - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: steppenwolf-born-to-be-wild
@@ -317,7 +301,6 @@ items:
       - videoId: "igvP806798U"
         startSec: 30
         endSec: 45
-        channelTitle: "Steppenwolf - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: simon-garfunkel-mrs-robinson
@@ -332,7 +315,6 @@ items:
       - videoId: "zJ_C0hk_pkE"
         startSec: 30
         endSec: 45
-        channelTitle: "Simon & Garfunkel - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: archies-sugar-sugar
@@ -347,7 +329,6 @@ items:
       - videoId: "C7T4aQMxTTM"
         startSec: 30
         endSec: 45
-        channelTitle: "The Archies - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: beatles-let-it-be
@@ -363,7 +344,6 @@ items:
       - videoId: "QDYfEBY9NM4"
         startSec: 30
         endSec: 45
-        channelTitle: "The Beatles - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: led-zeppelin-stairway-to-heaven
@@ -379,7 +359,6 @@ items:
       - videoId: "X791IzOwt3Q"
         startSec: 30
         endSec: 45
-        channelTitle: "Led Zeppelin - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: don-mclean-american-pie
@@ -394,7 +373,6 @@ items:
       - videoId: "iX_TFkut1PM"
         startSec: 30
         endSec: 45
-        channelTitle: "Don McLean - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: elton-john-crocodile-rock
@@ -409,7 +387,6 @@ items:
       - videoId: "75r0nQu-hMs"
         startSec: 30
         endSec: 45
-        channelTitle: "Elton John - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: lynyrd-skynyrd-sweet-home-alabama
@@ -425,7 +402,6 @@ items:
       - videoId: "iL-jC7XyLeo"
         startSec: 30
         endSec: 45
-        channelTitle: "Lynyrd Skynyrd - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: bruce-springsteen-born-to-run
@@ -440,7 +416,6 @@ items:
       - videoId: "Wu4_zVxmufY"
         startSec: 30
         endSec: 45
-        channelTitle: "Bruce Springsteen - Topic"
         notes: "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (1975 studio-version)."
     region: ["global"]
   - id: abba-mamma-mia
@@ -456,7 +431,6 @@ items:
       - videoId: "KMViJKmAV4M"
         startSec: 30
         endSec: 45
-        channelTitle: "ABBA - Topic"
         notes: "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (ABBA studio-version, ej film-soundtrack)."
     region: ["global"]
   - id: abba-gimme-gimme-gimme
@@ -473,7 +447,6 @@ items:
       - videoId: "XEjLoHdbVeE"
         startSec: 0
         endSec: 30
-        channelTitle: "AbbaVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: abba-take-a-chance-on-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -489,7 +462,6 @@ items:
       - videoId: "-crgQGdpZR0"
         startSec: 0
         endSec: 30
-        channelTitle: "AbbaVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1977 = albumet ABBA: The Album (12 dec 1977), verifierat mot MusicBrainz. Singeln kom 14 jan 1978 - GRANSFALL, manga spelare gissar 1978."
   - id: queen-we-will-rock-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -504,7 +476,6 @@ items:
       - videoId: "-tJYN-eG1zk"
         startSec: 0
         endSec: 15
-        channelTitle: "Queen Official"
         notes: "Bytt 2026-08-10: gamla klippet (vDRVTnbuGec, Queen - Topic) hade allow-list utan SE → 'Video unavailable' i Sverige. Officiell video. SD valdes MEDVETET framför HD-remastern (ipDEXJHEfTI) vars titel lyder '1978 Edit' — årtal i titelraden spoilar/vilseleder en Year-fråga (rätt svar är 1977)."
     genrePackages: ["sport"]
   - id: village-people-ymca
@@ -520,7 +491,6 @@ items:
       - videoId: "CS9OO0S5w2k"
         startSec: 10
         endSec: 40
-        channelTitle: "Village People"
         notes: "Peter-kurerad 2026-08-30 (ersatte fvzs2ozG-mc)."
   # === Content-expansion 2026-05-29: fler ikoniska 60-70-tals-låtar ===
     region: ["global"]
@@ -536,7 +506,6 @@ items:
       - videoId: "qoX6AKuYWL8"
         startSec: 0
         endSec: 15
-        channelTitle: "The Doors - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: marvin-gaye-whats-going-on
@@ -552,7 +521,6 @@ items:
       - videoId: "ApthDWoPMFQ"
         startSec: 30
         endSec: 45
-        channelTitle: "Marvin Gaye - Topic"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (2)."
     region: ["global"]
   - id: stevie-wonder-superstition
@@ -568,7 +536,6 @@ items:
       - videoId: "7_tmeHCO1IM"
         startSec: 30
         endSec: 45
-        channelTitle: "Weedy Weed Smoker"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: deep-purple-smoke-on-the-water
@@ -584,7 +551,6 @@ items:
       - videoId: "qK7j_EERgT4"
         startSec: 30
         endSec: 45
-        channelTitle: "Deep Purple - Topic"
         notes: "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (2024 remaster av 1972-originalet, ej Rock Aid Armenia-versionen)."
     region: ["global"]
   - id: fleetwood-mac-go-your-own-way
@@ -600,7 +566,6 @@ items:
       - videoId: "oiosqtFLBBA"
         startSec: 30
         endSec: 45
-        channelTitle: "Fleetwood Mac"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (3)."
     region: ["global"]
   - id: gloria-gaynor-i-will-survive
@@ -631,7 +596,6 @@ items:
       - videoId: "NrgmdOz227I"
         startSec: 30
         endSec: 45
-        channelTitle: "The Beatles - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: beatles-come-together
@@ -646,7 +610,6 @@ items:
       - videoId: "oolpPmuK2I8"
         startSec: 30
         endSec: 45
-        channelTitle: "The Beatles - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: led-zeppelin-whole-lotta-love
@@ -661,7 +624,6 @@ items:
       - videoId: "oaSk5vnAVJ8"
         startSec: 30
         endSec: 45
-        channelTitle: "Led Zeppelin - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: elton-john-your-song
@@ -677,7 +639,6 @@ items:
       - videoId: "FT3D1Cu6g10"
         startSec: 30
         endSec: 45
-        channelTitle: "Elton John - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: john-denver-country-roads
@@ -692,7 +653,6 @@ items:
       - videoId: "uu7j_xljCRY"
         startSec: 0
         endSec: 30
-        channelTitle: "7clouds"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
     region: ["global"]
   - id: bob-marley-no-woman-no-cry
@@ -722,7 +682,6 @@ items:
       - videoId: "5oWyMakvQew"
         startSec: 30
         endSec: 45
-        channelTitle: "FLEETWOOD MAC - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
       - videoId: "Y3ywicffOj4"
         startSec: 20
@@ -741,7 +700,6 @@ items:
       - videoId: "04854XqcfCY"
         startSec: 30
         endSec: 45
-        channelTitle: "Queen Official"
         notes: "Bytt 2026-08-10: gamla klippet (lxHuY6DgSJQ, Queen - Topic) hade allow-list utan SE → 'Video unavailable' i Sverige. Officiell remaster från rättsinnehavarens kanal, HD, blockerad enbart i RU."
     genrePackages: ["sport"]
     region: ["global"]
@@ -759,7 +717,6 @@ items:
       - videoId: "Czhn1ZuhsMg"
         startSec: 15
         endSec: 45
-        channelTitle: "Harry22"
         notes: "Peter-kurerad 2026-08-12. OBS: privat re-upload av musikvideon — ej rättsinnehavare. Spelbar i SE 2026-08-12; takedown-risk kvarstår."
     notes: "correctYear = singeln (juni 1977), fore albumet Love for Sale (aug 1977)."
   - id: earth-wind-and-fire-september
@@ -776,7 +733,6 @@ items:
       - videoId: "aqZxIL4YE2I"
         startSec: 15
         endSec: 45
-        channelTitle: "7clouds"
         notes: "Peter-kurerad 2026-08-12. 7clouds lyric-video — katalogens standard-lyric-kanal (samma som Toto/Africa och GNR)."
   - id: police-roxanne
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -791,7 +747,6 @@ items:
       - videoId: "Cdu3a2arXdw"
         startSec: 30
         endSec: 45
-        channelTitle: "The Police - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: acdc-highway-to-hell
@@ -800,17 +755,21 @@ items:
     correctYear: 1979
     probability: 86
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["AC/DC Highway to Hell 1979"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
     spotifyTrackId: "2zYzyRzz6pRmhPzyfMEC8s"
     youtubeClips:
-      - videoId: "ikFFVfObwss"
-        startSec: 30
-        endSec: 45
-        channelTitle: "AC/DC - Topic"
-        notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+      - videoId: "l482T0yNkeo"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
+      - videoId: "kJWh4bHqsFU"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: dolly-parton-jolene
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Jolene — Dolly Parton"
@@ -823,7 +782,6 @@ items:
       - videoId: "SFTEfOIJkPg"
         startSec: 30
         endSec: 45
-        channelTitle: "Dolly Parton - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: bob-dylan-like-a-rolling-stone
@@ -838,7 +796,6 @@ items:
       - videoId: "ZAigkYd0ipE"
         startSec: 30
         endSec: 45
-        channelTitle: "Bob Dylan - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: beatles-help
@@ -853,7 +810,6 @@ items:
       - videoId: "MKUex3fci5c"
         startSec: 30
         endSec: 45
-        channelTitle: "The Beatles - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: simon-garfunkel-sound-of-silence
@@ -868,7 +824,6 @@ items:
       - videoId: "9O9DaZUS_EU"
         startSec: 30
         endSec: 45
-        channelTitle: "Simon & Garfunkel - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: rolling-stones-angie
@@ -884,7 +839,6 @@ items:
       - videoId: "t1CvS7aOMa4"
         startSec: 30
         endSec: 45
-        channelTitle: "The Rolling Stones - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: led-zeppelin-kashmir
@@ -899,7 +853,6 @@ items:
       - videoId: "QGIyFpFhFII"
         startSec: 30
         endSec: 45
-        channelTitle: "Led Zeppelin - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: tomas-ledin-just-nu
@@ -914,12 +867,10 @@ items:
       - videoId: "dhR1ZR0r-kw"
         startSec: 0
         endSec: 20
-        channelTitle: "Tomas Ledin - Topic"
         notes: "Officiell studio-audio (Topic). Titeln avslöjar inte årtalet."
       - videoId: "BK1FPU797_E"
         startSec: 0
         endSec: 20
-        channelTitle: "Tomas Ledin - Topic"
         notes: "Officiell studio-audio (Topic). Titeln avslöjar inte årtalet."
     genrePackages: ["Eurovision", "Melodifestivalen"]
   - id: tomas-ledin-hon-gor-allt
@@ -935,7 +886,6 @@ items:
       - videoId: "epuLWrb6AUA"
         startSec: 5
         endSec: 50
-        channelTitle: "Tomas Ledin - Topic"
   # ===== Eurovision Song Contest vinnare =====
   - id: dana-all-kinds-of-everything
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -950,9 +900,8 @@ items:
       - videoId: "sZ8W9oOgjM4"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1970 vinnare — Irland."
-    region: ["europe"]
+    region: ["unknown-region"]
     inBaseCatalog: false
   - id: severine-un-banc-un-arbre
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -966,7 +915,6 @@ items:
       - videoId: "JQUC9TycGWU"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1971 vinnare — Monaco."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -983,7 +931,6 @@ items:
       - videoId: "52W1665yI1Y"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1972 vinnare — Luxemburg."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1000,7 +947,6 @@ items:
       - videoId: "vfgR0sXxVWA"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1973 vinnare — Luxemburg."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1017,10 +963,8 @@ items:
       - videoId: "jqqJvMTNeq4"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1975 vinnare — Nederländerna."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
   - id: brotherhood-of-man-save-your-kisses
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Save Your Kisses for Me — Brotherhood of Man"
@@ -1033,10 +977,8 @@ items:
       - videoId: "5yJUi6ke71I"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1976 vinnare — Storbritannien."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: marie-myriam-loiseau-et-lenfant
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1050,7 +992,6 @@ items:
       - videoId: "bybdhTg_g20"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1977 vinnare — Frankrike."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1067,10 +1008,8 @@ items:
       - videoId: "uFd5nk2sXow"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1978 vinnare — Israel."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
   - id: milk-and-honey-hallelujah
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Hallelujah — Milk & Honey"
@@ -1083,7 +1022,6 @@ items:
       - videoId: "vvmHIhhlzOA"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1979 vinnare — Israel."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1100,7 +1038,6 @@ items:
       - videoId: "R7k1DH71bO8"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1980 vinnare — Irland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1118,7 +1055,6 @@ items:
       - videoId: "cJ1-WZQvBSM"
         startSec: 0
         endSec: 30
-        channelTitle: "Lennart Ljung Music"
         notes: "Studio-inspelning 1967. Ersatte dead UMG-klipp (T1FKf-JZ-eM)."
   - id: sven-ingvars-jag-ringer-pa-fredag
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1132,7 +1068,6 @@ items:
       - videoId: "fxG0Gu9stiI"
         startSec: 0
         endSec: 30
-        channelTitle: "Sven Ingvars - Topic"
         notes: "Officiell Topic-kanal. Studio 1967. Ersatte fan-uppladdning (z0CDj6vwQ5s)."
     genrePackages: ["Dansband", "100% in swedish"]
   - id: abba-ring-ring
@@ -1148,7 +1083,6 @@ items:
       - videoId: "TL0EoXdpOqg"
         startSec: 0
         endSec: 30
-        channelTitle: "ABBA"
         notes: "Officiell music video ℗ 1973 Polar Music International AB."
     region: ["global"]
   - id: lasse-berghagen-ding-dong
@@ -1163,7 +1097,6 @@ items:
       - videoId: "nSRoORVsr-Q"
         startSec: 6
         endSec: 36
-        channelTitle: "Lasse Berghagen - Topic"
         notes: "Peter-kurerad 2026-08-27. startSec 6 angiven av Peter. Ersatte uhYOEoQyqT4 vars titel 'Lasse Berghagen - Ding Dong (1973)' ar 34 tecken med aret vid 29 = spoiler."
     genrePackages: ["Melodifestivalen", "100% in swedish"]
   - id: streaplers-vad-har-du-under-blusen-rut
@@ -1179,7 +1112,6 @@ items:
       - videoId: "LdZuxKYJW3I"
         startSec: 0
         endSec: 30
-        channelTitle: "WM Sweden"
         notes: "Officiell Warner Music Sweden ℗ 1973."
   - id: bjorn-skifs-michelangelo
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1194,7 +1126,6 @@ items:
       - videoId: "hxvDmlsjjyU"
         startSec: 0
         endSec: 30
-        channelTitle: "Björn Skifs - Topic"
         notes: "Officiell Topic-kanal. Studio 1975. Ersatte TV-klipp (EOhBIaOt1oU)."
   - id: vikingarna-djingis-kan
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1209,7 +1140,6 @@ items:
       - videoId: "JPpB1iaDmaw"
         startSec: 0
         endSec: 30
-        channelTitle: "Vikinger - Topic"
         notes: "Officiell Topic-kanal. Studio 1979. Ersatte blockerat klipp (HRn0KKd03uk)."
 
   - id: ted-gardestad-vilken-harlig-dag
@@ -1225,7 +1155,6 @@ items:
       - videoId: "NcqSPjcFlXc"
         startSec: 0
         endSec: 30
-        channelTitle: "Ted Gärdestad - Topic"
         notes: "Studio-audio från officiell Topic-kanal."
   - id: neil-diamond-girl-youll-be-a-woman-soon
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1239,7 +1168,6 @@ items:
       - videoId: "qGvMjgLXBi0"
         startSec: 0
         endSec: 30
-        channelTitle: "Neil Diamond"
         notes: "Neil Diamond - Girl You'll Be a Woman Soon (1967)."
     region: ["global"]
   - id: lasse-berghagen-en-kvall-i-juni
@@ -1255,7 +1183,6 @@ items:
       - videoId: "RS1P0GhjmnQ"
         startSec: 0
         endSec: 30
-        channelTitle: "Lasse Berghagen - Topic"
         notes: "Studio-inspelning. WM Sweden (Warner Music Sweden) officiell upload."
   - id: sugarhill-gang-rappers-delight
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1289,7 +1216,6 @@ items:
       - videoId: "IC5PL0XImjw"
         startSec: 0
         endSec: 30
-        channelTitle: "Doc Rudy | Soul Studios"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
     region: ["global"]
   - id: the-who-behind-blue-eyes
@@ -1298,7 +1224,6 @@ items:
     correctYear: 1971
     probability: 80
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["The Who Behind Blue Eyes 1971 Whos Next"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
@@ -1384,7 +1309,6 @@ items:
       - videoId: "vcseNcBgH5I"
         startSec: 20
         endSec: 50
-        channelTitle: "Miguel Aching"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 20. Videotitel verifierad: 'You're The One That I Want (From \"Grease\") · John Travolta · Olivia Newton (REAL 4K)' — inget ar i titeln. Filmscenen dar artisterna framfor sin EGEN lat, godkant per R1-policyn for pre-MTV-era."
     notes: "correctYear = 1978 (singeln mars 1978 + Grease-soundtracket april 1978). Katalogen har aven filmitemet grease-1978 i movies-classics.yaml — separat item, ej dubblett."
   - id: kc-sunshine-band-thats-the-way-i-like-it
@@ -1401,7 +1325,6 @@ items:
       - videoId: "2UB8P0UImzw"
         startSec: 0
         endSec: 30
-        channelTitle: "KC and the Sunshine Band - Topic"
         notes: "Ersatte Peters lank O0_H3F84Yjk 2026-08-14: den hade '1975' i videotiteln (= svaret), var SD och embed-blockerad i 2 regioner utan servad region. Detta ar officiell Topic-audio, HD, ren titel utan arsangivelse. OBS statisk albumkonst — byt garna till en officiell video om en oblockerad hittas."
     notes: "correctYear = 1975 (bade det sjalvbetitlade albumet och singeln)."
   # === Tillagg 2026-08-25 (Peters "YT och Spotify lista") ===
@@ -1418,7 +1341,6 @@ items:
       - videoId: "b4pYANUAJAI"
         startSec: 0
         endSec: 30
-        channelTitle: "The Ed Sullivan Show"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: bill-withers-aint-no-sunshine
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1457,7 +1379,6 @@ items:
       - videoId: "9Qp_SrTgBBs"
         startSec: 0
         endSec: 30
-        channelTitle: "NancySinatraVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\". correctYear 1966 enligt MusicBrainz tidigaste release + albumet Boots (mars 1966)."
   - id: curtis-mayfield-move-on-up
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1484,10 +1405,11 @@ items:
     spotifyTrackId: "2aoo2jlRnM3A0NyLQqMN2f"
     notes: "Peter-kurerad 2026-09-08 ur Music.xlsx (rad 1300)."
     youtubeClips:
-      - videoId: "vBjzAdpZzf0"
+      - videoId: "TLV4_xaYynY"
         startSec: 0
         endSec: 30
-        notes: "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1298)."
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: bob-marley-could-you-be-loved
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Could You Be Loved — Bob Marley"
@@ -1520,19 +1442,6 @@ items:
         endSec: 31
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1361) - YouTube-kalla tillagd (var Spotify-only)."
   # 1969-1976 klassiker — tillagda 2026-09-09 ur Music.xlsx (rad 1346-1350).
-  - id: bellamy-brothers-let-your-love-flow
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Let Your Love Flow — Bellamy Brothers"
-    correctYear: 1976
-    probability: 72
-    region: ["global"]
-    wikimediaSearchHints: ["Bellamy Brothers Let Your Love Flow 1976"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "FQQj2rQBFvA"
-        startSec: 13
-        endSec: 43
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1346)."
   - id: billy-joel-piano-man
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Piano Man — Billy Joel"
@@ -1749,20 +1658,6 @@ items:
         startSec: 18
         endSec: 48
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1366)."
-  - id: jackson-5-ill-be-there
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "I'll Be There — The Jackson 5"
-    correctYear: 1970
-    probability: 80
-    region: ["global"]
-    wikimediaSearchHints: ["I'll Be There - The Jackson 5 1970"]
-    answerMethods: ["timeline"]
-    genrePackages: ["Soft & Love"]
-    youtubeClips:
-      - videoId: "Xg2vMrDzoXM"
-        startSec: 10
-        endSec: 40
-        notes: "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1368)."
   - id: four-seasons-december-1963
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "December, 1963 (Oh, What a Night) — The Four Seasons"
@@ -1776,19 +1671,6 @@ items:
         startSec: 6
         endSec: 36
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1369)."
-  - id: bto-you-aint-seen-nothing-yet
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "You Ain't Seen Nothing Yet — Bachman-Turner Overdrive"
-    correctYear: 1974
-    probability: 78
-    region: ["global"]
-    wikimediaSearchHints: ["You Ain't Seen Nothing Yet - Bachman-Turner Overdrive 1974"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "4cia_v4vxfE"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1370)."
   - id: t-rex-bang-a-gong
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bang a Gong (Get It On) — T. Rex"
@@ -1898,7 +1780,7 @@ items:
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "3No0idjeViPyWDP4gh1YGo"
   - id: the-bellamy-brothers-let-your-love-flow
-    displayName: "Let Your Love flow — The bellamy brothers"
+    displayName: "Let Your Love Flow — Bellamy Brothers"
     correctYear: 1976
     probability: 80
     wikimediaSearchHints: ["The bellamy brothers Let Your Love flow"]
@@ -1910,7 +1792,7 @@ items:
         startSec: 13
         endSec: 28
   - id: jackson-5-i-ll-be-there
-    displayName: "I´ll be there — Jackson 5"
+    displayName: "I'll Be There — The Jackson 5"
     correctYear: 1970
     probability: 80
     wikimediaSearchHints: ["Jackson 5 I´ll be there"]
@@ -1923,7 +1805,7 @@ items:
         startSec: 10
         endSec: 25
   - id: bachman-you-aint-seen-nothin-yet
-    displayName: "You Aint seen nothin yet — Bachman"
+    displayName: "You Ain't Seen Nothing Yet — Bachman-Turner Overdrive"
     correctYear: 1974
     probability: 80
     wikimediaSearchHints: ["Bachman You Aint seen nothin yet"]
@@ -1932,8 +1814,8 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "4cia_v4vxfE"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: harpo-moviestar
     displayName: "Moviestar — Harpo"
     correctYear: 1975

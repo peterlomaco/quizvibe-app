@@ -14,7 +14,6 @@ interface ExportedYoutubeClip {
   videoId: string;
   startSec: number;
   endSec: number;
-  channelTitle?: string;
   license?: 'standard' | 'creative-commons';
   notes?: string;
 }
@@ -196,7 +195,6 @@ async function main(): Promise<void> {
           videoId: c.videoId,
           startSec: c.startSec,
           endSec: c.endSec,
-          channelTitle: c.channelTitle,
           license: c.license,
           notes: c.notes,
         })) : [],

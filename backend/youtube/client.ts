@@ -50,7 +50,14 @@ export interface YoutubeVideoDetails {
   // 'unknown' = fältet saknades i API-svaret (defensiv). Driver
   // HD-gate i getClipBlockReasons.
   definition: VideoDefinition;
+  // P6: contentDetails.caption ("true"/"false"). Read from the same
+  // videos.list call (no extra quota); used only for the caption curation
+  // report, never stored and never part of the clip validity rules.
+  captions: CaptionAvailability;
 }
+
+/** P6: 'unknown' = the field was missing from the API response. */
+export type CaptionAvailability = 'available' | 'not-available' | 'unknown';
 
 export interface SearchOptions {
   query: string;
@@ -207,7 +214,15 @@ function parseVideoItem(v: YoutubeVideoItem): YoutubeVideoDetails {
     license: (v.status?.license as ClipLicense) ?? 'youtube',
     madeForKids: v.status?.madeForKids ?? false,
     definition,
+    captions: parseCaption(v.contentDetails?.caption),
   };
+}
+
+/** P6: map contentDetails.caption to a tri-state; anything else is unknown. */
+export function parseCaption(raw: unknown): CaptionAvailability {
+  if (raw === 'true' || raw === true) return 'available';
+  if (raw === 'false' || raw === false) return 'not-available';
+  return 'unknown';
 }
 
 /**
@@ -395,6 +410,7 @@ interface YoutubeVideoItem {
   contentDetails?: {
     duration?: string;
     definition?: string; // 'hd' | 'sd' (Data API v3 string-enum)
+    caption?: string; // 'true' | 'false' (P6)
     regionRestriction?: {
       allowed?: string[];
       blocked?: string[];

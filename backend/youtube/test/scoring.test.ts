@@ -32,6 +32,7 @@ function makeDetails(overrides: Partial<YoutubeVideoDetails> = {}): YoutubeVideo
     license: 'youtube',
     madeForKids: false,
     definition: 'hd',
+    captions: 'unknown',
     ...overrides,
   };
 }

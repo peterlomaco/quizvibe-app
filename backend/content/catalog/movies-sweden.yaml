@@ -28,7 +28,6 @@ items:
       - videoId: "3WD7f7pvoSY"
         startSec: 10
         endSec: 45
-        channelTitle: "HD Retro Trailers"
         notes: "HD originaltrailer. Uno Svenningsson + Lasse Åberg ikonisk öppning."
 
   - id: gota-kanal
@@ -44,7 +43,6 @@ items:
       - videoId: "qx7zpGYSm0s"
         startSec: 10
         endSec: 40
-        channelTitle: "NjutafilmsStudioS"
         notes: "Officiell NjutaFilms-trailer. Karaktärerna + kanalscenerna väl representerade."
 
   - id: jonssonligan-far-guldfeber
@@ -60,7 +58,6 @@ items:
       - videoId: "FD3jK0gWbPc"
         startSec: 10
         endSec: 40
-        channelTitle: "ZorbaMovies"
         notes: "Trailer. Jönssonligan-gänget tydliga."
 
   - id: sunes-sommar
@@ -76,7 +73,6 @@ items:
       - videoId: "88B9JxorPcI"
         startSec: 10
         endSec: 40
-        channelTitle: "ZorbaMovies"
         notes: "Trailer. Familjefilm, stark igenkänning hos millennials som barn."
 
   - id: sa-som-i-himmelen
@@ -92,7 +88,6 @@ items:
       - videoId: "FT5A0rYUSVE"
         startSec: 10
         endSec: 45
-        channelTitle: "NuovoCinemaGiornico"
         notes: "Originaltrailer. Oscar-nominerad svensk film. Mikael Nyqvist."
 
   - id: hundraringen-klev-ut
@@ -108,7 +103,6 @@ items:
       - videoId: "pjiJ1cL3Uss"
         startSec: 10
         endSec: 45
-        channelTitle: "Buena Vista Sverige"
         notes: "Officiell svensk trailer. Buena Vista Sverige. Robert Gustafsson."
 
   - id: en-man-som-heter-ove
@@ -124,7 +118,6 @@ items:
       - videoId: "q84plEEyGZY"
         startSec: 12
         endSec: 47
-        channelTitle: "MovieZine"
         notes: "Officiell svensk trailer. Rolf Lassgård. SF Studios-produktion."
 
   # === Tillägg 2026-09-15 (Peters Film.xlsx) — nya svenska filmer ===
@@ -233,7 +226,6 @@ items:
       - videoId: "AA_3Bn_AECk"
         startSec: 0
         endSec: 30
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 358). Filip & Fredriks dokumentar. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: kann-ingen-sorg-2013
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -247,7 +239,6 @@ items:
       - videoId: "5FqkRSAbkFQ"
         startSec: 0
         endSec: 30
-        channelTitle: "SF Studios"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 359). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: cornelis-2010
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -261,7 +252,6 @@ items:
       - videoId: "GpxDrF2Nlmg"
         startSec: 0
         endSec: 30
-        channelTitle: "sockerdricka"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 360). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: grans-2018
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -275,7 +265,6 @@ items:
       - videoId: "y6NljX3X3XQ"
         startSec: 5
         endSec: 35
-        channelTitle: "TriArt Film"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 361). startSec 5 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: jagarna-1996
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -289,7 +278,6 @@ items:
       - videoId: "9mNIz1qHJ3Y"
         startSec: 0
         endSec: 30
-        channelTitle: "peek646"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 362). Kjell Sundvall-originalet 1996 (inte Jagarna 2, 2011). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: bamse-och-tjuvstaden-2014
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -302,7 +290,6 @@ items:
       - videoId: "lMbcy7NirqA"
         startSec: 4
         endSec: 34
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 363). startSec 4 fran xlsx. Animerad. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: sune-i-grekland-2012
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -315,7 +302,6 @@ items:
       - videoId: "TWTUV4i32m4"
         startSec: 2
         endSec: 32
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 364). startSec 2 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: sune-i-fjallen-2014
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -329,7 +315,6 @@ items:
       - videoId: "dKEobCuR6Ho"
         startSec: 3
         endSec: 33
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 365). startSec 3 fran xlsx. genrePackages:['Winter'] (Paket 1 i xlsx; paketet saljs inte an). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: en-gang-i-phuket-2012
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -342,7 +327,6 @@ items:
       - videoId: "bC28yZZqX48"
         startSec: 2
         endSec: 32
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 366). startSec 2 fran xlsx. correctYear = svensk biopremiar 2012 (produktion 2011). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: sommaren-med-goran-2009
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -355,7 +339,6 @@ items:
       - videoId: "iwVdSPFliBw"
         startSec: 0
         endSec: 30
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 367). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: jag-ar-zlatan-2021
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -369,7 +352,6 @@ items:
       - videoId: "MYXNGINlpVU"
         startSec: 0
         endSec: 30
-        channelTitle: "Nordisk Film Sverige"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 368). genrePackages:['sport'] (Sport Edition i xlsx) -> surfar aven under Sport-filtret. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: avicii-im-tim-2024
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -382,5 +364,4 @@ items:
       - videoId: "X8LHNaCHYsg"
         startSec: 0
         endSec: 30
-        channelTitle: "Netflix"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 369). 'sport'-taggen borttagen av Peter 2026-09-21 (Avicii ar musiker). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."

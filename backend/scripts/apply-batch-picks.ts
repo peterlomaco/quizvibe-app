@@ -17,8 +17,6 @@ interface Pick {
   year: number;
   file: string;
   topVideoId: string;
-  topTitle: string;
-  channelTitle: string;
   durationSec: number;
   definition: string;
   score: number;
@@ -27,21 +25,15 @@ interface Pick {
   notes: string;
 }
 
-function escapeYamlString(s: string): string {
-  // YAML double-quoted strings: escape " and \
-  return s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-}
-
 function buildClipBlock(pick: Pick): string {
   // 6-space-indent (samma som befintliga youtubeClips-block i songs-*.yaml).
-  const channel = escapeYamlString(pick.channelTitle);
   const today = new Date().toISOString().slice(0, 10);
   return [
     `    youtubeClips:`,
     `      - videoId: "${pick.topVideoId}"`,
     `        startSec: ${pick.suggestedStartSec}`,
     `        endSec: ${pick.suggestedEndSec}`,
-    `        channelTitle: "${channel}"`,
+    // P5 (YouTube compliance): channelTitle is never written to the catalogue.
     `        notes: "Auto-curerad ${today} via batch-pick-clips. Top-scored kandidat (${pick.score})."`,
   ].join('\n');
 }

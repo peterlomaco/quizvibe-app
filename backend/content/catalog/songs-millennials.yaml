@@ -23,7 +23,6 @@ items:
       - videoId: "jIG9whz2oxY"
         startSec: 30
         endSec: 45
-        channelTitle: "Enhanced Music Videos"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: hasse-andersson-guld-och-groena-skogar
@@ -57,7 +56,6 @@ items:
       - videoId: "YKXTSOf5SA0"
         startSec: 0
         endSec: 15
-        channelTitle: "Survivor - Topic"
         notes: "Officiell album-audio via YouTube Topic. Iconic Rocky-tema intro."
   # 1983
     region: ["global"]
@@ -74,7 +72,6 @@ items:
       - videoId: "LPr3N4AMXNQ"
         startSec: 0
         endSec: 15
-        channelTitle: "ThePoliceVEVO"
         notes: "Peter-kurerad 2026-08-14. Officiella musikvideon — ersatte Topic-audion (statisk albumkonst)."
     region: ["global"]
   - id: irene-cara-flashdance-what-a-feeling
@@ -90,7 +87,6 @@ items:
       - videoId: "ILWSp0m9G2U"
         startSec: 30
         endSec: 45
-        channelTitle: "UnidiscMusic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
   # 1984
     region: ["global"]
@@ -107,7 +103,6 @@ items:
       - videoId: "4u6UkngBufI"
         startSec: 30
         endSec: 45
-        channelTitle: "Enhanced Music Videos"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: wham-wake-me-up-before-you-go-go
@@ -124,7 +119,6 @@ items:
       - videoId: "pIgZ7gMze7A"
         startSec: 0
         endSec: 30
-        channelTitle: "WhamVEVO"
         notes: "Peter-kurerad 2026-08-14. Videotitel verifierad: 'Wham! - Wake Me Up Before You Go-Go [Official Music Video]' — inget ar i titeln. Ersatte LatinHype-uppladdningen (score 10)."
   - id: van-halen-jump
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -132,7 +126,6 @@ items:
     correctYear: 1984
     probability: 84
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Van Halen Jump 1984 album"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6Fba9RZtC6vTY814JToDtP"
@@ -141,7 +134,6 @@ items:
       - videoId: "SwYN7mTi6HM"
         startSec: 15
         endSec: 45
-        channelTitle: "Van Halen"
         notes: "Peter-kurerad 2026-08-12. Officiella musikvideon på bandets egen kanal."
     notes: "DOKUMENTERAT UNDANTAG fran ar-policyn: Peter beslutade 1984 (2026-08-13). Singeln kom 21 dec 1983, tolv dagar fore albumet 1984 (9 jan 1984), sa policyn 'tidigaste release av artistens egen inspelning' ger strikt 1983 — men laten ar allmant forknippad med albumet 1984 och spelaren skulle uppfatta 1983 som fel. Andra INTE till 1983 vid framtida ar-audit."
   - id: billy-idol-rebel-yell
@@ -150,7 +142,6 @@ items:
     correctYear: 1983
     probability: 78
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Billy Idol Rebel Yell 1983 album"]
     answerMethods: ["timeline"]
     spotifyTrackId: "4TIJ7zSBNejpoIPaWpWRKc"
@@ -159,7 +150,6 @@ items:
       - videoId: "zkTqiuNj6xI"
         startSec: 15
         endSec: 45
-        channelTitle: "Austech"
         notes: "Peter-kurerad 2026-08-12. Videotiteln innehåller '1983' men först långt in i raden ('Billy Idol - Rebel Yell - Official Video 1983 - 4K Remaster') — Peter bedömde 2026-08-13 att den delen inte hinner läsas i spelaren. Klippet BEHÅLLS medvetet; flagga inte om som spoiler. Privat re-upload (ej rättsinnehavare) — takedown-risk kvarstår."
     notes: "correctYear = albumet Rebel Yell (nov 1983); singeln kom jan 1984."
   # 1985
@@ -176,7 +166,6 @@ items:
       - videoId: "djV11Xbc914"
         startSec: 30
         endSec: 45
-        channelTitle: "a-ha"
         notes: "Peter-kurerad 2026-08-14. Officiella rotoscope-musikvideon på bandets egen kanal — ersatte Topic-audion (statisk albumkonst)."
     region: ["global"]
   - id: whitney-houston-how-will-i-know
@@ -193,7 +182,6 @@ items:
       - videoId: "TO-Tk84ATjw"
         startSec: 15
         endSec: 45
-        channelTitle: "Accelerate"
         notes: "Peter-kurerad 2026-08-12. Lyric-video på privat kanal — ej rättsinnehavare. Spelbar i SE 2026-08-12; takedown-risk kvarstår."
     notes: "correctYear = debutalbumet Whitney Houston (feb 1985); singeln kom nov 1985."
   - id: usa-for-africa-we-are-the-world
@@ -209,7 +197,6 @@ items:
       - videoId: "_cDNhqNv2HY"
         startSec: 20
         endSec: 50
-        channelTitle: "CaptainCarlossi"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
   # 1986
     region: ["global"]
@@ -242,7 +229,6 @@ items:
       - videoId: "lDK9QqIzhwk"
         startSec: 30
         endSec: 60
-        channelTitle: "BonJoviVEVO"
         notes: "Peter-kurerad 2026-08-12 — ersatte Topic-audion (YBdyc1WDlBQ) med officiella musikvideon på BonJoviVEVO."
   # 1987
   - id: rick-astley-never-gonna-give-you-up
@@ -259,7 +245,6 @@ items:
       - videoId: "dQw4w9WgXcQ"
         startSec: 15
         endSec: 45
-        channelTitle: "Rick Astley"
         notes: "Peter-kurerad 2026-08-12 — ersatte Topic-audion (3BFTio5296w) med officiella musikvideon (4K Remaster) på artistens egen kanal."
   - id: inner-circle-bad-boys
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -274,7 +259,6 @@ items:
       - videoId: "yVBB2upbVys"
         startSec: 0
         endSec: 15
-        channelTitle: "Inner Circle"
         notes: "Peter-tillagd 2026-08-29. correctYear 1987 = Inner Circles originalrelease på albumet One Way (INTE 1993 års COPS-tema-hit). startSec ej finjusterad — verifiera i spelaren."
   # 1988
   - id: bobby-mcferrin-dont-worry-be-happy
@@ -290,7 +274,6 @@ items:
       - videoId: "qTuntvl6oLQ"
         startSec: 0
         endSec: 15
-        channelTitle: "Bobby McFerrin - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: tracy-chapman-fast-car
@@ -305,7 +288,6 @@ items:
       - videoId: "AIOAlaACuv4"
         startSec: 30
         endSec: 45
-        channelTitle: "Tracy Chapman"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
   # 1989
     region: ["global"]
@@ -322,7 +304,6 @@ items:
       - videoId: "79fzeNUqQbQ"
         startSec: 12
         endSec: 42
-        channelTitle: "Madonna"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 12 — ersatte den privata re-uploaden 'Enhanced Music Videos'. AVVÄGNING: detta officiella klipp är SD och region-blockat i 2 länder (dock EJ Sverige), vilket var skälet att det valdes bort 2026-08-11. Peter begärde det igen 2026-08-14; rättsinnehavarens kanal väger tyngre än takedown-risken i en privat re-upload."
     region: ["global"]
   - id: phil-collins-another-day-in-paradise
@@ -354,7 +335,6 @@ items:
       - videoId: "Ouf9-bOqJVk"
         startSec: 8
         endSec: 15
-        channelTitle: "Sinéad O'Connor - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: mc-hammer-u-cant-touch-this
@@ -363,17 +343,14 @@ items:
     correctYear: 1990
     probability: 84
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["MC Hammer U Can't Touch This 1990"]
     answerMethods: ["timeline"]
     spotifyTrackId: "1B75hgRqe7A4fwee3g3Wmu"
     genrePackages: ["Hip Hop"]
-    parentControlled: true
     youtubeClips:
       - videoId: "q8WSdypJ4WA"
         startSec: 15
         endSec: 45
-        channelTitle: "Petter Oliveira"
         notes: "Peter-kurerad 2026-08-12. Privat re-upload av musikvideon — ej rättsinnehavare. Spelbar i SE 2026-08-12; takedown-risk kvarstår."
     notes: "correctYear = singeln (jan 1990), strax fore albumet Please Hammer Don't Hurt 'Em (feb 1990)."
   - id: madonna-vogue
@@ -389,7 +366,6 @@ items:
       - videoId: "GuJQSAiODqI"
         startSec: 30
         endSec: 45
-        channelTitle: "Madonna"
         notes: "Peter-kurerad 2026-08-14. Officiella musikvideon på artistens egen kanal — ersatte den privata re-uploaden 'MVIDEO4K' (takedown-risk)."
   # 1991
     region: ["global"]
@@ -406,7 +382,6 @@ items:
       - videoId: "Y0pdQU87dc8"
         startSec: 30
         endSec: 45
-        channelTitle: "Bryan Adams"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
   - id: michael-jackson-black-or-white
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -421,7 +396,6 @@ items:
       - videoId: "m-y_IxPcx8U"
         startSec: 58
         endSec: 73
-        channelTitle: "Michael Jackson - Topic"
         notes: "Officiell album-audio via YouTube Topic. Iconic guitar-riff."
     region: ["global"]
   - id: seal-crazy
@@ -437,7 +411,6 @@ items:
       - videoId: "4Fc67yQsPqQ"
         startSec: 5
         endSec: 20
-        channelTitle: "Warner Records Vault"
         notes: "Officiellt musikvideo via Warner Records Vault. HD. Tillagd 2026-06-04."
   # 1992
     region: ["global"]
@@ -454,7 +427,6 @@ items:
       - videoId: "JYIaWeVL1JM"
         startSec: 30
         endSec: 45
-        channelTitle: "SNAP!"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: boyz-ii-men-end-of-the-road
@@ -470,7 +442,6 @@ items:
       - videoId: "CmeriHkAF5c"
         startSec: 30
         endSec: 45
-        channelTitle: "Boyz II Men - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
   # 1993
   # I Will Always Love You flyttad till songs-all.yaml (cross-gen-iconic) 2026-05-22.
@@ -487,7 +458,6 @@ items:
       - videoId: "B6GdsRIbTSk"
         startSec: 30
         endSec: 45
-        channelTitle: "4 Non Blondes - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
   # 1994
     region: ["global"]
@@ -504,7 +474,6 @@ items:
       - videoId: "iqu132vTl5Y"
         startSec: 30
         endSec: 45
-        channelTitle: "Ace of Base"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: cranberries-zombie
@@ -519,7 +488,6 @@ items:
       - videoId: "lRrC_d6dRZw"
         startSec: 30
         endSec: 45
-        channelTitle: "RockHype"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
   # 1995
     region: ["global"]
@@ -536,7 +504,6 @@ items:
       - videoId: "bx1Bh8ZvH84"
         startSec: 15
         endSec: 45
-        channelTitle: "OasisVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). startSec 15 angiven av Peter. Officiella musikvideon; ersatte Topic-audion FVdjZYfDuLE. SD ar bara en note i youtube-validate."
     region: ["global"]
   - id: coolio-gangstas-paradise
@@ -552,7 +519,6 @@ items:
       - videoId: "7DXlY8LhWnI"
         startSec: 30
         endSec: 45
-        channelTitle: "Coolio - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
   # 1996
     region: ["global"]
@@ -573,7 +539,6 @@ items:
       - videoId: "Orz_bA80Ut0"
         startSec: 48
         endSec: 78
-        channelTitle: "Spice Girls Mania"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
   - id: los-del-rio-macarena
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -589,7 +554,6 @@ items:
       - videoId: "Z7EsuR5I8SE"
         startSec: 30
         endSec: 45
-        channelTitle: "Los Del Río - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100). BEHÅLLET 2026-08-12: Peters förslag gwWRjvwlLKg är en privat re-upload; Topic är rättsinnehavarens kanal."
   - id: dromhus-vill-ha-dig
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -604,7 +568,6 @@ items:
       - videoId: "S1GitKiAHNs"
         startSec: 0
         endSec: 30
-        channelTitle: "Drömhus"
         notes: "Officiell musikvideo. Peter-kurerad 2026-08-29. Titeln avslöjar inte årtalet."
   # === Content-expansion 2026-05-29: fler ikoniska 80-90-tals-låtar ===
   - id: journey-dont-stop-believin
@@ -619,7 +582,6 @@ items:
       - videoId: "PIFUWHvSixw"
         startSec: 30
         endSec: 45
-        channelTitle: "Journey - Topic"
         notes: "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (1981 studio)."
     region: ["global"]
   - id: toto-africa
@@ -634,7 +596,6 @@ items:
       - videoId: "U1LB_OerHCE"
         startSec: 30
         endSec: 45
-        channelTitle: "7clouds"
         notes: "Curerad 2026-05-29 — 7clouds lyric-video (katalogens standard-lyric-kanal); ingen officiell Toto-upload tillgänglig i SE."
     region: ["global"]
   - id: cyndi-lauper-girls-just-want-to-have-fun
@@ -651,7 +612,6 @@ items:
       - videoId: "jRr5EasAq84"
         startSec: 0
         endSec: 15
-        channelTitle: "Cyndi Lauper - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100). BEHÅLLET 2026-08-12: Peters förslag Q2ahfQoB9EY är en privat re-upload; Topic är rättsinnehavarens kanal."
   - id: eurythmics-sweet-dreams
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -666,7 +626,6 @@ items:
       - videoId: "6KR52lEWLEM"
         startSec: 30
         endSec: 45
-        channelTitle: "Enhanced Music Videos"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: whitney-houston-i-wanna-dance-with-somebody
@@ -683,7 +642,6 @@ items:
       - videoId: "2dzf4T3RbEc"
         startSec: 0
         endSec: 15
-        channelTitle: "Whitney Houston - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100). BEHÅLLET 2026-08-12: Peters förslag QzZ-mtE1EHc är en privat re-upload; Topic är rättsinnehavarens kanal."
   - id: rem-losing-my-religion
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -698,7 +656,6 @@ items:
       - videoId: "xwtdhWltSIg"
         startSec: 30
         endSec: 45
-        channelTitle: "remhq"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (15)."
     region: ["global"]
   - id: metallica-enter-sandman
@@ -714,7 +671,6 @@ items:
       - videoId: "XZuM4zFg-60"
         startSec: 30
         endSec: 45
-        channelTitle: "Metallica - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: scorpions-wind-of-change
@@ -730,7 +686,6 @@ items:
       - videoId: "F_-ZuVy76yg"
         startSec: 0
         endSec: 15
-        channelTitle: "Scorpions - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: michael-jackson-beat-it
@@ -745,7 +700,6 @@ items:
       - videoId: "WlTlUseVt7E"
         startSec: 30
         endSec: 45
-        channelTitle: "Michael Jackson - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: bowie-lets-dance
@@ -762,7 +716,6 @@ items:
       - videoId: "VbD_kBJc_gI"
         startSec: 0
         endSec: 30
-        channelTitle: "David Bowie"
         notes: "Peter-kurerad 2026-08-14. Videotitel verifierad: 'David Bowie - Let's Dance (Official Video) [HD]' pa artistens egen kanal — inget ar i titeln. Ersatte Topic-audion (statisk albumkonst)."
   - id: prince-purple-rain
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -777,7 +730,6 @@ items:
       - videoId: "TvnYmWpD_T8"
         startSec: 80
         endSec: 110
-        channelTitle: "Prince"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 70. Videotitel verifierad: 'Prince - Purple Rain (Official Video)' — ersatte Topic-audion (statisk albumkonst)."
     region: ["global"]
   - id: wham-last-christmas
@@ -788,18 +740,15 @@ items:
     wikimediaSearchHints: ["Wham Last Christmas 1984"]
     answerMethods: ["timeline"]
     spotifyTrackId: "2FRnf9qhLbvw8fu4IBXx78"
-    inBaseCatalog: false
     genrePackages: ["Christmas edition"]
     youtubeClips:
       - videoId: "E8gmARGvPlI"
         startSec: 0
         endSec: 30
-        channelTitle: "Wham!"
         notes: "Peter-kurerad 2026-08-30 (ersatte T0T9GyM28tg)."
       - videoId: "KhqNTjbQ71A"
         startSec: 0
         endSec: 30
-        channelTitle: "Wham!"
         notes: "Peter-kurerad 2026-08-30 (ersatte T0T9GyM28tg)."
     region: ["global"]
   - id: springsteen-dancing-in-the-dark
@@ -814,7 +763,6 @@ items:
       - videoId: "nCFTL4IO6t4"
         startSec: 30
         endSec: 45
-        channelTitle: "Bruce Springsteen - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: acdc-thunderstruck
@@ -844,7 +792,6 @@ items:
       - videoId: "y6lfK3bH4z8"
         startSec: 30
         endSec: 45
-        channelTitle: "Guns N' Roses - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: nirvana-come-as-you-are
@@ -860,7 +807,6 @@ items:
       - videoId: "vabnZ9-ex7o"
         startSec: 30
         endSec: 45
-        channelTitle: "NirvanaVEVO"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: lili-sussie-oh-mama
@@ -889,7 +835,6 @@ items:
       - videoId: "--8mvZzZIcU"
         startSec: 30
         endSec: 45
-        channelTitle: "Enhanced Music Videos"
         notes: "Remastered Full HD musikvideo. Officiell MV-innehåll, ersätter Topic-versionen (statisk albumkonst)."
     region: ["global"]
   - id: roxette-listen-to-your-heart
@@ -905,7 +850,6 @@ items:
       - videoId: "jhTFCxvHVYY"
         startSec: 30
         endSec: 45
-        channelTitle: "Roxette - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: ace-of-base-all-that-she-wants
@@ -921,7 +865,6 @@ items:
       - videoId: "8JqCWX-MXuk"
         startSec: 30
         endSec: 45
-        channelTitle: "Ace of Base - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
   - id: dr-alban-its-my-life
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -937,7 +880,6 @@ items:
       - videoId: "oW0VovnyjPY"
         startSec: 50
         endSec: 80
-        channelTitle: "Dr. Alban"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 50. Videotitel verifierad: 'Dr.Alban - It's My Life (Official 4K Video)' pa artistens egen kanal — inget ar i titeln. Ersatte Topic-audion (statisk albumkonst)."
     notes: "correctYear = albumet One Love (23 nov 1992) och singeln (1992) — samma ar oavsett vilken som kom forst."
   - id: rednex-cotton-eye-joe
@@ -953,7 +895,6 @@ items:
       - videoId: "mOYZaiDZ7BM"
         startSec: 30
         endSec: 45
-        channelTitle: "Rednex Videos"
         notes: "Officiell musikvideo, Rednex Videos-kanalen. HD. Ersätter Topic-versionen."
     region: ["nordic"]
   - id: cardigans-lovefool
@@ -969,7 +910,6 @@ items:
       - videoId: "c0fHs7THj4k"
         startSec: 30
         endSec: 45
-        channelTitle: "The Cardigans - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["europe"]
   - id: marvin-gaye-sexual-healing
@@ -985,7 +925,6 @@ items:
       - videoId: "9LxPoJ4QoSk"
         startSec: 30
         endSec: 45
-        channelTitle: "Marvin Gaye - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: springsteen-born-in-the-usa
@@ -1000,7 +939,6 @@ items:
       - videoId: "tRx212PUa4g"
         startSec: 30
         endSec: 45
-        channelTitle: "Bruce Springsteen - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: tina-turner-whats-love
@@ -1016,7 +954,6 @@ items:
       - videoId: "oGpFcHTxjZs"
         startSec: 30
         endSec: 45
-        channelTitle: "Tina Turner"
         notes: "Peter-kurerad 2026-08-14. Officiella musikvideon — ersatte Topic-audion (statisk albumkonst)."
     region: ["global"]
   - id: george-michael-careless-whisper
@@ -1032,7 +969,6 @@ items:
       - videoId: "gTwn_LoH7ig"
         startSec: 30
         endSec: 45
-        channelTitle: "George Michael - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: stevie-wonder-i-just-called
@@ -1048,7 +984,6 @@ items:
       - videoId: "58RgLQ_0Ars"
         startSec: 10
         endSec: 55
-        channelTitle: "Stevie Wonder - Topic"
     region: ["global"]
   - id: bryan-adams-summer-of-69
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1061,7 +996,6 @@ items:
       - videoId: "9f06QZCVUHg"
         startSec: 10
         endSec: 55
-        channelTitle: "Bryan Adams"
     spotifyTrackId: "0GONea6G2XdnHWjNZd6zt3"
     region: ["global"]
   - id: u2-with-or-without-you
@@ -1077,7 +1011,6 @@ items:
       - videoId: "oNvWDP_GkiY"
         startSec: 30
         endSec: 45
-        channelTitle: "U2 - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: oasis-dont-look-back-in-anger
@@ -1092,7 +1025,6 @@ items:
       - videoId: "oplra1FJxWI"
         startSec: 30
         endSec: 45
-        channelTitle: "Oasis - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: nas-if-i-ruled-the-world
@@ -1109,7 +1041,6 @@ items:
       - videoId: "o2gwGy1ZIMg"
         startSec: 0
         endSec: 30
-        channelTitle: "Nas"
     region: ["global"]
   - id: bjorn-skifs-fangad-i-en-drom
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1119,12 +1050,7 @@ items:
     wikimediaSearchHints: ["Björn Skifs Fångad i en dröm Melodifestivalen 1981"]
     answerMethods: ["timeline"]
     spotifyTrackId: "5Vu25xkAIliFJTMpkXHPGh"
-    youtubeClips:
-      - videoId: "LvbW7lWZbVo"
-        startSec: 30
-        endSec: 45
-        channelTitle: "SchlagerArchive"
-        notes: "Melodifestivalen 1981 vinnare."
+    # youtubeClips borttaget 2026-12-11 (LvbW7lWZbVo visar året i titeln, Peter). Spotify-only tills nytt klipp.
     genrePackages: ["100% in swedish", "Melodifestivalen"]
   - id: chips-dag-efter-dag
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1139,7 +1065,6 @@ items:
       - videoId: "tUE0zbkmv0Q"
         startSec: 0
         endSec: 30
-        channelTitle: "Zoinks Scoob"
         notes: "Peter-kurerad 2026-08-29. Ersatte d-ghe23_uwI. Titeln avslöjar inte årtalet."
   - id: herreys-diggiloo-diggiley
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1153,7 +1078,6 @@ items:
       - videoId: "ySOCalwr6Yo"
         startSec: 20
         endSec: 40
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1984 vinnare, ESC-vinnare 1984."
     genrePackages: ["Eurovision", "Melodifestivalen", "100% in swedish"]
     region: ["nordic"]
@@ -1169,7 +1093,6 @@ items:
       - videoId: "OfVcmnxKfqc"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1985 vinnare. ESC 1985 performance."
     genrePackages: ["100% in swedish", "Melodifestivalen"]
   - id: lotta-engberg-fyra-bugg
@@ -1184,7 +1107,6 @@ items:
       - videoId: "U7hLR82zSE0"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1987 vinnare."
     genrePackages: ["Eurovision", "Melodifestivalen", "100% in swedish"]
   - id: tommy-korberg-stad-i-ljus
@@ -1199,12 +1121,10 @@ items:
       - videoId: "GO9VUhn1TXk"
         startSec: 1
         endSec: 31
-        channelTitle: "Tommy Körberg - Topic"
         notes: "Peter-kurerad 2026-08-27. startSec 1 angiven av Peter. Peters egna G9iUTMXF0tw SPOILAR (1988 vid tecken 46 av 51); officiell Topic-audio anvand istallet."
       - videoId: "DxLlgLY2xEo"
         startSec: 2
         endSec: 32
-        channelTitle: "Py Bäckman"
         notes: "Peter-kurerad 2026-08-27. Lyric video. startSec 2 angiven av Peter."
     region: ["sweden"]
     genrePackages: ["Melodifestivalen", "100% in swedish"]
@@ -1220,7 +1140,6 @@ items:
       - videoId: "4Ml6pJqc_bw"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1991 vinnare, ESC-vinnare 1991."
     genrePackages: ["Melodifestivalen", "100% in swedish"]
   - id: arvingarna-eloise
@@ -1235,7 +1154,6 @@ items:
       - videoId: "a6MCRuE6tx8"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1993 vinnare. ESC 1993 performance."
     genrePackages: ["Dansband", "Melodifestivalen", "100% in swedish"]
     region: ["nordic"]
@@ -1252,7 +1170,6 @@ items:
       - videoId: "DszqGGSY4oo"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1981 vinnare — Storbritannien."
     region: ["unknown-region"]
   - id: nicole-ein-bisschen-frieden
@@ -1267,7 +1184,6 @@ items:
       - videoId: "hp_b-095yPc"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1982 vinnare — Tyskland."
     region: ["unknown-region"]
   - id: bobbysocks-la-det-swinge
@@ -1283,7 +1199,6 @@ items:
       - videoId: "U94_AErNBZU"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1985 vinnare — Norge."
     region: ["nordic"]
   - id: sandra-kim-jaime-la-vie
@@ -1298,7 +1213,6 @@ items:
       - videoId: "AT3c41gi3B4"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1986 vinnare — Belgien."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1313,12 +1227,10 @@ items:
     spotifyTrackId: "2eK478aJN3hUiJodJYCmbv"
     youtubeClips:
       - videoId: "gl2yKH5zbyo"
-        startSec: 5
-        endSec: 20
-        channelTitle: "Eurovision Song Contest"
+        startSec: 10
+        endSec: 40
         notes: "ESC 1987 vinnare — Irland."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: celine-dion-ne-partez-pas
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1332,10 +1244,8 @@ items:
       - videoId: "VXLWfXmlXPc"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1988 vinnare — Schweiz."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["global"]
   - id: riva-rock-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1350,9 +1260,8 @@ items:
       - videoId: "ZWwmCT7P3VE"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1989 vinnare — Jugoslavien."
-    region: ["europe"]
+    region: ["unknown-region"]
     inBaseCatalog: false
   - id: toto-cutugno-insieme
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1366,7 +1275,6 @@ items:
       - videoId: "JiRppGSF-tI"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1990 vinnare — Italien."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1383,28 +1291,10 @@ items:
       - videoId: "DKd50924Qxs"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1992 vinnare — Irland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
     region: ["unknown-region"]
-  - id: niamh-kavanagh-in-your-eyes
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "In Your Eyes — Niamh Kavanagh"
-    correctYear: 1993
-    probability: 68
-    wikimediaSearchHints: ["Niamh Kavanagh In Your Eyes Eurovision 1993 Ireland"]
-    answerMethods: ["timeline"]
-    spotifyTrackId: "7LBBL20GLOtjBJwxgVmzPK"
-    region: ["europe"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "pysQioMtrAU"
-        startSec: 5
-        endSec: 20
-        channelTitle: "Eurovision Song Contest"
-        notes: "ESC 1993 vinnare — Irland."
-    genrePackages: ["Eurovision"]
   - id: paul-harrington-rock-n-roll-kids
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Rock 'n' Roll Kids — Paul Harrington & Charlie McGettigan"
@@ -1417,11 +1307,10 @@ items:
       - videoId: "ohBO8OxQbv8"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1994 vinnare — Irland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
-    region: ["global"]
+    region: ["unknown-region"]
   - id: secret-garden-nocturne
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Nocturne — Secret Garden"
@@ -1433,9 +1322,8 @@ items:
     spotifyTrackId: "3pXPZ7dloJxTdBQmClNHiU"
     youtubeClips:
       - videoId: "u-gA0aU-d88"
-        startSec: 5
-        endSec: 20
-        channelTitle: "Eurovision Song Contest"
+        startSec: 8
+        endSec: 38
         notes: "ESC 1995 vinnare — Norge."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1451,7 +1339,6 @@ items:
       - videoId: "0KiE1byYXtA"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1996 vinnare — Irland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1469,7 +1356,6 @@ items:
       - videoId: "cPsj6_U0dkc"
         startSec: 0
         endSec: 30
-        channelTitle: "Fan upload"
         notes: "Fan-uppladdning av studio-inspelning 1987. Inget officiellt Topic-klipp."
   - id: niklas-stromstedt-oslagbara
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1484,7 +1370,6 @@ items:
       - videoId: "0XCZUg-4iiA"
         startSec: 0
         endSec: 30
-        channelTitle: "WM Sweden"
         notes: "Officiell WM Sweden. Album Halvvägs till framtiden (1992)."
   - id: sven-ingvars-sommar-i-sverige
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1495,13 +1380,11 @@ items:
     answerMethods: ["timeline"]
     region: ["sweden"]
     genrePackages: ["Summer"]
-    inBaseCatalog: false
     spotifyTrackId: "7s8EmGKCWKHsKXhhEZBdaM"
     youtubeClips:
       - videoId: "PQuDXSXGkAg"
         startSec: 0
         endSec: 30
-        channelTitle: "Parlophone Sweden"
         notes: "Officiell Parlophone/WM Group. Album Byns enda blondin (1994)."
 
   - id: gyllene-tider-juni-juli-augusti
@@ -1517,7 +1400,6 @@ items:
       - videoId: "LksWsiCKqSQ"
         startSec: 0
         endSec: 30
-        channelTitle: "Gyllene Tider - Topic"
         notes: "Studio-audio från officiell Topic-kanal."
 
   - id: kaoma-lambada
@@ -1533,7 +1415,6 @@ items:
       - videoId: "iyLdoQGBchQ"
         startSec: 0
         endSec: 30
-        channelTitle: "Club Music 80"
         notes: "Officiell musikvideo-re-upload — stabil sedan 2014."
     region: ["global"]
   - id: elton-john-im-still-standing
@@ -1549,7 +1430,6 @@ items:
       - videoId: "MJ_aPtt4U8M"
         startSec: 0
         endSec: 30
-        channelTitle: "Elton John"
         notes: "Official music video."
     region: ["global"]
   - id: thomas-di-leva-vi-har-bara-varandra
@@ -1565,7 +1445,6 @@ items:
       - videoId: "KH_kDfdwf8A"
         startSec: 6
         endSec: 30
-        channelTitle: "Thomas Di Leva"
         notes: "Official video. startSec 0->6 (Peter 2026-08-29)."
   - id: ronny-ragge-de-e-sommar
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1580,7 +1459,6 @@ items:
       - videoId: "K9KiSm1fyMk"
         startSec: 0
         endSec: 30
-        channelTitle: "Ronny & Ragge"
         notes: "Official video."
   - id: scatman-john-scatman
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1595,7 +1473,6 @@ items:
       - videoId: "Hy8kmNEo1i8"
         startSec: 0
         endSec: 30
-        channelTitle: "Scatman John"
         notes: "Official music video."
   # === Tillägg 2026-08-11 (Peters lista) ===
     region: ["global"]
@@ -1639,7 +1516,6 @@ items:
       - videoId: "3eT464L1YRA"
         startSec: 0
         endSec: 30
-        channelTitle: "Bryan Adams"
         notes: "Officiell musikvideo, artistens egen kanal. Peter-kurerad 2026-08-11."
     notes: "correctYear = albumet Reckless (1984), valt av Peter 2026-08-11. Laten fanns tekniskt sett redan pa soundtracket till A Night in Heaven (1983) men den releasen ar for obskyr for att vara ett rimligt quizsvar. Singeln kom forst i april 1985 (da den blev en hit)."
     region: ["global"]
@@ -1673,7 +1549,6 @@ items:
       - videoId: "0UIB9Y4OFPs"
         startSec: 30
         endSec: 60
-        channelTitle: "DEF LEPPARD"
         notes: "Peter-kurerad 2026-08-12. Officiella musikvideon på bandets egen kanal."
     notes: "correctYear = albumet Hysteria (3 aug 1987), forsta gangen laten gick att hora. UK-singeln kom sept 1987, US-singeln forst april 1988."
   - id: guns-n-roses-sweet-child-o-mine
@@ -1682,7 +1557,6 @@ items:
     correctYear: 1987
     probability: 90
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Guns N Roses Sweet Child o Mine Appetite for Destruction"]
     answerMethods: ["timeline"]
     spotifyTrackId: "7snQQk1zcKl8gZ92AnueZW"
@@ -1691,7 +1565,6 @@ items:
       - videoId: "qoflJn7zkFM"
         startSec: 0
         endSec: 30
-        channelTitle: "7clouds Rock"
         notes: "Lyric-video, katalogens standard-lyric-kanal. Peter-kurerad 2026-08-11."
     notes: "correctYear = albumet Appetite for Destruction (21 juli 1987), forsta gangen laten gick att hora. Singeln kom forst 3 juni 1988."
   - id: orup-da-star-pojkarna-pa-rad
@@ -1700,12 +1573,16 @@ items:
     correctYear: 1989
     probability: 82
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Orup Då står pojkarna på rad 1989 Orup 2"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "0fN96hLpE08LmXFfS5VmdE"
-    youtubeClips: []
+    youtubeClips:
+      - videoId: "-CYHDYdjao0"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: orup-magaluf
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Magaluf — Orup"
@@ -1731,7 +1608,6 @@ items:
       - videoId: "YCYaALgW80c"
         startSec: 0
         endSec: 30
-        channelTitle: "London Records"
         notes: "Officiell musikvideo, label-kanal. Peter-kurerad 2026-08-11."
     region: ["global"]
   - id: orup-flickan-ovanpa
@@ -1760,8 +1636,8 @@ items:
     spotifyTrackId: "7Dbg5O9nNWu6SWxDjJ9qoq"
     youtubeClips:
       - videoId: "YkADj0TPrJA"
-        startSec: 5
-        endSec: 35
+        startSec: 35
+        endSec: 65
         notes: "Peter-kurerad 2026-08-14, startSec angiven av Peter. Kanal ej verifierad."
     notes: "correctYear = singeln (5 jan 1981), strax fore albumet Face Value (13 feb 1981)."
     region: ["global"]
@@ -1850,15 +1726,14 @@ items:
     correctYear: 1983
     probability: 78
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["ZZ Top Gimme All Your Lovin 1983 Eliminator"]
     answerMethods: ["timeline"]
     spotifyTrackId: "29uKzagduhFDTWPCjqaGOg"
     genrePackages: ["Rock"]
     youtubeClips:
       - videoId: "Ae829mFAGGE"
-        startSec: 0
-        endSec: 30
+        startSec: 35
+        endSec: 65
         notes: "Peter-kurerad 2026-08-14. Kanal ej verifierad."
     notes: "correctYear = 1983 (albumet Eliminator 23 mars 1983, ledande singel samma var) — bada vagarna ger 1983. Paket-exklusiv per Peters beslut 2026-08-14, samma monster som def-leppard-pour-some-sugar-on-me och guns-n-roses-sweet-child-o-mine (genrePackages + inBaseCatalog: false)."
   # --- 1984 ---
@@ -1995,7 +1870,6 @@ items:
     wikimediaSearchHints: ["Eddie Murphy Party All the Time 1985 How Could It Be"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6N5DRCQUSXT1qQqmqsO92B"
-    inBaseCatalog: false
     genrePackages: ["Disco & Pop"]
     youtubeClips:
       - videoId: "loFlGLLWdp8"
@@ -2076,14 +1950,12 @@ items:
     spotifyTrackId: "1eyq8cjUQ2daFthW2PC2GM"
     youtubeClips:
       - videoId: "wktJg27TXx4"
-        startSec: 0
-        endSec: 30
-        channelTitle: "Truett Turk"
+        startSec: 12
+        endSec: 42
         notes: "Peter-kurerad 2026-08-27. Ersatte yQHhqDRn4_c. VERIFIERA I SPELAREN: titeln ar 78 tecken med 1986 vid tecken 57 - bor kapas bort, men aret ar svaret."
     notes: "correctYear = singeln (maj 1986), fore albumet Solitude/Solitaire (juli 1986)."
     region: ["global"]
     genrePackages: ["Film edition", "Soft & Love"]
-    inBaseCatalog: false
   - id: peter-gabriel-sledgehammer
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sledgehammer — Peter Gabriel"
@@ -2293,7 +2165,6 @@ items:
       - videoId: "4uPDfuC3Jck"
         startSec: 0
         endSec: 30
-        channelTitle: "Dr. Alban"
         notes: "Peter-kurerad 2026-08-14. Videotitel verifierad: 'Dr. Alban - No Coke (Official 4K Video)' — inget ar i titeln."
     notes: "correctYear = 1990. Bade debutalbumet Hello Afrika och singeln (3 nov 1990) kom samma ar."
   - id: dr-alban-sing-hallelujah
@@ -2310,7 +2181,6 @@ items:
       - videoId: "pKxJca7LLNM"
         startSec: 0
         endSec: 30
-        channelTitle: "Dr. Alban"
         notes: "Peter-kurerad 2026-08-14. Videotitel verifierad: 'Dr. Alban - Sing Hallelujah (Official 4K Video)' — inget ar i titeln."
     notes: "correctYear = albumet One Love (23 nov 1992), dar laten ligger som spar 3 pa ORIGINALutgavan. Singeln kom forst 1 feb 1993 — ar-policyn tar den tidigaste av album/singel, alltsa 1992. Andra INTE till 1993."
   - id: dr-alban-let-the-beat-go-on
@@ -2327,7 +2197,6 @@ items:
       - videoId: "oKs25yuV3_A"
         startSec: 20
         endSec: 50
-        channelTitle: "Dr. Alban"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 20. Videotitel verifierad: 'Dr Alban - Let The Beat Go On (Official HD Video)' — inget ar i titeln."
     notes: "correctYear = albumet Look Who's Talking! (25 mars 1994), fore singeln (aug 1994)."
   - id: dr-alban-look-whos-talking
@@ -2344,7 +2213,6 @@ items:
       - videoId: "n1dk78L0XzI"
         startSec: 5
         endSec: 35
-        channelTitle: "Dr. Alban"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 5. Videotitel verifierad: 'Dr. Alban - Look Who's Talking (Official 4K Video)' — inget ar i titeln."
     notes: "correctYear = albumet Look Who's Talking! (25 mars 1994) och titelsingeln samma ar. Samma album som dr-alban-let-the-beat-go-on."
   - id: snap-the-power
@@ -2361,7 +2229,6 @@ items:
       - videoId: "nm6DO_7px1I"
         startSec: 10
         endSec: 40
-        channelTitle: "SNAP!"
         notes: "Peter-kurerad 2026-08-14 med explicit startSec 10. Videotitel verifierad: 'SNAP! - The Power (Official 4K Music Video)' pa gruppens egen kanal — inget ar i titeln."
     notes: "correctYear = singeln (jan 1990), fore albumet World Power (mars 1990). Katalogen har aven snap-rhythm-is-a-dancer (1992) — separat lat, ej dubblett."
   - id: modern-talking-youre-my-heart-youre-my-soul
@@ -2378,7 +2245,6 @@ items:
       - videoId: "4kHl4FoK1Ys"
         startSec: 0
         endSec: 30
-        channelTitle: "ModernTalkingVEVO"
         notes: "Ersatte Peters lank 8ikFTY8fbwo 2026-08-14: den var '98-nyinspelningen (Ft. Eric Singleton) med \"'98\" i titeln — fel inspelning for ett 1984-svar. Detta ar originalvideon fran artistens VEVO-kanal, ingen arsangivelse i titeln."
     notes: "correctYear = singeln (okt 1984), fore The 1st Album (1985). OBS: spela ALDRIG '98-versionen har — den gor svaret 1984 obegripligt."
   # === Tillagg 2026-08-25 (Peters "YT och Spotify lista") ===
@@ -2396,7 +2262,6 @@ items:
       - videoId: "UojBaKX5Vz4"
         startSec: 0
         endSec: 30
-        channelTitle: "ErosRamazzottiVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: zucchero-paul-young-senza-una-donna
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2412,7 +2277,6 @@ items:
       - videoId: "V69vs8JmXYM"
         startSec: 5
         endSec: 35
-        channelTitle: "Zucchero"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
     notes: "Spotify-ID:t ar STUDIOduetten 1991 — verifierat 2026-08-25. Albumnamnet (\"All The Best - Zu & Co (Night Of The Proms 2014)\") ar bara en samlings-utgava, INTE en liveinspelning: sparet heter \"- Remastered 2007\" (aldrig \"- Live\") och ar 268 s, vilket matchar MusicBrainz 267-269 s for 1991 ars studiosingel. Byt inte bort det som \"live\"."
   - id: mr-big-to-be-with-you
@@ -2429,7 +2293,6 @@ items:
       - videoId: "3ksOBNd0SWo"
         startSec: 8
         endSec: 38
-        channelTitle: "2MinusTVHD"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: londonbeat-ive-been-thinking-about-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2445,7 +2308,6 @@ items:
       - videoId: "06k-lO4vuic"
         startSec: 0
         endSec: 30
-        channelTitle: "Enhanced Music Videos"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: jan-hammer-crocketts-theme
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2461,7 +2323,6 @@ items:
       - videoId: "Lfgf9HatIHI"
         startSec: 0
         endSec: 30
-        channelTitle: "Miami Vice"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: roxette-queen-of-rain
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2505,7 +2366,6 @@ items:
       - videoId: "HLBXAs2LO8k"
         startSec: 0
         endSec: 30
-        channelTitle: "#NVU Music"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: peter-lundblad-ta-mig-till-havet
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2595,7 +2455,6 @@ items:
       - videoId: "NvR60Wg9R7Q"
         startSec: 0
         endSec: 30
-        channelTitle: "BonJoviVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: lenny-kravitz-are-you-gonna-go-my-way
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2611,7 +2470,6 @@ items:
       - videoId: "i5PZQMwL7iE"
         startSec: 0
         endSec: 30
-        channelTitle: "Lenny Kravitz"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: mark-morrison-return-of-the-mack
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2627,7 +2485,6 @@ items:
       - videoId: "uB1D9wWxd2w"
         startSec: 0
         endSec: 30
-        channelTitle: "Mark Morrison"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: queen-the-show-must-go-on
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2643,7 +2500,6 @@ items:
       - videoId: "t99KH0TR-J4"
         startSec: 6
         endSec: 36
-        channelTitle: "Queen Official"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: roxette-it-must-have-been-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2659,7 +2515,6 @@ items:
       - videoId: "k2C5TjS2sh4"
         startSec: 0
         endSec: 30
-        channelTitle: "Roxette"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
     notes: "correctYear = 1990 (Pretty Woman-versionen). Roxettes egen forsta inspelning ar julversionen 1987 — samma undantagslogik som a-ha Take On Me."
   - id: michael-jackson-remember-the-time
@@ -2676,7 +2531,6 @@ items:
       - videoId: "LeiFF0gvqcc"
         startSec: 210
         endSec: 240
-        channelTitle: "michaeljacksonVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
     notes: "correctYear = albumet Dangerous (nov 1991), fore singeln (jan 1992)."
   - id: spin-doctors-two-princes
@@ -2693,7 +2547,6 @@ items:
       - videoId: "wsdy_rct6uo"
         startSec: 0
         endSec: 30
-        channelTitle: "SpinDoctorsVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
     notes: "correctYear = albumet Pocket Full of Kryptonite (aug 1991), fore singeln (jan 1993)."
   - id: snow-informer
@@ -2710,7 +2563,6 @@ items:
       - videoId: "TSffz_bl6zo"
         startSec: 0
         endSec: 30
-        channelTitle: "RHINO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: cypress-hill-insane-in-the-brain
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2727,7 +2579,6 @@ items:
       - videoId: "RijB8wnJCN0"
         startSec: 0
         endSec: 30
-        channelTitle: "CypressHillVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: robyn-show-me-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2743,7 +2594,6 @@ items:
       - videoId: "bhWEI6-_w9E"
         startSec: 0
         endSec: 30
-        channelTitle: "RobynVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
     notes: "correctYear = albumet Robyn Is Here (okt 1995), fore singeln (feb 1997)."
   - id: snoop-dogg-whats-my-name
@@ -2761,7 +2611,6 @@ items:
       - videoId: "2soGJXQAQec"
         startSec: 50
         endSec: 80
-        channelTitle: "SnoopDoggVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: no-mercy-missing
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2776,7 +2625,6 @@ items:
       - videoId: "73NY_bSbgqE"
         startSec: 0
         endSec: 30
-        channelTitle: "NoMercyVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: everything-but-the-girl-missing
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2792,7 +2640,6 @@ items:
       - videoId: "U56Ns66Qrb8"
         startSec: 0
         endSec: 30
-        channelTitle: "EBTGVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: no-mercy-where-do-you-go
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2808,7 +2655,6 @@ items:
       - videoId: "ElAFJopotgw"
         startSec: 0
         endSec: 30
-        channelTitle: "Greatest Hits"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: jon-secada-just-another-day
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2824,7 +2670,6 @@ items:
       - videoId: "G0pDyyooUJE"
         startSec: 0
         endSec: 30
-        channelTitle: "moonfloated"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: paula-abdul-straight-up
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2840,7 +2685,6 @@ items:
       - videoId: "8yFwvifjuf4"
         startSec: 0
         endSec: 30
-        channelTitle: "MVIDEO4K"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: mr-president-coco-jamboo
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2871,7 +2715,6 @@ items:
       - videoId: "0ZV9FyngchQ"
         startSec: 0
         endSec: 30
-        channelTitle: "musicvideorestorations"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: rem-shiny-happy-people
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2887,7 +2730,6 @@ items:
       - videoId: "YYOKMUTTDdA"
         startSec: 0
         endSec: 30
-        channelTitle: "remhq"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   # === Tillagg 2026-08-25 (Eurodance & pop ur Peters "YT och Spotify lista") ===
   - id: haddaway-what-is-love
@@ -2904,7 +2746,6 @@ items:
       - videoId: "HEXWRTEbj1I"
         startSec: 3
         endSec: 33
-        channelTitle: "DECADR"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\" med explicit startSec 3. Videotitel verifierad: 'Haddaway - What Is Love (Official 4K Video)' — inget ar i titeln."
     notes: "correctYear = debutsingeln (januari 1993, Coconut Records) och debutalbumet The Album (1993) — samma ar oavsett vilken som kom forst."
   - id: e-type-set-the-world-on-fire
@@ -2921,7 +2762,6 @@ items:
       - videoId: "K9Tw8baMPpM"
         startSec: 10
         endSec: 40
-        channelTitle: "ETypeVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\" med explicit startSec 10. Videotitel verifierad: 'E-Type - Set The World On Fire' — inget ar i titeln."
     notes: "correctYear = forsta singeln fran debutalbumet Made in Sweden, bada 1994. OBS: MusicBrainz listar 1995-utgavor — det ar internationella releaser, inte E-Types forsta."
   - id: e-type-this-is-the-way
@@ -2938,7 +2778,6 @@ items:
       - videoId: "7w1HeDqYCU4"
         startSec: 0
         endSec: 30
-        channelTitle: "ETypeVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Videotitel verifierad: 'E-Type - This Is The Way' — inget ar i titeln."
     notes: "correctYear = andra singeln fran debutalbumet Made in Sweden, bada 1994. Samma album som e-type-set-the-world-on-fire."
   - id: no-doubt-dont-speak
@@ -2955,7 +2794,6 @@ items:
       - videoId: "TR3Vdo5etCQ"
         startSec: 30
         endSec: 60
-        channelTitle: "NoDoubtVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 30 angiven av Peter. correctYear 1995 = albumet Tragic Kingdom (okt 1995). GRANSFALL: singeln kom april 1996 och laten minns oftast som 1996."
   - id: fugees-killing-me-softly
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2971,7 +2809,6 @@ items:
       - videoId: "oKOtzIo-uYw"
         startSec: 0
         endSec: 30
-        channelTitle: "TheFugeesVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Egen inspelning - separat item fran roberta-flack-killing-me-softly (1973) per ar-policyn: itemet ar artistens inspelning, inte kompositionen."
   - id: men-at-work-down-under
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2986,7 +2823,6 @@ items:
       - videoId: "XfR9iY5y94s"
         startSec: 0
         endSec: 30
-        channelTitle: "MenAtWorkVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1981 = Columbia-inspelningen (albumet Business as Usual). RATTA INTE till 1980: bandet sjalvslappte en ANNAN inspelning 1980 som B-sida (langsammare tempo, annat arr) - klippet ar 1981-versionen, och itemet ar inspelningen."
   - id: toni-braxton-un-break-my-heart
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3001,7 +2837,6 @@ items:
       - videoId: "p2Rch6WvPJE"
         startSec: 0
         endSec: 30
-        channelTitle: "ToniBraxtonVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: ted-gardestad-lat-karleken-sla-rot
@@ -3017,7 +2852,6 @@ items:
       - videoId: "u4ucz96rbMA"
         startSec: 55
         endSec: 85
-        channelTitle: "Ted Gärdestad - Topic"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). xlsx saknade YT-lank; officiell Topic-audio uppsokt. correctYear 1981 enligt MusicBrainz."
     genrePackages: ["Soft & Love"]
   - id: 2-unlimited-no-limit
@@ -3034,7 +2868,6 @@ items:
       - videoId: "7kmEEkECFQw"
         startSec: 0
         endSec: 30
-        channelTitle: "2 Unlimited Official"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: janet-jackson-thats-the-way-love-goes
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3049,7 +2882,6 @@ items:
       - videoId: "2b_KfAGiglc"
         startSec: 120
         endSec: 150
-        channelTitle: "JanetJacksonVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: la-bouche-be-my-lover
@@ -3064,7 +2896,6 @@ items:
       - videoId: "ViP87WipSm0"
         startSec: 0
         endSec: 30
-        channelTitle: "LaBoucheVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Dance Music"]
   - id: celine-dion-the-power-of-love
@@ -3080,7 +2911,6 @@ items:
       - videoId: "Y8HOfcYWZoo"
         startSec: 0
         endSec: 30
-        channelTitle: "CelineDionVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: seal-kiss-from-a-rose
@@ -3096,7 +2926,6 @@ items:
       - videoId: "hDd2G_V1rzc"
         startSec: 6
         endSec: 36
-        channelTitle: "Seal"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love", "Film edition"]
   - id: green-day-basket-case
@@ -3111,7 +2940,6 @@ items:
       - videoId: "NUTGr5t3MoY"
         startSec: 16
         endSec: 46
-        channelTitle: "Green Day"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Rock"]
   - id: michael-jackson-you-are-not-alone
@@ -3127,7 +2955,6 @@ items:
       - videoId: "pAyKJAtDNCw"
         startSec: 10
         endSec: 40
-        channelTitle: "michaeljacksonVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: bryan-adams-please-forgive-me
@@ -3143,7 +2970,6 @@ items:
       - videoId: "Qy4zFJmE-1E"
         startSec: 30
         endSec: 60
-        channelTitle: "Bryan Adams - Topic"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). Peters lank (Bryan Adams egen kanal) gick inte att badda in; officiell Topic-audio anvand."
     genrePackages: ["Soft & Love"]
   - id: radiohead-creep
@@ -3159,10 +2985,8 @@ items:
       - videoId: "XFkzRNyygfk"
         startSec: 0
         endSec: 30
-        channelTitle: "Radiohead"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1992 = singeln (21 sep 1992); albumet Pablo Honey kom 1993."
     genrePackages: ["Rock"]
-    inBaseCatalog: false
   - id: all-4-one-i-swear
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "I Swear — All-4-One"
@@ -3176,10 +3000,8 @@ items:
       - videoId: "cVpvlaKfLQc"
         startSec: 0
         endSec: 30
-        channelTitle: "RHINO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love", "RnB"]
-    inBaseCatalog: false
   - id: alanis-morissette-ironic
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ironic — Alanis Morissette"
@@ -3193,7 +3015,6 @@ items:
       - videoId: "Jne9t8sHpUc"
         startSec: 15
         endSec: 45
-        channelTitle: "Alanis Morissette"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1995 = albumet Jagged Little Pill; singeln kom feb 1996."
   - id: red-hot-chili-peppers-under-the-bridge
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3208,7 +3029,6 @@ items:
       - videoId: "GLvohMXgcBo"
         startSec: 0
         endSec: 30
-        channelTitle: "Red Hot Chili Peppers"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Rock"]
   - id: sir-mix-a-lot-baby-got-back
@@ -3223,7 +3043,6 @@ items:
       - videoId: "-TsEFYY95mE"
         startSec: 30
         endSec: 60
-        channelTitle: "Sir Mix-A-Lot - Topic"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). Peters rad hade RHCP-klippet inklistrat av misstag; officiell Topic-audio uppsokt."
     genrePackages: ["Hip Hop"]
     parentControlled: true
@@ -3241,10 +3060,8 @@ items:
       - videoId: "9BMwcO6_hyA"
         startSec: 20
         endSec: 50
-        channelTitle: "BonJoviVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: fugees-ready-or-not
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ready or Not — Fugees"
@@ -3258,7 +3075,6 @@ items:
       - videoId: "aIXyKmElvv8"
         startSec: 36
         endSec: 66
-        channelTitle: "TheFugeesVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["RnB", "Soft & Love"]
   - id: corona-the-rhythm-of-the-night
@@ -3274,7 +3090,6 @@ items:
       - videoId: "OnT58cIJSpw"
         startSec: 0
         endSec: 30
-        channelTitle: "RHINO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Dance Music"]
   - id: mariah-carey-hero
@@ -3290,10 +3105,8 @@ items:
       - videoId: "0IA3ZvCkRkQ"
         startSec: 10
         endSec: 40
-        channelTitle: "MariahCareyVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). OBS: detta ar Vevo-kanalens LIVE-version, inte studioinspelningen."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: blackstreet-no-diggity
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "No Diggity — Blackstreet feat. Dr. Dre"
@@ -3307,7 +3120,6 @@ items:
       - videoId: "3KL9mRus19o"
         startSec: 0
         endSec: 30
-        channelTitle: "BlackstreetVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1996 = albumet Another Level (MusicBrainz gav 1997)."
     genrePackages: ["Hip Hop"]
     parentControlled: true
@@ -3324,7 +3136,6 @@ items:
       - videoId: "FxYw0XPEoKE"
         startSec: 0
         endSec: 30
-        channelTitle: "whitneyhoustonVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love", "Film edition"]
   - id: tlc-waterfalls
@@ -3340,7 +3151,6 @@ items:
       - videoId: "8WEtxJ4-sh4"
         startSec: 5
         endSec: 35
-        channelTitle: "TLCVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: robert-miles-children
@@ -3357,7 +3167,6 @@ items:
       - videoId: "DvyCbevQbtI"
         startSec: 0
         endSec: 30
-        channelTitle: "RobertMilesVEVO"
         notes: "Peter-kurerad 2026-08-27. Officiella Vevo-videon (SD, bara en note). Ersatte RIGOq8MEyH0 ur xlsx som var en 14 min lang 90-tals-topplista. correctYear 1995 = EP:n Soundtracks (jan 1995, Italien); slog igenom internationellt 1996."
   - id: tomas-ledin-sommaren-ar-kort
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3372,7 +3181,6 @@ items:
       - videoId: "wlhY1WEAH8U"
         startSec: 3
         endSec: 33
-        channelTitle: "apelsiiinen12"
         notes: "Peter-kurerad 2026-08-27. startSec 3 angiven av Peter. correctYear 1982 enligt MusicBrainz."
     genrePackages: ["Summer"]
   - id: pearl-jam-alive
@@ -3398,7 +3206,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["2Pac Dr. Dre California Love 1995"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     spotifyTrackId: "3ia3dJETSOllPsv3LJkE35"
     genrePackages: ["Hip Hop"]
     youtubeClips:
@@ -3483,21 +3290,7 @@ items:
       - videoId: "LC3Zu4puC1w"
         startSec: 20
         endSec: 50
-        channelTitle: "Soul II Soul - Topic"
         notes: "Ersatte dött klipp (deleted/private) 2026-09-12 — official Topic audio."
-  - id: neneh-cherry-buffalo-stance
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Buffalo Stance — Neneh Cherry"
-    correctYear: 1988
-    probability: 74
-    region: ["global"]
-    wikimediaSearchHints: ["Neneh Cherry Buffalo Stance 1988"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "JWsRz3TJDEY"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1307)."
   - id: madonna-cherish
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Cherish — Madonna"
@@ -3640,8 +3433,8 @@ items:
     genrePackages: ["Film edition"]
     youtubeClips:
       - videoId: "v6Mzz9mLcsg"
-        startSec: 20
-        endSec: 50
+        startSec: 75
+        endSec: 105
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1318)."
   - id: neneh-cherry-manchild
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3672,7 +3465,6 @@ items:
       - videoId: "OD1jb7Hgwk8"
         startSec: 20
         endSec: 50
-        channelTitle: "NatalieColeMusic"
         notes: "Ersatte dött klipp (deleted/private) 2026-09-12 — official audio."
   - id: guns-n-roses-paradise-city
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -3732,19 +3524,6 @@ items:
         startSec: 20
         endSec: 50
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1324)."
-  - id: black-box-ride-on-time
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Ride on Time — Black Box"
-    correctYear: 1989
-    probability: 72
-    region: ["global"]
-    wikimediaSearchHints: ["Black Box Ride on Time 1989"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "M0quXl_od3g"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1325)."
   - id: richard-marx-right-here-waiting
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Right Here Waiting — Richard Marx"
@@ -3775,19 +3554,6 @@ items:
         startSec: 20
         endSec: 50
         notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1327)."
-  - id: marc-almond-somethings-gotten-hold-of-my-heart
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Something's Gotten Hold of My Heart — Marc Almond & Gene Pitney"
-    correctYear: 1989
-    probability: 68
-    region: ["global"]
-    wikimediaSearchHints: ["Marc Almond Gene Pitney Something's Gotten Hold of My Heart 1989"]
-    answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "LZ8Yn9QJi_o"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1328)."
   - id: tears-for-fears-sowing-the-seeds-of-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sowing the Seeds of Love — Tears for Fears"
@@ -3857,11 +3623,7 @@ items:
     wikimediaSearchHints: ["Se på mig - Jan Johansen 1995"]
     answerMethods: ["timeline"]
     spotifyTrackId: "5E0DPn2m1oAigfof05lKmJ"
-    youtubeClips:
-      - videoId: "yiaPi7rvwQE"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-09 ur Music.xlsx (rad 1389)."
+    # youtubeClips borttaget 2026-12-11 (yiaPi7rvwQE visar året i titeln, Peter). Spotify-only tills nytt klipp.
   - id: magnus-uggla-jag-mar-illa
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Jag mår illa — Magnus Uggla"
@@ -3907,21 +3669,6 @@ items:
         startSec: 18
         endSec: 48
         notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1408)."
-  - id: eva-dahlgren-vem-tander-stjarnorna
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "Vem tänder stjärnorna — Eva Dahlgren"
-    correctYear: 1991
-    probability: 75
-    region: ["sweden"]
-    wikimediaSearchHints: ["Vem tänder stjärnorna — Eva Dahlgren 1991"]
-    answerMethods: ["timeline"]
-    genrePackages: ["100% in swedish", "Soft & Love"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "-02uHyU-rjs"
-        startSec: 25
-        endSec: 55
-        notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1410)."
   - id: marie-fredriksson-tro
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Tro — Marie Fredriksson"
@@ -3932,7 +3679,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5pkO17U6riaIaaTvT7GwCn"
     genrePackages: ["100% in swedish", "Soft & Love"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "ARvSDkcm0k8"
         startSec: 20
@@ -3948,7 +3694,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "09o8YE3Ta7YRXh5NI9HPZQ"
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "L8EKDeSbLXk"
         startSec: 18
@@ -3963,7 +3708,6 @@ items:
     wikimediaSearchHints: ["Det är ju dej jag går och väntar på — Stefan Borsch 1984"]
     answerMethods: ["timeline"]
     genrePackages: ["Dansband"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "G-YfEn-m-fE"
         startSec: 0
@@ -3978,7 +3722,6 @@ items:
     wikimediaSearchHints: ["Vill du bli min fru — Drängarna 1995"]
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
-    inBaseCatalog: false
     spotifyTrackId: "4ZJNkwzMJJLB7RpLzPcQtn"
     youtubeClips:
       - videoId: "OTZxtUxdoSc"
@@ -4030,10 +3773,9 @@ items:
       - videoId: "-whylI5YukA"
         startSec: 10
         endSec: 40
-        channelTitle: "Lena Philipsson - Topic"
         notes: "2026-09-23: ersatte raderade 273doG7GYiA med officiell Topic-uppladdning."
   - id: neneh-cherry-buffalo-stands
-    displayName: "Buffalo Stands — Neneh Cherry"
+    displayName: "Buffalo Stance — Neneh Cherry"
     correctYear: 1988
     probability: 80
     wikimediaSearchHints: ["Neneh Cherry Buffalo Stands"]
@@ -4043,20 +3785,8 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "JWsRz3TJDEY"
-        startSec: 0
-        endSec: 15
-  - id: imply-red-if-iyou-dont-know-me-by-now
-    displayName: "If Iyou dont know me by now — imply red"
-    correctYear: 1989
-    probability: 80
-    wikimediaSearchHints: ["imply red If Iyou dont know me by now"]
-    answerMethods: ["timeline"]
-    genrePackages: ["Soft & Love"]
-    region: ["global"]
-    youtubeClips:
-      - videoId: "zTcu7MCtuTs"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: alice-cooper-posion
     displayName: "Posion — Alice Cooper"
     correctYear: 1989
@@ -4071,7 +3801,7 @@ items:
         startSec: 0
         endSec: 15
   - id: back-box-ride-on-time
-    displayName: "Ride on time — Back box"
+    displayName: "Ride on Time — Black Box"
     correctYear: 1989
     probability: 80
     wikimediaSearchHints: ["Back box Ride on time"]
@@ -4081,10 +3811,10 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "M0quXl_od3g"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: marc-almond-something-gotten-hold-of-my-heart
-    displayName: "Something Gotten Hold of my heart — Marc Almond"
+    displayName: "Something's Gotten Hold of My Heart — Marc Almond & Gene Pitney"
     correctYear: 1989
     probability: 80
     wikimediaSearchHints: ["Marc Almond Something Gotten Hold of my heart"]
@@ -4093,8 +3823,8 @@ items:
     region: ["global"]
     youtubeClips:
       - videoId: "LZ8Yn9QJi_o"
-        startSec: 0
-        endSec: 15
+        startSec: 20
+        endSec: 50
   - id: white-liuon-when-the-children-cry
     displayName: "when the children cry — White liuon"
     correctYear: 1987
@@ -4109,7 +3839,7 @@ items:
         startSec: 0
         endSec: 15
   - id: ewa-dahlgren-vem-tander-stjarnorna
-    displayName: "Vem tänder stjärnorna — Ewa Dahlgren"
+    displayName: "Vem tänder stjärnorna — Eva Dahlgren"
     correctYear: 1991
     probability: 80
     wikimediaSearchHints: ["Ewa Dahlgren Vem tänder stjärnorna"]
@@ -4129,7 +3859,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "21Xskbq9DzT26y2oxvBumL"
     genrePackages: ["Summer"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "mIQNpPzCPTg"
         startSec: 0
@@ -4149,6 +3878,12 @@ items:
     wikimediaSearchHints: ["Jerry Williams Did I Tell You"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6OjTQyRybsRv9GUmKKbAvp"
+    youtubeClips:
+      - videoId: "7OxwhClCx0o"
+        startSec: 18
+        endSec: 48
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ebba-gron-800-grader
     displayName: "800 grader — Ebba Grön"
     correctYear: 1989
@@ -4157,6 +3892,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "3zgJHNEorjbLLThp6TiMhz"
     genrePackages: ["Rock"]
+    youtubeClips:
+      - videoId: "a3UC7dWBDvg"
+        startSec: 29
+        endSec: 59
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: christer-sandelin-det-hon-vill-ha
     displayName: "Det hon vill ha — Christer Sandelin"
     correctYear: 1989
@@ -4165,6 +3906,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5gyPbAixchH4iPhqKWthfB"
     genrePackages: ["100% in swedish"]
+    youtubeClips:
+      - videoId: "6VhFFRw9iE8"
+        startSec: 3
+        endSec: 33
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: lisa-nilsson-himlen-runt-hornet
     displayName: "Himlen runt hörnet — Lisa Nilsson"
     correctYear: 1992
@@ -4637,8 +4384,20 @@ items:
     probability: 80
     wikimediaSearchHints: ["Rob n raz Take a ride"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "2SlGqfqrW8yfRldGtS4flf"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "ESJ5TMvDrVU"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
+      - videoId: "0QbGzdK18CY"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: army-of-lovers-crucified
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Crucified — Army of lovers"
@@ -4648,6 +4407,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6fXzdWgyZhDeLmlzC7Mvco"
     region: ["sweden"]
+    youtubeClips:
+      - videoId: "di18hTFTwIw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: stakka-bo-here-we-go-again
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Here we go again — Stakka Bo"
@@ -4669,12 +4434,20 @@ items:
   - id: faithless-insomnia
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Insomnia — Faithless"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["Faithless Insomnia"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "5cadBZgqus7zm7WxLBerOb"
     region: ["global"]
+    youtubeClips:
+      - videoId: "P8JEm4d6Wu4"
+        startSec: 120
+        endSec: 150
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-connels-74-75
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "74-75 — The connels"
@@ -4691,8 +4464,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Take that Back for good"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "48e4AJwKOQCTK4Erzt31G1"
     region: ["global"]
+    youtubeClips:
+      - videoId: "N2ICtCO8TCw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-outhere-brothers-boom-boom-boom
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Boom boom boom — The Outhere Brothers"
@@ -4711,6 +4491,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "4fxF8ljwryMZX5c9EKrLFE"
     region: ["global"]
+    youtubeClips:
+      - videoId: "81Gqux3ulRQ"
+        startSec: 2
+        endSec: 32
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: deep-blue-something-breakfast-at-tiffanys
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Breakfast at tiffanys — Deep Blue Something"
@@ -4720,24 +4506,46 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1uzWOoJdADfstQuFtQFTUn"
     region: ["global"]
+    youtubeClips:
+      - videoId: "1ClCpfeIELw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-smashing-pumpkins-bullet-with-butterfly-wings
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bullet with butterfly wings — The smashing pumpkins"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["The smashing pumpkins Bullet with butterfly wings"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "1EzeXGaZdqsA4Nst1AIAL2"
     region: ["global"]
+    youtubeClips:
+      - videoId: "8-r-V0uK4u0"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: 2pac-dear-mama
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Dear Mama — 2Pac"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["2Pac Dear Mama"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "6tDxrq4FxEL2q15y37tXT9"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Mb1ZvUDvLDY"
+        startSec: 12
+        endSec: 42
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: alex-party-dont-give-me-your-life
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Dont Give me Your life — Alex Party"
@@ -4759,12 +4567,20 @@ items:
   - id: mariah-carey-fantasy
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Fantasy — Mariah Carey"
+    inBaseCatalog: false
     correctYear: 1995
     probability: 80
     wikimediaSearchHints: ["Mariah Carey Fantasy"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "6xkryXuiZU360Lngd4sx13"
     region: ["global"]
+    youtubeClips:
+      - videoId: "qq09UkPRdFY"
+        startSec: 25
+        endSec: 55
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: just-d-tre-gringos
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Tre gringos — Just D"

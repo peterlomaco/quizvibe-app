@@ -25,7 +25,6 @@ items:
       - videoId: "e4sdQBmqnuA"
         startSec: 10
         endSec: 25
-        channelTitle: "Sony Pictures Releasing UK"
         notes: "Sony Pictures UK — officiell 2016-trailer. Red + Bomb + Chuck i fokus. Ej embed-blockerad."
 
   - id: steamboat-willie-1928
@@ -39,7 +38,6 @@ items:
       - videoId: "I5pG1wbRKOg"
         startSec: 0
         endSec: 30
-        channelTitle: "Did You Catch This?"
         notes: "4K-remaster av Steamboat Willie (public domain sedan jan 2024). Ikononisk öppning med Mickey som visslar på ångbåten."
 
   - id: mickeys-trailer-1938
@@ -70,7 +68,6 @@ items:
       - videoId: "SAoLpLXvGN0"
         startSec: 10
         endSec: 25
-        channelTitle: "Disney UK"
         notes: "Disney UK officiell Blu-ray-trailer — spagetti-scen + hundar etablerade."
 
   - id: shrek-2001
@@ -91,7 +88,6 @@ items:
       - videoId: "s9nVUOP3Oik"
         startSec: 10
         endSec: 25
-        channelTitle: "Dreamworks"
         notes: "DreamWorks officiell trailer (1:48) — Shrek + Åsnon i träsket. Allsvars DreamWorks-kanal."
 
   # === 5 extra animerade filmer ===
@@ -107,7 +103,6 @@ items:
       - videoId: "YgNx5J0SROE"
         startSec: 5
         endSec: 20
-        channelTitle: "Disney UK"
         notes: "Disney UK officiell Diamond Edition-trailer — Bambi i skogen, klassisk Disney-estetik."
 
   - id: finding-nemo
@@ -126,7 +121,6 @@ items:
       - videoId: "6fHR58bSwpg"
         startSec: 20
         endSec: 35
-        channelTitle: "Saskia Rice"
         notes: "Teatral 2003-trailer — Nemo + Marlin + undervattensvärlden etableras."
 
   - id: aladdin-1992
@@ -140,7 +134,6 @@ items:
       - videoId: "GacgWYqL-Bc"
         startSec: 10
         endSec: 40
-        channelTitle: "Marcus R"
         notes: "Peter-kurerad 2026-08-27. Ersatte XBrfbWtmvWs vars titel hade 1992 vid tecken 9 av 53 = spoiler. Svenskt tal."
     region: ["sweden"]
   - id: mulan-1998
@@ -159,7 +152,6 @@ items:
       - videoId: "sRtZaSkBp58"
         startSec: 10
         endSec: 25
-        channelTitle: "Allen Theatres Inc"
         notes: "Original 1998 teatral trailer — Mulan som krigare + Make a Man Out of You-känsla."
 
   - id: tarzan-1999
@@ -184,7 +176,6 @@ items:
       - videoId: "CzvH6_e2a-U"
         startSec: 10
         endSec: 25
-        channelTitle: "Zero Media"
         notes: "Scen: Judy Hopps anländer till Zootopia — Try Everything (Shakira) i bakgrunden. HD trailer."
 
   # === Tillägg 2026-09-11 (Peters Film.xlsx) ===
@@ -200,7 +191,6 @@ items:
       - videoId: "nSgngZ9CpTM"
         startSec: 0
         endSec: 30
-        channelTitle: "Ika1rutan"
         notes: "Peter-kurerad 2026-09-11 (Film.xlsx). Svensk scen 'The Silly Song (Swedish)'. Ingen ar-spoiler i titeln. Privat kanal — hog takedown-/embed-block-risk, kontrollera nightly-validate."
 
   - id: toy-story-1995
@@ -215,7 +205,6 @@ items:
       - videoId: "CxwTLktovTU"
         startSec: 20
         endSec: 50
-        channelTitle: "Disney Plus"
         notes: "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Disney+ 'Toy Story | Original Trailer' — ingen ar-spoiler."
 
   - id: beauty-and-the-beast-1991
@@ -229,7 +218,6 @@ items:
       - videoId: "gz4iE2kzgyg"
         startSec: 21
         endSec: 51
-        channelTitle: "Bella Y Bestia Son"
         notes: "Peter-kurerad 2026-09-11 (Film.xlsx). VARNING: titeln 'Skönheten och odjuret: Trailer (2010)' visar '2010' (svensk aterutgivning) men RATT SVAR ar 1991 (originalfilmen, animerad) per ar-policy — en spelare som laser titeln kan svara fel. VERIFIERA i spelaren; byt klipp om '2010' syns."
 
   # === Tillagg 2026-09-21 (Peters Film.xlsx rad 372-375) — globala animerade ===
@@ -250,7 +238,6 @@ items:
       - videoId: "NRc-ze7Wrxw"
         startSec: 8
         endSec: 38
-        channelTitle: "Universal Kids"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 372). startSec 8 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: ice-age-2002
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -264,7 +251,6 @@ items:
       - videoId: "wjdqn9r4thg"
         startSec: 0
         endSec: 30
-        channelTitle: "TrailersPlaygroundHD"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 373). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: trolls-2016
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -278,7 +264,6 @@ items:
       - videoId: "xyjm5VQ11TQ"
         startSec: 0
         endSec: 30
-        channelTitle: "Universal Kids"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 374). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
   - id: sing-2016
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -292,5 +277,4 @@ items:
       - videoId: "SH5N44b5Rrw"
         startSec: 5
         endSec: 35
-        channelTitle: "Universal Pictures At Home"
         notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 375). startSec 5 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."

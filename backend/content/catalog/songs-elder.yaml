@@ -49,7 +49,6 @@ items:
       - videoId: "h02OmcR-be4"
         startSec: 30
         endSec: 45
-        channelTitle: "Music Video Vault"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
   - id: ethel-waters-stormy-weather
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -64,7 +63,6 @@ items:
       - videoId: "dyo77R5ShTM"
         startSec: 30
         endSec: 45
-        channelTitle: "American Musical Theater Archives"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
   - id: cole-porter-anything-goes
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -78,7 +76,6 @@ items:
       - videoId: "3zFBAEj7kdA"
         startSec: 30
         endSec: 45
-        channelTitle: "Cole Porter - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (2)."
     region: ["unknown-region"]
   - id: fred-astaire-cheek-to-cheek
@@ -131,7 +128,6 @@ items:
       - videoId: "7vMTZBVBkPU"
         startSec: 5
         endSec: 20
-        channelTitle: "Glenn Miller Orchestra - Topic"
         notes: "Officiell album-audio via YouTube Topic. Iconic swing-intro."
     region: ["unknown-region"]
   - id: glenn-miller-chattanooga-choo-choo
@@ -157,7 +153,6 @@ items:
       - videoId: "w7mz91nTF40"
         startSec: 30
         endSec: 45
-        channelTitle: "Bing Crosby - Topic"
         notes: "Officiell album-audio via YouTube Topic. Refrängområde."
     region: ["unknown-region"]
   - id: dooley-wilson-as-time-goes-by
@@ -182,7 +177,6 @@ items:
       - videoId: "BEnBcm3QIfs"
         startSec: 30
         endSec: 45
-        channelTitle: "Classic Mood Experience"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
   - id: doris-day-sentimental-journey
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -197,7 +191,6 @@ items:
       - videoId: "IpQCROAHoU4"
         startSec: 30
         endSec: 45
-        channelTitle: "Doris Day - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
   - id: nat-king-cole-the-christmas-song
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -212,7 +205,6 @@ items:
       - videoId: "1Jp3XIqTR2w"
         startSec: 20
         endSec: 35
-        channelTitle: "Nat King Cole - Topic"
         notes: "Officiell album-audio via YouTube Topic. 'Chestnuts roasting'-vers."
     region: ["unknown-region"]
   - id: frank-sinatra-almost-like-being-in-love
@@ -228,7 +220,6 @@ items:
       - videoId: "zMRoByJI43Q"
         startSec: 30
         endSec: 45
-        channelTitle: "Micah Gwinn"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
   - id: nat-king-cole-nature-boy
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -242,7 +233,6 @@ items:
       - videoId: "D6NOJZpYp8c"
         startSec: 30
         endSec: 45
-        channelTitle: "시공초월노래 번역자 기뮤"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["unknown-region"]
   - id: perry-como-some-enchanted-evening
@@ -258,7 +248,6 @@ items:
       - videoId: "bltUKtRFdfY"
         startSec: 30
         endSec: 45
-        channelTitle: "Perry Como - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (2)."
   - id: nat-king-cole-mona-lisa
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -309,7 +298,6 @@ items:
       - videoId: "VsAlSuEG26A"
         startSec: 30
         endSec: 45
-        channelTitle: "OLD TAPES"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["global"]
   - id: chuck-berry-maybellene
@@ -334,7 +322,6 @@ items:
       - videoId: "ppMZxuZ1lLg"
         startSec: 15
         endSec: 30
-        channelTitle: "Elvis Presley - Topic"
         notes: "Officiell album-audio via YouTube Topic. Refrängområde."
     region: ["global"]
   - id: chuck-berry-johnny-b-goode
@@ -349,7 +336,6 @@ items:
       - videoId: "aKCt8ssC7cs"
         startSec: 30
         endSec: 45
-        channelTitle: "VisageClub80s"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["global"]
   - id: ray-charles-whatd-i-say
@@ -364,7 +350,6 @@ items:
       - videoId: "EPLZL4s_jtI"
         startSec: 30
         endSec: 45
-        channelTitle: "Classic Mood Experience"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["global"]
   - id: everly-brothers-cathys-clown
@@ -379,7 +364,6 @@ items:
       - videoId: "K8fcGgmUv_w"
         startSec: 30
         endSec: 45
-        channelTitle: "The Everly Brothers - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: ben-e-king-stand-by-me
@@ -395,7 +379,6 @@ items:
       - videoId: "dTd2ylacYNU"
         startSec: 30
         endSec: 45
-        channelTitle: "PRIMITIV RECORD"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["global"]
   - id: beach-boys-surfin-safari
@@ -410,7 +393,6 @@ items:
       - videoId: "tMnqV26Njxo"
         startSec: 30
         endSec: 45
-        channelTitle: "The Beach Boys - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (2)."
     region: ["global"]
   - id: beatles-she-loves-you
@@ -426,7 +408,6 @@ items:
       - videoId: "nGbWU8S3vzs"
         startSec: 10
         endSec: 25
-        channelTitle: "The Beatles - Topic"
         notes: "Officiell album-audio via YouTube Topic (Remastered 2009). 'Yeah yeah yeah'-hook."
     region: ["global"]
   - id: beatles-a-hard-days-night
@@ -441,7 +422,6 @@ items:
       - videoId: "zx2TFk0vh1I"
         startSec: 30
         endSec: 45
-        channelTitle: "The Beatles - Topic"
         notes: "Auto-curerad 2026-05-26 via batch-pick-clips. Top-scored kandidat (100)."
   # === Content-expansion 2026-05-29: fler ikoniska 50-60-tals-låtar ===
     region: ["global"]
@@ -457,7 +437,6 @@ items:
       - videoId: "eQ-U2kGDHSI"
         startSec: 28
         endSec: 43
-        channelTitle: "OLD TAPES"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (10)."
     region: ["nordic"]
   - id: buddy-holly-thatll-be-the-day
@@ -472,7 +451,6 @@ items:
       - videoId: "M4TfFTmITLo"
         startSec: 30
         endSec: 45
-        channelTitle: "Buddy Holly - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: ritchie-valens-la-bamba
@@ -488,7 +466,6 @@ items:
       - videoId: "BycLmWI97Nc"
         startSec: 30
         endSec: 45
-        channelTitle: "Ritchie Valens - Topic"
         notes: "Curerad 2026-05-29 — officiell single-version via YouTube Topic (1958 original, ej Los Lobos/film)."
     region: ["global"]
   - id: sam-cooke-a-change-is-gonna-come
@@ -503,7 +480,6 @@ items:
       - videoId: "Z5zDRtEC0x0"
         startSec: 30
         endSec: 45
-        channelTitle: "Sam Cooke - Topic"
         notes: "Curerad 2026-05-29 — officiell album-audio via YouTube Topic (Sam Cooke-originalet, ej Brian Owens-cover)."
     region: ["global"]
   - id: etta-james-at-last
@@ -519,7 +495,6 @@ items:
       - videoId: "cZag0E32is0"
         startSec: 30
         endSec: 45
-        channelTitle: "Etta James - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: ray-charles-georgia-on-my-mind
@@ -535,7 +510,6 @@ items:
       - videoId: "JJoRBtz1fHg"
         startSec: 30
         endSec: 45
-        channelTitle: "Ray Charles - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: roy-orbison-oh-pretty-woman
@@ -550,7 +524,6 @@ items:
       - videoId: "3KFvoDDs0XM"
         startSec: 30
         endSec: 45
-        channelTitle: "Roy Orbison - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: frank-sinatra-fly-me-to-the-moon
@@ -565,7 +538,6 @@ items:
       - videoId: "ZEcqHA7dbwM"
         startSec: 30
         endSec: 45
-        channelTitle: "Frank Sinatra - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: lill-babs-leva-livet
@@ -595,7 +567,6 @@ items:
       - videoId: "eMiA3xHLXVo"
         startSec: 0
         endSec: 30
-        channelTitle: "Lill-Babs - Topic"
         notes: "Officiell Topic-kanal. Studio 1964. Ersatte fan-upladdning (79kFl6Fe2fc)."
   # === Tillagg 2026-08-25 (Peters "YT och Spotify lista") ===
   - id: muddy-waters-mannish-boy
@@ -627,7 +598,6 @@ items:
       - videoId: "CL7t22rypew"
         startSec: 15
         endSec: 45
-        channelTitle: "themotownboy1"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: edith-piaf-la-vie-en-rose
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -643,5 +613,4 @@ items:
       - videoId: "-0KvBnIvTFs"
         startSec: 0
         endSec: 30
-        channelTitle: "Edith Piaf Officiel"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters rzeLynj1GYM ar SD OCH live; bytt till officiella studio-audion (HD) fran samma kanal. correctYear 1947 = singel-release (skriven 1945, inspelad 1946) per Wikipedia."

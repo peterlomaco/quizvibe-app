@@ -34,7 +34,6 @@ items:
       - videoId: "twW5slEK8wY"
         startSec: 0
         endSec: 30
-        channelTitle: "MusicVideoHero"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
   # My Heart Will Go On flyttad till songs-all.yaml (cross-gen-iconic) 2026-05-22.
   # 1998
@@ -51,7 +50,6 @@ items:
       - videoId: "nZXRV4MezEw"
         startSec: 0
         endSec: 237
-        channelTitle: "Cher"
     region: ["global"]
   - id: madonna-frozen
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -66,7 +64,6 @@ items:
       - videoId: "XS088Opj9o0"
         startSec: 0
         endSec: 329
-        channelTitle: "Madonna"
     region: ["global"]
   - id: petter-vinden-har-vant
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -96,7 +93,6 @@ items:
       - videoId: "bZlwFBnog7Q"
         startSec: 0
         endSec: 30
-        channelTitle: "MVIDEO4K"
         notes: "Peter-kurerad 2026-08-14. Videotitel verifierad: '[4K] Lou Bega - Mambo No. 5 (A Little Bit Of...) (Music Video)' — inget ar i titeln."
   - id: eiffel-65-blue
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -111,7 +107,6 @@ items:
       - videoId: "kyzIQKuSqBs"
         startSec: 0
         endSec: 220
-        channelTitle: "Eiffel 65 - Topic"
   # 2000
     region: ["global"]
   - id: britney-spears-oops-i-did-it-again
@@ -127,7 +122,6 @@ items:
       - videoId: "gmWlNI4Zl2s"
         startSec: 0
         endSec: 211
-        channelTitle: "Unique Sound"
     region: ["global"]
   - id: coldplay-yellow
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -142,7 +136,6 @@ items:
       - videoId: "yKNxeF4KMsY"
         startSec: 0
         endSec: 273
-        channelTitle: "Coldplay"
     region: ["global"]
   - id: dr-dre-the-next-episode
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -155,6 +148,12 @@ items:
     parentControlled: true
     spotifyTrackId: "4LwU4Vp6od3Sb08CsP99GC"
     # 2026-09-24: YT-klipp f0dkQGfha3A borttaget (14 min, ej studioversion). Spotify-only tills nytt officiellt klipp.
+    youtubeClips:
+      - videoId: "QZXc39hT8t4"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   # 2001
     region: ["global"]
   - id: lady-marmalade-2001
@@ -170,7 +169,6 @@ items:
       - videoId: "YMv3EGB9Uaw"
         startSec: 30
         endSec: 45
-        channelTitle: "MUSIC EVOLUTION"
         notes: "Official Video 4K 60fps remaster — HD-fix av tidigare SD-klipp 2026-05-22. Refrängområde."
     region: ["global"]
   - id: alicia-keys-fallin
@@ -186,7 +184,6 @@ items:
       - videoId: "abcZMQASXF8"
         startSec: 0
         endSec: 211
-        channelTitle: "Bussin"
   # 2002
     region: ["global"]
   - id: eminem-without-me
@@ -202,7 +199,6 @@ items:
       - videoId: "N9KSvSBfFYA"
         startSec: 0
         endSec: 291
-        channelTitle: "Solitude Songs"
     region: ["global"]
   - id: avril-lavigne-complicated
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -216,7 +212,6 @@ items:
       - videoId: "5eGbnVlRcRg"
         startSec: 0
         endSec: 244
-        channelTitle: "7clouds"
   # 2003
     region: ["global"]
   - id: 50-cent-in-da-club
@@ -233,7 +228,6 @@ items:
       - videoId: "_VXUiAJi5KY"
         startSec: 0
         endSec: 194
-        channelTitle: "50 Cent - Topic"
     region: ["global"]
   - id: sarek-genom-eld-och-vatten
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -248,7 +242,6 @@ items:
       - videoId: "ky3bbNq818w"
         startSec: 12
         endSec: 27
-        channelTitle: "Melodifestivalen Arkiv"
         notes: "Finalen Melodifestivalen 2003. Inget officiellt MV finns. Tillagd 2026-06-04."
   # 2004
   - id: usher-yeah
@@ -264,7 +257,6 @@ items:
       - videoId: "iCL04cxeMOE"
         startSec: 0
         endSec: 251
-        channelTitle: "7clouds"
     region: ["global"]
   - id: o-zone-dragostea-din-tei
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -280,7 +272,6 @@ items:
       - videoId: "3xx0s147Xj4"
         startSec: 0
         endSec: 224
-        channelTitle: "Lyrixa"
   # 2005
     region: ["europe"]
   - id: madonna-hung-up
@@ -296,7 +287,6 @@ items:
       - videoId: "EDwb9jOVRtU"
         startSec: 63
         endSec: 93
-        channelTitle: "Madonna"
     region: ["global"]
   - id: gorillaz-feel-good-inc
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -311,7 +301,6 @@ items:
       - videoId: "HyHNuVaZJ-k"
         startSec: 15
         endSec: 255
-        channelTitle: "Gorillaz"
   # 2006
     region: ["global"]
   - id: gnarls-barkley-crazy
@@ -326,7 +315,6 @@ items:
       - videoId: "-N4jf6rtyuw"
         startSec: 0
         endSec: 181
-        channelTitle: "Gnarls Barkley Official"
     region: ["global"]
   - id: shakira-hips-dont-lie
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -341,7 +329,6 @@ items:
       - videoId: "X8k1FVqtojU"
         startSec: 0
         endSec: 30
-        channelTitle: "Mix Sabrosura"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
   # 2007
     region: ["global"]
@@ -361,7 +348,6 @@ items:
         # langden och flaggades DEAD av youtube-validate. Runtime ignorerar endSec
         # (klippet spelar anda klart), men vardet maste vara <= langden for att passera.
         endSec: 265
-        channelTitle: "Pillow"
     region: ["global"]
   - id: timbaland-onerepublic-apologize
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -376,7 +362,6 @@ items:
       - videoId: "xTjwTbnX_EA"
         startSec: 15
         endSec: 45
-        channelTitle: "Lost Panda"
   # 2008
     region: ["global"]
   - id: coldplay-viva-la-vida
@@ -392,7 +377,6 @@ items:
       - videoId: "dvgZkm1xWPE"
         startSec: 0
         endSec: 243
-        channelTitle: "Coldplay"
     region: ["global"]
   - id: katy-perry-i-kissed-a-girl
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -407,7 +391,6 @@ items:
       - videoId: "usvTbqTHwyw"
         startSec: 0
         endSec: 180
-        channelTitle: "Katy Perry - Topic"
   # 2009
     region: ["global"]
   - id: lady-gaga-bad-romance
@@ -422,7 +405,6 @@ items:
       - videoId: "TTOPBQhrvtQ"
         startSec: 0
         endSec: 293
-        channelTitle: "7clouds"
     region: ["global"]
   - id: black-eyed-peas-i-gotta-feeling
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -437,12 +419,10 @@ items:
       - videoId: "uSD4vsh1zDA"
         startSec: 30
         endSec: 60
-        channelTitle: "BlackEyedPeasVEVO"
         notes: "Peter-kurerad 2026-08-27. Ersatte Topic-klippet OIPmhkzN2ug. Officiella musikvideon. startSec 30 angiven av Peter."
       - videoId: "ipii7KbbJLY"
         startSec: 15
         endSec: 45
-        channelTitle: "Popular Music"
         notes: "Peter-kurerad 2026-08-27. Ersatte Topic-klippet OIPmhkzN2ug. Lyrics-version. startSec 15 angiven av Peter."
   # 2010
     region: ["global"]
@@ -460,12 +440,10 @@ items:
       - videoId: "Ntn1-SocNiY"
         startSec: 5
         endSec: 35
-        channelTitle: "shakiraVEVO"
         notes: "Peter-kurerad 2026-08-27. Officiella Vevo-videon, startSec 5 angiven av Peter. Ligger FORST for att pickMediaSource alltid valjer youtubeClips[0]; lyrics-klippet czWcyZRAMtk behalls som andra post pa Peters begaran men spelas inte."
       - videoId: "czWcyZRAMtk"
         startSec: 0
         endSec: 202
-        channelTitle: "7clouds"
     region: ["global"]
   - id: eminem-rihanna-love-the-way-you-lie
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -480,7 +458,6 @@ items:
       - videoId: "RnkShwdXfyc"
         startSec: 0
         endSec: 264
-        channelTitle: "Eminem - Topic"
     region: ["global"]
   - id: timoteij-kom
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -495,7 +472,6 @@ items:
       - videoId: "wy2NXJHCFao"
         startSec: 8
         endSec: 23
-        channelTitle: "Uaum"
         notes: "Musikvideo. Inget officiellt MV finns. Tillagd 2026-06-04."
   # 2011
 # Someone Like You flyttad till songs-all.yaml (cross-gen-iconic) 2026-05-22.
@@ -512,7 +488,6 @@ items:
       - videoId: "yMsKK0zNT_4"
         startSec: 5
         endSec: 35
-        channelTitle: "Kontor.TV"
   # 2012
     region: ["global"]
   - id: psy-gangnam-style
@@ -527,7 +502,6 @@ items:
       - videoId: "9bZkp7q19f0"
         startSec: 0
         endSec: 253
-        channelTitle: "officialpsy"
     region: ["global"]
   - id: carly-rae-jepsen-call-me-maybe
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -542,7 +516,6 @@ items:
       - videoId: "fWNaR-rxAic"
         startSec: 0
         endSec: 30
-        channelTitle: "CarlyRaeJepsenVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Ersatte reuploaden 47EG91_XHic (Unique Vibes) med officiella Vevo-klippet."
   # === Content-expansion 2026-05-29: fler ikoniska 00-10-tals-låtar ===
     region: ["global"]
@@ -559,7 +532,6 @@ items:
       - videoId: "0J2QdDbelmY"
         startSec: 30
         endSec: 45
-        channelTitle: "The White Stripes"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["europe"]
   - id: outkast-hey-ya
@@ -575,7 +547,6 @@ items:
       - videoId: "_pYHJWd_yto"
         startSec: 68
         endSec: 83
-        channelTitle: "MASTER RJ"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: the-killers-mr-brightside
@@ -590,7 +561,6 @@ items:
       - videoId: "yVLRhZiZ5Wc"
         startSec: 30
         endSec: 45
-        channelTitle: "Rock Preservation Society"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: adele-rolling-in-the-deep
@@ -606,7 +576,6 @@ items:
       - videoId: "rYEDA3JcQqw"
         startSec: 30
         endSec: 45
-        channelTitle: "Adele"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: lmfao-party-rock-anthem
@@ -617,13 +586,11 @@ items:
     wikimediaSearchHints: ["LMFAO Party Rock Anthem 2011"]
     answerMethods: ["timeline"]
     spotifyTrackId: "1ve0SgTZkv3wdggJLqtBYU"
-    inBaseCatalog: false
     genrePackages: ["Disco & Pop"]
     youtubeClips:
       - videoId: "XD96scj1kd8"
         startSec: 30
         endSec: 45
-        channelTitle: "Musikmix Germany"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: gotye-somebody-that-i-used-to-know
@@ -639,7 +606,6 @@ items:
       - videoId: "8UVNT4wvIGY"
         startSec: 90
         endSec: 105
-        channelTitle: "Gotye"
         notes: "Auto-curerad 2026-05-28 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: coldplay-the-scientist
@@ -655,7 +621,6 @@ items:
       - videoId: "RB-RcX5DS5A"
         startSec: 30
         endSec: 45
-        channelTitle: "Coldplay"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (13)."
     region: ["global"]
   - id: robyn-dancing-on-my-own
@@ -671,7 +636,6 @@ items:
       - videoId: "J294A-R1Cjk"
         startSec: 30
         endSec: 45
-        channelTitle: "Embassy One"
         notes: "Officiell MV via Embassy One (Robyns label). Ersätter Topic-versionen (statisk albumkonst)."
     region: ["nordic"]
   - id: swedish-house-mafia-dont-you-worry-child
@@ -687,7 +651,6 @@ items:
       - videoId: "02Qa5PH0tZY"
         startSec: 0
         endSec: 30
-        channelTitle: "Aernoron"
         notes: "Peter-kurerad 2026-08-25 ur Peters YT- och Spotify-lista."
     region: ["global"]
   - id: eric-prydz-call-on-me
@@ -700,13 +663,11 @@ items:
     spotifyTrackId: "1As4KC3YYpu89aBt7EqL2m"
     region: ["europe"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     parentControlled: true
     youtubeClips:
       - videoId: "qetW6R9Jxs4"
         startSec: 6
         endSec: 45
-        channelTitle: "Eric Prydz"
         notes: "Peter-bytt 2026-08-28 (officiella musikvideon). parentControlled pga aerobics-motivet."
   - id: loreen-euphoria
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -721,12 +682,10 @@ items:
       - videoId: "Pfo-8z86x80"
         startSec: 7
         endSec: 37
-        channelTitle: "Eurovision Song Contest"
         notes: "Peter-kurerad 2026-08-27. Ersatte Topic-klippet chK8XTtqEJI. ESC-finalen. startSec 7 angiven av Peter. Titeln har '2012' vid tecken 76 av 80 - bor kapas bort i spelaren, men VERIFIERA."
       - videoId: "bGVldEkd06o"
         startSec: 2
         endSec: 32
-        channelTitle: "Lovemusic187"
         notes: "Peter-kurerad 2026-08-27. Ersatte Topic-klippet chK8XTtqEJI. Lyrics-version. startSec 2 angiven av Peter. Peters egna _v9iT4SZPT8 SPOILAR: titeln ar 49 tecken med '2012' vid tecken 45 = fullt synligt. Detta klipp har ren titel."
     genrePackages: ["Eurovision", "Melodifestivalen"]
   - id: beyonce-single-ladies
@@ -741,12 +700,10 @@ items:
       - videoId: "4m1EFMoRFvY"
         startSec: 0
         endSec: 30
-        channelTitle: "BeyoncéVEVO"
         notes: "Peter-kurerad 2026-08-27. Officiella videon. Ingen startSec angiven av Peter."
       - videoId: "9WBCFGJM6no"
         startSec: 5
         endSec: 35
-        channelTitle: "GlyphoricVibes"
         notes: "Peter-kurerad 2026-08-27. Lyrics. startSec 5 angiven av Peter."
     genrePackages: ["Disco & Pop"]
     region: ["global"]
@@ -763,7 +720,6 @@ items:
       - videoId: "LjhCEhWiKXk"
         startSec: 30
         endSec: 45
-        channelTitle: "Bruno Mars"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["global"]
   - id: bon-jovi-its-my-life
@@ -779,7 +735,6 @@ items:
       - videoId: "bY3vXr7fm8k"
         startSec: 30
         endSec: 45
-        channelTitle: "Jon Bon Jovi - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: veronica-maggio-jag-kommer
@@ -795,7 +750,6 @@ items:
       - videoId: "VjZwz3yxS9I"
         startSec: 40
         endSec: 55
-        channelTitle: "Veronica Maggio - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
   - id: the-hives-hate-to-say
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -806,6 +760,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6xxXrNJnnsQNLdgNk8S4y8" # bytt 2026-07-18 — gamla ID:t 404:ade (track borttagen/relinkad av Spotify)
     region: ["nordic"]
+    youtubeClips:
+      - videoId: "Uz1Jwyxd4tE"
+        startSec: 6
+        endSec: 36
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: timbuktu-alla-vill-till-himlen
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Alla vill till himlen — Timbuktu"
@@ -817,7 +777,6 @@ items:
       - videoId: "6cdxVmMFN-E"
         startSec: 30
         endSec: 45
-        channelTitle: "Timbuktu - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
   - id: robyn-with-every-heartbeat
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -846,7 +805,6 @@ items:
       - videoId: "bESGLojNYSo"
         startSec: 30
         endSec: 60
-        channelTitle: "LadyGagaVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Ersatte Topic-audion oG-4Uvhm4lI med officiella musikvideon."
     region: ["global"]
   - id: mando-diao-dance-with-somebody
@@ -859,11 +817,10 @@ items:
     genrePackages: ["Disco & Pop"]
     spotifyTrackId: "28qkNp9shSV8AQrBwxZf48"
     youtubeClips:
-      - videoId: "B3SSPURxGJ0"
-        startSec: 30
-        endSec: 45
-        channelTitle: "Mando Diao - Topic"
-        notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
+      - videoId: "qkyRHRIvoGo"
+        startSec: 3
+        endSec: 33
+        notes: "Peter-kurerad 2026-12-07. Officiell video (ersatte Topic-klippet B3SSPURxGJ0)."
   - id: rihanna-diamonds
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Diamonds — Rihanna"
@@ -876,7 +833,6 @@ items:
       - videoId: "LyKYV_7vs6k"
         startSec: 48
         endSec: 68
-        channelTitle: "PremiunMusicHD"
     spotifyTrackId: "1z9kQ14XBSN0r2v6fx4IdG"
     region: ["global"]
   - id: first-aid-kit-emmylou
@@ -892,7 +848,6 @@ items:
       - videoId: "nPWrX9PJAOs"
         startSec: 30
         endSec: 45
-        channelTitle: "First Aid Kit"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (18)."
     region: ["nordic"]
   - id: icona-pop-i-love-it
@@ -908,12 +863,10 @@ items:
       - videoId: "UxxajLWwzqY"
         startSec: 19
         endSec: 49
-        channelTitle: "Icona Pop"
         notes: "Peter-kurerad 2026-08-27. Officiella videon. startSec 19 angiven av Peter."
       - videoId: "RGlo-GuCKFg"
         startSec: 0
         endSec: 30
-        channelTitle: "GIRLS FOR MUSIC"
         notes: "Peter-kurerad 2026-08-27. Lyrics. startSec 0 angiven av Peter. Ersatte JKko13wVxE8 (min ersattning for Peters MZm-vC9CBe4 som inte gick att badda in)."
     region: ["global"]
   - id: jill-johnson-karleken-ar
@@ -928,7 +881,6 @@ items:
       - videoId: "nMrluZPFMZs"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1998 vinnare."
     genrePackages: ["Eurovision", "Melodifestivalen"]
   - id: charlotte-nilsson-tusen-och-en-natt
@@ -939,12 +891,10 @@ items:
     wikimediaSearchHints: ["Charlotte Nilsson Take Me To Your Heaven Eurovision 1999"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6JIwvW8ioos5KFp0Q0mS3Y"
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "a0cERXG3m90"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 1999 vinnare, ESC-vinnare 1999. ESC-version på engelska (Take Me To Your Heaven)."
     genrePackages: ["Eurovision", "Melodifestivalen", "100% in swedish"]
     region: ["nordic"]
@@ -960,7 +910,6 @@ items:
       - videoId: "ZgPzU2Nlonw"
         startSec: 30
         endSec: 45
-        channelTitle: "Melodifestivalen"
         notes: "Melodifestivalen 2000 vinnare."
     genrePackages: ["Eurovision", "Melodifestivalen"]
   - id: lena-philipsson-det-gor-ont
@@ -989,7 +938,6 @@ items:
       - videoId: "YbZjSdSNCiw"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 2005 vinnare. ESC 2005 performance."
     genrePackages: ["Melodifestivalen"]
   - id: carola-evighet
@@ -1004,7 +952,6 @@ items:
       - videoId: "m9ghEC3wiIc"
         startSec: 30
         endSec: 45
-        channelTitle: "Melodifestivalen"
         notes: "Melodifestivalen 2006 vinnare."
     genrePackages: ["Melodifestivalen", "100% in swedish"]
   - id: the-ark-the-worrying-kind
@@ -1019,7 +966,6 @@ items:
       - videoId: "r02Lg8JIco0"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 2007 vinnare. ESC 2007 performance."
     genrePackages: ["Melodifestivalen"]
     region: ["nordic"]
@@ -1035,7 +981,6 @@ items:
       - videoId: "x_iSoluR53U"
         startSec: 3
         endSec: 33
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 2008 vinnare. ESC 2008 performance."
     genrePackages: ["Eurovision", "Melodifestivalen"]
   - id: malena-ernman-la-voix
@@ -1050,7 +995,6 @@ items:
       - videoId: "xE9Pl3mqRbo"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "Melodifestivalen 2009 vinnare. ESC 2009 performance."
     genrePackages: ["Eurovision", "Melodifestivalen"]
     region: ["europe"]
@@ -1067,7 +1011,6 @@ items:
       - videoId: "OTRcAg6VxU4"
         startSec: 30
         endSec: 45
-        channelTitle: "Anakina_Skywalker"
         notes: "Melodifestivalen 2010 vinnare."
     genrePackages: ["Eurovision", "Melodifestivalen"]
   - id: eric-saade-popular
@@ -1078,12 +1021,10 @@ items:
     wikimediaSearchHints: ["Eric Saade Popular Eurovision 2011"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6qOZqzzmFBu8nyAA7qOVWZ"
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "g_67DS2j9hs"
         startSec: 35
         endSec: 50
-        channelTitle: "Eric Saade"
         notes: "Melodifestivalen 2011 vinnare. Officiell music video (Director's Cut)."
     genrePackages: ["Eurovision", "Melodifestivalen"]
     region: ["europe"]
@@ -1098,12 +1039,10 @@ items:
     spotifyTrackId: "7jxGRU3EH0QveYx4bD32i7"
     youtubeClips:
       - videoId: "KwLBCKA5-ls"
-        startSec: 5
-        endSec: 20
-        channelTitle: "Eurovision Song Contest"
+        startSec: 8
+        endSec: 38
         notes: "ESC 1997 vinnare — Storbritannien."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: dana-international-diva
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1117,10 +1056,8 @@ items:
       - videoId: "4No1oClTp_E"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 1998 vinnare — Israel."
     genrePackages: ["Eurovision"]
-    inBaseCatalog: false
     region: ["europe"]
   - id: olsen-brothers-fly-on-wings-of-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1134,7 +1071,6 @@ items:
       - videoId: "JF8fkHK0AWs"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2000 vinnare — Danmark."
     genrePackages: ["Eurovision"]
     region: ["europe"]
@@ -1149,7 +1085,6 @@ items:
       - videoId: "92TSUlqzFi8"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2001 vinnare — Estland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1179,7 +1114,6 @@ items:
       - videoId: "j0_QrKnqd5E"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2003 vinnare — Turkiet."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1196,7 +1130,6 @@ items:
       - videoId: "MTLmoV0E_6c"
         startSec: 50
         endSec: 65
-        channelTitle: "Ruslana"
         notes: "ESC 2004 vinnare — Ukraina. Officiell remastered MV."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1211,9 +1144,8 @@ items:
     spotifyTrackId: "6LkCvCc9oFoLDv4DLhzTox"
     youtubeClips:
       - videoId: "rcOwvZ26KFQ"
-        startSec: 5
-        endSec: 20
-        channelTitle: "Eurovision Song Contest"
+        startSec: 10
+        endSec: 40
         notes: "ESC 2005 vinnare — Grekland."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1230,7 +1162,6 @@ items:
       - videoId: "gAh9NRGNhUU"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2006 vinnare — Finland."
     genrePackages: ["Eurovision"]
     region: ["nordic"]
@@ -1247,7 +1178,6 @@ items:
       - videoId: "Kbi08wfT7mA"
         startSec: 30
         endSec: 45
-        channelTitle: "Marija Šerifović"
         notes: "ESC 2007 vinnare — Serbien. Officiell music video."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1264,7 +1194,6 @@ items:
       - videoId: "WXwgZL4zx9o"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2009 vinnare — Norge."
     region: ["europe"]
   - id: lena-satellite
@@ -1279,7 +1208,6 @@ items:
       - videoId: "8QSgNM9yNjo"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2010 vinnare — Tyskland. Officiell music video."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1296,7 +1224,6 @@ items:
       - videoId: "3Vk4HYUatv8"
         startSec: 5
         endSec: 20
-        channelTitle: "Eurovision Song Contest"
         notes: "ESC 2011 vinnare — Azerbajdzjan. Officiell music video."
     genrePackages: ["Eurovision"]
     inBaseCatalog: false
@@ -1314,7 +1241,6 @@ items:
       - videoId: "Bc-qN5hO8OM"
         startSec: 0
         endSec: 30
-        channelTitle: "Barbados - Topic"
         notes: "Officiell Topic-kanal. Studio 2000. Ersatte fan-uppladdning (7ZYGyCPVwo4)."
   - id: kapten-rod-nar-solen-gar-ner
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1357,7 +1283,6 @@ items:
       - videoId: "iUfaW-Utn8Y"
         startSec: 46
         endSec: 76
-        channelTitle: "MASTER RJ"
         notes: "Peter-kurerad 2026-08-12. ⚠ MASTER RJ är SAMMA re-upload-kanal vars klipp (TJLAJWSEd6U, Thriller) blev region-blockerat i 249 länder inkl. SE 2026-08-10. Spelbar i SE 2026-08-12, men kanalen har redan fallerat en gång — prioritera officiellt ersättningsklipp."
     notes: "correctYear = albumet Backstreet's Back / singeln, bada aug 1997."
   - id: bellini-samba-de-janeiro
@@ -1373,7 +1298,6 @@ items:
       - videoId: "oKx1NuRqpeM"
         startSec: 0
         endSec: 30
-        channelTitle: "Bellini_Music_Official"
         notes: "Officiell artist-kanal Bellini_Music_Official."
     region: ["global"]
   - id: rolandz-jajamen
@@ -1404,7 +1328,6 @@ items:
       - videoId: "TzKgojZqO5Y"
         startSec: 50
         endSec: 65
-        channelTitle: "Hadise"
         notes: "Official music video. ESC 2009 Turkey entry."
   - id: southside-spinners-luvstruck
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1420,7 +1343,6 @@ items:
       - videoId: "FOfXUmOiUDg"
         startSec: 0
         endSec: 30
-        channelTitle: "Southside Spinners"
         notes: "Official video 2000."
     region: ["global"]
   - id: antique-die-for-you
@@ -1436,12 +1358,10 @@ items:
       - videoId: "VVLfuW3KiLY"
         startSec: 0
         endSec: 30
-        channelTitle: "Antique"
         notes: "Official music video. ESC 2001 Greece entry (3rd place)."
       - videoId: "VVLfuW3KiLY"
         startSec: 0
         endSec: 15
-    inBaseCatalog: false
   - id: eminem-my-name-is
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "My Name Is — Eminem"
@@ -1475,7 +1395,6 @@ items:
       - videoId: "EUVo8epKwv0"
         startSec: 10
         endSec: 30
-        channelTitle: "OutKast"
         notes: "Official music video."
   # Rättad 2026-08-19 (spotify-identity-audit): itemet hette "Frågorna om när"
   # (2001) — en låt som inte finns. spotifyTrackId:t pekade hela tiden på hennes
@@ -1532,7 +1451,6 @@ items:
       - videoId: "cUmX8n_4W-Y"
         startSec: 0
         endSec: 30
-        channelTitle: "Jay-Z"
         notes: "Official music video."
   # === Tillägg 2026-08-11 (Peters lista) ===
   # Flyttad hit från songs-millennials.yaml 2026-08-11: correctYear rättat
@@ -1552,7 +1470,6 @@ items:
       - videoId: "HJXsv1UIDmQ"
         startSec: 30
         endSec: 45
-        channelTitle: "Kent - Topic"
         notes: "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
   - id: kent-om-du-var-har
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1567,7 +1484,6 @@ items:
       - videoId: "gicVQ52huT0"
         startSec: 0
         endSec: 30
-        channelTitle: "kentchannel"
         notes: "Bandets egen kanal. Peter-kurerad 2026-08-11."
   - id: the-verve-bitter-sweet-symphony
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1581,7 +1497,6 @@ items:
       - videoId: "F2fGReDlQa0"
         startSec: 0
         endSec: 30
-        channelTitle: "Frank Rovers"
         notes: "Peter-kurerad 2026-08-11. OBS: re-upload, inte officiell VEVO-kanal - hogre takedown-risk, nightly autofix-cron plockar upp om den forsvinner."
     region: ["global"]
   - id: bryan-adams-when-youre-gone
@@ -1679,7 +1594,6 @@ items:
       - videoId: "ikDPvDInr00"
         startSec: 0
         endSec: 30
-        channelTitle: "MVIDEO4K"
         notes: "Ersatte Peters lank UxQ7PAerVdE 2026-08-14: samma officiella video men SD (HD-gaten flaggade den). Detta ar 4K-uppladdningen, titel '[4K] Ricky Martin - Livin' La Vida Loca (Music Video)' — inget ar i titeln. Samma kanal som lou-bega-mambo-no-5."
     notes: "correctYear = singeln (mars 1999), fore albumet Ricky Martin (maj 1999)."
   # === Tillagg 2026-08-25 (Peters "YT och Spotify lista") ===
@@ -1697,7 +1611,6 @@ items:
       - videoId: "RVnsoTsG1Rg"
         startSec: 30
         endSec: 60
-        channelTitle: "MrWeiird"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: david-guetta-gettin-over-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1713,7 +1626,6 @@ items:
       - videoId: "hWjrMTWXH28"
         startSec: 8
         endSec: 38
-        channelTitle: "David Guetta"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: kent-utan-dina-andetag
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1729,7 +1641,6 @@ items:
       - videoId: "Q-qnIk9Oxlg"
         startSec: 0
         endSec: 30
-        channelTitle: "7clouds Sweden"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: alexia-uh-la-la-la
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1745,7 +1656,6 @@ items:
       - videoId: "alFj9cBDWH0"
         startSec: 0
         endSec: 30
-        channelTitle: "SuperGhostkiller"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: alex-gaudino-destination-calabria
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1761,7 +1671,6 @@ items:
       - videoId: "Kq4OtRsdXls"
         startSec: 0
         endSec: 30
-        channelTitle: "Time Records"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: benny-benassi-satisfaction
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1773,13 +1682,11 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7rEzGBZtkLMWEV91aKt4v1"
     parentControlled: true
-    inBaseCatalog: false
     genrePackages: ["Dance Music"]
     youtubeClips:
       - videoId: "y4gm5MdWg3M"
         startSec: 0
         endSec: 30
-        channelTitle: "ollmake"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: vengaboys-boom-boom-boom-boom
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1795,7 +1702,6 @@ items:
       - videoId: "llyiQ4I-mcQ"
         startSec: 0
         endSec: 30
-        channelTitle: "Vengaboys"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: lenny-kravitz-fly-away
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1811,7 +1717,6 @@ items:
       - videoId: "EvuL5jyCHOw"
         startSec: 0
         endSec: 30
-        channelTitle: "LennyKravitzVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: enrique-iglesias-bailamos
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1826,7 +1731,6 @@ items:
       - videoId: "bJE308E1gTk"
         startSec: 15
         endSec: 45
-        channelTitle: "Enrique Iglesias"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: david-tavare-summerlove
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1842,7 +1746,6 @@ items:
       - videoId: "hs2M85CqZVQ"
         startSec: 0
         endSec: 30
-        channelTitle: "rdsmusiclabel"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: justin-bieber-beauty-and-a-beat
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1858,7 +1761,6 @@ items:
       - videoId: "l8hIx9AceOw"
         startSec: 40
         endSec: 70
-        channelTitle: "TopMusicVidsWeekly"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: yves-larock-rise-up
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1874,7 +1776,6 @@ items:
       - videoId: "zwcmZ0mGQno"
         startSec: 0
         endSec: 30
-        channelTitle: "Energy TV"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: kate-ryan-ella-elle-la
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1890,7 +1791,6 @@ items:
       - videoId: "hdJN0ss7jA0"
         startSec: 0
         endSec: 30
-        channelTitle: "Kate Ryan"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: kate-ryan-desenchantee
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1906,7 +1806,6 @@ items:
       - videoId: "f_vyYpNDXkI"
         startSec: 0
         endSec: 30
-        channelTitle: "Tuga93"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: kate-ryan-voyage-voyage
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1922,7 +1821,6 @@ items:
       - videoId: "XT9IDo-vF5k"
         startSec: 0
         endSec: 30
-        channelTitle: "Kate Ryan"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   # === Tillagg 2026-08-25 (Peters YT-lista, omgang 2) ===
   - id: bruno-mars-the-lazy-song
@@ -1939,7 +1837,6 @@ items:
       - videoId: "fLexgOxsZu0"
         startSec: 0
         endSec: 30
-        channelTitle: "Bruno Mars"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear = albumet Doo-Wops & Hooligans (okt 2010), inte singeln feb 2011."
   - id: maroon-5-moves-like-jagger
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1955,7 +1852,6 @@ items:
       - videoId: "iEPTlhBmwRg"
         startSec: 60
         endSec: 90
-        channelTitle: "Maroon5VEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 60 angiven av Peter - videon ar 4:39 mot latens 3:21 och oppnar med intervjuklipp."
   - id: katy-perry-firework
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1971,7 +1867,6 @@ items:
       - videoId: "QGJuMBdaqIw"
         startSec: 10
         endSec: 40
-        channelTitle: "KatyPerryVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 10 angiven av Peter."
   - id: jessie-j-domino
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -1987,7 +1882,6 @@ items:
       - videoId: "UJtB55MaoD0"
         startSec: 0
         endSec: 30
-        channelTitle: "JessieJVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: david-guetta-when-love-takes-over
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2003,7 +1897,6 @@ items:
       - videoId: "w74lkrIWebs"
         startSec: 0
         endSec: 30
-        channelTitle: "virginrecords"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters ID zudbz4hOcbc (Guettas egen 2009-upload) ar SD; bytt till skivbolagets HD-upload."
   - id: daft-punk-around-the-world
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2019,7 +1912,6 @@ items:
       - videoId: "K0HSD_i2DvA"
         startSec: 0
         endSec: 30
-        channelTitle: "Daft Punk"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Remastrad officiell musikvideo."
   - id: scooter-how-much-is-the-fish
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2034,7 +1926,6 @@ items:
       - videoId: "0IDOUiQj5hY"
         startSec: 0
         endSec: 30
-        channelTitle: "Scooter - Topic"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters cbB3iGRHtqA (Scooters egen upload) ar SD; bytt till Topic-kanalens HD-audio."
     genrePackages: ["sport", "Dance Music"]
   - id: anastacia-left-outside-alone
@@ -2051,7 +1942,6 @@ items:
       - videoId: "C-M_ufrvbro"
         startSec: 0
         endSec: 30
-        channelTitle: "Anastacia - Topic"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Peters uzR5jM9UeJA (AnastaciaVEVO) ar SD; ingen officiell HD-video finns. Topic-radioversionen anvand. OBS: undvik Symphonic Revolution-klippet - det ar en 2023 nyinspelning, fel version for en arsfraga."
   - id: backstreet-boys-i-want-it-that-way
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2067,7 +1957,6 @@ items:
       - videoId: "4fndeDfaWCg"
         startSec: 0
         endSec: 30
-        channelTitle: "BackstreetBoysVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: shania-twain-man-i-feel-like-a-woman
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2083,7 +1972,6 @@ items:
       - videoId: "ZJL4UGSbeFg"
         startSec: 0
         endSec: 30
-        channelTitle: "ShaniaTwainVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1997 = albumet Come On Over (nov 1997). GRANSFALL: singeln kom forst mars 1999, sa manga spelare gissar 1999."
   - id: pussycat-dolls-buttons
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2099,7 +1987,6 @@ items:
       - videoId: "VCLxJd1d84s"
         startSec: 0
         endSec: 30
-        channelTitle: "ThePussycatDollsVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 2005 = debutalbumet PCD (sep 2005), verifierat via Wikipedia. GRANSFALL: singeln kom mars 2006."
   - id: natalie-imbruglia-torn
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2115,7 +2002,6 @@ items:
       - videoId: "VV1XWJN3nJo"
         startSec: 0
         endSec: 30
-        channelTitle: "natalieimbrugliaVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 1997 = Imbruglias egen release. Ednaswap/Lis Sorensen spelade in laten 1993 men annan artists inspelning raknas INTE per ar-policyn."
   - id: destinys-child-survivor
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2131,7 +2017,6 @@ items:
       - videoId: "Wmc8bQoL-J0"
         startSec: 0
         endSec: 30
-        channelTitle: "DestinysChildVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: jennifer-lopez-on-the-floor
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2147,7 +2032,6 @@ items:
       - videoId: "t4H_Zoh7G5A"
         startSec: 5
         endSec: 35
-        channelTitle: "JenniferLopezVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 5 angiven av Peter."
   - id: nelly-furtado-say-it-right
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2163,7 +2047,6 @@ items:
       - videoId: "6JnGBs88sL0"
         startSec: 10
         endSec: 40
-        channelTitle: "NellyFurtadoVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". startSec 10 angiven av Peter. correctYear 2006 = albumet Loose (juni 2006); singeln kom nov 2006."
   - id: nickelback-how-you-remind-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2179,7 +2062,6 @@ items:
       - videoId: "1cQh1ccqu8M"
         startSec: 0
         endSec: 30
-        channelTitle: "Nickelback"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". OBS: Peters lank pekade pa Sophie Ellis-Bextor - Murder On The Dancefloor (fel rad i radiospellistan); officiella Nickelback-klippet uppsokt istallet."
   - id: beyonce-crazy-in-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2195,7 +2077,6 @@ items:
       - videoId: "ViwtNLUqkMY"
         startSec: 0
         endSec: 30
-        channelTitle: "BeyoncéVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: mary-j-blige-family-affair
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2211,7 +2092,6 @@ items:
       - videoId: "znlFu_lemsU"
         startSec: 0
         endSec: 30
-        channelTitle: "MaryJBligeVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
   - id: the-rasmus-in-the-shadows
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2227,7 +2107,6 @@ items:
       - videoId: "7gwO8-oqwFw"
         startSec: 0
         endSec: 30
-        channelTitle: "The Rasmus"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". correctYear 2003 = albumet Dead Letters (mars 2003)."
   - id: rihanna-only-girl
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2242,7 +2121,6 @@ items:
       - videoId: "pa14VNsdSYM"
         startSec: 16
         endSec: 46
-        channelTitle: "RihannaVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Dance Music"]
   - id: katy-perry-california-gurls
@@ -2258,7 +2136,6 @@ items:
       - videoId: "F57P9C4SAW4"
         startSec: 2
         endSec: 32
-        channelTitle: "KatyPerryVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Dance Music"]
   - id: rihanna-dont-stop-the-music
@@ -2275,7 +2152,6 @@ items:
       - videoId: "yd8jh9QYfEs"
         startSec: 11
         endSec: 41
-        channelTitle: "RihannaVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: jessie-j-price-tag
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2291,7 +2167,6 @@ items:
       - videoId: "qMxX-QOV9tI"
         startSec: 17
         endSec: 47
-        channelTitle: "JessieJVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: nelly-furtado-promiscuous
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2306,7 +2181,6 @@ items:
       - videoId: "0J3vgcE5i2o"
         startSec: 3
         endSec: 33
-        channelTitle: "NellyFurtadoVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["RnB"]
   - id: kesha-tik-tok
@@ -2322,7 +2196,6 @@ items:
       - videoId: "iP6XpLQM2Cs"
         startSec: 9
         endSec: 39
-        channelTitle: "keshaVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Disco & Pop"]
   - id: selena-gomez-love-you-like-a-love-song
@@ -2338,7 +2211,6 @@ items:
       - videoId: "EgT_us6AsDg"
         startSec: 20
         endSec: 50
-        channelTitle: "SelenaGomezVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: whitney-houston-when-you-believe
@@ -2354,7 +2226,6 @@ items:
       - videoId: "LKaXY4IdZ40"
         startSec: 30
         endSec: 60
-        channelTitle: "whitneyhoustonVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: ne-yo-because-of-you
@@ -2370,7 +2241,6 @@ items:
       - videoId: "atz_aZA3rf0"
         startSec: 10
         endSec: 40
-        channelTitle: "NeYoVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: chris-brown-with-you
@@ -2386,7 +2256,6 @@ items:
       - videoId: "nmjdaBaZe8Y"
         startSec: 0
         endSec: 30
-        channelTitle: "ChrisBrownVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: k-ci-and-jojo-all-my-life
@@ -2402,7 +2271,6 @@ items:
       - videoId: "DXvMT_mVbqw"
         startSec: 7
         endSec: 37
-        channelTitle: "KCiAndJoJoVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love", "RnB"]
   - id: rihanna-hate-that-i-love-you
@@ -2418,7 +2286,6 @@ items:
       - videoId: "KMOOr7GEkj8"
         startSec: 30
         endSec: 60
-        channelTitle: "RihannaVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: beyonce-love-on-top
@@ -2434,7 +2301,6 @@ items:
       - videoId: "Ob7vObnFUJc"
         startSec: 0
         endSec: 30
-        channelTitle: "BeyoncéVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: nelly-dilemma
@@ -2450,7 +2316,6 @@ items:
       - videoId: "8WYHDfJDPDc"
         startSec: 23
         endSec: 53
-        channelTitle: "NellyVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love", "RnB"]
   - id: timbaland-the-way-i-are
@@ -2466,7 +2331,6 @@ items:
       - videoId: "U5rLz5AZBIA"
         startSec: 8
         endSec: 38
-        channelTitle: "TimbalandVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["RnB"]
   - id: nelly-furtado-maneater
@@ -2482,7 +2346,6 @@ items:
       - videoId: "PLolag3YSYU"
         startSec: 87
         endSec: 117
-        channelTitle: "NellyFurtadoVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Disco & Pop"]
   - id: rihanna-we-found-love
@@ -2498,7 +2361,6 @@ items:
       - videoId: "tg00YEETFzg"
         startSec: 52
         endSec: 82
-        channelTitle: "RihannaVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Disco & Pop", "Dance Music"]
   - id: britney-spears-me-against-the-music
@@ -2515,7 +2377,6 @@ items:
       - videoId: "clwLKJ294u4"
         startSec: 15
         endSec: 45
-        channelTitle: "BritneySpearsVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: destinys-child-bootylicious
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2531,7 +2392,6 @@ items:
       - videoId: "IyYnnUcgeMc"
         startSec: 0
         endSec: 30
-        channelTitle: "DestinysChildVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: pussycat-dolls-dont-cha
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2547,7 +2407,6 @@ items:
       - videoId: "YNSxNsr4wmA"
         startSec: 3
         endSec: 33
-        channelTitle: "ThePussycatDollsVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: destinys-child-say-my-name
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2563,7 +2422,6 @@ items:
       - videoId: "sQgd6MccwZc"
         startSec: 0
         endSec: 30
-        channelTitle: "DestinysChildVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1999 = albumet The Writing's on the Wall (MusicBrainz gav felaktigt 1998)."
   - id: brandy-monica-the-boy-is-mine
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2578,7 +2436,6 @@ items:
       - videoId: "qSIOp_K5GMw"
         startSec: 19
         endSec: 49
-        channelTitle: "Brandy Videos"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: blink-182-all-the-small-things
@@ -2595,7 +2452,6 @@ items:
       - videoId: "9Ht5RZpzPqw"
         startSec: 0
         endSec: 30
-        channelTitle: "blink182VEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: offspring-pretty-fly
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2610,7 +2466,6 @@ items:
       - videoId: "QtTR-_Klcq8"
         startSec: 3
         endSec: 33
-        channelTitle: "OffspringVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Rock"]
   - id: jennifer-lopez-love-dont-cost-a-thing
@@ -2626,7 +2481,6 @@ items:
       - videoId: "4kGvlESGvbs"
         startSec: 35
         endSec: 65
-        channelTitle: "JenniferLopezVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
   - id: jennifer-lopez-if-you-had-my-love
@@ -2642,10 +2496,8 @@ items:
       - videoId: "lYfkl-HXfuU"
         startSec: 30
         endSec: 60
-        channelTitle: "JenniferLopezVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: goo-goo-dolls-iris
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Iris — Goo Goo Dolls"
@@ -2660,7 +2512,6 @@ items:
       - videoId: "NdYWuo9OFAw"
         startSec: 0
         endSec: 30
-        channelTitle: "Goo Goo Dolls"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
   - id: savage-garden-truly-madly-deeply
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2675,10 +2526,8 @@ items:
       - videoId: "WQnAxOQxQIU"
         startSec: 4
         endSec: 34
-        channelTitle: "SavageGardenVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx)."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: eagle-eye-cherry-save-tonight
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Save Tonight — Eagle-Eye Cherry"
@@ -2692,10 +2541,8 @@ items:
       - videoId: "Nntd2fgMUYw"
         startSec: 3
         endSec: 33
-        channelTitle: "EagleEyeCherryVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). xlsx hade artist och lat i omvand ordning."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: shania-twain-youre-still-the-one
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "You’re Still the One — Shania Twain"
@@ -2709,10 +2556,8 @@ items:
       - videoId: "KNZH-emehxA"
         startSec: 5
         endSec: 35
-        channelTitle: "ShaniaTwainVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1997 = albumet Come On Over (nov 1997); singeln kom 1998."
     genrePackages: ["Soft & Love"]
-    inBaseCatalog: false
   - id: smash-mouth-all-star
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "All Star — Smash Mouth"
@@ -2726,10 +2571,8 @@ items:
       - videoId: "L_jWHffIx5E"
         startSec: 37
         endSec: 67
-        channelTitle: "SmashMouthVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1999 = albumet Astro Lounge (MusicBrainz gav felaktigt 1997)."
     genrePackages: ["Rock"]
-    inBaseCatalog: false
   - id: hanson-mmmbop
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "MMMBop — Hanson"
@@ -2744,7 +2587,6 @@ items:
       - videoId: "NHozn0YXAeE"
         startSec: 0
         endSec: 30
-        channelTitle: "HansonVEVO"
         notes: "Peter-kurerad 2026-08-26 ur \"YT och Spotify lista\" (xlsx). correctYear 1997 = Mercury-singeln/Middle of Nowhere. RATTA INTE till 1996: bandet sjalvslappte en ANNAN inspelning pa indie-albumet MMMBop 1996 - itemet ar 1997-inspelningen."
   - id: timbuktu-alla-vill-till-himmelen
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2759,7 +2601,6 @@ items:
       - videoId: "NDHlDb9AOsU"
         startSec: 4
         endSec: 34
-        channelTitle: "Timbuktu"
         notes: "Peter-kurerad 2026-08-27. startSec 4 angiven av Peter. NYTT item - katalogen hade bara artist-itemet timbuktu (hints), ingen lat. correctYear 2005 = albumet med samma namn (23 feb 2005)."
     genrePackages: ["100% in swedish"]
   - id: antique-opa-opa
@@ -2782,7 +2623,6 @@ items:
     correctYear: 1999
     probability: 70
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Antique Dinata Dinata"]
     answerMethods: ["timeline"]
     spotifyTrackId: "28nEArUuaUk4tYkdQfQ4Ov"
@@ -2797,7 +2637,6 @@ items:
     correctYear: 2002
     probability: 70
     region: ["sweden"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Antique Follow Me"]
     answerMethods: ["timeline"]
     spotifyTrackId: "6KN2Yb9kxJBoJ1qiMgusYy"
@@ -2816,7 +2655,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5UWwZ5lm5PKu6eKsHAGxOk"
     genrePackages: ["Rock"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "eBG7P-K-r1Y"
         startSec: 3
@@ -2848,7 +2686,6 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "0x33TsFwcpAZBxePZmokvu"
     genrePackages: ["Hip Hop"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "Jvf7I7ypTIc"
         startSec: 0
@@ -2876,7 +2713,6 @@ items:
     region: ["sweden"]
     wikimediaSearchHints: ["Manu Chao Me Gustas Tu 2001"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     spotifyTrackId: "6b37xrsNCWYIUphFBazqD6"
     genrePackages: ["Soft & Love"]
     youtubeClips:
@@ -2925,6 +2761,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "17qZsun9q3L8ceIa3kPz4A"
     genrePackages: ["100% in swedish"]
+    youtubeClips:
+      - videoId: "17rZv2h_NMU"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: norlie-kkv-dar-jag-hanger-min-hatt
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Där jag hänger min hatt — Norlie & KKV"
@@ -2935,6 +2777,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2Sl83ewoJgUBQCb3dvSTma"
     genrePackages: ["100% in swedish"]
+    youtubeClips:
+      - videoId: "pzi-zQxqmp8"
+        startSec: 14
+        endSec: 44
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: swedish-house-mafia-save-the-world
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Save the World — Swedish House Mafia"
@@ -2981,7 +2829,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Timbaland Scream Keri Hilson 2007"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     genrePackages: ["Dance Music", "Disco & Pop", "RnB"]
     spotifyTrackId: "5sp1KDCNEm1Eoeqxsep01L"
     youtubeClips:
@@ -2997,15 +2844,15 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Justin Timberlake Like I Love You 2002"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     genrePackages: ["Soft & Love"]
     spotifyTrackId: "6W2Ef5Ph6ILTUAedoQ3QIv"
     notes: "Peter-kurerad 2026-09-08 ur Music.xlsx (rad 1293)."
     youtubeClips:
-      - videoId: "HMqgVXSvwGo"
+      - videoId: "FQ3slUz7Jo8"
         startSec: 0
         endSec: 30
-        notes: "Peter-kurerad 2026-09-11 ur Music.xlsx (rad 1291)."
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: timbaland-morning-after-dark
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Morning After Dark — Timbaland"
@@ -3014,7 +2861,6 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Timbaland Morning After Dark 2009"]
     answerMethods: ["timeline"]
-    inBaseCatalog: false
     genrePackages: ["Dance Music", "Disco & Pop", "RnB"]
     spotifyTrackId: "1pjKiLKbdaqXfurRhOyy7f"
     youtubeClips:
@@ -3105,7 +2951,6 @@ items:
     wikimediaSearchHints: ["2Pac Changes 1998"]
     answerMethods: ["timeline"]
     genrePackages: ["Hip Hop"]
-    parentControlled: true
     youtubeClips:
       - videoId: "eXvBjCO19QY"
         startSec: 13
@@ -3150,7 +2995,6 @@ items:
     correctYear: 2000
     probability: 78
     region: ["global"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Toni Braxton He Wasnt Man Enough 2000"]
     answerMethods: ["timeline"]
     genrePackages: ["Soft & Love"]
@@ -3319,7 +3163,6 @@ items:
     probability: 60
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Shout It Out - David Lindgren 2012"]
     answerMethods: ["timeline"]
     spotifyTrackId: "25qYWpPZeaHvx41GLi0vpV"
@@ -3335,7 +3178,6 @@ items:
     probability: 62
     region: ["sweden"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     wikimediaSearchHints: ["Stay the Night - Alcazar 2009"]
     answerMethods: ["timeline"]
     spotifyTrackId: "59scqF8FynVEV5kJtoj4yj"
@@ -3428,8 +3270,8 @@ items:
     region: ["sweden"]
     wikimediaSearchHints: ["Vart jag mig i världen vänder — Den Svenska Björnstammen 2011"]
     answerMethods: ["timeline"]
-    genrePackages: ["Hip Hop"]
-    inBaseCatalog: false
+    spotifyTrackId: "7tp6kUwoTCmWzkH21hXulO"
+    genrePackages: ["Hip Hop", "100% in swedish"]
     youtubeClips:
       - videoId: "jI2EcRXR7RU"
         startSec: 15
@@ -3444,7 +3286,6 @@ items:
     wikimediaSearchHints: ["Ingen sommar utan reggae — Markoolio 2007"]
     answerMethods: ["timeline"]
     genrePackages: ["Summer"]
-    inBaseCatalog: false
     spotifyTrackId: "5YuLlTsWYK9uslUdGM83dJ"
     youtubeClips:
       - videoId: "TznMe5Ev8Dg"
@@ -3475,7 +3316,6 @@ items:
     wikimediaSearchHints: ["In the Club — Danny Saucedo 2011"]
     answerMethods: ["timeline"]
     genrePackages: ["Melodifestivalen"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "d_iz6e3ETPg"
         startSec: 42
@@ -3490,7 +3330,6 @@ items:
     wikimediaSearchHints: ["Sean den förste banan — Sean Banan 2012"]
     answerMethods: ["timeline"]
     genrePackages: ["Melodifestivalen", "100% in swedish"]
-    inBaseCatalog: false
     spotifyTrackId: "5J2UfqBylH8jDQZJnxby81"
     youtubeClips:
       - videoId: "a5fceiuy6Po"
@@ -3511,25 +3350,11 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "63pw3bp6Nf4uxXrcGZT9c9"
     genrePackages: ["Christmas edition"]
-    inBaseCatalog: false
     youtubeClips:
       - videoId: "nMcEuS2-CuY"
         startSec: 20
         endSec: 50
         notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1429)."
-  - id: svenska-bjornstammen-vart-jag-mig-an-i-varlden-vander
-    displayName: "Vart jag mig än i världen vänder — Svenska björnstammen"
-    correctYear: 2011
-    probability: 80
-    wikimediaSearchHints: ["Svenska björnstammen Vart jag mig än i världen vänder"]
-    answerMethods: ["timeline"]
-    spotifyTrackId: "7tp6kUwoTCmWzkH21hXulO"
-    genrePackages: ["Hip Hop", "100% in swedish"]
-    inBaseCatalog: false
-    youtubeClips:
-      - videoId: "jI2EcRXR7RU"
-        startSec: 15
-        endSec: 30
   - id: all-saints-pure-shores
     displayName: "Pure Shores — All Saints"
     correctYear: 2000
@@ -3589,6 +3414,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "4BhEDrbVxPgu13SQFwoDCV"
     genrePackages: ["Melodifestivalen", "100% in swedish"]
+    youtubeClips:
+      - videoId: "FDZ0aeXoH00"
+        startSec: 1
+        endSec: 31
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: oh-laura-release-me
     displayName: "Release Me — Oh Laura"
     correctYear: 2007
@@ -3596,6 +3427,12 @@ items:
     wikimediaSearchHints: ["Oh Laura Release Me"]
     answerMethods: ["timeline"]
     spotifyTrackId: "66Bzmhj4cOinK5bxjx5DAK"
+    youtubeClips:
+      - videoId: "xYfsJ6rXgoc"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: the-latin-kings-cashen-dom-tas
     displayName: "Cashen dom tas — The Latin Kings"
     correctYear: 2003
@@ -3786,15 +3623,6 @@ items:
         startSec: 6
         endSec: 21
   # --- Spotify backlog import 2026-09 (sourced from Music.xlsx col H) ---
-  - id: danny-saucedo-in-da-club
-    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "In da club — Danny Saucedo"
-    correctYear: 2011
-    probability: 80
-    wikimediaSearchHints: ["Danny Saucedo In da club"]
-    answerMethods: ["timeline"]
-    spotifyTrackId: "3GbgOBpbw71zpy7lCnU6N6"
-    region: ["sweden"]
   - id: ameno-era
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ameno — Era"
@@ -3946,26 +3774,49 @@ items:
     probability: 80
     wikimediaSearchHints: ["Green Day Good Riddance"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "6ORqU0bHbVCRjXm9AjyHyZ"
     region: ["global"]
+    youtubeClips:
+      - videoId: "CnQ8N1KacJc"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: jay-z-hard-knock-life
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Hard Knock Life — Jay Z"
+    inBaseCatalog: false
     correctYear: 1998
     probability: 80
     wikimediaSearchHints: ["Jay Z Hard Knock Life"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "5Tl0HJvynZtKdSUMKbFVVX"
     region: ["global"]
+    youtubeClips:
+      - videoId: "rN5OVPcyJ4Q"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: dru-hill-how-deep-is-your-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "How Deep is your love — Dru Hill"
+    inBaseCatalog: false
     correctYear: 1998
     probability: 80
     wikimediaSearchHints: ["Dru Hill How Deep is your love"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "60NvAO9lx0KmBNAVHIlWN6"
     region: ["global"]
+    youtubeClips:
+      - videoId: "43XWafBLJIM"
+        startSec: 28
+        endSec: 58
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: aerosmith-i-dont-want-to-miss-a-thing
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "I Dont Want to Miss a Thing — Aerosmith"
@@ -3973,8 +3824,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Aerosmith I Dont Want to Miss a Thing"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "225xvV8r1yKMHErSWivnow"
     region: ["global"]
+    youtubeClips:
+      - videoId: "JkK8g6FMEXE"
+        startSec: 30
+        endSec: 60
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: nsync-i-want-you-back
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "I Want You back — Nsync"
@@ -3984,6 +3842,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "221LRlPHPuevgE1tuUlof9"
     region: ["global"]
+    youtubeClips:
+      - videoId: "is6gtilerPk"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: sasha-if-you-believe
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "If You Believe — Sasha"
@@ -3991,8 +3855,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Sasha If You Believe"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "3Nr7RPHiDQ01tAXVcufeUW"
     region: ["global"]
+    youtubeClips:
+      - videoId: "WE8-49VC0YY"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: billie-myers-kiss-the-rain
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Kiss the Rain — Billie Myers"
@@ -4000,8 +3871,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Billie Myers Kiss the Rain"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "4wtHbIS26FOtpjMkaQQ8Zk"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Kq-r4ZUpels"
+        startSec: 12
+        endSec: 42
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: robbie-williams-let-me-entertain-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Let Me entertain You — Robbie Williams"
@@ -4009,8 +3887,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Robbie Williams Let Me entertain You"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "0SLtqCrXBRrnkxSOMA3X4W"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ymPu2PdLW3I"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: desree-life
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Life — Desree"
@@ -4020,6 +3905,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5ygz3AQbEpt94QeaoCYpPI"
     region: ["global"]
+    youtubeClips:
+      - videoId: "BKtrWU4zaaI"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: will-smith-miami
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Miami — Will Smith"
@@ -4029,6 +3920,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5n276uEKrEFohrt42pP8Tf"
     region: ["global"]
+    youtubeClips:
+      - videoId: "IwBS6QGsH_4"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: stardust-music-sounds-better-with-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Music Sounds better with you — Stardust"
@@ -4047,21 +3944,35 @@ items:
   - id: sash-mysterious-times
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Mysterious Times — Sash"
+    inBaseCatalog: false
     correctYear: 1998
     probability: 80
     wikimediaSearchHints: ["Sash Mysterious Times"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "3w6BcLgFqVSOK8RnV4k7Cd"
     region: ["global"]
+    youtubeClips:
+      - videoId: "y1T1dS-bh4s"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: destinys-child-no-no-no
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
-    displayName: "No, no, no — Destinys Child"
+    displayName: "No, No, No — Destiny's Child feat. Wyclef Jean"
     correctYear: 1998
     probability: 80
     wikimediaSearchHints: ["Destinys Child No, no, no"]
     answerMethods: ["timeline"]
     spotifyTrackId: "5kHgrRO3hMDPehtH9VhYQc"
     region: ["global"]
+    youtubeClips:
+      - videoId: "-0wbtk6_vpE"
+        startSec: 11
+        endSec: 41
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: goo-goo-dolls-slide
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Slide — Goo Goo Dolls"
@@ -4069,8 +3980,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Goo Goo Dolls Slide"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "0nnwn7LWHCAu09jfuH1xTA"
     region: ["global"]
+    youtubeClips:
+      - videoId: "yP4qdefD2To"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: spice-girls-stop
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Stop — Spice Girls"
@@ -4080,6 +3998,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "3FteycP8CaXS1MhjcXekVT"
     region: ["global"]
+    youtubeClips:
+      - videoId: "5JD6ejmlpa8"
+        startSec: 5
+        endSec: 35
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: lutricia-mcneal-stranded
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Stranded — Lutricia McNeal"
@@ -4089,6 +4013,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "0OHnH83nuRxZzGWtWROOdy"
     region: ["global"]
+    youtubeClips:
+      - videoId: "qt4sLfpnf7g"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: u2-sweetest-thing
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sweetest thing — U2"
@@ -4098,6 +4028,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "43HrhMlI1t3PTlgRipISqq"
     region: ["global"]
+    youtubeClips:
+      - videoId: "5WybiA263bw"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: madonna-the-power-of-goodbye
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "The Power of Goodbye — Madonna"
@@ -4107,6 +4043,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "01VFDkHBNJcCNUjzD3flWg"
     region: ["global"]
+    youtubeClips:
+      - videoId: "NHydngA5C4E"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: faith-hill-this-kiss
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "This Kiss — Faith Hill"
@@ -4114,8 +4056,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Faith Hill This Kiss"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "5EYWGM3Ns3iYew8ws0FatB"
     region: ["global"]
+    youtubeClips:
+      - videoId: "dls_cBmUt7Q"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: janet-jackson-together-again
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Together Again — Janet Jackson"
@@ -4123,26 +4072,49 @@ items:
     probability: 80
     wikimediaSearchHints: ["Janet Jackson Together Again"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "7EaJPOC3TRnZSciTK7X9HI"
     region: ["global"]
+    youtubeClips:
+      - videoId: "7SXKHiPQPhk"
+        startSec: 35
+        endSec: 65
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: busta-rhymes-turn-it-up
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Turn It Up — Busta Rhymes"
+    inBaseCatalog: false
     correctYear: 1997
     probability: 80
     wikimediaSearchHints: ["Busta Rhymes Turn It Up"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "1ibPpge87Im23po76yNGRO"
-    region: ["global"]
+    region: ["unknown-region"]
+    youtubeClips:
+      - videoId: "3lXGbR58bcc"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: vengaboys-up-and-down
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Up and Down — Vengaboys"
+    inBaseCatalog: false
     correctYear: 1999
     probability: 80
     wikimediaSearchHints: ["Vengaboys Up and Down"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "3uyJrbOnK7fMunoFjRfsew"
     region: ["global"]
+    youtubeClips:
+      - videoId: "hlv672jqbtE"
+        startSec: 14
+        endSec: 44
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: spice-girls-viva-forever
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Viva Forever — Spice Girls"
@@ -4152,6 +4124,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6BPDPcnbDMDf58srVzbfX9"
     region: ["global"]
+    youtubeClips:
+      - videoId: "3wkuqRFXNvI"
+        startSec: 23
+        endSec: 53
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: vengaboys-we-like-to-party
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "We like to Party — Vengaboys"
@@ -4159,8 +4137,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Vengaboys We like to Party"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "73ljrkSg4A0q3ByU0Cu7mw"
     region: ["global"]
+    youtubeClips:
+      - videoId: "6Zbi0XmGtMw"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: tq-westside
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Westside — TQ"
@@ -4168,8 +4153,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["TQ Westside"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "6I3LsZncKrJG9mwv12FCEg"
     region: ["global"]
+    youtubeClips:
+      - videoId: "AEJQADXrLOw"
+        startSec: 13
+        endSec: 43
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-corrs-what-can-i-do
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "What Can i Do — The Corrs"
@@ -4179,15 +4171,29 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5SnIsMOvADksUAcM8XReYs"
     region: ["global"]
+    youtubeClips:
+      - videoId: "PCUvf0pCm3k"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: mase-feel-so-good
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Feel so good — Mase"
+    inBaseCatalog: false
     correctYear: 1997
     probability: 80
     wikimediaSearchHints: ["Mase Feel so good"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "00ovV8FIZewk6NmLd8kZhi"
     region: ["global"]
+    youtubeClips:
+      - videoId: "rIvEiTrq9kk"
+        startSec: 14
+        endSec: 44
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: craig-david-7-days
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "7 Days — Craig David"
@@ -4197,6 +4203,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "0gPQTLaqHDgdupKEok7J2x"
     region: ["global"]
+    youtubeClips:
+      - videoId: "P5lmb5-tnM0"
+        startSec: 52
+        endSec: 82
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: vanessa-amorosi-absolutely-everybody
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Absolutely Everybody — Vanessa Amorosi"
@@ -4204,8 +4216,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Vanessa Amorosi Absolutely Everybody"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "0DaOFUhUEc416QdUaW9paE"
     region: ["global"]
+    youtubeClips:
+      - videoId: "h4nwdPj-v9A"
+        startSec: 13
+        endSec: 43
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: lenny-kravitz-again
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Again — Lenny Kravitz"
@@ -4215,6 +4234,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "16gvJsVyauI16RqmOrwJJk"
     region: ["global"]
+    youtubeClips:
+      - videoId: "eW2qlKa6oHw"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: atc-around-the-world
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Around the world — ATC"
@@ -4224,15 +4249,29 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7CvOnbFdnIoXMQ4eFCo5lB"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Se237UXFKlQ"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: david-gray-babylon
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Babylon — David Gray"
+    inBaseCatalog: false
     correctYear: 1998
     probability: 80
     wikimediaSearchHints: ["David Gray Babylon"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "1sEDn0QkcjWGVoti0Da4kA"
     region: ["global"]
+    youtubeClips:
+      - videoId: "zI_SBAkdKzc"
+        startSec: 18
+        endSec: 48
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: enrique-iglesias-be-with-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Be with you — Enrique Iglesias"
@@ -4240,8 +4279,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Enrique Iglesias Be with you"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "1lZ4j5WBURBwZ0M5TT46wP"
     region: ["global"]
+    youtubeClips:
+      - videoId: "yYedTpODkx8"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: u2-beautiful-day
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Beautiful day — U2"
@@ -4251,6 +4297,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "3neaDAFxNDKOsXPKVXkftP"
     region: ["global"]
+    youtubeClips:
+      - videoId: "co6WMzDOh1o"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: britney-spears-born-to-make-you-happy
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Born To Make you happy — Britney Spears"
@@ -4258,8 +4310,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Britney Spears Born To Make you happy"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "4l1MNtoCiTxBwf6yxD7kFd"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Yy5cKX4jBkQ"
+        startSec: 5
+        endSec: 35
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: the-corrs-breathless
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Breathless — The Corrs"
@@ -4269,6 +4328,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "5OQGeJ1ceykovrykZsGhqL"
     region: ["global"]
+    youtubeClips:
+      - videoId: "-e_IuYgvdf8"
+        startSec: 11
+        endSec: 41
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: nsync-bye-bye-bye
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Bye bye bye — Nsync"
@@ -4278,6 +4343,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "62bOmKYxYg7dhrC6gH9vFn"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Eo-KmOd3i7s"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: red-hot-chili-peppers-californication
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Californication — Red Hot chili peppers"
@@ -4285,8 +4356,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Red Hot chili peppers Californication"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "48UPSzbZjgc449aqz8bxox"
     region: ["global"]
+    youtubeClips:
+      - videoId: "YlUKcNNmywk"
+        startSec: 3
+        endSec: 33
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: leann-rimes-cant-fight-the-moonlight
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Cant Fight the moonlight — LeAnn Rimes"
@@ -4296,6 +4374,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "10FP9hm2aFfAIKEopqaG9D"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ghdT6gfGUOI"
+        startSec: 8
+        endSec: 38
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: christina-aguilera-genie-in-a-bottle
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Genie in a bottle — Christina Aguilera"
@@ -4303,8 +4387,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Christina Aguilera Genie in a bottle"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "11mwFrKvLXCbcVGNxffGyP"
     region: ["global"]
+    youtubeClips:
+      - videoId: "kIDWgqDBNXA"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: savage-garden-crash-and-burn
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Crash and Burn — Savage Garden"
@@ -4312,8 +4403,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Savage Garden Crash and Burn"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "60g4sp8i3gXSb1EkphMl1g"
     region: ["global"]
+    youtubeClips:
+      - videoId: "W60IPexop30"
+        startSec: 5
+        endSec: 35
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: toploader-dancing-in-the-moonlight
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Dancing in the moonlight — Toploader"
@@ -4323,6 +4421,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "3Fzlg5r1IjhLk2qRw667od"
     region: ["global"]
+    youtubeClips:
+      - videoId: "0yBnIUX0QAE"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: madonna-dont-tell-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Dont tell me — Madonna"
@@ -4332,6 +4436,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "23EhTCPRTlLVM6VQUyh8bH"
     region: ["global"]
+    youtubeClips:
+      - videoId: "gLFWRDsx5AI"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: bomfunk-mcs-freestyler
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Freestyler — Bomfunk MCs"
@@ -4339,8 +4449,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Bomfunk MCs Freestyler"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "2vlgOAH3M8Fmo19wOjeRyw"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ymNFyxvIdaM"
+        startSec: 36
+        endSec: 66
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: 98-degrees-give-me-just-one-night
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Give me just one night — 98 Degrees"
@@ -4350,6 +4467,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1OvjOVieEsYqGiK1T3mUv9"
     region: ["global"]
+    youtubeClips:
+      - videoId: "PYb2IdrN-ns"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: samantha-mumba-gotta-tell-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Gotta tell you — Samantha Mumba"
@@ -4359,15 +4482,29 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1rj0XawWJNisX7SGYexowJ"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Qnynn_O71f0"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: wu-tang-clan-gravel-pit
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Gravel Pit — Wu-tang clan"
+    inBaseCatalog: false
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["Wu-tang clan Gravel Pit"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "3p7xsZoUYnissvpBpCVZXm"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Of-lpfsBR8U"
+        startSec: 27
+        endSec: 57
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: spiller-groovejet
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Groovejet — Spiller"
@@ -4375,8 +4512,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Spiller Groovejet"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "1o2QXBJvkXTgDDM6EvjU9I"
     region: ["global"]
+    youtubeClips:
+      - videoId: "FI3gn4APNXc"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: creed-higher
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Higher — Creed"
@@ -4384,17 +4528,32 @@ items:
     probability: 80
     wikimediaSearchHints: ["Creed Higher"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "2xUhsJBiN3uLr8jH5hc0zW"
     region: ["global"]
+    youtubeClips:
+      - videoId: "J16lInLZRms"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: christina-aguilera-i-turn-to-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "I turn to you — Christina Aguilera"
+    inBaseCatalog: false
     correctYear: 1999
     probability: 80
     wikimediaSearchHints: ["Christina Aguilera I turn to you"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "4Do68W4FWO2hRAJCzG1lus"
     region: ["global"]
+    youtubeClips:
+      - videoId: "z4q05resEvc"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: melanie-c-i-turn-to-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "I turn to you — Melanie C"
@@ -4402,8 +4561,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Melanie C I turn to you"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "1Le4SDanBrX8OtmnnyTNrh"
     region: ["global"]
+    youtubeClips:
+      - videoId: "lsjKK_s_nyY"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: anastacia-im-outta-love
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Im Outta Love — Anastacia"
@@ -4413,6 +4579,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "77vCn7iUHH8KAOqdOe1XjY"
     region: ["global"]
+    youtubeClips:
+      - videoId: "TnOy6HEf7HU"
+        startSec: 20
+        endSec: 50
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: matchbox-twenty-if-youre-gone
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "If Youre Gone — Matchbox Twenty"
@@ -4422,6 +4594,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2f5N826udWfjT9iomeaBJt"
     region: ["global"]
+    youtubeClips:
+      - videoId: "clKAdQnwJ7A"
+        startSec: 70
+        endSec: 100
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: destinys-child-independent-women
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Independent Women — Destinys child"
@@ -4431,6 +4609,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "69XUpOpjzDKcfdxqZebGiI"
     region: ["global"]
+    youtubeClips:
+      - videoId: "0lPQZni7I18"
+        startSec: 19
+        endSec: 49
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: sonique-it-feels-so-good
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "It feels so good — Sonique"
@@ -4438,8 +4622,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Sonique It feels so good"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "4Y8q64VnhD0vFYy9g2WFpi"
     region: ["global"]
+    youtubeClips:
+      - videoId: "G28dz7JOjQM"
+        startSec: 8
+        endSec: 38
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: destinys-child-jumpin-jumpin
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Jumpin jumpin — Destinys Child"
@@ -4449,24 +4640,46 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "4pmc2AxSEq6g7hPVlJCPyP"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Vjw92oUduEM"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: 3-doors-down-kryptonite
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Kryptonite — 3 Doors down"
+    inBaseCatalog: false
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["3 Doors down Kryptonite"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "6ZOBP3NvffbU4SZcrnt1k6"
     region: ["global"]
+    youtubeClips:
+      - videoId: "xPU8OAjjS4k"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: gigi-dagostino-la-passion
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "La Passion — Gigi Dágostino"
+    inBaseCatalog: false
+    genrePackages: ["Dance Music"]
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["Gigi Dágostino La Passion"]
     answerMethods: ["timeline"]
     spotifyTrackId: "0XlRv74jaOmgID3p5X5wUD"
     region: ["global"]
+    youtubeClips:
+      - videoId: "4GggQD_VgIY"
+        startSec: 3
+        endSec: 33
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: modjo-lady
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Lady — Modjo"
@@ -4485,12 +4698,20 @@ items:
   - id: papa-roach-last-resort
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Last Resort — Papa Roach"
+    inBaseCatalog: false
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["Papa Roach Last Resort"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "5eek2X5459T1HoYJk2CKXv"
     region: ["global"]
+    youtubeClips:
+      - videoId: "j0lSpNtjPM8"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ronan-keating-life-is-a-rollercoaster
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Life is a rollercoaster — Ronan Keating"
@@ -4500,6 +4721,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1vlTMKVV0FxG6CxGTmSY3t"
     region: ["global"]
+    youtubeClips:
+      - videoId: "MlC7m7wPZp8"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: santana-maria-maria
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Maria Maria — Santana"
@@ -4509,6 +4736,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "567UAkWoLBqZ709s3Qcbze"
     region: ["global"]
+    youtubeClips:
+      - videoId: "nPLV7lGbmT4"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: alizee-moi-lolita
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Moi Lolita — Alizee"
@@ -4518,6 +4751,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6e0LjNPkRqxIAlmmdjWSV8"
     region: ["global"]
+    youtubeClips:
+      - videoId: "QpbHdIrtpNo"
+        startSec: 80
+        endSec: 110
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: pink-so-what
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "So What — Pink"
@@ -4527,6 +4766,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "19qn6oU2t0E72ENA0aWNsX"
     region: ["global"]
+    youtubeClips:
+      - videoId: "FJfFZqTlWrQ"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: pink-just-give-me-a-reason
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Just give me a reason — Pink"
@@ -4536,6 +4781,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1qHaLcG3LOeh6ZB8vii5ZZ"
     region: ["global"]
+    youtubeClips:
+      - videoId: "OpQFFLBMEPI"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: madonna-music
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Music — Madonna"
@@ -4545,6 +4796,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2fzykVsO2Di5jnofUNX3YE"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Sdz2oW0NMFk"
+        startSec: 70
+        endSec: 100
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: mel-c-never-be-the-same-again
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Never be the same again — Mel C"
@@ -4552,8 +4809,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Mel C Never be the same again"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "79EAVfOpzgfHx3IE2BVFQv"
     region: ["global"]
+    youtubeClips:
+      - videoId: "2nEzfa43VF8"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: daft-punk-one-more-time
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "One more time — Daft Punk"
@@ -4561,8 +4825,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Daft Punk One more time"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "0DiWol3AO6WpXZgp0goxAV"
     region: ["global"]
+    youtubeClips:
+      - videoId: "FGBhQbmPwH8"
+        startSec: 30
+        endSec: 60
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: red-hot-chili-peppers-otherside
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Otherside — Red Hot chili peppers"
@@ -4570,8 +4841,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Red Hot chili peppers Otherside"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "3CeYdUfGPCjKMDYyI1PpCh"
     region: ["global"]
+    youtubeClips:
+      - videoId: "rn_YodiJO6k"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: robbie-williams-rock-dj
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Rock DJ — Robbie Williams"
@@ -4581,6 +4859,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7oQSevUCbYs4QawXTHQVV1"
     region: ["global"]
+    youtubeClips:
+      - videoId: "BnO3nijfYmU"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: darude-sandstorm
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sandstorm — Darude"
@@ -4588,8 +4872,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Darude Sandstorm"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "6Sy9BUbgFse0n0LPA5lwy5"
     region: ["global"]
+    youtubeClips:
+      - videoId: "y6120QOlsfU"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: tom-jones-sex-bomb
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sex Bomb — Tom Jones"
@@ -4599,6 +4890,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6ZpN2cfccVIHR4dWp9xq3t"
     region: ["global"]
+    youtubeClips:
+      - videoId: "WZ32gSLNHfA"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ricky-martin-she-bangs
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "She Bangs — Ricky Martin"
@@ -4608,6 +4905,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1uPrIHgYztXSkkcts9jet8"
     region: ["global"]
+    youtubeClips:
+      - videoId: "5ihtX86JzmA"
+        startSec: 20
+        endSec: 50
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: backstreet-boys-show-me-the-meaning-of-being-lonely
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Show me the meaning of being lonely — Backstreet Boys"
@@ -4615,8 +4918,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Backstreet Boys Show me the meaning of being lonely"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "3BsaRV5QIulYz2lV9WWa8T"
     region: ["global"]
+    youtubeClips:
+      - videoId: "aBt8fN7mJNg"
+        startSec: 24
+        endSec: 54
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: lene-marlin-sitting-down-here
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sitting Down Here — Lene Marlin"
@@ -4624,26 +4934,49 @@ items:
     probability: 80
     wikimediaSearchHints: ["Lene Marlin Sitting Down Here"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "2NwXOuYLEbyhlQzDtoANul"
-    region: ["global"]
+    region: ["nordic"]
+    youtubeClips:
+      - videoId: "ClSVzlObxSc"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: sonique-sky
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sky — Sonique"
+    inBaseCatalog: false
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["Sonique Sky"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "5Dw2ZtZJRDDJpFgDkgNBUi"
     region: ["global"]
+    youtubeClips:
+      - videoId: "_0QUSSRA4Rc"
+        startSec: 28
+        endSec: 58
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: eminem-stan
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Stan — Eminem"
+    parentControlled: true
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["Eminem Stan"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "3UmaczJpikHgJFyBTAJVoz"
     region: ["global"]
+    youtubeClips:
+      - videoId: "aSLZFdqwh7E"
+        startSec: 30
+        endSec: 60
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: robbie-williams-supreme
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Supreme — Robbie Williams"
@@ -4653,6 +4986,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "4dZ3V71vsqSn9MJ18y8YaJ"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ULTtWUZhD9c"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: britney-spears-stronger
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Stronger — Britney Spears"
@@ -4662,15 +5001,29 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7iYcgFwBk2nm7xopJGs56E"
     region: ["global"]
+    youtubeClips:
+      - videoId: "AJWtLf4-WWs"
+        startSec: 15
+        endSec: 45
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: limp-bizkit-take-a-look-around
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Take a look around — Limp Bizkit"
+    inBaseCatalog: false
     correctYear: 2000
     probability: 80
     wikimediaSearchHints: ["Limp Bizkit Take a look around"]
     answerMethods: ["timeline"]
+    genrePackages: ["Rock"]
     spotifyTrackId: "2avKuMN2QXkaG9vvHa2JLt"
     region: ["global"]
+    youtubeClips:
+      - videoId: "_4b3XGMdpD0"
+        startSec: 52
+        endSec: 82
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: eminem-the-real-slim-shady
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "The real slim shady — Eminem"
@@ -4678,8 +5031,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Eminem The real slim shady"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "3yfqSUWxFvZELEM4PmlwIR"
     region: ["global"]
+    youtubeClips:
+      - videoId: "eJO5HU_7_1w"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: spooks-things-ive-seen
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Things Ive seen — Spooks"
@@ -4689,15 +5049,29 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "673OnqT7JuOTkxyfa0BT0t"
     region: ["global"]
+    youtubeClips:
+      - videoId: "3AJ7W-HRa8g"
+        startSec: 17
+        endSec: 47
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: sisqo-thong-song
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Thong song — Sisqo"
+    inBaseCatalog: false
     correctYear: 1999
     probability: 80
     wikimediaSearchHints: ["Sisqo Thong song"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "4GgBpJYckh7S5Hr0OEmupd"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Oai1V7kaFBk"
+        startSec: 45
+        endSec: 75
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: coldplay-trouble
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Trouble — Coldplay"
@@ -4707,6 +5081,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "4mxOn4jDMNQT0ufoG9ykEF"
     region: ["global"]
+    youtubeClips:
+      - videoId: "kcASPx3-HuI"
+        startSec: 15
+        endSec: 45
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: aaliyah-try-again
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Try Again — Aaliyah"
@@ -4714,8 +5094,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Aaliyah Try Again"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "1sajFP2jfMC8itMG29Fivg"
     region: ["global"]
+    youtubeClips:
+      - videoId: "qTA0RuZoIxM"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: baha-men-who-let-the-dogs-out
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Who let the dogs out — Baha Men"
@@ -4725,15 +5112,29 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1H5tvpoApNDxvxDexoaAUo"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ojULkWEUsPs"
+        startSec: 17
+        endSec: 47
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: marc-anthony-you-sang-to-me
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "You sang to me — Marc Anthony"
+    inBaseCatalog: false
     correctYear: 1999
     probability: 80
     wikimediaSearchHints: ["Marc Anthony You sang to me"]
     answerMethods: ["timeline"]
+    genrePackages: ["Soft & Love"]
     spotifyTrackId: "2dwhMQsFeHr2S787WxqAqW"
     region: ["global"]
+    youtubeClips:
+      - videoId: "MY4YJxn-9Og"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: rednex-spirit-of-the-hawk
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Spirit of the hawk — Rednex"
@@ -4743,6 +5144,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7xXSaVgEvUrV1GCc3oO8HC"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Yau8nHOXhug"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ateens-upside-down
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Upside down — Ateens"
@@ -4752,6 +5159,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "3lfLAToNl2Ibcuo9U6UTSd"
     region: ["global"]
+    youtubeClips:
+      - videoId: "ggiUMDccO0Y"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ateens-floorfiller
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Floorfiller — Ateens"
@@ -4761,6 +5174,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "2MT14ol7fzsnlyYQ7g1NMG"
     region: ["global"]
+    youtubeClips:
+      - videoId: "y08pFwmgKz8"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: titiyo-come-along
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Come along — Titiyo"
@@ -4769,7 +5188,13 @@ items:
     wikimediaSearchHints: ["Titiyo Come along"]
     answerMethods: ["timeline"]
     spotifyTrackId: "7GmHOAdriOnI9s5S79GAUr"
-    region: ["sweden"]
+    region: ["global"]
+    youtubeClips:
+      - videoId: "yLsVGwNWOA4"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: basshunter-now-youre-gone
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Now Youre Gone — Basshunter"
@@ -4779,6 +5204,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "6uJaUDRi5W6qwAbUEFRArK"
     region: ["global"]
+    youtubeClips:
+      - videoId: "vnuhOxHUHfE"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: snoop-dogg-signs
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Signs — Snoop Dogg"
@@ -4786,8 +5217,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Snoop Dogg Signs"]
     answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
     spotifyTrackId: "4HSAJpNocVNJbwbQvtCMdO"
     region: ["global"]
+    youtubeClips:
+      - videoId: "seBqMu8CCtg"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: will-smith-men-in-black
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Men in black — Will Smith"
@@ -4795,8 +5233,15 @@ items:
     probability: 80
     wikimediaSearchHints: ["Will Smith Men in black"]
     answerMethods: ["timeline"]
+    genrePackages: ["Film edition"]
     spotifyTrackId: "3Dq2FHZ73hBUG815MoapQu"
     region: ["global"]
+    youtubeClips:
+      - videoId: "fiBLgEx6svA"
+        startSec: 13
+        endSec: 43
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: gala-freed-from-desire
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Freed from Desire — Gala"
@@ -4804,26 +5249,49 @@ items:
     probability: 80
     wikimediaSearchHints: ["Gala Freed from Desire"]
     answerMethods: ["timeline"]
+    genrePackages: ["sport", "Dance Music"]
     spotifyTrackId: "3Ucr6hQQuY8cZ0UqXV8uO2"
     region: ["global"]
+    youtubeClips:
+      - videoId: "p3l7fgvrEKM"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: alice-deejay-better-of-alone
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Better of alone — Alice Deejay"
+    inBaseCatalog: false
     correctYear: 1998
     probability: 80
     wikimediaSearchHints: ["Alice Deejay Better of alone"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "6Dn5iKJnMEEIxdJkTIc9uB"
     region: ["global"]
+    youtubeClips:
+      - videoId: "Lgs9QUtWc3M"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.2)."
   - id: safri-duo-played-a-live
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Played A live — Safri Duo"
+    inBaseCatalog: false
     correctYear: 2001
     probability: 80
     wikimediaSearchHints: ["Safri Duo Played A live"]
     answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
     spotifyTrackId: "7uuo02BIR76qZ6ZXQhz7Ys"
     region: ["global"]
+    youtubeClips:
+      - videoId: "IksRDCMYnn8"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: ultra-nate-free
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Free — Ultra Naté"
@@ -4861,7 +5329,6 @@ items:
     wikimediaSearchHints: ["Disclosure Sam Smith Latch"]
     answerMethods: ["timeline"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "93ASUImTedo"
@@ -4876,7 +5343,6 @@ items:
     wikimediaSearchHints: ["Otto Knows Million Voices"]
     answerMethods: ["timeline"]
     genrePackages: ["Dance Music"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "S8jhXmfdRFY"
@@ -5014,6 +5480,12 @@ items:
     spotifyTrackId: "6sjGsKuInpaK3uoaWGe22W"
     genrePackages: ["100% in swedish"]
     inBaseCatalog: false
+    youtubeClips:
+      - videoId: "irpeIpRaVVo"
+        startSec: 2
+        endSec: 32
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: daniel-adams-ray-gubben-i-ladan
     displayName: "Gubben i lådan — Daniel Adams-Ray"
     correctYear: 2010
@@ -5023,6 +5495,12 @@ items:
     spotifyTrackId: "08bjJuoHJwfTnjNcuENOFz"
     genrePackages: ["100% in swedish"]
     inBaseCatalog: false
+    youtubeClips:
+      - videoId: "m7BxQfuNfms"
+        startSec: 1
+        endSec: 31
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: daniel-adams-ray-dum-av-dig
     displayName: "Dum av dig — Daniel Adams-Ray"
     correctYear: 2010
@@ -5032,6 +5510,12 @@ items:
     spotifyTrackId: "29bOAzAR0Ev2UVSa9rkyts"
     genrePackages: ["100% in swedish"]
     inBaseCatalog: false
+    youtubeClips:
+      - videoId: "9HYmWQJPoF0"
+        startSec: 10
+        endSec: 40
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: snook-mister-cool
     displayName: "Mister Cool — Snook"
     correctYear: 2004
@@ -5040,6 +5524,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "1AfdWCYXaJHzHWsgGVkjhe"
     genrePackages: ["100% in swedish"]
+    youtubeClips:
+      - videoId: "sDRdo7VN9i0"
+        startSec: 0
+        endSec: 30
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.1)."
   - id: mange-schmidt-glassigt
     displayName: "Glassigt — Mange Schmidt"
     correctYear: 2006
@@ -5048,7 +5538,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "7APCZKToklXyRgdt7CccgP"
     genrePackages: ["100% in swedish", "Hip Hop"]
-    inBaseCatalog: false
+    youtubeClips:
+      - videoId: "mKrA2-48fhk"
+        startSec: 8
+        endSec: 38
+        license: "standard"
+        notes: "Peter-kurerad 2026-12-11 (Excel v1.0)."
   - id: afasi-filthy-1990-nanting
     displayName: "1990-nånting — Afasi & Filthy ft. Snook"
     correctYear: 2011
@@ -5282,7 +5777,6 @@ items:
     wikimediaSearchHints: ["Fort Minor Remember the Name"]
     answerMethods: ["timeline"]
     genrePackages: ["Rock"]
-    inBaseCatalog: false
     region: ["global"]
     youtubeClips:
       - videoId: "VDvr08sCPOc"
@@ -5340,3 +5834,77 @@ items:
       - videoId: "SgM3r8xKfGE"
         startSec: 40
         endSec: 55
+  - id: will-i-am-scream-and-shout
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Scream & Shout — will.i.am ft. Britney Spears"
+    correctYear: 2012
+    probability: 82
+    wikimediaSearchHints: ["will.i.am ft. Britney Spears Scream & Shout 2012"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
+    inBaseCatalog: true
+    region: ["global"]
+    youtubeClips:
+      - videoId: "kYtGl1dX5qI"
+        startSec: 0
+        endSec: 30
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: jennifer-lopez-get-right
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Get Right — Jennifer Lopez"
+    correctYear: 2005
+    probability: 80
+    wikimediaSearchHints: ["Jennifer Lopez Get Right 2005"]
+    answerMethods: ["timeline"]
+    inBaseCatalog: true
+    region: ["global"]
+    youtubeClips:
+      - videoId: "1WIsnC-h1d0"
+        startSec: 103
+        endSec: 133
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: enrique-iglesias-hero
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "Hero — Enrique Iglesias"
+    correctYear: 2001
+    probability: 82
+    wikimediaSearchHints: ["Enrique Iglesias Hero 2001"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Peace & Love"]
+    inBaseCatalog: false
+    region: ["global"]
+    youtubeClips:
+      - videoId: "koJlIGDImiU"
+        startSec: 10
+        endSec: 40
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: kesha-we-r-who-we-r
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "We R Who We R — Kesha"
+    correctYear: 2010
+    probability: 80
+    wikimediaSearchHints: ["Kesha We R Who We R 2010"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Dance Music"]
+    inBaseCatalog: true
+    region: ["global"]
+    youtubeClips:
+      - videoId: "mXvmSaE0JXA"
+        startSec: 5
+        endSec: 35
+        notes: "Peter-kurerad 2026-12-07. Officiell video."
+  - id: chingy-one-call-away
+    audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
+    displayName: "One Call Away — Chingy ft. J. Weav"
+    correctYear: 2003
+    probability: 75
+    wikimediaSearchHints: ["Chingy One Call Away Jackpot 2003"]
+    answerMethods: ["timeline"]
+    genrePackages: ["Hip Hop"]
+    inBaseCatalog: false
+    region: ["global"]
+    youtubeClips:
+      - videoId: "zhPiBZLun5k"
+        startSec: 0
+        endSec: 30
+        notes: "Peter-kurerad 2026-12-07. Officiell video. correctYear = albumet Jackpot (2003), före singeln."

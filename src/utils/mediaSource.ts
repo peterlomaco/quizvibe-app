@@ -10,7 +10,6 @@ export interface YoutubeClip {
   videoId: string;
   startSec: number;
   endSec: number;
-  channelTitle?: string;
   license?: 'standard' | 'creative-commons';
   notes?: string;
 }

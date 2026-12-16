@@ -1,49 +1,25 @@
-# Publicerar en EAS Update (OTA) när nightly-jobbets clip-fix-PR mergas
-# (2026-09-23). Bara bot-PR:ar från branchen bot/clip-fix triggar — vanliga
-# pushar till master publicerar ALDRIG automatiskt (master kan bära otestad
-# kod).
-#
-# Kanal: preview = TestFlight-byggena (eas.json staging-testflight). Byt till
-# production vid launch.
-#
-# Kräver repo-secret EXPO_TOKEN (expo.dev → Account settings → Access tokens).
-
-name: ota-on-clip-fix-merge
+# Catalogue OTA: manual and guarded. This workflow never publishes anything.
+# A plain `eas update` from CI is not allowed. Every OTA goes through
+# scripts/ota-release-guard.mjs (verify, approval, publish).
+name: catalogue-ota-instructions
 
 on:
-  pull_request:
-    types: [closed]
-    branches: [master]
-  # Manuell körning: publicerar master till preview (t.ex. om en tidigare
-  # körning failade efter en clip-fix-merge).
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
-  ota:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'bot/clip-fix') }}
+  instructions:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: master
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '24'
-          cache: 'npm'
-
-      - name: Install app deps
-        run: npm ci
-
-      - uses: expo/expo-github-action@v8
-        with:
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Publish OTA (iOS, preview channel)
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title || 'Manual preview OTA from master' }}
-        # eas-cli installeras globalt av expo-github-action ovan och finns inte
-        # som projekt-beroende, så `npx eas` hittar ingen körbar fil.
-        run: eas update --branch preview --platform ios --environment preview --non-interactive --message "$PR_TITLE"
+      - name: Show the required release steps
+        run: |
+          {
+            echo "## Catalogue OTA: nothing was published"
+            echo "1. Apply the catalogue change on a release branch based on the LIVE production commit, not on master."
+            echo "2. Run the backend tests and the Release Guard verify for preview."
+            echo "3. Get approval, publish to STAGING with the guard, test on a phone."
+            echo "4. Run the Release Guard verify for production."
+            echo "5. Get approval, publish to production with the guard."
+          } >> "$GITHUB_STEP_SUMMARY"

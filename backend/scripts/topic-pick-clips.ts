@@ -8,6 +8,8 @@ import { writeFileSync, readFileSync } from 'fs';
 import { parse } from 'yaml';
 import { searchVideos, getVideoDetails, getClipBlockReasons } from '../youtube/client';
 import { scoreSuggestion } from '../youtube/scoring';
+import { purgeStaleCurationOutput } from '../youtube/curationOutput';
+import { toStoredPick } from '../youtube/curationSignals';
 
 interface MissingItem {
   file: string;
@@ -124,6 +126,7 @@ async function pickTopicForItem(item: MissingItem): Promise<Pick | null> {
 }
 
 async function main() {
+  purgeStaleCurationOutput(); // P7: drop local reports older than 7 days
   const itemIds = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   if (itemIds.length === 0) {
     console.error('Usage: topic-pick-clips.ts <id1> <id2> ...');
@@ -170,7 +173,11 @@ async function main() {
     );
   }
 
-  writeFileSync('scripts/batch-picks.json', JSON.stringify(picks, null, 2));
+  // P7: the stored file holds no YouTube title/channel name — only ids, scores
+  // and the derived curation signals (vet-picks.mjs reads those). The table
+  // above shows the channel on the terminal for this curation session only.
+  const stored = picks.map(toStoredPick);
+  writeFileSync('scripts/batch-picks.json', JSON.stringify(stored, null, 2));
   console.error(`\nWrote ${picks.length} picks to scripts/batch-picks.json`);
 }
 

@@ -52,7 +52,6 @@ items:
       - videoId: "LGwO2BaDJQc"
         startSec: 10
         endSec: 25
-        channelTitle: "Elvis Presley - Topic"
         notes: "Officiell album-audio via YouTube Topic. Refrängområde."
     region: ["global"]
   - id: eagles-hotel-california
@@ -91,7 +90,6 @@ items:
       - videoId: "xFrGuyw1V8s"
         startSec: 0
         endSec: 30
-        channelTitle: "AbbaVEVO"
         notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\". Officiell Vevo-upload, HD, spelbar i SE - ersatter den region-blockerade re-uploaden."
     region: ["global"]
   - id: michael-jackson-billie-jean
@@ -108,7 +106,6 @@ items:
       - videoId: "Kr4EQDVETuA"
         startSec: 0
         endSec: 15
-        channelTitle: "Michael Jackson - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
   - id: thriller
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -123,7 +120,6 @@ items:
       - videoId: "fK6tf6opIg0"
         startSec: 60
         endSec: 75
-        channelTitle: "prod. ovr"
         notes: "Official Shortened 4K Video — rörlig MV (zombiedans). Mid-song."
     region: ["global"]
   - id: smells-like-teen-spirit
@@ -139,7 +135,6 @@ items:
       - videoId: "V7f03mfxN4I"
         startSec: 0
         endSec: 15
-        channelTitle: "SLAYERO MUSIC"
         notes: "4K Remastered 60FPS — rörlig MV (cheerleaders/gymnastiksal). Ikonisk riff-intro."
     region: ["global"]
   - id: whitney-houston-i-will-always-love-you
@@ -155,7 +150,6 @@ items:
       - videoId: "tP0zj220CbQ"
         startSec: 0
         endSec: 15
-        channelTitle: "Whitney Houston - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: celine-dion-my-heart-will-go-on
@@ -171,7 +165,6 @@ items:
       - videoId: "CUmOFqQRkco"
         startSec: 60
         endSec: 75
-        channelTitle: "CelineDionOfficialTV"
         notes: "Official Music Video — Titanic-soundtrack. Chorus area."
   - id: baby-one-more-time
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -186,7 +179,6 @@ items:
       - videoId: "1dfhNimhwNM"
         startSec: 16
         endSec: 31
-        channelTitle: "thelanoz video Comeback"
         notes: "Official 4K 60FPS Video — rörlig MV (skoluniform-scen). 'Oh baby baby' + första vers."
   - id: adele-someone-like-you
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -201,7 +193,6 @@ items:
       - videoId: "hLQl3WQQoQ0"
         startSec: 60
         endSec: 75
-        channelTitle: "Adele"
         notes: "Official Music Video — signature ballad. Chorus area."
     region: ["global"]
   - id: avicii-wake-me-up
@@ -217,7 +208,6 @@ items:
       - videoId: "2NiyrtYegso"
         startSec: 0
         endSec: 15
-        channelTitle: "Avicii - Topic"
         notes: "Auto-curerad 2026-05-29 via batch-pick-clips. Top-scored kandidat (100)."
     region: ["global"]
   - id: shape-of-you
@@ -233,7 +223,6 @@ items:
       - videoId: "JGwWNGJdvx8"
         startSec: 25
         endSec: 40
-        channelTitle: "Ed Sheeran"
         notes: "Dropp vid refräng"
     region: ["global"]
   - id: weeknd-blinding-lights
@@ -250,6 +239,5 @@ items:
       - videoId: "4NRXx6U8ABQ"
         startSec: 48
         endSec: 63
-        channelTitle: "TheWeekndVEVO"
         notes: "Officiell VEVO-musikvideo. Neon retro 80s-känsla."
     region: ["global"]

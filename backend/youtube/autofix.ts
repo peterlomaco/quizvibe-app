@@ -30,6 +30,8 @@ import {
   type YoutubeSearchResult,
 } from './client';
 import { scoreSuggestion } from './scoring';
+import { purgeStaleCurationOutput } from './curationOutput';
+import { deriveCurationSignals } from './curationSignals';
 
 // ─── Typer ───────────────────────────────────────────────────────────────────
 
@@ -42,7 +44,7 @@ interface BrokenClip {
   reasons: string[];
 }
 
-interface Replacement {
+export interface Replacement {
   videoId: string;
   title: string;
   channelTitle: string;
@@ -51,7 +53,7 @@ interface Replacement {
   blockReasons: string[];
 }
 
-interface AutofixEntry {
+export interface AutofixEntry {
   filename: string;
   itemId: string;
   displayName: string;
@@ -330,8 +332,12 @@ function printSummary(entries: AutofixEntry[]): void {
     console.log(`  Gammalt klipp : ${e.oldVideoId} — ${e.reasons.join(', ')}`);
     if (e.replacement) {
       console.log(`  Ny kandidat  : ${e.replacement.videoId} (score ${e.replacement.score})`);
-      console.log(`  Titel        : ${e.replacement.title}`);
-      console.log(`  Kanal        : ${e.replacement.channelTitle}`);
+      // P7: CI logs are kept by GitHub (up to 90 days), so the YouTube title and
+      // channel are printed only in local curation runs, never in CI.
+      if (!process.env.CI) {
+        console.log(`  Titel        : ${e.replacement.title}`);
+        console.log(`  Kanal        : ${e.replacement.channelTitle}`);
+      }
       if (e.replacement.blockReasons.length) {
         console.log(`  VARNING      : ${e.replacement.blockReasons.join(', ')}`);
       }
@@ -340,9 +346,29 @@ function printSummary(entries: AutofixEntry[]): void {
   }
 }
 
+/**
+ * P7: the report is stored (local file + CI artifact), so it carries no
+ * YouTube title or channel name — only the video id, score, block reasons and
+ * the curation signals derived from them (unofficial channel, year in title…).
+ */
+export function toStoredReport(entries: AutofixEntry[]) {
+  return entries.map((e) => ({
+    ...e,
+    replacement: e.replacement
+      ? {
+          videoId: e.replacement.videoId,
+          score: e.replacement.score,
+          scoreNotes: e.replacement.scoreNotes,
+          blockReasons: e.replacement.blockReasons,
+          signals: deriveCurationSignals(e.replacement.title, e.replacement.channelTitle),
+        }
+      : null,
+  }));
+}
+
 function saveReport(entries: AutofixEntry[]): void {
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.writeFileSync(REPORT_PATH, JSON.stringify(entries, null, 2), 'utf-8');
+  fs.writeFileSync(REPORT_PATH, JSON.stringify(toStoredReport(entries), null, 2), 'utf-8');
   console.log(`Rapport sparad: ${REPORT_PATH}`);
 }
 
@@ -381,6 +407,7 @@ function parseArgs(argv: string[]): ParsedArgs {
 }
 
 async function main(): Promise<void> {
+  purgeStaleCurationOutput(); // P7: drop local reports older than 7 days
   const { itemIds, apply, threshold, all } = parseArgs(process.argv);
   const catalog = loadCatalog();
 
@@ -460,7 +487,10 @@ async function main(): Promise<void> {
   if (unfixed.length > 0) process.exit(1);
 }
 
-main().catch((err) => {
-  console.error('Fatal:', err);
-  process.exit(1);
-});
+// Run only as a CLI, not when imported by tests.
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error('Fatal:', err);
+    process.exit(1);
+  });
+}

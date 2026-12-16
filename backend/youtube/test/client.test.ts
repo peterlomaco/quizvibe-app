@@ -394,6 +394,7 @@ describe('getClipBlockReasons', () => {
       license: 'youtube',
       madeForKids: false,
       definition: 'hd',
+      captions: 'unknown',
       ...overrides,
     };
   }

@@ -26,7 +26,6 @@ interface Clip {
   year: number | undefined;
   videoId: string;
   startSec: number;
-  channelTitle: string;
 }
 
 const { files } = loadCatalog();
@@ -45,7 +44,6 @@ for (const [filename, file] of files) {
       year: item.correctYear,
       videoId: c.videoId,
       startSec: c.startSec ?? 0,
-      channelTitle: c.channelTitle ?? '',
     });
     total++;
   }
@@ -57,14 +55,13 @@ for (const [filename, file] of files) {
 groups.sort((a, b) => a.file.localeCompare(b.file));
 
 function card(c: Clip): string {
-  const notTopic = !/-\s*topic$/i.test(c.channelTitle) && !/vevo$/i.test(c.channelTitle);
   const embed = `https://www.youtube.com/embed/${encodeURIComponent(c.videoId)}?start=${c.startSec}`;
   const watch = `https://www.youtube.com/watch?v=${encodeURIComponent(c.videoId)}&t=${c.startSec}`;
   return `<div class="card">
     <iframe loading="lazy" src="${embed}" allow="encrypted-media" allowfullscreen></iframe>
     <div class="meta">
       <div class="name">${esc(c.displayName)}</div>
-      <div class="sub">${c.year ?? '?'} · <span class="${notTopic ? 'warn' : 'ok'}">${esc(c.channelTitle || '(okänd kanal)')}</span></div>
+      <div class="sub">${c.year ?? '?'}</div>
       <div class="ids"><code>${esc(c.id)}</code> · <a href="${watch}" target="_blank">${esc(c.videoId)}</a></div>
     </div>
   </div>`;

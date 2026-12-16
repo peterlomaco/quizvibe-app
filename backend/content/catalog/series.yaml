@@ -25,7 +25,6 @@ items:
       - videoId: "X7qu-JZxwBo"
         startSec: 0
         endSec: 30
-        channelTitle: "PCCRAFT"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: rederiet-1992
@@ -43,7 +42,6 @@ items:
       - videoId: "zTfKcRcibyg"
         startSec: 0
         endSec: 30
-        channelTitle: "Hattemakeren"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: la-casa-de-papel-2017
@@ -62,7 +60,6 @@ items:
       - videoId: "_InqQJRqGW4"
         startSec: 0
         endSec: 30
-        channelTitle: "Netflix"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: dallas-1978
@@ -80,7 +77,6 @@ items:
       - videoId: "8sKX3tWaOew"
         startSec: 0
         endSec: 30
-        channelTitle: "TeeVees Greatest"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: the-a-team-1983
@@ -98,7 +94,6 @@ items:
       - videoId: "Cn6kEsloMdE"
         startSec: 0
         endSec: 30
-        channelTitle: "romleydavies"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: dynasty-1981
@@ -116,7 +111,6 @@ items:
       - videoId: "MijaRcVaRK0"
         startSec: 0
         endSec: 30
-        channelTitle: "Canuck21"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: falcon-crest-1981
@@ -134,7 +128,6 @@ items:
       - videoId: "ypZT4lQHoK8"
         startSec: 0
         endSec: 30
-        channelTitle: "Tito Teixeira"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: beverly-hills-90210-1990
@@ -152,7 +145,6 @@ items:
       - videoId: "JDOrOMuo-9o"
         startSec: 0
         endSec: 30
-        channelTitle: "Jan Schmelter"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: squid-game-2021
@@ -170,7 +162,6 @@ items:
       - videoId: "5fIeqH_wizI"
         startSec: 0
         endSec: 30
-        channelTitle: "BrosShowsTV"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: seinfeld-1989
@@ -188,7 +179,6 @@ items:
       - videoId: "YlFA-36f4CI"
         startSec: 0
         endSec: 30
-        channelTitle: "TVTunes Quiz"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: friends-1994
@@ -206,7 +196,6 @@ items:
       - videoId: "s2TyVQGoCYo"
         startSec: 0
         endSec: 30
-        channelTitle: "Friends"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: tre-kronor-1994
@@ -224,7 +213,6 @@ items:
       - videoId: "aFxYhFzoDbo"
         startSec: 0
         endSec: 30
-        channelTitle: "Jimbop Camouflage"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: svenska-hjartan-1987
@@ -242,7 +230,6 @@ items:
       - videoId: "c46TRYVBGkg"
         startSec: 0
         endSec: 30
-        channelTitle: "Weliketvthemes"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: varuhuset-1987
@@ -260,7 +247,6 @@ items:
       - videoId: "v8gWLC9C_8k"
         startSec: 0
         endSec: 30
-        channelTitle: "Weliketvthemes"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: melrose-place-1992
@@ -278,7 +264,6 @@ items:
       - videoId: "-VQEyu96s0Y"
         startSec: 0
         endSec: 30
-        channelTitle: "ShowPony"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: baywatch-1989
@@ -296,7 +281,6 @@ items:
       - videoId: "O0nqwgu_Us4"
         startSec: 0
         endSec: 30
-        channelTitle: "Baywatch"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: miami-vice-1984
@@ -314,7 +298,6 @@ items:
       - videoId: "PJu07uYJWx4"
         startSec: 0
         endSec: 30
-        channelTitle: "Miami Vice"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: knight-rider-1982
@@ -332,7 +315,6 @@ items:
       - videoId: "nBOh9HH1ocs"
         startSec: 0
         endSec: 30
-        channelTitle: "Classic TV Zone"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: macgyver-1985
@@ -350,7 +332,6 @@ items:
       - videoId: "yOEe1uzurKo"
         startSec: 0
         endSec: 30
-        channelTitle: "Jan Schmelter"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
 
   - id: teenage-mutant-ninja-turtles-1987
@@ -369,5 +350,4 @@ items:
       - videoId: "MapBJJvjhoI"
         startSec: 0
         endSec: 30
-        channelTitle: "Dalton Barron"
         notes: "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
