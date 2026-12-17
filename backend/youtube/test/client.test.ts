@@ -480,11 +480,11 @@ describe('getClipBlockReasons', () => {
       expect(hardOf(baseDetails({ ageRestricted: true }))).toContain('age-restricted');
     });
 
-    it('treats SD and made-for-kids as soft (they still play)', () => {
-      const d = baseDetails({ definition: 'sd', madeForKids: true });
+    it('treats SD and blocks outside our markets as soft (they still play)', () => {
+      const d = baseDetails({ definition: 'sd', blockedRegions: ['RU'] });
       expect(hardOf(d)).toEqual([]);
       expect(softOf(d)).toEqual(
-        expect.arrayContaining(['SD resolution', 'made for kids']),
+        expect.arrayContaining(['SD resolution', 'blocked in 1 region(s), none served']),
       );
     });
 

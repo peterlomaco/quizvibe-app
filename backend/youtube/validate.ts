@@ -11,6 +11,7 @@
 //
 //   DEAD     = inget spelbart klipp kvar        -> exit 1, larma
 //   DEGRADED = ett klipp borta, minst ett kvar  -> rapporteras, exit 0
+//   MADE FOR KIDS på något klipp                -> exit 1, larma
 //
 // Exit 1 BARA på DEAD. Mjuka anmärkningar — SD-upplösning, block i regioner
 // vi inte levererar till — rapporteras under NOTES men fäller inte körningen.
@@ -32,6 +33,7 @@ import { ContentItem, YoutubeClip } from '../content/schema';
 import {
   getVideoDetailsWithRetry,
   getClipIssues,
+  MADE_FOR_KIDS_REASON,
   YoutubeVideoDetails,
 } from './client';
 
@@ -120,6 +122,14 @@ export function classifyItems(reports: ClipReport[]): ItemReport[] {
       entry.failed.length === 0 ? 'ok' : entry.healthy.length === 0 ? 'dead' : 'degraded';
   }
   return Array.from(byItem.values());
+}
+
+/**
+ * Clips YouTube marks as Made for Kids. They turn the run red even when the item
+ * has another clip: the app could still pick the forbidden one.
+ */
+export function madeForKidsClips(reports: ClipReport[]): ClipReport[] {
+  return reports.filter((r) => r.hardReasons.includes(MADE_FOR_KIDS_REASON));
 }
 
 const VIDEOS_LIST_BATCH_SIZE = 50;
@@ -422,8 +432,17 @@ async function main(): Promise<void> {
   // till) jobbet varje natt, sedan fällde ett brutet klipp på ett item som
   // hade ett fungerande alternativ. Larmet ska gå när en FRÅGA slutar
   // fungera — inte när ett klipp gör det.
+  //
+  // Undantag: ett Made for Kids-klipp fäller alltid körningen. Det SPELAS, så
+  // ett annat klipp på samma item skyddar inte.
   const deadItems = classifyItems(reports).filter((i) => i.status === 'dead');
-  if (deadItems.length > 0) process.exit(1);
+  const forKids = madeForKidsClips(reports);
+  if (forKids.length > 0) {
+    console.log(
+      `MADE FOR KIDS (blocking): ${forKids.map((r) => `${r.ref.itemId} ${r.ref.clip.videoId}`).join(', ')}`,
+    );
+  }
+  if (deadItems.length > 0 || forKids.length > 0) process.exit(1);
 }
 
 // Kör main() BARA som CLI. Utan guarden startade en `import { classifyItems }`

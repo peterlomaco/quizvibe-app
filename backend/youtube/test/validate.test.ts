@@ -11,7 +11,8 @@
 // gör det.
 
 import { describe, expect, it } from 'vitest';
-import { classifyItems } from '../validate';
+import { getClipIssues, type YoutubeVideoDetails } from '../client';
+import { classifyItems, madeForKidsClips } from '../validate';
 
 type Status = 'ok' | 'warn' | 'broken' | 'missing';
 
@@ -102,5 +103,20 @@ describe('classifyItems — exit-kontraktet', () => {
     ];
     const dead = classifyItems(reports).filter((i) => i.status === 'dead');
     expect(dead.map((i) => i.itemId)).toEqual(['doer']);
+  });
+});
+
+describe('Made for Kids', () => {
+  it('is a hard problem', () => {
+    const details = { embeddable: true, privacyStatus: 'public', madeForKids: true, definition: 'hd', durationSec: 60 } as unknown as YoutubeVideoDetails;
+    expect(getClipIssues(details)).toEqual([{ reason: 'made for kids', severity: 'hard' }]);
+  });
+
+  it('is reported even when the item has another, working clip', () => {
+    const kids = { ...clip('a', 'V1', 'broken'), hardReasons: ['made for kids'] } as ReturnType<typeof clip>;
+    const reports = [kids, clip('a', 'V2', 'ok')];
+    expect(statusOf(reports, 'a')).toBe('degraded');
+    expect(madeForKidsClips(reports).map((r) => r.ref.clip.videoId)).toEqual(['V1']);
+    expect(madeForKidsClips([clip('b', 'V3', 'broken')])).toEqual([]);
   });
 });

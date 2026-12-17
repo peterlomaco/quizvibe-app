@@ -15,9 +15,10 @@
 #   - embeddable=false eller age-restricted
 #   - region-block ELLER allow-list som utesluter en marknad i
 #     SERVED_REGIONS (backend/youtube/client.ts — V1 = ['SE'])
+#   - klippet är märkt Made for Kids (får inte användas, oavsett andra klipp)
 #
 # Mjuka anmärkningar (SD-upplösning, block i regioner vi inte levererar
-# till, made-for-kids) skrivs ut under NOTES men fäller INTE jobbet. Detsamma
+# till) skrivs ut under NOTES men fäller INTE jobbet. Detsamma
 # gäller ej-verifierbara klipp (övergående API-fel efter retry) — ett API-hicka
 # rödfärgar aldrig cronen.
 #

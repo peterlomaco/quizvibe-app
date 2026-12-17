@@ -286,6 +286,8 @@ export interface ClipIssue {
   severity: ClipIssueSeverity;
 }
 
+export const MADE_FOR_KIDS_REASON = 'made for kids';
+
 /**
  * Sammanställ problem med en video som clip-källa, klassade per severity.
  * Returnerar tom array om videon är OK.
@@ -332,9 +334,11 @@ export function getClipIssues(details: YoutubeVideoDetails): ClipIssue[] {
     hard('paid movie (YouTube Movies channel)');
   }
 
-  // Mjuka: spelas, men sämre. made-for-kids begränsar YouTube-funktioner
-  // (kommentarer, personaliserade annonser) men blockerar inte embeds.
-  if (details.madeForKids) soft('made for kids');
+  // Made for Kids: can be played, but must not be used in QuizVibe (YouTube
+  // Developer Policies III.E.4.j). Hard, so the nightly check alarms and the
+  // clip is never proposed as a replacement.
+  if (details.madeForKids) hard(MADE_FOR_KIDS_REASON);
+  // Mjuka: spelas, men sämre.
   // HD-gate: SD-källor är 360-480p och syns tydligt pixliga i 220px-spelaren.
   // 'unknown' flaggas INTE — vi vill inte regressa existerande klipp om
   // API-svaret saknar fältet (defensiv).
