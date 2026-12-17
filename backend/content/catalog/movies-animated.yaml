@@ -130,11 +130,7 @@ items:
     probability: 88
     wikimediaSearchHints: ["Aladdin 1992 Disney animated film Genie Robin Williams Agrabah"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "GacgWYqL-Bc"
-        startSec: 10
-        endSec: 40
-        notes: "Peter-kurerad 2026-08-27. Ersatte XBrfbWtmvWs vars titel hade 1992 vid tecken 9 av 53 = spoiler. Svenskt tal."
+    # youtubeClip GacgWYqL-Bc removed 2026-12-17 (Made for Kids, checked live).
     region: ["sweden"]
   - id: mulan-1998
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -187,11 +183,7 @@ items:
     probability: 84
     wikimediaSearchHints: ["Snow White and the Seven Dwarfs 1937 Disney animated"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "nSgngZ9CpTM"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-09-11 (Film.xlsx). Svensk scen 'The Silly Song (Swedish)'. Ingen ar-spoiler i titeln. Privat kanal — hog takedown-/embed-block-risk, kontrollera nightly-validate."
+    # youtubeClip nSgngZ9CpTM removed 2026-12-17 (Made for Kids, checked live).
 
   - id: toy-story-1995
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -201,11 +193,7 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Toy Story 1995 Pixar animated Woody Buzz Lightyear"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "CxwTLktovTU"
-        startSec: 20
-        endSec: 50
-        notes: "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Disney+ 'Toy Story | Original Trailer' — ingen ar-spoiler."
+    # youtubeClip CxwTLktovTU removed 2026-12-17 (Made for Kids, checked live).
 
   - id: beauty-and-the-beast-1991
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -234,11 +222,7 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Kung Fu Panda 2008 DreamWorks animated Po"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "NRc-ze7Wrxw"
-        startSec: 8
-        endSec: 38
-        notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 372). startSec 8 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+    # youtubeClip NRc-ze7Wrxw removed 2026-12-17 (Made for Kids, checked live).
   - id: ice-age-2002
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Ice Age"
@@ -247,11 +231,7 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Ice Age 2002 Blue Sky animated Manny Sid Diego"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "wjdqn9r4thg"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 373). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+    # youtubeClip wjdqn9r4thg removed 2026-12-17 (Made for Kids, checked live).
   - id: trolls-2016
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Trolls"
@@ -260,11 +240,7 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Trolls 2016 DreamWorks animated Poppy Branch"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "xyjm5VQ11TQ"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 374). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+    # youtubeClip xyjm5VQ11TQ removed 2026-12-17 (Made for Kids, checked live).
   - id: sing-2016
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sing"

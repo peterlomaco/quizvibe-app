@@ -1044,11 +1044,7 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Despicable Me 2010 animated film Gru minions"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "M2DaSWoK_Ig"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-09-15 (Film.xlsx). Svensk titel 'Dumma mig' (Despicable Me). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+    # youtubeClip M2DaSWoK_Ig removed 2026-12-17 (Made for Kids, checked live).
   - id: the-wolf-of-wall-street-2013
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "The Wolf of Wall Street"

@@ -306,33 +306,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": []
   },
   {
-    "id": "snow-white-1937",
-    "displayName": "Snow White and the Seven Dwarfs",
-    "correctYear": 1937,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 84,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "nSgngZ9CpTM",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Svensk scen 'The Silly Song (Swedish)'. Ingen ar-spoiler i titeln. Privat kanal — hog takedown-/embed-block-risk, kontrollera nightly-validate."
-      }
-    ]
-  },
-  {
     "id": "ella-fitzgerald-a-tisket-a-tasket",
     "displayName": "A-Tisket, A-Tasket — Ella Fitzgerald",
     "correctYear": 1938,
@@ -9038,12 +9011,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "startSec": 12,
         "endSec": 27,
         "license": "standard"
-      },
-      {
-        "videoId": "-R4rbXlrOdI",
-        "startSec": 8,
-        "endSec": 23,
-        "license": "standard"
       }
     ]
   },
@@ -9694,45 +9661,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "youtubeClips": [
       {
         "videoId": "c46TRYVBGkg",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Film.xlsx 2026-09-23 (serie-intro/trailer). Titeln avslojar ingen skadespelare."
-      }
-    ]
-  },
-  {
-    "id": "teenage-mutant-ninja-turtles-1987",
-    "displayName": "Teenage Mutant Ninja Turtles",
-    "correctYear": 1987,
-    "contentSubject": "movie",
-    "questionText": "What is the name of the main character in this series?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "isAnimated": true,
-    "correctNames": [
-      "Leonardo",
-      "Michelangelo"
-    ],
-    "distractorNames": [
-      "Garfield",
-      "Snoopy",
-      "Popeye",
-      "He-Man"
-    ],
-    "mediaType": "series",
-    "youtubeClips": [
-      {
-        "videoId": "MapBJJvjhoI",
         "startSec": 0,
         "endSec": 30,
         "license": "standard",
@@ -12210,10 +12138,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "21Xskbq9DzT26y2oxvBumL",
     "youtubeClips": [
       {
-        "videoId": "mIQNpPzCPTg",
+        "videoId": "IifWR7nQ8ko",
         "startSec": 0,
-        "endSec": 15,
-        "license": "standard"
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Official audio, 1990 recording. Approved by Peter 2026-12-17."
       }
     ]
   },
@@ -13302,33 +13231,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 45,
         "license": "standard",
         "notes": "Auto-curerad 2026-05-31 via batch-pick-clips. Top-scored kandidat (100)."
-      }
-    ]
-  },
-  {
-    "id": "aladdin-1992",
-    "displayName": "Aladdin",
-    "correctYear": 1992,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 88,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "GacgWYqL-Bc",
-        "startSec": 10,
-        "endSec": 40,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-08-27. Ersatte XBrfbWtmvWs vars titel hade 1992 vid tecken 9 av 53 = spoiler. Svenskt tal."
       }
     ]
   },
@@ -16381,15 +16283,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "100% in swedish"
     ],
     "spotifyTrackId": "4ZJNkwzMJJLB7RpLzPcQtn",
-    "youtubeClips": [
-      {
-        "videoId": "OTZxtUxdoSc",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1426)."
-      }
-    ]
+    "youtubeClips": []
   },
   {
     "id": "faithless-insomnia",
@@ -16844,33 +16738,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 30,
         "license": "standard",
         "notes": "Peter-kurerad 2026-12-11 (Excel v1.2)."
-      }
-    ]
-  },
-  {
-    "id": "toy-story-1995",
-    "displayName": "Toy Story",
-    "correctYear": 1995,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 90,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "CxwTLktovTU",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-11 (Film.xlsx). Officiell Disney+ 'Toy Story | Original Trailer' — ingen ar-spoiler."
       }
     ]
   },
@@ -17514,15 +17381,7 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
       "Summer"
     ],
     "spotifyTrackId": "37tzoWY1ubBQKGXiWdO5Qv",
-    "youtubeClips": [
-      {
-        "videoId": "ElAFJopotgw",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
-      }
-    ]
+    "youtubeClips": []
   },
   {
     "id": "oasis-dont-look-back-in-anger",
@@ -24510,33 +24369,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "ice-age-2002",
-    "displayName": "Ice Age",
-    "correctYear": 2002,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 90,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "wjdqn9r4thg",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 373). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
-      }
-    ]
-  },
-  {
     "id": "justin-timberlake-like-i-love-you",
     "displayName": "Like I Love You — Justin Timberlake",
     "correctYear": 2002,
@@ -28095,33 +27927,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "kung-fu-panda-2008",
-    "displayName": "Kung Fu Panda",
-    "correctYear": 2008,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 90,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "NRc-ze7Wrxw",
-        "startSec": 8,
-        "endSec": 38,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 372). startSec 8 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
-      }
-    ]
-  },
-  {
     "id": "lady-gaga-just-dance",
     "displayName": "Just Dance — Lady Gaga",
     "correctYear": 2008,
@@ -29157,33 +28962,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 38,
         "license": "standard",
         "notes": "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
-      }
-    ]
-  },
-  {
-    "id": "despicable-me-2010",
-    "displayName": "Dumma mig",
-    "correctYear": 2010,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 82,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "M2DaSWoK_Ig",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-15 (Film.xlsx). Svensk titel 'Dumma mig' (Despicable Me). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
     ]
   },
@@ -31328,11 +31106,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ],
     "youtubeClips": [
       {
-        "videoId": "TWTUV4i32m4",
-        "startSec": 2,
-        "endSec": 32,
+        "videoId": "bfWB9YJ8Xu4",
+        "startSec": 0,
+        "endSec": 30,
         "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 364). startSec 2 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+        "notes": "Prime Video Sverige. Approved by Peter 2026-12-17."
       }
     ]
   },
@@ -32395,33 +32173,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "bamse-och-tjuvstaden-2014",
-    "displayName": "Bamse och tjuvstaden",
-    "correctYear": 2014,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 78,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "lMbcy7NirqA",
-        "startSec": 4,
-        "endSec": 34,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 363). startSec 4 fran xlsx. Animerad. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
-      }
-    ]
-  },
-  {
     "id": "calvin-harris-summer",
     "displayName": "Summer — Calvin Harris",
     "correctYear": 2014,
@@ -32916,36 +32667,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 45,
         "license": "standard",
         "notes": "Melodifestivalen 2014 vinnare. Officiell music video."
-      }
-    ]
-  },
-  {
-    "id": "sune-i-fjallen-2014",
-    "displayName": "Sune i Fjällen",
-    "correctYear": 2014,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 80,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "sweden"
-    ],
-    "genrePackages": [
-      "Winter"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "dKEobCuR6Ho",
-        "startSec": 3,
-        "endSec": 33,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 365). startSec 3 fran xlsx. genrePackages:['Winter'] (Paket 1 i xlsx; paketet saljs inte an). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
     ]
   },
@@ -33524,10 +33245,11 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     "spotifyTrackId": "1jU7I17rDKUbnIAJJkNVAy",
     "youtubeClips": [
       {
-        "videoId": "ri5_fzndMBg",
-        "startSec": 13,
-        "endSec": 28,
-        "license": "standard"
+        "videoId": "QK98n_r2FB8",
+        "startSec": 0,
+        "endSec": 30,
+        "license": "standard",
+        "notes": "Official audio. Approved by Peter 2026-12-17."
       }
     ]
   },
@@ -34276,33 +33998,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
     ]
   },
   {
-    "id": "pinkfong-baby-shark",
-    "displayName": "Baby Shark — Pinkfong",
-    "correctYear": 2016,
-    "contentSubject": "song",
-    "questionText": "Which Year was this song released?",
-    "itemHcp": 72,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "XqZsoesa55w",
-        "startSec": 20,
-        "endSec": 50,
-        "license": "standard",
-        "notes": "Baby Shark Dance - Pinkfongs officiella klipp."
-      }
-    ]
-  },
-  {
     "id": "ragnbone-man-human",
     "displayName": "Human — Rag'n'Bone Man",
     "correctYear": 2016,
@@ -34417,33 +34112,6 @@ export const MUSIC_QUESTIONS: MusicQuestion[] = [
         "endSec": 35,
         "license": "standard",
         "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 375). startSec 5 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
-      }
-    ]
-  },
-  {
-    "id": "trolls-2016",
-    "displayName": "Trolls",
-    "correctYear": 2016,
-    "contentSubject": "movie",
-    "questionText": "Which Year was this Movie launched?",
-    "itemHcp": 85,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "region": [
-      "global"
-    ],
-    "youtubeClips": [
-      {
-        "videoId": "xyjm5VQ11TQ",
-        "startSec": 0,
-        "endSec": 30,
-        "license": "standard",
-        "notes": "Peter-kurerad 2026-09-21 (Film.xlsx rad 374). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
       }
     ]
   },

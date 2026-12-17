@@ -2381,9 +2381,7 @@ items:
       - videoId: "gM3N67a-x1U"
         startSec: 12
         endSec: 27
-      - videoId: "-R4rbXlrOdI"
-        startSec: 8
-        endSec: 23
+    # youtubeClip -R4rbXlrOdI removed 2026-12-17 (Made for Kids, checked live).
   - id: tommy-nilsson-en-dag
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "En dag — Tommy Nilsson"
@@ -2651,11 +2649,7 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "37tzoWY1ubBQKGXiWdO5Qv"
     genrePackages: ["Summer"]
-    youtubeClips:
-      - videoId: "ElAFJopotgw"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-08-25 ur \"YT och Spotify lista\"."
+    # youtubeClip ElAFJopotgw removed 2026-12-17 (dead/blocked in SE, checked live).
   - id: jon-secada-just-another-day
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Just Another Day — Jon Secada"
@@ -3723,11 +3717,7 @@ items:
     answerMethods: ["timeline"]
     genrePackages: ["100% in swedish"]
     spotifyTrackId: "4ZJNkwzMJJLB7RpLzPcQtn"
-    youtubeClips:
-      - videoId: "OTZxtUxdoSc"
-        startSec: 0
-        endSec: 30
-        notes: "Peter-kurerad 2026-09-14 ur Music.xlsx (rad 1426)."
+    # youtubeClip OTZxtUxdoSc removed 2026-12-17 (Made for Kids, checked live).
   - id: svenne-rubins-en-gammal-amazon
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "En gammal Amazon — Svenne Rubins"
@@ -3859,10 +3849,12 @@ items:
     answerMethods: ["timeline"]
     spotifyTrackId: "21Xskbq9DzT26y2oxvBumL"
     genrePackages: ["Summer"]
+    # youtubeClip mIQNpPzCPTg removed 2026-12-17 (Made for Kids, checked live).
     youtubeClips:
-      - videoId: "mIQNpPzCPTg"
+      - videoId: "IifWR7nQ8ko"
         startSec: 0
-        endSec: 15
+        endSec: 30
+        notes: "Official audio, 1990 recording. Approved by Peter 2026-12-17."
   - id: carola-sanna-vanner
     displayName: "Sanna vänner — Carola"
     correctYear: 1994

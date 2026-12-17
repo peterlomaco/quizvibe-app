@@ -286,11 +286,7 @@ items:
     probability: 78
     wikimediaSearchHints: ["Bamse och tjuvstaden 2014 svensk animerad film"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "lMbcy7NirqA"
-        startSec: 4
-        endSec: 34
-        notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 363). startSec 4 fran xlsx. Animerad. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+    # youtubeClip lMbcy7NirqA removed 2026-12-17 (Made for Kids, checked live).
   - id: sune-i-grekland-2012
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sune i Grekland — All Inclusive"
@@ -298,11 +294,12 @@ items:
     probability: 80
     wikimediaSearchHints: ["Sune i Grekland All Inclusive 2012 svensk film"]
     answerMethods: ["timeline"]
+    # youtubeClip TWTUV4i32m4 removed 2026-12-17 (Made for Kids, checked live).
     youtubeClips:
-      - videoId: "TWTUV4i32m4"
-        startSec: 2
-        endSec: 32
-        notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 364). startSec 2 fran xlsx. VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+      - videoId: "bfWB9YJ8Xu4"
+        startSec: 0
+        endSec: 30
+        notes: "Prime Video Sverige. Approved by Peter 2026-12-17."
   - id: sune-i-fjallen-2014
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "Sune i Fjällen"
@@ -311,11 +308,7 @@ items:
     genrePackages: ["Winter"]
     wikimediaSearchHints: ["Sune i Fjallen 2014 svensk film"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "dKEobCuR6Ho"
-        startSec: 3
-        endSec: 33
-        notes: "Peter-kurerad 2026-09-21 (Film.xlsx rad 365). startSec 3 fran xlsx. genrePackages:['Winter'] (Paket 1 i xlsx; paketet saljs inte an). VERIFIERA i spelaren att titeln inte visar aret (Year-fraga)."
+    # youtubeClip dKEobCuR6Ho removed 2026-12-17 (Made for Kids, checked live).
   - id: en-gang-i-phuket-2012
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
     displayName: "En gång i Phuket"

@@ -1199,11 +1199,7 @@ items:
     region: ["global"]
     wikimediaSearchHints: ["Pinkfong Baby Shark Dance"]
     answerMethods: ["timeline"]
-    youtubeClips:
-      - videoId: "XqZsoesa55w"
-        startSec: 20
-        endSec: 50
-        notes: "Baby Shark Dance - Pinkfongs officiella klipp."
+    # youtubeClip XqZsoesa55w removed 2026-12-17 (Made for Kids, checked live).
   # === Tillagg 2026-08-25 (Peters "YT och Spotify lista") ===
   - id: ariana-grande-love-me-harder
     audience: ["elder", "gen-x", "millennials", "gen-z", "gen-alpha"]
@@ -2528,10 +2524,12 @@ items:
     spotifyTrackId: "1jU7I17rDKUbnIAJJkNVAy"
     genrePackages: ["Disco & Pop"]
     region: ["nordic"]
+    # youtubeClip ri5_fzndMBg removed 2026-12-17 (Made for Kids, checked live).
     youtubeClips:
-      - videoId: "ri5_fzndMBg"
-        startSec: 13
-        endSec: 28
+      - videoId: "QK98n_r2FB8"
+        startSec: 0
+        endSec: 30
+        notes: "Official audio. Approved by Peter 2026-12-17."
   - id: veronica-maggio-and-hakan-hellstrom-hela-huset
     displayName: "Hela huset — Veronica Maggio & Håkan Hellström"
     correctYear: 2013
