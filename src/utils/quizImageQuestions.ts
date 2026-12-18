@@ -7835,30 +7835,6 @@ export const IMAGE_QUIZ_QUESTIONS: ImageQuizQuestion[] = [
     "itemHcp": 65
   },
   {
-    "id": "niamh-kavanagh",
-    "displayName": "Niamh Kavanagh",
-    "category": "artists",
-    "contentSubject": "artist",
-    "correctYear": 1968,
-    "peakFrom": 1986,
-    "peakTo": 2026,
-    "audiences": [
-      "elder",
-      "gen-x",
-      "millennials",
-      "gen-z",
-      "gen-alpha"
-    ],
-    "originGenerations": [
-      "gen-x"
-    ],
-    "region": [
-      "europe"
-    ],
-    "questionText": "What is the Name of this Artist?",
-    "itemHcp": 65
-  },
-  {
     "id": "nickelback",
     "displayName": "Nickelback",
     "category": "artists",
