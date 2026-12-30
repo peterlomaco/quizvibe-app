@@ -5,7 +5,9 @@ description: The rules for using QuizVibe.
 
 # Terms of Service
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-30
+
+**What changed:** since 22 December 2026, marathon tables shared with other players are kept for them, without your name, when you delete your account. Other remaining data is now removed within 7 days instead of 30.
 
 These Terms of Service ("Terms") govern your use of the **QuizVibe** mobile application ("the app", "we", "us"). By downloading, installing, or using the app, you agree to these Terms. If you don't agree, please don't use the app.
 
@@ -269,7 +271,7 @@ When your account is terminated:
 
 ### 12.3 You can terminate at any time
 
-You can stop using the app and delete your account at any time, directly in-app: open the **Profile** tab, scroll to the **Danger zone** at the bottom, select **Delete Account** and slide to confirm. Data that the in-app deletion does not remove at once is removed or anonymised in our regular clean-up, normally within 30 days, without a further request from you. The [Privacy Policy, Section 4](../privacy/#4-deleting-your-account) explains what is deleted, what is kept and why. If you need help, email **info@quizvibe.se** with the subject "Privacy: deletion". Note that deleting your account also deletes marathon tables you created, including for the other participants.
+You can stop using the app and delete your account at any time, directly in-app: open the **Profile** tab, scroll to the **Danger zone** at the bottom, select **Delete Account** and slide to confirm. Data that the in-app deletion does not remove at once is removed or anonymised automatically within 7 days, without a further request from you. The [Privacy Policy, Section 4](../privacy/#4-deleting-your-account) explains what is deleted, what is kept and why. If you need help, email **info@quizvibe.se** with the subject "Privacy: deletion". Marathon tables shared with other players remain for them, without your name, and can't be used for new games.
 
 ---
 

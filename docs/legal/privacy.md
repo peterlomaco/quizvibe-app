@@ -5,7 +5,9 @@ description: How QuizVibe collects, uses and protects personal data.
 
 # Privacy Policy
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-30
+
+**What changed:** since 22 December 2026, marathon tables shared with other players are kept for them, without your name, when you delete your account. Other remaining data is now removed within 7 days instead of 30.
 
 This Privacy Policy explains how QuizVibe ("we", "us") handles personal data when you use the QuizVibe iOS app and our website. QuizVibe is operated by **LoMaCo AB** (org. no. 559388-9511), Sweden, which is the data controller. Contact: **info@quizvibe.se**.
 
@@ -108,6 +110,7 @@ Where the table says **"no fixed period"**, we have not yet set an end date; the
 | Guest (anonymous) user IDs | **No fixed period.** Kept so the same device can be recognised as the same guest. Not deleted on a schedule; deleted on request (we can only find a guest ID if you can identify the game). |
 | IP addresses from guest sign-ups | **No fixed period.** Only the last hour is used, to limit automated sign-ups. The address is kept until a later sign-up from the same address replaces it; deleted on request. |
 | Deleted-account record | 12 months after deletion, then deleted automatically (section 4). |
+| Random account ID of a deleted account | 12 months after you delete your account, then automatically deleted. Kept only to check every day that no customer record with that ID exists at our purchase provider RevenueCat, and to delete it if an old phone has created it again. |
 | Database backups | We take occasional manual backups of our database, for example before maintenance. Backups are encrypted, stored with restricted access, and deleted no later than 30 days after they were taken. We keep a backup longer only when it is needed to recover from a security incident or to restore the service (for example, as a fallback during an app release), and we delete it as soon as that need ends. If a backup is ever restored, we re-apply the deletions made after it was taken. Our database provider currently keeps no backups for us. |
 | Data held by our providers | RevenueCat, Expo and Resend keep data under their own retention terms (section 5). |
 
@@ -119,8 +122,7 @@ Delete your account in the app: open the **Profile** tab, scroll to the **Danger
 - your free Premium period;
 - lobbies you host;
 - invitations to or from you;
-- your participant entries in head-to-head matches and marathon tables;
-- **marathon tables you created**. This also removes them for the other participants.
+- your participant entries in head-to-head matches and marathon tables.
 
 **What remains, and why:**
 - **Deleted-account record, 12 months.**
@@ -130,10 +132,12 @@ Delete your account in the app: open the **Profile** tab, scroll to the **Danger
   - Deleted automatically after 12 months. You can ask us to release it earlier.
 - **Your answers to quiz questions.** Your user ID is removed from them; the answer records are kept for question-difficulty statistics (section 3).
 - **Lobbies hosted by others.** Your entry stays until that lobby expires (about 24 hours).
+- **Marathon tables shared with others**, also those you created. The results stay for the other participants, shown as "Deleted player". The table can't be used for new games. A name you gave the table stays; ask us if you want it changed. Tables that only you could see are deleted.
+- **Random account ID, 12 months.** Kept only to check every day that no customer record with that ID exists at our purchase provider RevenueCat, and to delete it if an old phone has created it again. Then deleted automatically.
 
-**Removed in a follow-up clean-up.** Some data is not yet removed by the in-app deletion itself. We remove or anonymise it in a regular clean-up for every deleted account, **normally within 30 days**, without you having to ask:
+**Removed in a follow-up clean-up.** Some data is not yet removed by the in-app deletion itself. We remove or anonymise it automatically for every deleted account, **within 7 days**, without you having to ask:
 - your answers in head-to-head matches, and the record of matches you won (the other player's result stays correct);
-- your Player Name, avatar and user ID in marathon tables created by other players (the results stay, shown as "Deleted player");
+- your Player Name, avatar, age and user ID in marathon tables (the results stay, shown as "Deleted player");
 - your user ID on clip reports;
 - acceptances of re-match invitations;
 - your customer record at our purchase provider RevenueCat, which holds your user ID and no purchases in this version.
