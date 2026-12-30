@@ -112,6 +112,11 @@ body.home {
 }
 .btn--gold:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(245, 166, 35, 0.38); }
 .btn--small { min-height: 38px; padding: 0 18px; font-size: 14px; }
+/* Narrow phones: keep "Download App" and the menu button on the screen. */
+@media (max-width: 379px) {
+  .topbar__inner { gap: 8px; padding-left: 14px; padding-right: 14px; }
+  .topbar .btn--small { padding: 0 10px; font-size: 13px; }
+}
 .btn--outline { border: 1px solid var(--qv-gold-line); color: #fff; background: rgba(245, 166, 35, 0.06); }
 .btn--outline:hover { background: rgba(245, 166, 35, 0.14); }
 
